@@ -520,7 +520,7 @@
 
     <footer class="site-footer">
       <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
-      <span>Daily Cybersecurity Briefings &amp; Direct Advisory Links</span>
+      <span><a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--tertiary); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a>  ·  Daily Cybersecurity Briefings</span>
     </footer>
   </main>
 
@@ -620,9 +620,12 @@
       }
 
       const latest = EPISODES[0];
+      const ytBtnUrl = latest.youtube_url || 'https://www.youtube.com/@InfoSecSitRep';
+      const ytBtnLabel = latest.youtube_url ? 'Watch Latest Short ↗' : 'Watch on YouTube ↗';
       ctas.innerHTML = `
         <a class="btn btn-primary" href="${esc(latest.url)}">Read Latest Show Notes (${esc(latest.date)}) →</a>
         <a class="btn btn-amber" href="#archive-list">Browse All Show Notes</a>
+        <a class="btn" href="${esc(ytBtnUrl)}" target="_blank" rel="noopener noreferrer">${esc(ytBtnLabel)}</a>
       `;
 
       const miniCards = latest.priorities.map(function(p) {
