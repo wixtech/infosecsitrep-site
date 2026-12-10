@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="aurora">
-  <title>InfoSec SitRep — Daily SitRep 120 Show Notes &amp; SitRep Weekly Rollups | infosecsitrep.com</title>
+  <title>InfoSec SitRep — Information Security Situation Report | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Information Security Situation Report) — daily SitRep 120 show notes, remediation orders, and verified vendor &amp; CISA advisory links.">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -1008,8 +1009,8 @@
 
     <!-- Clean Single-Line Footer -->
     <footer class="site-footer" id="site-footer">
-      <span id="footer-line">InfoSec SitRep 120  |  infosecsitrep.com  |  Dec 10, 2026</span>
-      <span>Daily Cybersecurity Briefings · infosecsitrep.com</span>
+      <span id="footer-line">InfoSec SitRep 120  |  Dec 10, 2026</span>
+      <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
     </footer>
   </main>
 
@@ -1562,7 +1563,7 @@
       if (outroEl) outroEl.textContent = edition.spokenOutro;
       if (footerEl) {
         const seriesFooter = edition.type === `weekly` ? `InfoSec SitRep Weekly` : `InfoSec SitRep 120`;
-        footerEl.textContent = `${seriesFooter}  |  infosecsitrep.com  |  ${edition.date}  |  ${edition.editionCode}`;
+        footerEl.textContent = `${seriesFooter}  |  ${edition.date}  |  ${edition.editionCode}`;
       }
     }
 
