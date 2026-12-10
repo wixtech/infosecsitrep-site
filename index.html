@@ -540,7 +540,13 @@
         "deadline": "DEC 12",
         "summary_order": "Apply Dec 8 .NET patches (KB5137287 / KB5137284), hunt w3wp.exe web shells, and rotate ASP.NET machine keys.",
         "advisory_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/",
-        "advisory_domain": "crowdstrike.com"
+        "advisory_domain": "crowdstrike.com",
+        "tokens": [
+          "CVE-2026-142748",
+          "KB5137287",
+          "KB5137284",
+          "w3wp.exe"
+        ]
       },
       {
         "rank": 2,
@@ -550,7 +556,12 @@
         "deadline": "IMMEDIATE",
         "summary_order": "Rotate cloud & OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation.",
         "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
-        "advisory_domain": "discuss.hashicorp.com"
+        "advisory_domain": "discuss.hashicorp.com",
+        "tokens": [
+          "HCSEC-2026-64",
+          "HCP Terraform",
+          "ROTATE → PIN → PAUSE"
+        ]
       },
       {
         "rank": 3,
@@ -560,7 +571,13 @@
         "deadline": "IMMEDIATE",
         "summary_order": "Emergency-patch FortiManager (8.0.3/7.6.9), Cisco SEG (3.13.3-118+), F5 APM/AI Guardrails, and Ivanti ITSM.",
         "advisory_url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
-        "advisory_domain": "thehackernews.com"
+        "advisory_domain": "thehackernews.com",
+        "tokens": [
+          "CVE-2026-147577",
+          "CVE-2026-131530",
+          "CVE-2026-145717",
+          "CVE-2026-126124"
+        ]
       },
       {
         "rank": 4,
@@ -570,9 +587,15 @@
         "deadline": "DUE TODAY",
         "summary_order": "Enforce CISA compensating controls on on-prem Exchange, audit IIS logs, and monitor MSRC for out-of-band fix.",
         "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
-        "advisory_domain": "cisa.gov"
+        "advisory_domain": "cisa.gov",
+        "tokens": [
+          "CVE-2026-145693",
+          "CISA Deadline Today",
+          "MSRC Watch"
+        ]
       }
-    ]
+    ],
+    "search_text": "2026-12-10 Dec 10, 2026 SitRep 120 Microsoft NemesIIS Microsoft IIS / ASP.NET (NemesIIS) CVE-2026-142748 CVSS 9.8 • CISA KEV DEC 12 Apply Dec 8 .NET patches (KB5137287 / KB5137284), hunt w3wp.exe web shells, and rotate ASP.NET machine keys. crowdstrike.com https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/ Mass, AI-assisted exploitation active against Microsoft NemesIIS (CVE-2026-142748, CVSS 9.8). CISA KEV 3-day federal deadline expires December 12. Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. Hunt for w3wp.exe child processes, web shells, Cobalt Strike, and cloud metadata queries; rotate ASP.NET machine keys across every web-farm node. CrowdStrike observed attackers stealing ASP.NET <machineKey> values to maintain persistent ViewState deserialization re-entry even after patching. Any exposed pre-patch host must rotate keys farm-wide. CVE-2026-142748 KB5137287 KB5137284 w3wp.exe HCP Terraform Breach HashiCorp HCP Terraform & CI/CD Supply Chain HCSEC-2026-64 SUSPENDED DEC 9 IMMEDIATE Rotate cloud & OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation. discuss.hashicorp.com https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844 HashiCorp suspended hosted HCP Terraform on Dec 9 after confirming unauthorized access tied to a Dec 5 GitHub CI/CD bot compromise exposing signing and registry tokens (HCSEC-2026-64). Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. Pause future upgrades and audit cloud IAM logs for anomalous Terraform service-account activity until HashiCorp confirms complete token rotation. HashiCorp verified existing published releases are clean; immediate exposure centers on hosted workspace secrets/state files and future releases until stolen signing, Artifactory, GitHub, and Registry tokens are rotated. HCSEC-2026-64 HCP Terraform ROTATE → PIN → PAUSE 1. ROTATE Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables. 2. PIN Lock Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. 3. PAUSE & AUDIT Hold future upgrades and audit cloud IAM logs until HashiCorp confirms full token rotation. Edge Patch Wave Edge & Management Wave (Fortinet, Cisco SEG, F5, Ivanti) 4 ACTIVE FLAWS CVSS UP TO 10.0 IMMEDIATE Emergency-patch FortiManager (8.0.3/7.6.9), Cisco SEG (3.13.3-118+), F5 APM/AI Guardrails, and Ivanti ITSM. thehackernews.com https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html Four perimeter/management flaws are actively exploited: FortiManager (CVE-2026-147577, CVSS 9.6), Cisco SEG root RCE (CVE-2026-131530, KEV), F5 BIG-IP APM & AI Guardrails (CVE-2026-145717 / 144435, KEV), and Ivanti ITSM (CVE-2026-126124, CVSS 10.0). Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti's Dec 8 patch immediately. Restrict Fortinet management to admin IPs/VPN, restore EVERY Cisco SEG cluster node if one is hit (shared SSH keys), and hunt Ivanti hosts for PowerShell execution & outbound HTTP callbacks. Management planes and email/edge gateways act as force multipliers for fleet-wide compromise. Ivanti CVE-2026-126124 was weaponized within 24 hours of patch release. CVE-2026-147577 CVE-2026-131530 CVE-2026-145717 CVE-2026-126124 Exchange Zero-Day Microsoft Exchange Server Zero-Day (Unpatched) CVE-2026-145693 UNPATCHED • KEV DUE TODAY Enforce CISA compensating controls on on-prem Exchange, audit IIS logs, and monitor MSRC for out-of-band fix. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog CISA's federal remediation/mitigation deadline for actively exploited, still-unpatched Microsoft Exchange zero-day CVE-2026-145693 expires today, December 10. Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. Audit Exchange IIS and access logs for anomalous activity and maintain emergency watch on Microsoft Security Response Center (MSRC) for an out-of-band fix. Added to CISA KEV on Dec 7 and left unpatched in Dec 8 Patch Tuesday, on-premises Exchange remains exposed until Microsoft ships an out-of-band fix. CVE-2026-145693 CISA Deadline Today MSRC Watch"
   }
 ];
     let recentLimit = 6;
@@ -674,21 +697,29 @@
       const list = document.getElementById('archive-list');
       const countEl = document.getElementById('archive-count');
       const q = (query || '').trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
 
       const matches = EPISODES.filter(function(ep) {
-        if (!q) return true;
+        if (!terms.length) return true;
         const hay = [
           ep.date,
           ep.episode_date,
           ep.title,
-          ep.priorities.map(function(p) { return p.short_name + ' ' + p.cve + ' ' + p.summary_order; }).join(' ')
+          ep.search_text || '',
+          ep.priorities.map(function(p) {
+            return [p.short_name, p.cve, p.summary_order, p.advisory_domain, (p.tokens || []).join(' ')].join(' ');
+          }).join(' ')
         ].join(' ').toLowerCase();
-        return hay.indexOf(q) !== -1;
+        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
       });
 
-      countEl.textContent = EPISODES.length === 1
-        ? '1 Episode Published'
-        : `${EPISODES.length} Episodes Published`;
+      if (terms.length) {
+        countEl.textContent = `${matches.length} of ${EPISODES.length} ${EPISODES.length === 1 ? 'Episode' : 'Episodes'} Matching`;
+      } else {
+        countEl.textContent = EPISODES.length === 1
+          ? '1 Episode Published'
+          : `${EPISODES.length} Episodes Published`;
+      }
 
       if (!matches.length) {
         list.innerHTML = `<div class="archive-row"><span class="archive-date">—</span><div class="archive-topics">No show notes match “${esc(query)}”.</div><span></span></div>`;

@@ -1598,12 +1598,14 @@
       }
 
       const q = appState.searchQuery.trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
       const visiblePriorities = edition.priorities.filter(function(p) {
-        if (!q) return true;
+        if (!terms.length) return true;
+        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
         const haystack = [
-          p.system, p.cve, p.beat1, p.beat2, p.beat3, p.domain, p.advisoryPath, p.tokens.join(` `)
+          p.system, p.cve, p.beat1, p.beat2, p.beat3, p.context || '', flowText, p.domain, p.advisoryPath, (p.tokens || []).join(` `)
         ].join(` `).toLowerCase();
-        return haystack.indexOf(q) !== -1;
+        return terms.every(function(t) { return haystack.indexOf(t) !== -1; });
       });
 
       if (visiblePriorities.length === 0) {
