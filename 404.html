@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Briefing Not Found | infosecsitrep.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0B1221;
+      --panel: linear-gradient(180deg, #16233D 0%, #111B30 100%);
+      --fg: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1E293B;
+      --border-strong: #334155;
+      --amber: #F59E0B;
+      --crimson: #EF4444;
+      --crimson-bg: #B91C1C;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Plus Jakarta Sans', Verdana, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--crimson);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    .code {
+      display: inline-block;
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--border-strong);
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Instrument Sans', Arial, sans-serif;
+      font-size: 1.75rem;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: var(--muted);
+      margin: 0 0 1.5rem 0;
+      line-height: 1.55;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.55rem 1.2rem;
+      border-radius: 0.5rem;
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson);
+      color: var(--fg);
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn:hover { background: #DC2626; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="code">HTTP 404 · infosecsitrep.com</div>
+    <h1>Briefing Page Not Found</h1>
+    <p>The requested show notes page or archive route does not exist. Return to the InfoSec SitRep hub to browse all published daily briefings and verified advisory links.</p>
+    <a class="btn" href="/">Return to InfoSec SitRep Hub →</a>
+  </main>
+</body>
+</html>
