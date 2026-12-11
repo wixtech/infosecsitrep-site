@@ -657,6 +657,81 @@
   <script>
     const EPISODES = [
   {
+    "id": "sitrep120-2026-12-11",
+    "episode_date": "2026-12-11",
+    "date": "Dec 11, 2026",
+    "series": "Daily Briefing",
+    "title": "Active Threats & Immediate Orders — Dec 11, 2026",
+    "url": "episodes/2026-12-11.html",
+    "priorities": [
+      {
+        "rank": 1,
+        "short_name": "Microsoft IIS OOB 0-Day",
+        "cve": "CVE-2026-105519",
+        "severity": "CVSS 8.1 • CISA KEV",
+        "deadline": "DEC 13",
+        "summary_order": "Install Dec 10 out-of-band Windows updates (KB5143584 / KB5143579) alongside Dec 8 .NET patches and reboot IIS hosts.",
+        "advisory_url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+        "advisory_domain": "microsoft.com",
+        "tokens": [
+          "CVE-2026-105519",
+          "KB5143584",
+          "KB5143579",
+          "CISA Due Dec 13"
+        ]
+      },
+      {
+        "rank": 2,
+        "short_name": "JetBrains TeamCity KEV",
+        "cve": "CVE-2026-136858",
+        "severity": "CVSS 9.1 • CISA KEV",
+        "deadline": "IMMEDIATE",
+        "summary_order": "Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or patch plugin), audit build agents, and rotate CI/CD secrets.",
+        "advisory_url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+        "advisory_domain": "blog.jetbrains.com",
+        "tokens": [
+          "CVE-2026-136858",
+          "2026.1.7 / 2026.2.3 / 2026.3",
+          "CI/CD Tier-0"
+        ]
+      },
+      {
+        "rank": 3,
+        "short_name": "Palo Alto PAN-OS SAML",
+        "cve": "CVE-2026-0342",
+        "severity": "CVSS 8.3 • CISA KEV",
+        "deadline": "IMMEDIATE",
+        "summary_order": "Patch PAN-OS/Panorama to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces.",
+        "advisory_url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+        "advisory_domain": "security.paloaltonetworks.com",
+        "tokens": [
+          "CVE-2026-0342",
+          "12.2.4-h5",
+          "11.2.16-h4",
+          "SAML Profile"
+        ]
+      },
+      {
+        "rank": 4,
+        "short_name": "Google Chrome 159 Fleet",
+        "cve": "273 FLAWS • 6 CRIT",
+        "severity": "6 CRITICAL • DESKTOP",
+        "deadline": "UPDATE NOW",
+        "summary_order": "Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO.",
+        "advisory_url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "advisory_domain": "chromereleases.googleblog.com",
+        "tokens": [
+          "Chrome 159.0.8154.58/.59",
+          "273 CVEs",
+          "6 Critical",
+          "Force Restart"
+        ]
+      }
+    ],
+    "search_text": "2026-12-11 Dec 11, 2026 SitRep 120 Microsoft IIS OOB 0-Day Microsoft Windows / IIS (Out-of-Band Zero-Day) CVE-2026-105519 CVSS 8.1 • CISA KEV DEC 13 Install Dec 10 out-of-band Windows updates (KB5143584 / KB5143579) alongside Dec 8 .NET patches and reboot IIS hosts. microsoft.com https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519 Actively exploited unauthenticated path-equivalence bypass and potential RCE (CVE-2026-105519, CVSS 8.1) hitting IIS servers using ASP.NET Forms authentication. Added to CISA KEV Dec 10 with a December 13 federal deadline—separate from NemesIIS (due Dec 12). Deploy Microsoft's December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. Verify both patch sets are installed across all internet-facing IIS farms; audit IIS access logs, hunt w3wp.exe for web shells, and rotate ASP.NET machine keys if pre-patch exposure is suspected. Uncovered during Microsoft's NemesIIS investigation, CVE-2026-105519 requires a separate Windows OS out-of-band cumulative update. Teams that patched .NET on Dec 8–9 must return to IIS hosts immediately so this second active zero-day is not missed. CVE-2026-105519 KB5143584 KB5143579 CISA Due Dec 13 JetBrains TeamCity KEV JetBrains TeamCity On-Premises (CI/CD) CVE-2026-136858 CVSS 9.1 • CISA KEV IMMEDIATE Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or patch plugin), audit build agents, and rotate CI/CD secrets. blog.jetbrains.com https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/ Actively exploited critical authorization bypass (CVE-2026-136858, CVSS 9.1) added to CISA KEV Dec 10. Unauthenticated HTTP(S) attackers can impersonate authorized build agents to intercept builds, steal deployment secrets, and tamper with artifacts. Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains' official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) Audit registered build agents and recent build logs for unauthorized agent registrations, and rotate cloud, registry, and signing secrets on any internet-reachable TeamCity host. Build-agent impersonation turns a CI/CD server into an automated software supply-chain compromise vector. Even after upgrading, any exposed TeamCity instance should assume build-time cloud and registry credentials may have been harvested. CVE-2026-136858 2026.1.7 / 2026.2.3 / 2026.3 CI/CD Tier-0 1. UPGRADE Patch On-Premises to 2026.1.7, 2026.2.3, or 2026.3—or deploy JetBrains' security patch plugin (2021.2+). 2. AUDIT AGENTS Inspect registered build agents and recent build logs for rogue registrations or unexpected agent tokens. 3. ROTATE SECRETS Rotate cloud, registry, and signing keys exposed on any internet-reachable TeamCity server. Palo Alto PAN-OS SAML Palo Alto Networks PAN-OS & Panorama CVE-2026-0342 CVSS 8.3 • CISA KEV IMMEDIATE Patch PAN-OS/Panorama to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces. security.paloaltonetworks.com https://security.paloaltonetworks.com/CVE-2026-0342 Actively exploited SAML cryptographic signature verification flaw (CVE-2026-0342, CVSS 8.3) added to CISA KEV Dec 10. Unauthenticated crafted SAML responses can loop firewalls into maintenance-mode DoS or issue unauthorized internal requests. Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. Inventory every GlobalProtect, Captive Portal, and management interface using a SAML Authentication Profile, and restrict management and Captive Portals strictly to trusted internal IPs. Only devices with an active SAML Authentication Profile are exposed. Prioritizing internet-facing GlobalProtect portals and Panorama appliances eliminates both perimeter outage risk and internal request forgery. CVE-2026-0342 12.2.4-h5 11.2.16-h4 SAML Profile Google Chrome 159 Fleet Google Chrome Desktop (Windows, macOS, Linux) 273 FLAWS • 6 CRIT 6 CRITICAL • DESKTOP UPDATE NOW Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO. chromereleases.googleblog.com https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html Google released a massive Chrome 159 stable channel update closing 273 security vulnerabilities—including 6 critical memory-corruption flaws (buffer overflows and use-after-free) in ANGLE, Dawn, WebAudio, and ShapeDetection. Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. Verify endpoint telemetry to confirm Chrome processes actually restarted into build 159.0.8154.58+ rather than sitting staged in background tabs. Enterprise browsers download updates silently but remain vulnerable until relaunched. Enforcing MDM relaunch policies closes 6 critical memory-corruption vectors across the entire workstation fleet. Chrome 159.0.8154.58/.59 273 CVEs 6 Critical Force Restart",
+    "youtube_url": "https://youtube.com/shorts/L60Ppgc2FF0"
+  },
+  {
     "id": "sitrep120-2026-12-10",
     "episode_date": "2026-12-10",
     "date": "Dec 10, 2026",
