@@ -4,7 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfoSec SitRep — Dec 11, 2026 | Show Notes | infosecsitrep.com</title>
-  <meta name="description" content="InfoSec SitRep (Information Security Situation Report) — daily SitRep 120 show notes, remediation orders, and verified vendor &amp; CISA advisory links.">
+  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-11.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 11, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-11.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 11, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats & Immediate Orders (Dec 11, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…", "datePublished": "2026-12-11T12:00:00Z", "dateModified": "2026-12-11T12:00:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-11.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Microsoft IIS OOB 0-Day, CVE-2026-105519, KB5143584, JetBrains TeamCity KEV, CVE-2026-136858, 2026.1.7 / 2026.2.3 / 2026.3, Palo Alto PAN-OS SAML, CVE-2026-0342, 12.2.4-h5, Google Chrome 159 Fleet, 273 FLAWS • 6 CRIT, Chrome 159.0.8154.58/.59, 273 CVEs"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -647,6 +662,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#priorities-section">Priorities</a>
         <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../feed.xml">RSS</a>
         <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
       </div>
     </div>
@@ -746,9 +762,10 @@
     <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
 
     <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep 120  |  infosecsitrep.com</span>
-      <span>InfoSec SitRep — Information Security Situation Report  |  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
+    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 11, 2026)</h2><ol><li><strong>1. Microsoft Windows / IIS (Out-of-Band Zero-Day) (CVE-2026-105519)</strong>: Deploy Microsoft&#x27;s December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. — <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">microsoft.com</a></li><li><strong>2. JetBrains TeamCity On-Premises (CI/CD) (CVE-2026-136858)</strong>: Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains&#x27; official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) — <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">blog.jetbrains.com</a></li><li><strong>3. Palo Alto Networks PAN-OS &amp; Panorama (CVE-2026-0342)</strong>: Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. — <a href="https://security.paloaltonetworks.com/CVE-2026-0342">security.paloaltonetworks.com</a></li><li><strong>4. Google Chrome Desktop (Windows, macOS, Linux) (273 FLAWS • 6 CRIT)</strong>: Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. — <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">chromereleases.googleblog.com</a></li></ol></section></noscript>
   </main>
 
   <script>

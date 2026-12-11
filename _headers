@@ -15,8 +15,15 @@
 /editions.json
   Cache-Control: public, max-age=0, must-revalidate
 
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+
 /sitemap.xml
   Cache-Control: public, max-age=300, must-revalidate
 
 /episodes/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=86400

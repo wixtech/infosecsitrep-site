@@ -4,7 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfoSec SitRep — Dec 10, 2026 | Show Notes | infosecsitrep.com</title>
-  <meta name="description" content="InfoSec SitRep (Information Security Situation Report) — daily SitRep 120 show notes, remediation orders, and verified vendor &amp; CISA advisory links.">
+  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 10, 2026: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693).…">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-10.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 10, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 10, 2026: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693).…">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-10.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 10, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 10, 2026: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693).…">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats & Immediate Orders (Dec 10, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 10, 2026: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693).…", "datePublished": "2026-12-10T12:00:00Z", "dateModified": "2026-12-10T12:00:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-10.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Microsoft NemesIIS, CVE-2026-142748, KB5137287, HCP Terraform Breach, HCSEC-2026-64, HCP Terraform, Edge Patch Wave, 4 ACTIVE FLAWS, CVE-2026-147577, CVE-2026-131530, Exchange Zero-Day, CVE-2026-145693, CISA Deadline Today"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -647,6 +662,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#priorities-section">Priorities</a>
         <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../feed.xml">RSS</a>
         <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
       </div>
     </div>
@@ -746,9 +762,10 @@
     <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
 
     <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep 120  |  infosecsitrep.com</span>
-      <span>InfoSec SitRep — Information Security Situation Report  |  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
+    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 10, 2026)</h2><ol><li><strong>1. Microsoft IIS / ASP.NET (NemesIIS) (CVE-2026-142748)</strong>: Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. — <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/">crowdstrike.com</a></li><li><strong>2. HashiCorp HCP Terraform &amp; CI/CD Supply Chain (HCSEC-2026-64)</strong>: Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. — <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844">discuss.hashicorp.com</a></li><li><strong>3. Edge &amp; Management Wave (Fortinet, Cisco SEG, F5, Ivanti) (4 ACTIVE FLAWS)</strong>: Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti&#x27;s Dec 8 patch immediately. — <a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">thehackernews.com</a></li><li><strong>4. Microsoft Exchange Server Zero-Day (Unpatched) (CVE-2026-145693)</strong>: Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. — <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">cisa.gov</a></li></ol></section></noscript>
   </main>
 
   <script>
