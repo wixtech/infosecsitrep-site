@@ -6,46 +6,52 @@
   <title>InfoSec SitRep — Information Security Situation Report | infosecsitrep.com</title>
   <meta name="description" content="InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --background: #0B1221;
-      --surface-container-low: #0F182B;
-      --surface-container: #142038;
-      --surface-container-high: #1B2B4B;
-      --on-surface: #F8FAFC;
-      --on-surface-variant: #94A3B8;
-      --outline: #334155;
-      --outline-variant: #1E293B;
-      --primary: #F59E0B;
-      --on-primary: #0B1221;
-      --tertiary: #63C7D6;
-      --error: #EF4444;
-      --error-text: #FCA5A5;
-      --error-badge-bg: #B91C1C;
-      --amber-tint: color-mix(in srgb, var(--primary) 13%, transparent);
-      --amber-border: color-mix(in srgb, var(--primary) 38%, transparent);
-      --crimson-tint: color-mix(in srgb, var(--error) 14%, transparent);
-      --crimson-border: color-mix(in srgb, var(--error) 40%, transparent);
-      --cyan-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
-      --cyan-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
-      --panel-gradient: linear-gradient(180deg, #16233D 0%, #111B30 100%);
-      --hairline: 1px solid var(--outline-variant);
-      --hairline-strong: 1px solid var(--outline);
+      /* Option A — Broadcast Command Desk Tokens */
+      --bg: #08101F;
+      --bg-alt: #0D172B;
+      --card: #111E36;
+      --card-alt: #172744;
+      --border: #243758;
+      --border-strong: #36507A;
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --crimson: #EF4444;
+      --crimson-bg: #B91C1C;
+      --crimson-text: #FCA5A5;
+      --crimson-tint: rgba(239, 68, 68, 0.14);
+      --crimson-border: rgba(239, 68, 68, 0.42);
+      --amber: #F59E0B;
+      --amber-text: #FDE68A;
+      --amber-tint: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.40);
+      --cyan: #38BDF8;
+      --cyan-text: #7DD3FC;
+      --cyan-tint: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.36);
+      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
       --rounded: 0.5rem;
       --rounded-lg: 0.75rem;
-      --font-headline: 'Instrument Sans', Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', Verdana, sans-serif;
-      --font-label: 'Geist Mono', monospace;
+      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Geist Mono', Menlo, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      color: var(--text);
       font-family: var(--font-body);
       font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       line-height: 1.5;
@@ -54,25 +60,101 @@
 
     a { color: inherit; }
 
+    /* Top Crimson-to-Amber Split Broadcast Bar */
+    .broadcast-rail {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+
+    /* Slim Unified Navigation Bar */
+    .top-nav {
+      background: rgba(8, 16, 31, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand-dot {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-link:hover {
+      background: var(--card-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .nav-link.yt {
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
+      background: var(--cyan-tint);
+    }
+    .nav-link.yt:hover { background: rgba(56, 189, 248, 0.22); }
+
     .page-grid {
       display: grid;
-      gap: 1.75rem;
-      padding: 1.5rem;
+      gap: 1.85rem;
+      padding: 1.6rem 1.5rem 2.2rem 1.5rem;
       max-width: 1180px;
       margin: 0 auto;
     }
 
     /* Umbrella Brand Masthead */
     .masthead {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 1.5rem;
       align-items: center;
-      padding: 1.75rem;
+      padding: 1.85rem;
       background: var(--panel-gradient);
-      border: var(--hairline);
-      border-top: 3px solid var(--error);
+      border: 1px solid var(--border);
       border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
     }
 
     .masthead-meta {
@@ -80,42 +162,42 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
     }
 
     .brand-tag {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--on-surface);
-      background: var(--surface-container-high);
-      border: var(--hairline-strong);
-      padding: 0.25rem 0.6rem;
+      color: var(--text);
+      background: var(--crimson-bg);
+      padding: 0.24rem 0.65rem;
       border-radius: var(--rounded);
     }
 
     .domain-anchor {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--primary);
-      letter-spacing: 0.03em;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan-text);
+      letter-spacing: 0.02em;
     }
 
     .masthead-title {
-      font-family: var(--font-headline);
-      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      font-family: var(--font-head);
+      font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.55rem);
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.1;
-      margin: 0 0 0.6rem 0;
+      line-height: 1.08;
+      margin: 0 0 0.65rem 0;
     }
 
     .masthead-lede {
-      margin: 0 0 1.15rem 0;
-      color: var(--on-surface-variant);
-      max-width: 64ch;
+      margin: 0 0 1.25rem 0;
+      color: var(--text-soft);
+      max-width: 65ch;
     }
 
     .cta-row {
@@ -132,36 +214,35 @@
       min-height: 44px;
       padding: 0.5rem 1.05rem;
       border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
-      border: var(--hairline-strong);
-      background: var(--background);
-      color: var(--on-surface);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
       cursor: pointer;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
-
-    .btn:hover { background: var(--surface-container-high); }
+    .btn:hover { background: var(--card-alt); }
 
     .btn-primary {
-      background: var(--error-badge-bg);
-      border-color: var(--error);
-      color: var(--on-surface);
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--text);
     }
     .btn-primary:hover { background: #DC2626; }
 
     .btn-amber {
       background: var(--amber-tint);
       border-color: var(--amber-border);
-      color: var(--primary);
+      color: var(--amber-text);
     }
-    .btn-amber:hover { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.22); }
 
     .umbrella-emblem {
-      width: 96px;
-      height: 96px;
+      width: 108px;
+      height: 108px;
       flex-shrink: 0;
     }
 
@@ -173,10 +254,12 @@
       align-items: baseline;
       gap: 0.75rem;
       margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-title {
-      font-family: var(--font-headline);
+      font-family: var(--font-head);
       font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -184,22 +267,21 @@
     }
 
     .section-sub {
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--on-surface-variant);
+      color: var(--text-muted);
     }
 
     /* Featured Latest Episode Card */
     .spotlight-card {
       background: var(--panel-gradient);
-      border: var(--hairline-strong);
-      border-left: 4px solid var(--error);
+      border: 1px solid var(--border-strong);
       border-radius: var(--rounded-lg);
       padding: 1.5rem;
       display: grid;
-      gap: 1.15rem;
+      gap: 1.2rem;
     }
 
     .spotlight-top {
@@ -207,7 +289,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .badge-row {
@@ -219,21 +301,22 @@
     }
 
     .series-badge {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.6rem;
       border-radius: var(--rounded);
-      background: var(--error-badge-bg);
-      color: var(--on-surface);
+      background: var(--crimson-bg);
+      color: var(--text);
     }
 
     .date-chip {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--amber-text);
       background: var(--amber-tint);
       border: 1px solid var(--amber-border);
       padding: 0.2rem 0.55rem;
@@ -241,8 +324,8 @@
     }
 
     .card-title {
-      font-family: var(--font-headline);
-      font-size: 1.35rem;
+      font-family: var(--font-head);
+      font-size: 1.38rem;
       font-weight: 700;
       margin: 0;
       line-height: 1.2;
@@ -251,36 +334,41 @@
     .priority-mini-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .priority-mini {
-      background: var(--background);
-      border: var(--hairline);
-      border-top: 2px solid var(--outline);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--rounded);
-      padding: 0.85rem 0.95rem;
+      padding: 0.85rem 1rem 1rem 1rem;
       display: grid;
-      gap: 0.35rem;
+      gap: 0.45rem;
       align-content: start;
     }
 
-    .priority-mini.p-crit { border-top-color: var(--error); }
-    .priority-mini.p-high { border-top-color: var(--primary); }
+    .inset-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--crimson);
+      margin-bottom: 0.15rem;
+    }
+    .priority-mini.p-high .inset-bar { background: var(--amber); }
 
     .mini-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.4rem;
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
     }
 
-    .mini-rank { color: var(--error-text); font-weight: 600; }
-    .mini-cve { color: var(--primary); }
-    .mini-name { font-weight: 700; font-size: 0.95rem; color: var(--on-surface); }
-    .mini-order { font-size: 0.84rem; color: var(--on-surface-variant); margin: 0; }
+    .mini-rank { color: var(--crimson-text); font-weight: 700; }
+    .priority-mini.p-high .mini-rank { color: var(--amber-text); }
+    .mini-cve { color: var(--amber-text); font-weight: 600; }
+    .mini-name { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
+    .mini-order { font-size: 0.84rem; color: var(--text-soft); margin: 0; line-height: 1.45; }
 
     /* Recent Shows Summary Grid */
     .recent-grid {
@@ -291,16 +379,16 @@
 
     .episode-card {
       background: var(--panel-gradient);
-      border: var(--hairline);
+      border: 1px solid var(--border);
       border-radius: var(--rounded-lg);
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 0.95rem;
       transition: border-color 140ms ease;
     }
-    .episode-card:hover { border-color: var(--outline); }
+    .episode-card:hover { border-color: var(--border-strong); }
 
     .episode-summary-list {
       list-style: none;
@@ -312,26 +400,26 @@
 
     .episode-summary-list li {
       font-size: 0.875rem;
-      color: var(--on-surface-variant);
+      color: var(--text-muted);
       display: flex;
       gap: 0.45rem;
       align-items: baseline;
     }
 
     .li-num {
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--amber);
       flex-shrink: 0;
     }
 
-    .li-name { color: var(--on-surface); font-weight: 600; }
+    .li-name { color: var(--text); font-weight: 600; }
 
     /* Archive Search & Table */
     .archive-panel {
-      background: var(--surface-container-low);
-      border: var(--hairline);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
       border-radius: var(--rounded-lg);
       padding: 1.25rem;
       display: grid;
@@ -348,17 +436,18 @@
 
     .search-input {
       flex: 1 1 280px;
-      max-width: 440px;
+      max-width: 460px;
       min-height: 44px;
       padding: 0.45rem 0.9rem;
-      background: var(--background);
-      border: var(--hairline-strong);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
       border-radius: var(--rounded);
-      color: var(--on-surface);
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     .search-input::placeholder { color: #64748B; }
+    .search-input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
     .pill-row {
       display: flex;
@@ -370,18 +459,18 @@
       min-height: 38px;
       padding: 0.25rem 0.75rem;
       border-radius: var(--rounded);
-      border: var(--hairline-strong);
-      background: var(--background);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       cursor: pointer;
     }
     .limit-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
+      background: var(--amber);
+      color: var(--bg);
       font-weight: 700;
-      border-color: var(--primary);
+      border-color: var(--amber);
     }
 
     .archive-list {
@@ -391,101 +480,142 @@
 
     .archive-row {
       display: grid;
-      grid-template-columns: 130px minmax(0, 1fr) auto;
+      grid-template-columns: 132px minmax(0, 1fr) auto;
       gap: 1rem;
       align-items: center;
-      padding: 0.85rem 1rem;
-      background: var(--background);
-      border: var(--hairline);
+      padding: 0.9rem 1.05rem;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--rounded);
       text-decoration: none;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
     .archive-row:hover {
-      background: var(--surface-container);
-      border-color: var(--outline);
+      background: var(--card-alt);
+      border-color: var(--border-strong);
     }
 
     .archive-date {
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--amber-text);
     }
 
     .archive-topics {
-      font-size: 0.9rem;
-      color: var(--on-surface);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .archive-cves {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
       margin-top: 0.2rem;
     }
 
     .archive-link-label {
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--tertiary);
+      font-weight: 600;
+      color: var(--cyan-text);
       white-space: nowrap;
     }
 
     .site-footer {
-      border-top: var(--hairline);
-      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      padding: 1.1rem 0 0.4rem 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: var(--on-surface-variant);
+      color: var(--text-muted);
     }
 
     @media (max-width: 680px) {
-      .page-grid { padding: 0.85rem; }
-      .masthead { grid-template-columns: 1fr; }
+      .top-nav-inner { padding: 0.65rem 1rem; }
+      .page-grid { padding: 1rem; }
+      .masthead { grid-template-columns: 1fr; padding: 1.35rem; }
+      .umbrella-emblem { width: 84px; height: 84px; }
       .archive-row { grid-template-columns: 1fr; gap: 0.45rem; }
     }
   </style>
 </head>
 <body>
+  <div class="broadcast-rail"></div>
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="index.html">
+        <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
+          <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
+          <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
+          <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
+          <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+        </svg>
+        <span>InfoSec SitRep</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#latest-section">Latest</a>
+        <a class="nav-link" href="#archive-section">Archive</a>
+        <a class="nav-link yt" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube (@InfoSecSitRep) ↗</a>
+      </div>
+    </div>
+  </nav>
+
   <main class="page-grid">
     <!-- Umbrella Channel Masthead -->
     <header class="masthead">
       <div>
         <div class="masthead-meta">
-          <span class="brand-tag">InfoSec SitRep</span>
+          <span class="brand-tag">InfoSec SitRep · Daily</span>
           <span class="domain-anchor">infosecsitrep.com</span>
         </div>
         <h1 class="masthead-title">InfoSec SitRep — Briefing Hub &amp; Show Notes</h1>
         <p class="masthead-lede">
-          Your daily <strong>Information Security Situation Report</strong> — actionable cybersecurity briefings for defenders and security teams. Browse the latest show notes, remediation checklists, and verified vendor &amp; CISA advisory links from every episode.
+          Your daily <strong>Information Security Situation Report</strong> — actionable cybersecurity briefings for defenders and security teams. Browse today's top priorities, immediate remediation checklists, and verified vendor &amp; CISA advisory links.
         </p>
         <div class="cta-row" id="hero-ctas"></div>
       </div>
-      <svg class="umbrella-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
-        <circle cx="50" cy="50" r="46" fill="#0B1221" stroke="#F8FAFC" stroke-width="3"/>
-        <circle cx="50" cy="50" r="40" fill="none" stroke="#334155" stroke-width="1"/>
-        <text x="50" y="42" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">INFOSEC</text>
-        <line x1="20" y1="50" x2="80" y2="50" stroke="#EF4444" stroke-width="2.5"/>
-        <text x="50" y="67" text-anchor="middle" fill="#F59E0B" font-family="Geist Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.4">SITREP</text>
+      <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar) -->
+      <svg class="umbrella-emblem" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
+        <defs>
+          <radialGradient id="embBgLanding" cx="50%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#1E3054"/>
+            <stop offset="55%" stop-color="#0E182D"/>
+            <stop offset="100%" stop-color="#070C17"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#embBgLanding)" stroke="#CBD5E1" stroke-width="10"/>
+        <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+        <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+        <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+        <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+        <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
+        <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
+        <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
+        <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
+        <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
+        <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
+        <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
       </svg>
     </header>
 
     <!-- Latest Episode Spotlight -->
-    <section aria-label="Latest Briefing">
+    <section id="latest-section" aria-label="Latest Briefing">
       <div class="section-head">
         <h2 class="section-title">Latest Briefing</h2>
-        <span class="section-sub" id="latest-sub">Most Recent SitRep 120 Edition</span>
+        <span class="section-sub" id="latest-sub">Most Recent Daily Briefing</span>
       </div>
       <div id="latest-spotlight"></div>
     </section>
 
-    <!-- Recent Episodes Summary Cards (Latest N) -->
+    <!-- Recent Episodes Summary Cards -->
     <section id="recent-section" aria-label="Recent Briefings" style="display: none;">
       <div class="section-head">
         <h2 class="section-title">Recent Briefings</h2>
@@ -499,7 +629,7 @@
     </section>
 
     <!-- Complete Searchable Episode Archive -->
-    <section aria-label="Complete Show Notes Archive">
+    <section id="archive-section" aria-label="Complete Show Notes Archive">
       <div class="section-head">
         <h2 class="section-title">Show Notes Archive</h2>
         <span class="section-sub" id="archive-count">0 Episodes Published</span>
@@ -510,7 +640,7 @@
             id="archive-search"
             class="search-input"
             type="search"
-            placeholder="Search episodes by date, CVE, vendor, or topic…"
+            placeholder="Search episodes by date, CVE, KB, vendor, or topic…"
             oninput="renderArchive(this.value)"
           >
         </div>
@@ -520,7 +650,7 @@
 
     <footer class="site-footer">
       <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
-      <span><a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--tertiary); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a>  ·  Daily Cybersecurity Briefings</span>
+      <span><a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a>  ·  Daily Cybersecurity Briefings</span>
     </footer>
   </main>
 
@@ -530,7 +660,7 @@
     "id": "sitrep120-2026-12-10",
     "episode_date": "2026-12-10",
     "date": "Dec 10, 2026",
-    "series": "SitRep 120",
+    "series": "Daily Briefing",
     "title": "Active Threats & Immediate Orders — Dec 10, 2026",
     "url": "episodes/2026-12-10.html",
     "priorities": [
@@ -624,7 +754,7 @@
       const ytBtnLabel = latest.youtube_url ? 'Watch Latest Short ↗' : 'Watch on YouTube ↗';
       ctas.innerHTML = `
         <a class="btn btn-primary" href="${esc(latest.url)}">Read Latest Show Notes (${esc(latest.date)}) →</a>
-        <a class="btn btn-amber" href="#archive-list">Browse All Show Notes</a>
+        <a class="btn btn-amber" href="#archive-section">Browse All Show Notes</a>
         <a class="btn" href="${esc(ytBtnUrl)}" target="_blank" rel="noopener noreferrer">${esc(ytBtnLabel)}</a>
       `;
 
@@ -632,6 +762,7 @@
         const cls = p.rank <= 3 ? 'p-crit' : 'p-high';
         return `
           <div class="priority-mini ${cls}">
+            <div class="inset-bar"></div>
             <div class="mini-head">
               <span class="mini-rank">PRIORITY 0${p.rank}</span>
               <span class="mini-cve">${esc(p.cve)}</span>

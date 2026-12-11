@@ -9,75 +9,40 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0B1221;
-      --panel: linear-gradient(180deg, #16233D 0%, #111B30 100%);
+      --bg: #08101F;
+      --panel: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
       --fg: #F8FAFC;
       --muted: #94A3B8;
-      --border: #1E293B;
-      --border-strong: #334155;
+      --border: #243758;
       --amber: #F59E0B;
       --crimson: #EF4444;
       --crimson-bg: #B91C1C;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Plus Jakarta Sans', Verdana, sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+      font-family: 'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif;
+      display: grid; place-items: center; padding: 1.5rem;
     }
     .card {
-      max-width: 560px;
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--crimson);
-      border-radius: 0.75rem;
-      padding: 2rem;
-      text-align: center;
+      position: relative; max-width: 560px; width: 100%; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 0.75rem; padding: 2rem; text-align: center; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
     }
     .code {
-      display: inline-block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--amber);
-      border: 1px solid var(--border-strong);
-      padding: 0.25rem 0.65rem;
-      border-radius: 0.5rem;
-      margin-bottom: 1rem;
+      display: inline-block; font-family: 'Geist Mono', monospace; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber);
+      border: 1px solid var(--border); padding: 0.25rem 0.65rem; border-radius: 0.5rem; margin-bottom: 1rem;
     }
-    h1 {
-      font-family: 'Instrument Sans', Arial, sans-serif;
-      font-size: 1.75rem;
-      margin: 0 0 0.75rem 0;
-      letter-spacing: -0.02em;
-    }
-    p {
-      color: var(--muted);
-      margin: 0 0 1.5rem 0;
-      line-height: 1.55;
-    }
+    h1 { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 1.75rem; margin: 0 0 0.75rem 0; }
+    p { color: var(--muted); margin: 0 0 1.5rem 0; line-height: 1.55; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0.55rem 1.2rem;
-      border-radius: 0.5rem;
-      background: var(--crimson-bg);
-      border: 1px solid var(--crimson);
-      color: var(--fg);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55rem 1.2rem;
+      border-radius: 0.5rem; background: var(--crimson-bg); border: 1px solid var(--crimson); color: var(--fg);
+      font-family: 'Geist Mono', monospace; font-size: 0.85rem; font-weight: 600; text-decoration: none;
     }
     .btn:hover { background: #DC2626; }
   </style>

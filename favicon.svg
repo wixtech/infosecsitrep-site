@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="30" fill="#0B1221" stroke="#CBD5E1" stroke-width="2.5"/>
-  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#334155" stroke-width="1"/>
+  <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#36507A" stroke-width="1"/>
   <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="1">IS</text>
   <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
   <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
