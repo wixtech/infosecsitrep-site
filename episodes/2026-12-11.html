@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="InfoSec SitRep — Dec 11, 2026 | Show Notes | infosecsitrep.com">
   <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats & Immediate Orders (Dec 11, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…", "datePublished": "2026-12-11T12:00:00Z", "dateModified": "2026-12-11T12:00:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-11.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Microsoft IIS OOB 0-Day, CVE-2026-105519, KB5143584, JetBrains TeamCity KEV, CVE-2026-136858, 2026.1.7 / 2026.2.3 / 2026.3, Palo Alto PAN-OS SAML, CVE-2026-0342, 12.2.4-h5, Google Chrome 159 Fleet, 273 FLAWS • 6 CRIT, Chrome 159.0.8154.58/.59, 273 CVEs"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 11, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 11, 2026: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273…", "datePublished": "2026-12-11T12:00:00Z", "dateModified": "2026-12-11T12:00:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-11.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Microsoft IIS OOB 0-Day, CVE-2026-105519, KB5143584, JetBrains TeamCity KEV, CVE-2026-136858, 2026.1.7 / 2026.2.3 / 2026.3, Palo Alto PAN-OS SAML, CVE-2026-0342, 12.2.4-h5, Google Chrome 159 Fleet, 273 FLAWS • 6 CRIT, Chrome 159.0.8154.58/.59, 273 CVEs"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -730,12 +730,11 @@
         class="search-input"
         type="search"
         placeholder="Filter by CVE, KB, vendor, or token…"
-        oninput="handleSearch(this.value)"
       >
 
       <div class="pill-row">
-        <button type="button" class="btn-action" id="btn-toggle-context" onclick="toggleContextMode()">+ Why It Matters</button>
-        <button type="button" class="btn-action" onclick="resetEditionChecks()">Reset Checks</button>
+        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
+        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
         <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
       </div>
     </section>
@@ -777,7 +776,7 @@
   "episodeDate": "2026-12-11",
   "editionCode": "Daily · 2026-12-11",
   "runtime": "Daily Show Notes",
-  "title": "InfoSec SitRep — Active Threats & Immediate Orders (Dec 11, 2026)",
+  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 11, 2026)",
   "lede": "Daily operational security briefing covering today's top priorities ranked by severity and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
   "kpis": [
     {
@@ -829,7 +828,7 @@
       "advisoryPath": "microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
       "advisoryUrl": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
       "advisoryLabel": "Microsoft IIS OOB 0-Day — CVE-2026-105519",
-      "qrDataUri": "data:image/png;base64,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"
+      "qrDataUri": "data:image/png;base64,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"
     },
     {
       "rank": 2,
@@ -853,7 +852,7 @@
       "advisoryPath": "blog.jetbrains.com/teamcity/2026/12/cve-2026-136858",
       "advisoryUrl": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
       "advisoryLabel": "JetBrains TeamCity KEV — CVE-2026-136858",
-      "qrDataUri": "data:image/png;base64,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",
+      "qrDataUri": "data:image/png;base64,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",
       "flowSteps": [
         {
           "step": "1. UPGRADE",
@@ -873,7 +872,7 @@
       "rank": 3,
       "shortName": "Palo Alto PAN-OS SAML",
       "qrSubtitle": "CVE-2026-0342 • PAN-OS",
-      "system": "Palo Alto Networks PAN-OS & Panorama",
+      "system": "Palo Alto Networks PAN-OS \u0026 Panorama",
       "cve": "CVE-2026-0342",
       "severity": "critical",
       "cvss": "CVSS 8.3 • CISA KEV",
@@ -892,7 +891,7 @@
       "advisoryPath": "security.paloaltonetworks.com/CVE-2026-0342",
       "advisoryUrl": "https://security.paloaltonetworks.com/CVE-2026-0342",
       "advisoryLabel": "Palo Alto PAN-OS SAML — CVE-2026-0342",
-      "qrDataUri": "data:image/png;base64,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"
+      "qrDataUri": "data:image/png;base64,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"
     },
     {
       "rank": 4,
@@ -917,7 +916,7 @@
       "advisoryPath": "chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
       "advisoryUrl": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
       "advisoryLabel": "Google Chrome 159 Fleet — 273 FLAWS • 6 CRIT",
-      "qrDataUri": "data:image/png;base64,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"
+      "qrDataUri": "data:image/png;base64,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"
     }
   ],
   "youtubeUrl": "https://youtube.com/shorts/L60Ppgc2FF0"
@@ -948,6 +947,19 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw, allowRelative) {
+      const s = String(raw || '').trim();
+      if (!s) return '#';
+      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
+        return s;
+      }
+      try {
+        const u = new URL(s);
+        if (u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
     }
 
     function renderMasthead() {
@@ -1048,7 +1060,7 @@
                 <p class="beat-text">${esc(p.beat2)}</p>
                 ${flowHtml}
                 <label class="check-row ${orderDone ? 'done' : ''}">
-                  <input type="checkbox" ${orderDone ? 'checked' : ''} onchange="toggleCheck('${esc(orderKey)}', this.checked)">
+                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
                   <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
                 </label>
               </div>
@@ -1058,7 +1070,7 @@
                 <span class="beat-label">Verify &amp; Hunt</span>
                 <p class="beat-text">${esc(p.beat3)}</p>
                 <label class="check-row ${verifyDone ? 'done' : ''}">
-                  <input type="checkbox" ${verifyDone ? 'checked' : ''} onchange="toggleCheck('${esc(verifyKey)}', this.checked)">
+                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
                   <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
                 </label>
               </div>
@@ -1070,8 +1082,8 @@
             </div>
 
             <div class="priority-footer-bar">
-              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(p.advisoryUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
-              <button type="button" class="btn-action" onclick="copyText('${esc(p.advisoryUrl)}', this)">Copy URL</button>
+              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
             </div>
           </article>
         `;
@@ -1087,7 +1099,7 @@
             <div class="qr-title">${p.rank}. ${esc(p.shortName || p.system)}</div>
             <div class="qr-sub">${esc(p.qrSubtitle || p.cve)}</div>
             <div class="qr-frame"><img src="${esc(p.qrDataUri)}" alt="QR code for ${esc(p.advisoryLabel)}" /></div>
-            <a class="qr-domain" href="${esc(p.advisoryUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.domain)} ↗</a>
+            <a class="qr-domain" href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer">${esc(p.domain)} ↗</a>
           </div>
         `;
       }).join('');
@@ -1097,15 +1109,15 @@
       const bar = document.getElementById('pager-bar');
       const parts = [];
       if (NAV_LINKS.prev) {
-        parts.push(`<a class="btn-action" href="${esc(NAV_LINKS.prev.href)}">← Older: ${esc(NAV_LINKS.prev.label)}</a>`);
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.prev.href, true))}">← Older: ${esc(NAV_LINKS.prev.label)}</a>`);
       } else if (NAV_LINKS.home) {
-        parts.push(`<a class="btn-action" href="${esc(NAV_LINKS.home)}">← All Briefings</a>`);
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.home, true))}">← All Briefings</a>`);
       }
       parts.push(`<span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span>`);
       if (NAV_LINKS.next) {
-        parts.push(`<a class="btn-action" href="${esc(NAV_LINKS.next.href)}">Newer: ${esc(NAV_LINKS.next.label)} →</a>`);
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.next.href, true))}">Newer: ${esc(NAV_LINKS.next.label)} →</a>`);
       } else if (EDITION.youtubeUrl) {
-        parts.push(`<a class="btn-action primary" href="${esc(EDITION.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a>`);
+        parts.push(`<a class="btn-action primary" href="${esc(safeUrl(EDITION.youtubeUrl, false))}" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a>`);
       }
       bar.innerHTML = parts.join('');
     }
@@ -1149,6 +1161,23 @@
         setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
       } catch (e) {}
     }
+
+    document.getElementById('search-input').addEventListener('input', function(e) {
+      handleSearch(e.target.value);
+    });
+    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
+    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
+
+    const prioritiesEl = document.getElementById('priorities-list');
+    prioritiesEl.addEventListener('change', function(e) {
+      if (e.target.matches('input[data-check-key]')) {
+        toggleCheck(e.target.dataset.checkKey, e.target.checked);
+      }
+    });
+    prioritiesEl.addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-copy-text]');
+      if (btn) copyText(btn.dataset.copyText, btn);
+    });
 
     renderMasthead();
     renderKpis();

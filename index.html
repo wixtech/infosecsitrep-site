@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="InfoSec SitRep — Information Security Situation Report">
   <meta name="twitter:description" content="InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links.">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "InfoSec SitRep", "alternateName": "Information Security Situation Report", "url": "https://infosecsitrep.com/", "description": "InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor & CISA advisory links."}, {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com/", "logo": "https://infosecsitrep.com/assets/og-card.png", "sameAs": ["https://www.youtube.com/@InfoSecSitRep"]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "InfoSec SitRep", "alternateName": "Information Security Situation Report", "url": "https://infosecsitrep.com/", "description": "InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor \u0026 CISA advisory links."}, {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com/", "logo": "https://infosecsitrep.com/assets/og-card.png", "sameAs": ["https://www.youtube.com/@InfoSecSitRep"]}]}</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -636,9 +636,9 @@
       <div class="section-head">
         <h2 class="section-title">Recent Briefings</h2>
         <div class="pill-row" id="recent-limit-pills">
-          <button type="button" class="limit-btn active" data-limit="6" onclick="setRecentLimit(6)">Latest 6</button>
-          <button type="button" class="limit-btn" data-limit="12" onclick="setRecentLimit(12)">Latest 12</button>
-          <button type="button" class="limit-btn" data-limit="0" onclick="setRecentLimit(0)">All</button>
+          <button type="button" class="limit-btn active" data-limit="6">Latest 6</button>
+          <button type="button" class="limit-btn" data-limit="12">Latest 12</button>
+          <button type="button" class="limit-btn" data-limit="0">All</button>
         </div>
       </div>
       <div class="recent-grid" id="recent-grid"></div>
@@ -657,7 +657,6 @@
             class="search-input"
             type="search"
             placeholder="Search episodes by date, CVE, KB, vendor, or topic…"
-            oninput="renderArchive(this.value)"
           >
         </div>
         <div class="archive-list" id="archive-list"></div>
@@ -678,7 +677,7 @@
     "episode_date": "2026-12-11",
     "date": "Dec 11, 2026",
     "series": "Daily Briefing",
-    "title": "Active Threats & Immediate Orders — Dec 11, 2026",
+    "title": "Active Threats \u0026 Immediate Orders — Dec 11, 2026",
     "url": "episodes/2026-12-11.html",
     "priorities": [
       {
@@ -745,7 +744,7 @@
         ]
       }
     ],
-    "search_text": "2026-12-11 Dec 11, 2026 SitRep 120 Microsoft IIS OOB 0-Day Microsoft Windows / IIS (Out-of-Band Zero-Day) CVE-2026-105519 CVSS 8.1 • CISA KEV DEC 13 Install Dec 10 out-of-band Windows updates (KB5143584 / KB5143579) alongside Dec 8 .NET patches and reboot IIS hosts. microsoft.com https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519 Actively exploited unauthenticated path-equivalence bypass and potential RCE (CVE-2026-105519, CVSS 8.1) hitting IIS servers using ASP.NET Forms authentication. Added to CISA KEV Dec 10 with a December 13 federal deadline—separate from NemesIIS (due Dec 12). Deploy Microsoft's December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. Verify both patch sets are installed across all internet-facing IIS farms; audit IIS access logs, hunt w3wp.exe for web shells, and rotate ASP.NET machine keys if pre-patch exposure is suspected. Uncovered during Microsoft's NemesIIS investigation, CVE-2026-105519 requires a separate Windows OS out-of-band cumulative update. Teams that patched .NET on Dec 8–9 must return to IIS hosts immediately so this second active zero-day is not missed. CVE-2026-105519 KB5143584 KB5143579 CISA Due Dec 13 JetBrains TeamCity KEV JetBrains TeamCity On-Premises (CI/CD) CVE-2026-136858 CVSS 9.1 • CISA KEV IMMEDIATE Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or patch plugin), audit build agents, and rotate CI/CD secrets. blog.jetbrains.com https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/ Actively exploited critical authorization bypass (CVE-2026-136858, CVSS 9.1) added to CISA KEV Dec 10. Unauthenticated HTTP(S) attackers can impersonate authorized build agents to intercept builds, steal deployment secrets, and tamper with artifacts. Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains' official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) Audit registered build agents and recent build logs for unauthorized agent registrations, and rotate cloud, registry, and signing secrets on any internet-reachable TeamCity host. Build-agent impersonation turns a CI/CD server into an automated software supply-chain compromise vector. Even after upgrading, any exposed TeamCity instance should assume build-time cloud and registry credentials may have been harvested. CVE-2026-136858 2026.1.7 / 2026.2.3 / 2026.3 CI/CD Tier-0 1. UPGRADE Patch On-Premises to 2026.1.7, 2026.2.3, or 2026.3—or deploy JetBrains' security patch plugin (2021.2+). 2. AUDIT AGENTS Inspect registered build agents and recent build logs for rogue registrations or unexpected agent tokens. 3. ROTATE SECRETS Rotate cloud, registry, and signing keys exposed on any internet-reachable TeamCity server. Palo Alto PAN-OS SAML Palo Alto Networks PAN-OS & Panorama CVE-2026-0342 CVSS 8.3 • CISA KEV IMMEDIATE Patch PAN-OS/Panorama to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces. security.paloaltonetworks.com https://security.paloaltonetworks.com/CVE-2026-0342 Actively exploited SAML cryptographic signature verification flaw (CVE-2026-0342, CVSS 8.3) added to CISA KEV Dec 10. Unauthenticated crafted SAML responses can loop firewalls into maintenance-mode DoS or issue unauthorized internal requests. Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. Inventory every GlobalProtect, Captive Portal, and management interface using a SAML Authentication Profile, and restrict management and Captive Portals strictly to trusted internal IPs. Only devices with an active SAML Authentication Profile are exposed. Prioritizing internet-facing GlobalProtect portals and Panorama appliances eliminates both perimeter outage risk and internal request forgery. CVE-2026-0342 12.2.4-h5 11.2.16-h4 SAML Profile Google Chrome 159 Fleet Google Chrome Desktop (Windows, macOS, Linux) 273 FLAWS • 6 CRIT 6 CRITICAL • DESKTOP UPDATE NOW Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO. chromereleases.googleblog.com https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html Google released a massive Chrome 159 stable channel update closing 273 security vulnerabilities—including 6 critical memory-corruption flaws (buffer overflows and use-after-free) in ANGLE, Dawn, WebAudio, and ShapeDetection. Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. Verify endpoint telemetry to confirm Chrome processes actually restarted into build 159.0.8154.58+ rather than sitting staged in background tabs. Enterprise browsers download updates silently but remain vulnerable until relaunched. Enforcing MDM relaunch policies closes 6 critical memory-corruption vectors across the entire workstation fleet. Chrome 159.0.8154.58/.59 273 CVEs 6 Critical Force Restart",
+    "search_text": "2026-12-11 Dec 11, 2026 SitRep 120 Microsoft IIS OOB 0-Day Microsoft Windows / IIS (Out-of-Band Zero-Day) CVE-2026-105519 CVSS 8.1 • CISA KEV DEC 13 Install Dec 10 out-of-band Windows updates (KB5143584 / KB5143579) alongside Dec 8 .NET patches and reboot IIS hosts. microsoft.com https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519 Actively exploited unauthenticated path-equivalence bypass and potential RCE (CVE-2026-105519, CVSS 8.1) hitting IIS servers using ASP.NET Forms authentication. Added to CISA KEV Dec 10 with a December 13 federal deadline—separate from NemesIIS (due Dec 12). Deploy Microsoft's December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. Verify both patch sets are installed across all internet-facing IIS farms; audit IIS access logs, hunt w3wp.exe for web shells, and rotate ASP.NET machine keys if pre-patch exposure is suspected. Uncovered during Microsoft's NemesIIS investigation, CVE-2026-105519 requires a separate Windows OS out-of-band cumulative update. Teams that patched .NET on Dec 8–9 must return to IIS hosts immediately so this second active zero-day is not missed. CVE-2026-105519 KB5143584 KB5143579 CISA Due Dec 13 JetBrains TeamCity KEV JetBrains TeamCity On-Premises (CI/CD) CVE-2026-136858 CVSS 9.1 • CISA KEV IMMEDIATE Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or patch plugin), audit build agents, and rotate CI/CD secrets. blog.jetbrains.com https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/ Actively exploited critical authorization bypass (CVE-2026-136858, CVSS 9.1) added to CISA KEV Dec 10. Unauthenticated HTTP(S) attackers can impersonate authorized build agents to intercept builds, steal deployment secrets, and tamper with artifacts. Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains' official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) Audit registered build agents and recent build logs for unauthorized agent registrations, and rotate cloud, registry, and signing secrets on any internet-reachable TeamCity host. Build-agent impersonation turns a CI/CD server into an automated software supply-chain compromise vector. Even after upgrading, any exposed TeamCity instance should assume build-time cloud and registry credentials may have been harvested. CVE-2026-136858 2026.1.7 / 2026.2.3 / 2026.3 CI/CD Tier-0 1. UPGRADE Patch On-Premises to 2026.1.7, 2026.2.3, or 2026.3—or deploy JetBrains' security patch plugin (2021.2+). 2. AUDIT AGENTS Inspect registered build agents and recent build logs for rogue registrations or unexpected agent tokens. 3. ROTATE SECRETS Rotate cloud, registry, and signing keys exposed on any internet-reachable TeamCity server. Palo Alto PAN-OS SAML Palo Alto Networks PAN-OS \u0026 Panorama CVE-2026-0342 CVSS 8.3 • CISA KEV IMMEDIATE Patch PAN-OS/Panorama to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces. security.paloaltonetworks.com https://security.paloaltonetworks.com/CVE-2026-0342 Actively exploited SAML cryptographic signature verification flaw (CVE-2026-0342, CVSS 8.3) added to CISA KEV Dec 10. Unauthenticated crafted SAML responses can loop firewalls into maintenance-mode DoS or issue unauthorized internal requests. Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. Inventory every GlobalProtect, Captive Portal, and management interface using a SAML Authentication Profile, and restrict management and Captive Portals strictly to trusted internal IPs. Only devices with an active SAML Authentication Profile are exposed. Prioritizing internet-facing GlobalProtect portals and Panorama appliances eliminates both perimeter outage risk and internal request forgery. CVE-2026-0342 12.2.4-h5 11.2.16-h4 SAML Profile Google Chrome 159 Fleet Google Chrome Desktop (Windows, macOS, Linux) 273 FLAWS • 6 CRIT 6 CRITICAL • DESKTOP UPDATE NOW Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO. chromereleases.googleblog.com https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html Google released a massive Chrome 159 stable channel update closing 273 security vulnerabilities—including 6 critical memory-corruption flaws (buffer overflows and use-after-free) in ANGLE, Dawn, WebAudio, and ShapeDetection. Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. Verify endpoint telemetry to confirm Chrome processes actually restarted into build 159.0.8154.58+ rather than sitting staged in background tabs. Enterprise browsers download updates silently but remain vulnerable until relaunched. Enforcing MDM relaunch policies closes 6 critical memory-corruption vectors across the entire workstation fleet. Chrome 159.0.8154.58/.59 273 CVEs 6 Critical Force Restart",
     "youtube_url": "https://youtube.com/shorts/L60Ppgc2FF0"
   },
   {
@@ -753,7 +752,7 @@
     "episode_date": "2026-12-10",
     "date": "Dec 10, 2026",
     "series": "Daily Briefing",
-    "title": "Active Threats & Immediate Orders — Dec 10, 2026",
+    "title": "Active Threats \u0026 Immediate Orders — Dec 10, 2026",
     "url": "episodes/2026-12-10.html",
     "priorities": [
       {
@@ -778,7 +777,7 @@
         "cve": "HCSEC-2026-64",
         "severity": "SUSPENDED DEC 9",
         "deadline": "IMMEDIATE",
-        "summary_order": "Rotate cloud & OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation.",
+        "summary_order": "Rotate cloud \u0026 OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation.",
         "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
         "advisory_domain": "discuss.hashicorp.com",
         "tokens": [
@@ -819,7 +818,7 @@
         ]
       }
     ],
-    "search_text": "2026-12-10 Dec 10, 2026 SitRep 120 Microsoft NemesIIS Microsoft IIS / ASP.NET (NemesIIS) CVE-2026-142748 CVSS 9.8 • CISA KEV DEC 12 Apply Dec 8 .NET patches (KB5137287 / KB5137284), hunt w3wp.exe web shells, and rotate ASP.NET machine keys. crowdstrike.com https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/ Mass, AI-assisted exploitation active against Microsoft NemesIIS (CVE-2026-142748, CVSS 9.8). CISA KEV 3-day federal deadline expires December 12. Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. Hunt for w3wp.exe child processes, web shells, Cobalt Strike, and cloud metadata queries; rotate ASP.NET machine keys across every web-farm node. CrowdStrike observed attackers stealing ASP.NET <machineKey> values to maintain persistent ViewState deserialization re-entry even after patching. Any exposed pre-patch host must rotate keys farm-wide. CVE-2026-142748 KB5137287 KB5137284 w3wp.exe HCP Terraform Breach HashiCorp HCP Terraform & CI/CD Supply Chain HCSEC-2026-64 SUSPENDED DEC 9 IMMEDIATE Rotate cloud & OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation. discuss.hashicorp.com https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844 HashiCorp suspended hosted HCP Terraform on Dec 9 after confirming unauthorized access tied to a Dec 5 GitHub CI/CD bot compromise exposing signing and registry tokens (HCSEC-2026-64). Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. Pause future upgrades and audit cloud IAM logs for anomalous Terraform service-account activity until HashiCorp confirms complete token rotation. HashiCorp verified existing published releases are clean; immediate exposure centers on hosted workspace secrets/state files and future releases until stolen signing, Artifactory, GitHub, and Registry tokens are rotated. HCSEC-2026-64 HCP Terraform ROTATE → PIN → PAUSE 1. ROTATE Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables. 2. PIN Lock Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. 3. PAUSE & AUDIT Hold future upgrades and audit cloud IAM logs until HashiCorp confirms full token rotation. Edge Patch Wave Edge & Management Wave (Fortinet, Cisco SEG, F5, Ivanti) 4 ACTIVE FLAWS CVSS UP TO 10.0 IMMEDIATE Emergency-patch FortiManager (8.0.3/7.6.9), Cisco SEG (3.13.3-118+), F5 APM/AI Guardrails, and Ivanti ITSM. thehackernews.com https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html Four perimeter/management flaws are actively exploited: FortiManager (CVE-2026-147577, CVSS 9.6), Cisco SEG root RCE (CVE-2026-131530, KEV), F5 BIG-IP APM & AI Guardrails (CVE-2026-145717 / 144435, KEV), and Ivanti ITSM (CVE-2026-126124, CVSS 10.0). Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti's Dec 8 patch immediately. Restrict Fortinet management to admin IPs/VPN, restore EVERY Cisco SEG cluster node if one is hit (shared SSH keys), and hunt Ivanti hosts for PowerShell execution & outbound HTTP callbacks. Management planes and email/edge gateways act as force multipliers for fleet-wide compromise. Ivanti CVE-2026-126124 was weaponized within 24 hours of patch release. CVE-2026-147577 CVE-2026-131530 CVE-2026-145717 CVE-2026-126124 Exchange Zero-Day Microsoft Exchange Server Zero-Day (Unpatched) CVE-2026-145693 UNPATCHED • KEV DUE TODAY Enforce CISA compensating controls on on-prem Exchange, audit IIS logs, and monitor MSRC for out-of-band fix. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog CISA's federal remediation/mitigation deadline for actively exploited, still-unpatched Microsoft Exchange zero-day CVE-2026-145693 expires today, December 10. Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. Audit Exchange IIS and access logs for anomalous activity and maintain emergency watch on Microsoft Security Response Center (MSRC) for an out-of-band fix. Added to CISA KEV on Dec 7 and left unpatched in Dec 8 Patch Tuesday, on-premises Exchange remains exposed until Microsoft ships an out-of-band fix. CVE-2026-145693 CISA Deadline Today MSRC Watch"
+    "search_text": "2026-12-10 Dec 10, 2026 SitRep 120 Microsoft NemesIIS Microsoft IIS / ASP.NET (NemesIIS) CVE-2026-142748 CVSS 9.8 • CISA KEV DEC 12 Apply Dec 8 .NET patches (KB5137287 / KB5137284), hunt w3wp.exe web shells, and rotate ASP.NET machine keys. crowdstrike.com https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/ Mass, AI-assisted exploitation active against Microsoft NemesIIS (CVE-2026-142748, CVSS 9.8). CISA KEV 3-day federal deadline expires December 12. Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. Hunt for w3wp.exe child processes, web shells, Cobalt Strike, and cloud metadata queries; rotate ASP.NET machine keys across every web-farm node. CrowdStrike observed attackers stealing ASP.NET \u003cmachineKey\u003e values to maintain persistent ViewState deserialization re-entry even after patching. Any exposed pre-patch host must rotate keys farm-wide. CVE-2026-142748 KB5137287 KB5137284 w3wp.exe HCP Terraform Breach HashiCorp HCP Terraform \u0026 CI/CD Supply Chain HCSEC-2026-64 SUSPENDED DEC 9 IMMEDIATE Rotate cloud \u0026 OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation. discuss.hashicorp.com https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844 HashiCorp suspended hosted HCP Terraform on Dec 9 after confirming unauthorized access tied to a Dec 5 GitHub CI/CD bot compromise exposing signing and registry tokens (HCSEC-2026-64). Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. Pause future upgrades and audit cloud IAM logs for anomalous Terraform service-account activity until HashiCorp confirms complete token rotation. HashiCorp verified existing published releases are clean; immediate exposure centers on hosted workspace secrets/state files and future releases until stolen signing, Artifactory, GitHub, and Registry tokens are rotated. HCSEC-2026-64 HCP Terraform ROTATE → PIN → PAUSE 1. ROTATE Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables. 2. PIN Lock Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. 3. PAUSE \u0026 AUDIT Hold future upgrades and audit cloud IAM logs until HashiCorp confirms full token rotation. Edge Patch Wave Edge \u0026 Management Wave (Fortinet, Cisco SEG, F5, Ivanti) 4 ACTIVE FLAWS CVSS UP TO 10.0 IMMEDIATE Emergency-patch FortiManager (8.0.3/7.6.9), Cisco SEG (3.13.3-118+), F5 APM/AI Guardrails, and Ivanti ITSM. thehackernews.com https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html Four perimeter/management flaws are actively exploited: FortiManager (CVE-2026-147577, CVSS 9.6), Cisco SEG root RCE (CVE-2026-131530, KEV), F5 BIG-IP APM \u0026 AI Guardrails (CVE-2026-145717 / 144435, KEV), and Ivanti ITSM (CVE-2026-126124, CVSS 10.0). Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti's Dec 8 patch immediately. Restrict Fortinet management to admin IPs/VPN, restore EVERY Cisco SEG cluster node if one is hit (shared SSH keys), and hunt Ivanti hosts for PowerShell execution \u0026 outbound HTTP callbacks. Management planes and email/edge gateways act as force multipliers for fleet-wide compromise. Ivanti CVE-2026-126124 was weaponized within 24 hours of patch release. CVE-2026-147577 CVE-2026-131530 CVE-2026-145717 CVE-2026-126124 Exchange Zero-Day Microsoft Exchange Server Zero-Day (Unpatched) CVE-2026-145693 UNPATCHED • KEV DUE TODAY Enforce CISA compensating controls on on-prem Exchange, audit IIS logs, and monitor MSRC for out-of-band fix. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog CISA's federal remediation/mitigation deadline for actively exploited, still-unpatched Microsoft Exchange zero-day CVE-2026-145693 expires today, December 10. Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. Audit Exchange IIS and access logs for anomalous activity and maintain emergency watch on Microsoft Security Response Center (MSRC) for an out-of-band fix. Added to CISA KEV on Dec 7 and left unpatched in Dec 8 Patch Tuesday, on-premises Exchange remains exposed until Microsoft ships an out-of-band fix. CVE-2026-145693 CISA Deadline Today MSRC Watch"
   }
 ];
     let recentLimit = 6;
@@ -831,6 +830,19 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw, allowRelative) {
+      const s = String(raw || '').trim();
+      if (!s) return '#';
+      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
+        return s;
+      }
+      try {
+        const u = new URL(s);
+        if (u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
     }
 
     function renderHeroAndSpotlight() {
@@ -845,9 +857,9 @@
       const ytBtnUrl = latest.youtube_url || 'https://www.youtube.com/@InfoSecSitRep';
       const ytBtnLabel = latest.youtube_url ? 'Watch Latest Short ↗' : 'Watch on YouTube ↗';
       ctas.innerHTML = `
-        <a class="btn btn-primary" href="${esc(latest.url)}">Read Latest Show Notes (${esc(latest.date)}) →</a>
+        <a class="btn btn-primary" href="${esc(safeUrl(latest.url, true))}">Read Latest Show Notes (${esc(latest.date)}) →</a>
         <a class="btn btn-amber" href="#archive-section">Browse All Show Notes</a>
-        <a class="btn" href="${esc(ytBtnUrl)}" target="_blank" rel="noopener noreferrer">${esc(ytBtnLabel)}</a>
+        <a class="btn" href="${esc(safeUrl(ytBtnUrl, false))}" target="_blank" rel="noopener noreferrer">${esc(ytBtnLabel)}</a>
       `;
 
       const miniCards = latest.priorities.map(function(p) {
@@ -875,7 +887,7 @@
               </div>
               <h3 class="card-title">${esc(latest.title)}</h3>
             </div>
-            <a class="btn btn-primary" href="${esc(latest.url)}">Full Show Notes &amp; QR Links →</a>
+            <a class="btn btn-primary" href="${esc(safeUrl(latest.url, true))}">Full Show Notes &amp; QR Links →</a>
           </div>
           <div class="priority-mini-grid">${miniCards}</div>
         </article>
@@ -914,7 +926,7 @@
               <ul class="episode-summary-list">${items}</ul>
             </div>
             <div>
-              <a class="btn" href="${esc(ep.url)}">Open Show Notes →</a>
+              <a class="btn" href="${esc(safeUrl(ep.url, true))}">Open Show Notes →</a>
             </div>
           </article>
         `;
@@ -958,7 +970,7 @@
         const names = ep.priorities.map(function(p) { return p.short_name; }).join(' · ');
         const cves = ep.priorities.map(function(p) { return p.cve; }).join('  |  ');
         return `
-          <a class="archive-row" href="${esc(ep.url)}">
+          <a class="archive-row" href="${esc(safeUrl(ep.url, true))}">
             <span class="archive-date">${esc(ep.date)}</span>
             <div>
               <div class="archive-topics">${esc(names)}</div>
@@ -969,6 +981,14 @@
         `;
       }).join('');
     }
+
+    document.getElementById('recent-limit-pills').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-limit]');
+      if (btn) setRecentLimit(Number(btn.dataset.limit));
+    });
+    document.getElementById('archive-search').addEventListener('input', function(e) {
+      renderArchive(e.target.value);
+    });
 
     renderHeroAndSpotlight();
     renderRecent();
