@@ -538,6 +538,37 @@
       white-space: nowrap;
     }
 
+    .mission-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1.15rem 1.35rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .mission-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mission-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber-text);
+    }
+    .mission-body {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      max-width: 82ch;
+    }
+
     .site-footer {
       border-top: 1px solid var(--border);
       padding: 1.1rem 0 0.4rem 0;
@@ -545,10 +576,40 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem 1rem;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--text-muted);
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tagline-link-ai {
+      color: var(--cyan-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+    }
+    .tagline-link-ai:hover {
+      color: #BAE6FD;
+      text-decoration-color: #BAE6FD;
+    }
+    .tagline-link-human {
+      color: var(--amber-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(253, 230, 138, 0.45);
+    }
+    .tagline-link-human:hover {
+      color: #FEF3C7;
+      text-decoration-color: #FEF3C7;
     }
 
     @media (max-width: 680px) {
@@ -663,8 +724,19 @@
       </div>
     </section>
 
+    <!-- Mission -->
+    <section class="mission-card" aria-label="Mission">
+      <div class="mission-head">
+        <span class="mission-kicker">Mission</span>
+      </div>
+      <p class="mission-body">
+        Built for information security defenders worldwide—from the wiring closet to the C-suite. We don't provide all the answers, but we deliver current, actionable intelligence from verified primary sources. Get what you need on demand via YouTube, the web, or RSS.
+      </p>
+    </section>
+
     <footer class="site-footer">
       <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
     <noscript><section><h2>Published Briefings</h2><ul><li><a href="episodes/2026-12-12.html">Dec 12, 2026 — Active Threats &amp; Immediate Orders — Dec 12, 2026</a>: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day (UNPATCHED 0-DAY)</li><li><a href="episodes/2026-12-11.html">Dec 11, 2026 — Active Threats &amp; Immediate Orders — Dec 11, 2026</a>: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273 FLAWS • 6 CRIT)</li><li><a href="episodes/2026-12-10.html">Dec 10, 2026 — Active Threats &amp; Immediate Orders — Dec 10, 2026</a>: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693)</li></ul></section></noscript>

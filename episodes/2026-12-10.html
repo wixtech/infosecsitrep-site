@@ -621,10 +621,40 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem 1rem;
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--text-muted);
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tagline-link-ai {
+      color: var(--cyan-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+    }
+    .tagline-link-ai:hover {
+      color: #BAE6FD;
+      text-decoration-color: #BAE6FD;
+    }
+    .tagline-link-human {
+      color: var(--amber-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(253, 230, 138, 0.45);
+    }
+    .tagline-link-human:hover {
+      color: #FEF3C7;
+      text-decoration-color: #FEF3C7;
     }
 
     @media (max-width: 900px) {
@@ -762,6 +792,7 @@
 
     <footer class="site-footer">
       <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
     <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 10, 2026)</h2><ol><li><strong>1. Microsoft IIS / ASP.NET (NemesIIS) (CVE-2026-142748)</strong>: Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. — <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/">crowdstrike.com</a></li><li><strong>2. HashiCorp HCP Terraform &amp; CI/CD Supply Chain (HCSEC-2026-64)</strong>: Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. — <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844">discuss.hashicorp.com</a></li><li><strong>3. Edge &amp; Management Wave (Fortinet, Cisco SEG, F5, Ivanti) (4 ACTIVE FLAWS)</strong>: Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti&#x27;s Dec 8 patch immediately. — <a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">thehackernews.com</a></li><li><strong>4. Microsoft Exchange Server Zero-Day (Unpatched) (CVE-2026-145693)</strong>: Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. — <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">cisa.gov</a></li></ol></section></noscript>

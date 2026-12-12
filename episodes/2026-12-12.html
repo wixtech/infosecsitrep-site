@@ -621,10 +621,40 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem 1rem;
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--text-muted);
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tagline-link-ai {
+      color: var(--cyan-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+    }
+    .tagline-link-ai:hover {
+      color: #BAE6FD;
+      text-decoration-color: #BAE6FD;
+    }
+    .tagline-link-human {
+      color: var(--amber-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(253, 230, 138, 0.45);
+    }
+    .tagline-link-human:hover {
+      color: #FEF3C7;
+      text-decoration-color: #FEF3C7;
     }
 
     @media (max-width: 900px) {
@@ -762,6 +792,7 @@
 
     <footer class="site-footer">
       <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
     <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 12, 2026)</h2><ol><li><strong>1. Vite Development Server (Node.js / Frontend SDLC) (CVE-2026-140097)</strong>: Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings. — <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog">cisa.gov</a></li><li><strong>2. Microsoft IIS / ASP.NET Servers (NemesIIS &amp; OOB KEV) (CVE-2026-142748)</strong>: Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow&#x27;s Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately. — <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">huntress.com</a></li><li><strong>3. HashiCorp HCP Terraform &amp; HCP Waypoint (HCSEC-2026-64)</strong>: Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes. — <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">thehackernews.com</a></li><li><strong>4. Microsoft Power BI Report Server (On-Premises) (UNPATCHED 0-DAY)</strong>: Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix. — <a href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix">venturebeat.com</a></li></ol></section></noscript>

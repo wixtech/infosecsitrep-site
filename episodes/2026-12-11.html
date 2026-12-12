@@ -621,10 +621,40 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem 1rem;
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--text-muted);
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tagline-link-ai {
+      color: var(--cyan-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+    }
+    .tagline-link-ai:hover {
+      color: #BAE6FD;
+      text-decoration-color: #BAE6FD;
+    }
+    .tagline-link-human {
+      color: var(--amber-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(253, 230, 138, 0.45);
+    }
+    .tagline-link-human:hover {
+      color: #FEF3C7;
+      text-decoration-color: #FEF3C7;
     }
 
     @media (max-width: 900px) {
@@ -762,6 +792,7 @@
 
     <footer class="site-footer">
       <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
     <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 11, 2026)</h2><ol><li><strong>1. Microsoft Windows / IIS (Out-of-Band Zero-Day) (CVE-2026-105519)</strong>: Deploy Microsoft&#x27;s December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. — <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">microsoft.com</a></li><li><strong>2. JetBrains TeamCity On-Premises (CI/CD) (CVE-2026-136858)</strong>: Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains&#x27; official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) — <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">blog.jetbrains.com</a></li><li><strong>3. Palo Alto Networks PAN-OS &amp; Panorama (CVE-2026-0342)</strong>: Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. — <a href="https://security.paloaltonetworks.com/CVE-2026-0342">security.paloaltonetworks.com</a></li><li><strong>4. Google Chrome Desktop (Windows, macOS, Linux) (273 FLAWS • 6 CRIT)</strong>: Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. — <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">chromereleases.googleblog.com</a></li></ol></section></noscript>
