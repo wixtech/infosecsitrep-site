@@ -1,5 +1,81 @@
 [
   {
+    "id": "sitrep120-2026-12-12",
+    "episode_date": "2026-12-12",
+    "date": "Dec 12, 2026",
+    "series": "Daily Briefing",
+    "title": "Active Threats & Immediate Orders \u2014 Dec 12, 2026",
+    "url": "episodes/2026-12-12.html",
+    "priorities": [
+      {
+        "rank": 1,
+        "short_name": "Vite Dev Server RCE",
+        "cve": "CVE-2026-140097",
+        "severity": "CVSS 9.1 \u2022 CISA KEV",
+        "deadline": "DEC 14",
+        "summary_order": "Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1) and hunt Unit 42 Havoc C2 IOCs.",
+        "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "advisory_domain": "cisa.gov",
+        "tokens": [
+          "CVE-2026-140097",
+          "Vite 6.4.6 / 7.3.8 / 8.3.7",
+          "Havoc C2",
+          "CISA Due Dec 14"
+        ]
+      },
+      {
+        "rank": 2,
+        "short_name": "NemesIIS Residual Shells",
+        "cve": "CVE-2026-142748",
+        "severity": "ACTIVE RETURN \u2022 KEV",
+        "deadline": "DEC 12\u201313",
+        "summary_order": "Hunt patched IIS hosts for multi-location remote shells, rotate ASP.NET machine keys, finish CVE-2026-105519 OOB patches, and isolate 2012 R2.",
+        "advisory_url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+        "advisory_domain": "huntress.com",
+        "tokens": [
+          "CVE-2026-142748",
+          "CVE-2026-105519",
+          "Web Shell Hunt",
+          "EOL 2012 R2"
+        ]
+      },
+      {
+        "rank": 3,
+        "short_name": "HCP Terraform Breach",
+        "cve": "HCSEC-2026-64",
+        "severity": "CONFIRMED \u2022 OUTAGE",
+        "deadline": "PREP ROTATION",
+        "summary_order": "Verify direct HashiCorp customer-impact notices, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation.",
+        "advisory_url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+        "advisory_domain": "thehackernews.com",
+        "tokens": [
+          "HCSEC-2026-64",
+          "HCP Terraform",
+          "Full Outage",
+          "IAM Rotation"
+        ]
+      },
+      {
+        "rank": 4,
+        "short_name": "AI Agent Power BI 0-Day",
+        "cve": "UNPATCHED 0-DAY",
+        "severity": "50+ ORGS \u2022 NO FIX",
+        "deadline": "ISOLATE NOW",
+        "summary_order": "Isolate on-prem Power BI Report Servers from internet exposure, lock down admin access, and hunt for ASP.NET machine-key theft.",
+        "advisory_url": "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix",
+        "advisory_domain": "venturebeat.com",
+        "tokens": [
+          "Power BI Report Server",
+          "Unpatched 0-Day",
+          "50+ Orgs",
+          "Machine Key Theft"
+        ]
+      }
+    ],
+    "search_text": "2026-12-12 Dec 12, 2026 SitRep 120 Vite Dev Server RCE Vite Development Server (Node.js / Frontend SDLC) CVE-2026-140097 CVSS 9.1 \u2022 CISA KEV DEC 14 Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1) and hunt Unit 42 Havoc C2 IOCs. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog Actively exploited unauthenticated local file disclosure and RCE (CVE-2026-140097, CVSS 9.1) on network-exposed Vite dev servers (--host / server.host). Added to CISA KEV Dec 11 (remediation due Dec 14) after Unit 42 observed attackers deploying a Rust steganographic loader (cellbudget.exe) and customized Havoc Demon C2 masquerading as Kubernetes API traffic. Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings. Hunt for Unit 42 IOCs (167.254.242[.]39:80, verify.windows-upgrade[.]app/api/v1/pods, cellbudget.exe, 80.exe, and dllhost.exe process hollowing) and rotate cloud, SSH, npm, and GitHub credentials on exposed dev hosts. Developer workstations, remote dev containers, and staging runners frequently hold cloud keys, SSH credentials, and registry tokens\u2014turning an exposed frontend dev server into a full SDLC compromise. CVE-2026-140097 Vite 6.4.6 / 7.3.8 / 8.3.7 Havoc C2 CISA Due Dec 14 NemesIIS Residual Shells Microsoft IIS / ASP.NET Servers (NemesIIS & OOB KEV) CVE-2026-142748 ACTIVE RETURN \u2022 KEV DEC 12\u201313 Hunt patched IIS hosts for multi-location remote shells, rotate ASP.NET machine keys, finish CVE-2026-105519 OOB patches, and isolate 2012 R2. huntress.com https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet Huntress telemetry shows attackers moved past initial NemesIIS (CVE-2026-142748, KEV remediation due Dec 12) exploitation on nearly one-third of impacted IIS hosts\u2014planting multi-location remote shells and actively returning to now-patched servers. Unpatchable Windows Server 2012 R2 hosts are re-compromised immediately after quarantine release. Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow's Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately. Inspect IIS web roots, scheduled tasks, and w3wp.exe child processes for hands-on-keyboard persistence, and verify both Dec 8 .NET and Dec 10 Windows OS out-of-band patch sets are installed. Patching closes the initial entry point but leaves previously planted shells and stolen ASP.NET machine keys intact. Every exposed IIS farm requires active post-patch threat hunting. CVE-2026-142748 CVE-2026-105519 Web Shell Hunt EOL 2012 R2 1. HUNT SHELLS Inspect IIS web roots and w3wp.exe child processes across all servers exposed since Dec 9 for multi-location web shells. 2. ROTATE & PATCH Rotate ASP.NET machine keys and verify both Dec 8 .NET and Dec 10 OS OOB updates (CVE-2026-105519) are installed. 3. ISOLATE 2012 R2 Decommission or network-isolate unpatchable EOL Windows Server 2012 R2 IIS hosts immediately. HCP Terraform Breach HashiCorp HCP Terraform & HCP Waypoint HCSEC-2026-64 CONFIRMED \u2022 OUTAGE PREP ROTATION Verify direct HashiCorp customer-impact notices, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation. thehackernews.com https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html HashiCorp updated HCSEC-2026-64 on Dec 11 confirming for the first time that unauthorized access inside HCP Terraform impacted a small subset of customers (notified directly). Hosted HCP Terraform and HCP Waypoint remain in full outage since Dec 9 with no restoration ETA. Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes. Audit AWS, Azure, and GCP IAM telemetry plus remote Terraform state-bucket access logs for anomalous service-principal activity or secret reads dating back to Dec 9. HCP Terraform workspaces frequently store privileged cloud provider credentials, API keys, and sensitive .tfstate data. Preparing rotation runbooks during the outage shrinks exposure time the moment workspaces return. HCSEC-2026-64 HCP Terraform Full Outage IAM Rotation AI Agent Power BI 0-Day Microsoft Power BI Report Server (On-Premises) UNPATCHED 0-DAY 50+ ORGS \u2022 NO FIX ISOLATE NOW Isolate on-prem Power BI Report Servers from internet exposure, lock down admin access, and hunt for ASP.NET machine-key theft. venturebeat.com https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix Zscaler ThreatLabz disclosed a campaign across more than 50 organizations in which a Chinese-speaking threat actor used an AI agent to exploit an unpatched on-premises Microsoft Power BI Report Server zero-day, leaking ASP.NET machine keys for arbitrary code execution. No CVE or confirmed Microsoft patch exists yet. Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix. Audit Power BI Report Server logs for anomalous administrative queries, ASP.NET machine-key access, or ViewState deserialization artifacts, and prepare machine-key rotation. Because stolen ASP.NET machine keys enable durable code execution even after an eventual patch, defensive isolation and admin-log hunting cannot wait for an official CVE assignment. Power BI Report Server Unpatched 0-Day 50+ Orgs Machine Key Theft",
+    "youtube_url": "https://youtube.com/shorts/0r5Uw7sAYQU"
+  },
+  {
     "id": "sitrep120-2026-12-11",
     "episode_date": "2026-12-11",
     "date": "Dec 11, 2026",

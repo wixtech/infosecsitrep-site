@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 12, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 12, 2026: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day…">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-12.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 12, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 12, 2026: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day…">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-12.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 12, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 12, 2026: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day…">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 12, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 12, 2026: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day…", "datePublished": "2026-12-12T12:00:00Z", "dateModified": "2026-12-12T12:00:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-12.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Vite Dev Server RCE, CVE-2026-140097, Vite 6.4.6 / 7.3.8 / 8.3.7, NemesIIS Residual Shells, CVE-2026-142748, CVE-2026-105519, HCP Terraform Breach, HCSEC-2026-64, HCP Terraform, AI Agent Power BI 0-Day, UNPATCHED 0-DAY, Power BI Report Server, Unpatched 0-Day"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Option A — Broadcast Command Desk Tokens */
+      --bg: #08101F;
+      --bg-alt: #0D172B;
+      --card: #111E36;
+      --card-alt: #172744;
+      --border: #243758;
+      --border-strong: #36507A;
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --crimson: #EF4444;
+      --crimson-bg: #B91C1C;
+      --crimson-text: #FCA5A5;
+      --crimson-tint: rgba(239, 68, 68, 0.14);
+      --crimson-border: rgba(239, 68, 68, 0.42);
+      --amber: #F59E0B;
+      --amber-text: #FDE68A;
+      --amber-tint: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.40);
+      --cyan: #38BDF8;
+      --cyan-text: #7DD3FC;
+      --cyan-tint: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.36);
+      --positive: #34D399;
+      --positive-tint: rgba(52, 211, 153, 0.14);
+      --positive-border: rgba(52, 211, 153, 0.38);
+      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Geist Mono', Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    /* Top Crimson-to-Amber Split Broadcast Rail */
+    .broadcast-rail {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+
+    /* Unified Top Navigation */
+    .top-nav {
+      background: rgba(8, 16, 31, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
+    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
+    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
+
+    .page-grid {
+      display: grid;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Episode Broadcast Masthead */
+    .masthead {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.65rem;
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .series-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-bg);
+      color: var(--text);
+    }
+    .date-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--amber-text);
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .domain-anchor {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan-text);
+    }
+    .masthead-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 0.55rem 0;
+    }
+    .masthead-lede {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 68ch;
+    }
+    .corner-bug-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .corner-bug-svg { width: 92px; height: 92px; flex-shrink: 0; }
+    .runtime-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.22rem 0.55rem;
+      white-space: nowrap;
+    }
+
+    /* KPI Strip (Matching Slide 2) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .kpi-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1rem 1.2rem 1.2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .inset-bar {
+      height: 4px;
+      border-radius: 99px;
+      margin-bottom: 0.4rem;
+      background: var(--crimson);
+    }
+    .kpi-card.amber .inset-bar { background: var(--amber); }
+    .kpi-signal {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-family: var(--font-head);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson-text);
+    }
+    .kpi-card.amber .kpi-value { color: var(--amber-text); }
+    .kpi-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .kpi-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 0.4rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Streamlined Action & Filter Toolbar */
+    .ops-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      border-radius: 99px;
+      transition: width 200ms ease;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.4rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .search-input::placeholder { color: #64748B; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .btn-action {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .btn-action:hover { background: var(--card-alt); color: var(--text); }
+    .btn-action.active {
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
+    }
+    .btn-action.primary {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--text);
+    }
+    .btn-action.primary:hover { background: #DC2626; }
+    .btn-action.copied {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Priority Cards */
+    .priorities-list { display: grid; gap: 1.25rem; margin-top: 1rem; }
+    .priority-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1.35rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .priority-top-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--crimson);
+    }
+    .priority-card.severity-high .priority-top-bar { background: var(--amber); }
+    .priority-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .priority-id-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border: 1px solid var(--crimson-border);
+    }
+    .priority-card.severity-high .rank-badge {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .cve-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .deadline-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-bg);
+      color: var(--text);
+    }
+    .deadline-chip.amber {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .priority-title {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0.45rem 0 0 0;
+    }
+    .code-tokens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mono-token {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--cyan-text);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .beat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .beat-bar { height: 3px; border-radius: 99px; }
+    .beat-box.beat-threat .beat-bar { background: var(--amber); }
+    .beat-box.beat-order .beat-bar { background: var(--crimson); }
+    .beat-box.beat-verify .beat-bar { background: var(--positive); }
+    .beat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .beat-box.beat-threat .beat-label { color: var(--amber-text); }
+    .beat-box.beat-order .beat-label { color: var(--crimson-text); }
+    .beat-box.beat-verify .beat-label { color: var(--positive); }
+    .beat-text { margin: 0; font-size: 0.93rem; color: var(--text); }
+
+    .chevron-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .chevron-step {
+      background: var(--card);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded);
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .chevron-step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber-text); }
+    .chevron-step-desc { font-size: 0.78rem; color: var(--text-soft); }
+
+    .check-row {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; flex-shrink: 0;
+    }
+    .check-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .check-row.done span { color: var(--positive); }
+
+    .context-panel {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .context-panel.hidden { display: none; }
+
+    .priority-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 1-to-1 Advisory Links & QR Resources (Matching Slide 6) */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .qr-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.6rem;
+    }
+    .qr-card .inset-bar { align-self: stretch; margin-bottom: 0.15rem; }
+    .qr-card.p-high .inset-bar { background: var(--amber); }
+    .qr-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
+    .qr-sub { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--amber-text); }
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: var(--rounded);
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame img { width: 100%; height: 100%; display: block; }
+    .qr-domain {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-text);
+      text-decoration: none;
+    }
+    .qr-domain:hover { text-decoration: underline; }
+
+    /* Prev / Next Episode Bar */
+    .pager-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--card-alt);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded-lg);
+    }
+    .pager-cta { font-family: var(--font-head); font-weight: 700; color: var(--amber-text); font-size: 0.95rem; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 0 0.4rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ops-toolbar { grid-template-columns: 1fr; }
+      .beats-grid { grid-template-columns: 1fr; }
+      .chevron-flow { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .top-nav-inner { padding: 0.65rem 1rem; }
+      .page-grid { padding: 1rem; }
+      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
+      .corner-bug-slot { flex-direction: row; justify-content: flex-start; }
+      .corner-bug-svg { width: 68px; height: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="broadcast-rail"></div>
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-link back">← All Briefings</a>
+        <span class="nav-brand">
+          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
+            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
+            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
+            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
+            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+          </svg>
+          <span>InfoSec SitRep</span>
+        </span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#priorities-section">Priorities</a>
+        <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../feed.xml">RSS</a>
+        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid" id="app-root">
+    <!-- Episode Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="series-badge" id="series-badge">Daily Briefing</span>
+          <span class="date-chip" id="date-chip">Dec 10, 2026</span>
+          <span class="domain-anchor">infosecsitrep.com</span>
+        </div>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Daily Security Show Notes</h1>
+        <p class="masthead-lede" id="edition-lede"></p>
+      </div>
+      <div class="corner-bug-slot">
+        <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
+        <svg class="corner-bug-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
+          <defs>
+            <radialGradient id="embBgHub" cx="50%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#1E3054"/>
+              <stop offset="55%" stop-color="#0E182D"/>
+              <stop offset="100%" stop-color="#070C17"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#embBgHub)" stroke="#CBD5E1" stroke-width="10"/>
+          <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+          <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+          <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+          <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+          <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
+          <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
+          <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
+          <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
+          <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
+          <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
+          <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
+        </svg>
+        <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
+      </div>
+    </header>
+
+    <!-- Threat Landscape KPI Strip -->
+    <section aria-label="Threat Landscape Snapshot">
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- Streamlined Checklist Progress + Filter Bar -->
+    <section class="ops-toolbar" aria-label="Execution Checklist and Filters">
+      <div>
+        <div class="progress-header">
+          <span class="control-label" id="progress-label">Checklist Progress: 0 / 8 Checks</span>
+          <span class="control-label" id="progress-pct" style="color: var(--positive);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Filter by CVE, KB, vendor, or token…"
+      >
+
+      <div class="pill-row">
+        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
+        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
+        <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
+      </div>
+    </section>
+
+    <!-- Top Ranked Priorities -->
+    <section id="priorities-section" aria-label="Top Ranked Priorities">
+      <div class="section-head">
+        <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
+        <span class="section-sub">Ranked by Severity &amp; Blast Radius</span>
+      </div>
+      <div class="priorities-list" id="priorities-list"></div>
+    </section>
+
+    <!-- Direct Technical Advisories & Scannable QR Codes -->
+    <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
+      <div class="section-head">
+        <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
+        <span class="section-sub">1-to-1 Verified Primary Sources</span>
+      </div>
+      <div class="qr-grid" id="qr-grid"></div>
+    </section>
+
+    <!-- Episode Navigation & Brand CTA -->
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
+
+    <footer class="site-footer">
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+    </footer>
+    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 12, 2026)</h2><ol><li><strong>1. Vite Development Server (Node.js / Frontend SDLC) (CVE-2026-140097)</strong>: Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings. — <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog">cisa.gov</a></li><li><strong>2. Microsoft IIS / ASP.NET Servers (NemesIIS &amp; OOB KEV) (CVE-2026-142748)</strong>: Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow&#x27;s Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately. — <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">huntress.com</a></li><li><strong>3. HashiCorp HCP Terraform &amp; HCP Waypoint (HCSEC-2026-64)</strong>: Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes. — <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">thehackernews.com</a></li><li><strong>4. Microsoft Power BI Report Server (On-Premises) (UNPATCHED 0-DAY)</strong>: Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix. — <a href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix">venturebeat.com</a></li></ol></section></noscript>
+  </main>
+
+  <script>
+    const EDITION = {
+  "id": "sitrep120-2026-12-12",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 12, 2026",
+  "episodeDate": "2026-12-12",
+  "editionCode": "Daily · 2026-12-12",
+  "runtime": "Daily Show Notes",
+  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 12, 2026)",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by severity and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "kpis": [
+    {
+      "label": "VITE KEV RCE",
+      "value": "9.1",
+      "note": "CVE-2026-140097 • Due Dec 14",
+      "tone": "urgent"
+    },
+    {
+      "label": "IIS PERSISTENCE",
+      "value": "~1/3",
+      "note": "NemesIIS shells on patched hosts",
+      "tone": "urgent"
+    },
+    {
+      "label": "HCP TERRAFORM",
+      "value": "DAY 4",
+      "note": "HCSEC-2026-64 • Breach confirmed",
+      "tone": "amber"
+    },
+    {
+      "label": "POWER BI 0-DAY",
+      "value": "50+",
+      "note": "AI agent stealing machine keys",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Vite Dev Server RCE",
+      "qrSubtitle": "CVE-2026-140097 • Dec 14",
+      "system": "Vite Development Server (Node.js / Frontend SDLC)",
+      "cve": "CVE-2026-140097",
+      "severity": "critical",
+      "cvss": "CVSS 9.1 • CISA KEV",
+      "deadline": "DEC 14",
+      "beat1": "Actively exploited unauthenticated local file disclosure and RCE (CVE-2026-140097, CVSS 9.1) on network-exposed Vite dev servers (--host / server.host). Added to CISA KEV Dec 11 (remediation due Dec 14) after Unit 42 observed attackers deploying a Rust steganographic loader (cellbudget.exe) and customized Havoc Demon C2 masquerading as Kubernetes API traffic.",
+      "beat2": "Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings.",
+      "beat3": "Hunt for Unit 42 IOCs (167.254.242[.]39:80, verify.windows-upgrade[.]app/api/v1/pods, cellbudget.exe, 80.exe, and dllhost.exe process hollowing) and rotate cloud, SSH, npm, and GitHub credentials on exposed dev hosts.",
+      "tokens": [
+        "CVE-2026-140097",
+        "Vite 6.4.6 / 7.3.8 / 8.3.7",
+        "Havoc C2",
+        "CISA Due Dec 14"
+      ],
+      "context": "Developer workstations, remote dev containers, and staging runners frequently hold cloud keys, SSH credentials, and registry tokens—turning an exposed frontend dev server into a full SDLC compromise.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "advisoryUrl": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "advisoryLabel": "Vite Dev Server RCE — CVE-2026-140097",
+      "qrDataUri": "data:image/png;base64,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"
+    },
+    {
+      "rank": 2,
+      "shortName": "NemesIIS Residual Shells",
+      "qrSubtitle": "NemesIIS \u0026 IIS KEV • Hunt",
+      "system": "Microsoft IIS / ASP.NET Servers (NemesIIS \u0026 OOB KEV)",
+      "cve": "CVE-2026-142748",
+      "severity": "critical",
+      "cvss": "ACTIVE RETURN • KEV",
+      "deadline": "DEC 12–13",
+      "beat1": "Huntress telemetry shows attackers moved past initial NemesIIS (CVE-2026-142748, KEV remediation due Dec 12) exploitation on nearly one-third of impacted IIS hosts—planting multi-location remote shells and actively returning to now-patched servers. Unpatchable Windows Server 2012 R2 hosts are re-compromised immediately after quarantine release.",
+      "beat2": "Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow's Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately.",
+      "beat3": "Inspect IIS web roots, scheduled tasks, and w3wp.exe child processes for hands-on-keyboard persistence, and verify both Dec 8 .NET and Dec 10 Windows OS out-of-band patch sets are installed.",
+      "tokens": [
+        "CVE-2026-142748",
+        "CVE-2026-105519",
+        "Web Shell Hunt",
+        "EOL 2012 R2"
+      ],
+      "context": "Patching closes the initial entry point but leaves previously planted shells and stolen ASP.NET machine keys intact. Every exposed IIS farm requires active post-patch threat hunting.",
+      "domain": "huntress.com",
+      "advisoryPath": "huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "advisoryUrl": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "advisoryLabel": "NemesIIS Residual Shells — CVE-2026-142748",
+      "qrDataUri": "data:image/png;base64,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",
+      "flowSteps": [
+        {
+          "step": "1. HUNT SHELLS",
+          "detail": "Inspect IIS web roots and w3wp.exe child processes across all servers exposed since Dec 9 for multi-location web shells."
+        },
+        {
+          "step": "2. ROTATE \u0026 PATCH",
+          "detail": "Rotate ASP.NET machine keys and verify both Dec 8 .NET and Dec 10 OS OOB updates (CVE-2026-105519) are installed."
+        },
+        {
+          "step": "3. ISOLATE 2012 R2",
+          "detail": "Decommission or network-isolate unpatchable EOL Windows Server 2012 R2 IIS hosts immediately."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "HCP Terraform Breach",
+      "qrSubtitle": "HCSEC-2026-64 • Terraform",
+      "system": "HashiCorp HCP Terraform \u0026 HCP Waypoint",
+      "cve": "HCSEC-2026-64",
+      "severity": "critical",
+      "cvss": "CONFIRMED • OUTAGE",
+      "deadline": "PREP ROTATION",
+      "beat1": "HashiCorp updated HCSEC-2026-64 on Dec 11 confirming for the first time that unauthorized access inside HCP Terraform impacted a small subset of customers (notified directly). Hosted HCP Terraform and HCP Waypoint remain in full outage since Dec 9 with no restoration ETA.",
+      "beat2": "Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes.",
+      "beat3": "Audit AWS, Azure, and GCP IAM telemetry plus remote Terraform state-bucket access logs for anomalous service-principal activity or secret reads dating back to Dec 9.",
+      "tokens": [
+        "HCSEC-2026-64",
+        "HCP Terraform",
+        "Full Outage",
+        "IAM Rotation"
+      ],
+      "context": "HCP Terraform workspaces frequently store privileged cloud provider credentials, API keys, and sensitive .tfstate data. Preparing rotation runbooks during the outage shrinks exposure time the moment workspaces return.",
+      "domain": "thehackernews.com",
+      "advisoryPath": "thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "advisoryUrl": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "advisoryLabel": "HCP Terraform Breach — HCSEC-2026-64",
+      "qrDataUri": "data:image/png;base64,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"
+    },
+    {
+      "rank": 4,
+      "shortName": "AI Agent Power BI 0-Day",
+      "qrSubtitle": "Power BI 0-Day • Isolate",
+      "system": "Microsoft Power BI Report Server (On-Premises)",
+      "cve": "UNPATCHED 0-DAY",
+      "severity": "high",
+      "cvss": "50+ ORGS • NO FIX",
+      "deadline": "ISOLATE NOW",
+      "beat1": "Zscaler ThreatLabz disclosed a campaign across more than 50 organizations in which a Chinese-speaking threat actor used an AI agent to exploit an unpatched on-premises Microsoft Power BI Report Server zero-day, leaking ASP.NET machine keys for arbitrary code execution. No CVE or confirmed Microsoft patch exists yet.",
+      "beat2": "Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix.",
+      "beat3": "Audit Power BI Report Server logs for anomalous administrative queries, ASP.NET machine-key access, or ViewState deserialization artifacts, and prepare machine-key rotation.",
+      "tokens": [
+        "Power BI Report Server",
+        "Unpatched 0-Day",
+        "50+ Orgs",
+        "Machine Key Theft"
+      ],
+      "context": "Because stolen ASP.NET machine keys enable durable code execution even after an eventual patch, defensive isolation and admin-log hunting cannot wait for an official CVE assignment.",
+      "domain": "venturebeat.com",
+      "advisoryPath": "venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix",
+      "advisoryUrl": "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix",
+      "advisoryLabel": "AI Agent Power BI 0-Day — UNPATCHED 0-DAY",
+      "qrDataUri": "data:image/png;base64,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"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/0r5Uw7sAYQU"
+};
+    const NAV_LINKS = {"home": "../index.html", "prev": {"href": "2026-12-11.html", "label": "Dec 11, 2026"}};
+
+    let state = {
+      showContext: false,
+      searchQuery: '',
+      completedChecks: {}
+    };
+
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('infosecsitrep_checks_v2') || '{}');
+      if (saved && typeof saved === 'object') state.completedChecks = saved;
+    } catch (e) {}
+
+    function persistChecks() {
+      try {
+        window.localStorage.setItem('infosecsitrep_checks_v2', JSON.stringify(state.completedChecks));
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw, allowRelative) {
+      const s = String(raw || '').trim();
+      if (!s) return '#';
+      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
+        return s;
+      }
+      try {
+        const u = new URL(s);
+        if (u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
+    }
+
+    function renderMasthead() {
+      document.getElementById('series-badge').textContent = EDITION.seriesName;
+      document.getElementById('date-chip').textContent = EDITION.date;
+      document.getElementById('edition-title').textContent = EDITION.title;
+      document.getElementById('edition-lede').textContent = EDITION.lede;
+      document.getElementById('runtime-pill').textContent = EDITION.runtime;
+      document.getElementById('footer-line').textContent = `InfoSec SitRep  |  infosecsitrep.com  |  ${EDITION.date}`;
+    }
+
+    function renderKpis() {
+      document.getElementById('kpi-grid').innerHTML = EDITION.kpis.map(function(k, idx) {
+        return `
+          <div class="kpi-card ${esc(k.tone)}">
+            <div class="inset-bar"></div>
+            <span class="kpi-signal">SIGNAL 0${idx + 1}</span>
+            <div class="kpi-value">${esc(k.value)}</div>
+            <div class="kpi-label">${esc(k.label)}</div>
+            <span class="kpi-note">${esc(k.note)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgress() {
+      const total = EDITION.priorities.length * 2;
+      let done = 0;
+      EDITION.priorities.forEach(function(p) {
+        if (state.completedChecks[`${EDITION.id}::p${p.rank}::order`]) done++;
+        if (state.completedChecks[`${EDITION.id}::p${p.rank}::verify`]) done++;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `Checklist Progress: ${done} / ${total} Checks`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function renderPriorities() {
+      const listEl = document.getElementById('priorities-list');
+      const q = state.searchQuery.trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const items = EDITION.priorities.filter(function(p) {
+        if (!terms.length) return true;
+        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
+        const hay = [p.system, p.cve, p.beat1, p.beat2, p.beat3, p.context || '', flowText, p.domain, p.advisoryPath, (p.tokens || []).join(' ')].join(' ').toLowerCase();
+        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="priority-card"><p class="beat-text">No priorities match “${esc(state.searchQuery)}”.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function(p) {
+        const orderKey = `${EDITION.id}::p${p.rank}::order`;
+        const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
+        const orderDone = Boolean(state.completedChecks[orderKey]);
+        const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const flowHtml = p.flowSteps ? `
+          <div class="chevron-flow">
+            ${p.flowSteps.map(function(fs) {
+              return `<div class="chevron-step"><span class="chevron-step-num">${esc(fs.step)}</span><span class="chevron-step-desc">${esc(fs.detail)}</span></div>`;
+            }).join('')}
+          </div>` : '';
+
+        const tokensHtml = (p.tokens || []).map(function(t) {
+          return `<span class="mono-token">${esc(t)}</span>`;
+        }).join('');
+
+        return `
+          <article class="priority-card ${p.severity === 'high' ? 'severity-high' : ''}">
+            <div class="priority-top-bar"></div>
+            <div class="priority-top">
+              <div>
+                <div class="priority-id-group">
+                  <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  <span class="cve-chip">${esc(p.cve)}</span>
+                  <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
+                  <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
+                </div>
+                <h3 class="priority-title">${esc(p.system)}</h3>
+              </div>
+              <div class="code-tokens">${tokensHtml}</div>
+            </div>
+
+            <div class="beats-grid">
+              <div class="beat-box beat-threat">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Threat &amp; Exposure</span>
+                <p class="beat-text">${esc(p.beat1)}</p>
+              </div>
+
+              <div class="beat-box beat-order">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Immediate Action</span>
+                <p class="beat-text">${esc(p.beat2)}</p>
+                ${flowHtml}
+                <label class="check-row ${orderDone ? 'done' : ''}">
+                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
+                  <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
+                </label>
+              </div>
+
+              <div class="beat-box beat-verify">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Verify &amp; Hunt</span>
+                <p class="beat-text">${esc(p.beat3)}</p>
+                <label class="check-row ${verifyDone ? 'done' : ''}">
+                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
+                  <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="context-panel ${state.showContext ? '' : 'hidden'}">
+              <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.context)}</p>
+            </div>
+
+            <div class="priority-footer-bar">
+              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderQrCards() {
+      document.getElementById('qr-grid').innerHTML = EDITION.priorities.map(function(p) {
+        const cls = p.rank <= 3 ? '' : 'p-high';
+        return `
+          <div class="qr-card ${cls}">
+            <div class="inset-bar"></div>
+            <div class="qr-title">${p.rank}. ${esc(p.shortName || p.system)}</div>
+            <div class="qr-sub">${esc(p.qrSubtitle || p.cve)}</div>
+            <div class="qr-frame"><img src="${esc(p.qrDataUri)}" alt="QR code for ${esc(p.advisoryLabel)}" /></div>
+            <a class="qr-domain" href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer">${esc(p.domain)} ↗</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPager() {
+      const bar = document.getElementById('pager-bar');
+      const parts = [];
+      if (NAV_LINKS.prev) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.prev.href, true))}">← Older: ${esc(NAV_LINKS.prev.label)}</a>`);
+      } else if (NAV_LINKS.home) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.home, true))}">← All Briefings</a>`);
+      }
+      parts.push(`<span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span>`);
+      if (NAV_LINKS.next) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.next.href, true))}">Newer: ${esc(NAV_LINKS.next.label)} →</a>`);
+      } else if (EDITION.youtubeUrl) {
+        parts.push(`<a class="btn-action primary" href="${esc(safeUrl(EDITION.youtubeUrl, false))}" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a>`);
+      }
+      bar.innerHTML = parts.join('');
+    }
+
+    function toggleCheck(key, checked) {
+      if (checked) state.completedChecks[key] = true;
+      else delete state.completedChecks[key];
+      persistChecks();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function resetEditionChecks() {
+      EDITION.priorities.forEach(function(p) {
+        delete state.completedChecks[`${EDITION.id}::p${p.rank}::order`];
+        delete state.completedChecks[`${EDITION.id}::p${p.rank}::verify`];
+      });
+      persistChecks();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function toggleContextMode() {
+      state.showContext = !state.showContext;
+      const btn = document.getElementById('btn-toggle-context');
+      btn.classList.toggle('active', state.showContext);
+      renderPriorities();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || '';
+      renderPriorities();
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+      } catch (e) {}
+    }
+
+    document.getElementById('search-input').addEventListener('input', function(e) {
+      handleSearch(e.target.value);
+    });
+    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
+    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
+
+    const prioritiesEl = document.getElementById('priorities-list');
+    prioritiesEl.addEventListener('change', function(e) {
+      if (e.target.matches('input[data-check-key]')) {
+        toggleCheck(e.target.dataset.checkKey, e.target.checked);
+      }
+    });
+    prioritiesEl.addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-copy-text]');
+      if (btn) copyText(btn.dataset.copyText, btn);
+    });
+
+    renderMasthead();
+    renderKpis();
+    renderPriorities();
+    renderQrCards();
+    renderPager();
+    updateProgress();
+  </script>
+</body>
+</html>

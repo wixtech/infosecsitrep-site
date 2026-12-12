@@ -6,7 +6,18 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Active Threats &amp; Immediate Orders — Dec 12, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-12.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-12.html</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. Vite Dev Server RCE (CVE-2026-140097)&lt;/strong&gt; [DEC 14]: Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1) and hunt Unit 42 Havoc C2 IOCs. (&lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. NemesIIS Residual Shells (CVE-2026-142748)&lt;/strong&gt; [DEC 12–13]: Hunt patched IIS hosts for multi-location remote shells, rotate ASP.NET machine keys, finish CVE-2026-105519 OOB patches, and isolate 2012 R2. (&lt;a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"&gt;huntress.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. HCP Terraform Breach (HCSEC-2026-64)&lt;/strong&gt; [PREP ROTATION]: Verify direct HashiCorp customer-impact notices, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation. (&lt;a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"&gt;thehackernews.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. AI Agent Power BI 0-Day (UNPATCHED 0-DAY)&lt;/strong&gt; [ISOLATE NOW]: Isolate on-prem Power BI Report Servers from internet exposure, lock down admin access, and hunt for ASP.NET machine-key theft. (&lt;a href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix"&gt;venturebeat.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/0r5Uw7sAYQU"&gt;https://youtube.com/shorts/0r5Uw7sAYQU&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Active Threats &amp; Immediate Orders — Dec 11, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-11.html</link>
