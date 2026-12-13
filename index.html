@@ -863,10 +863,10 @@
         "rank": 1,
         "short_name": "Vite Dev Server RCE",
         "cve": "CVE-2026-140097",
-        "status": "",
-        "severity": "CVSS 9.1 • CISA KEV",
-        "deadline": "DEC 14",
-        "summary_order": "Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1) and hunt Unit 42 Havoc C2 IOCs.",
+        "status": "NEW",
+        "severity": "CRITICAL • CVSS 9.1 • CISA KEV",
+        "deadline": "PATCH BY DEC 14",
+        "summary_order": "Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1), drop --host exposure, and hunt Unit 42 Havoc C2 IOCs.",
         "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -880,16 +880,16 @@
         "rank": 2,
         "short_name": "NemesIIS Residual Shells",
         "cve": "CVE-2026-142748",
-        "status": "",
-        "severity": "ACTIVE RETURN • KEV",
-        "deadline": "DEC 12–13",
-        "summary_order": "Hunt patched IIS hosts for multi-location remote shells, rotate ASP.NET machine keys, finish CVE-2026-105519 OOB patches, and isolate 2012 R2.",
-        "advisory_url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
-        "advisory_domain": "huntress.com",
+        "status": "ESCALATED",
+        "severity": "CRITICAL • CVSS 9.8 • KEV",
+        "deadline": "HUNT \u0026 ROTATE",
+        "summary_order": "Verify Dec 8 .NET + Dec 10 OOB IIS patches with full OS reboot, hunt patched IIS hosts for residual web shells, rotate compromised machine keys, and isolate 2012 R2.",
+        "advisory_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+        "advisory_domain": "microsoft.com",
         "tokens": [
           "CVE-2026-142748",
           "CVE-2026-105519",
-          "Web Shell Hunt",
+          "Full OS Reboot",
           "EOL 2012 R2"
         ]
       },
@@ -897,12 +897,12 @@
         "rank": 3,
         "short_name": "HCP Terraform Breach",
         "cve": "HCSEC-2026-64",
-        "status": "",
-        "severity": "CONFIRMED • OUTAGE",
-        "deadline": "PREP ROTATION",
-        "summary_order": "Verify direct HashiCorp customer-impact notices, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation.",
-        "advisory_url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-        "advisory_domain": "thehackernews.com",
+        "status": "UPDATED",
+        "severity": "HIGH • BREACH CONFIRMED",
+        "deadline": "STAGE ROTATION",
+        "summary_order": "Verify direct HashiCorp customer-impact notices under HCSEC-2026-64, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation.",
+        "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844",
+        "advisory_domain": "discuss.hashicorp.com",
         "tokens": [
           "HCSEC-2026-64",
           "HCP Terraform",
@@ -914,21 +914,21 @@
         "rank": 4,
         "short_name": "AI Agent Power BI 0-Day",
         "cve": "UNPATCHED 0-DAY",
-        "status": "",
-        "severity": "50+ ORGS • NO FIX",
-        "deadline": "ISOLATE NOW",
-        "summary_order": "Isolate on-prem Power BI Report Servers from internet exposure, lock down admin access, and hunt for ASP.NET machine-key theft.",
+        "status": "NEW",
+        "severity": "HIGH • 50+ ORGS • NO FIX",
+        "deadline": "ISOLATE \u0026 LOCK ADMIN",
+        "summary_order": "Isolate on-prem Power BI Report Servers from internet exposure, harden admin accounts (required in observed chain), and hunt for ASP.NET machine-key abuse.",
         "advisory_url": "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix",
         "advisory_domain": "venturebeat.com",
         "tokens": [
           "Power BI Report Server",
+          "Pre-Auth Admin Creds",
           "Unpatched 0-Day",
-          "50+ Orgs",
           "Machine Key Theft"
         ]
       }
     ],
-    "search_text": "2026-12-12 Dec 12, 2026 SitRep 120 Vite Dev Server RCE Vite Development Server (Node.js / Frontend SDLC) CVE-2026-140097 CVSS 9.1 • CISA KEV DEC 14 Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1) and hunt Unit 42 Havoc C2 IOCs. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog Actively exploited unauthenticated local file disclosure and RCE (CVE-2026-140097, CVSS 9.1) on network-exposed Vite dev servers (--host / server.host). Added to CISA KEV Dec 11 (remediation due Dec 14) after Unit 42 observed attackers deploying a Rust steganographic loader (cellbudget.exe) and customized Havoc Demon C2 masquerading as Kubernetes API traffic. Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings. Hunt for Unit 42 IOCs (167.254.242[.]39:80, verify.windows-upgrade[.]app/api/v1/pods, cellbudget.exe, 80.exe, and dllhost.exe process hollowing) and rotate cloud, SSH, npm, and GitHub credentials on exposed dev hosts. Developer workstations, remote dev containers, and staging runners frequently hold cloud keys, SSH credentials, and registry tokens—turning an exposed frontend dev server into a full SDLC compromise. CVE-2026-140097 Vite 6.4.6 / 7.3.8 / 8.3.7 Havoc C2 CISA Due Dec 14 NemesIIS Residual Shells Microsoft IIS / ASP.NET Servers (NemesIIS \u0026 OOB KEV) CVE-2026-142748 ACTIVE RETURN • KEV DEC 12–13 Hunt patched IIS hosts for multi-location remote shells, rotate ASP.NET machine keys, finish CVE-2026-105519 OOB patches, and isolate 2012 R2. huntress.com https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet Huntress telemetry shows attackers moved past initial NemesIIS (CVE-2026-142748, KEV remediation due Dec 12) exploitation on nearly one-third of impacted IIS hosts—planting multi-location remote shells and actively returning to now-patched servers. Unpatchable Windows Server 2012 R2 hosts are re-compromised immediately after quarantine release. Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow's Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately. Inspect IIS web roots, scheduled tasks, and w3wp.exe child processes for hands-on-keyboard persistence, and verify both Dec 8 .NET and Dec 10 Windows OS out-of-band patch sets are installed. Patching closes the initial entry point but leaves previously planted shells and stolen ASP.NET machine keys intact. Every exposed IIS farm requires active post-patch threat hunting. CVE-2026-142748 CVE-2026-105519 Web Shell Hunt EOL 2012 R2 1. HUNT SHELLS Inspect IIS web roots and w3wp.exe child processes across all servers exposed since Dec 9 for multi-location web shells. 2. ROTATE \u0026 PATCH Rotate ASP.NET machine keys and verify both Dec 8 .NET and Dec 10 OS OOB updates (CVE-2026-105519) are installed. 3. ISOLATE 2012 R2 Decommission or network-isolate unpatchable EOL Windows Server 2012 R2 IIS hosts immediately. HCP Terraform Breach HashiCorp HCP Terraform \u0026 HCP Waypoint HCSEC-2026-64 CONFIRMED • OUTAGE PREP ROTATION Verify direct HashiCorp customer-impact notices, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation. thehackernews.com https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html HashiCorp updated HCSEC-2026-64 on Dec 11 confirming for the first time that unauthorized access inside HCP Terraform impacted a small subset of customers (notified directly). Hosted HCP Terraform and HCP Waypoint remain in full outage since Dec 9 with no restoration ETA. Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes. Audit AWS, Azure, and GCP IAM telemetry plus remote Terraform state-bucket access logs for anomalous service-principal activity or secret reads dating back to Dec 9. HCP Terraform workspaces frequently store privileged cloud provider credentials, API keys, and sensitive .tfstate data. Preparing rotation runbooks during the outage shrinks exposure time the moment workspaces return. HCSEC-2026-64 HCP Terraform Full Outage IAM Rotation AI Agent Power BI 0-Day Microsoft Power BI Report Server (On-Premises) UNPATCHED 0-DAY 50+ ORGS • NO FIX ISOLATE NOW Isolate on-prem Power BI Report Servers from internet exposure, lock down admin access, and hunt for ASP.NET machine-key theft. venturebeat.com https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix Zscaler ThreatLabz disclosed a campaign across more than 50 organizations in which a Chinese-speaking threat actor used an AI agent to exploit an unpatched on-premises Microsoft Power BI Report Server zero-day, leaking ASP.NET machine keys for arbitrary code execution. No CVE or confirmed Microsoft patch exists yet. Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix. Audit Power BI Report Server logs for anomalous administrative queries, ASP.NET machine-key access, or ViewState deserialization artifacts, and prepare machine-key rotation. Because stolen ASP.NET machine keys enable durable code execution even after an eventual patch, defensive isolation and admin-log hunting cannot wait for an official CVE assignment. Power BI Report Server Unpatched 0-Day 50+ Orgs Machine Key Theft",
+    "search_text": "2026-12-12 Dec 12, 2026 SitRep 120 Vite Dev Server RCE Vite Development Server (Node.js / Frontend SDLC) CVE-2026-140097 NEW Network-exposed Vite 4.0.0–6.4.5, 7.0–7.3.7, 8.x (\u003c8.1.7/8.2.5/8.3.7), vite-plus \u003c1.5.1 (--host / server.host); production builds \u0026 localhost-only unaffected Active exploitation deploying Havoc C2; CISA KEV remediation due Dec 14 (as of Dec 12, 2026) CRITICAL • CVSS 9.1 • CISA KEV PATCH BY DEC 14 Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1), drop --host exposure, and hunt Unit 42 Havoc C2 IOCs. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog Vite Official Advisory (GHSA-p4f5-76q4-ffq7) Actively exploited unauthenticated local file disclosure and RCE (CVE-2026-140097, CVSS 9.1) on network-exposed Vite dev servers (--host / server.host; production builds via vite build and localhost-only dev servers are unaffected). Added to CISA KEV Dec 11 (remediation due Dec 14) after Unit 42 observed attackers deploying a Rust steganographic loader (cellbudget.exe) and customized Havoc Demon C2 masquerading as Kubernetes API traffic. Inventory network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1; Vite 4.x/5.x must move to a supported branch) and remove public --host bindings. Hunt access logs for __vite-browser-external requests and Unit 42 IOCs (167.254.242[.]39:80, verify.windows-upgrade[.]app/api/v1/pods, cellbudget.exe, 80.exe, and dllhost.exe process hollowing). Because exposed dev hosts frequently store .env secrets and SDLC tokens readable via this flaw, SitRep recommends rotating cloud, SSH, npm, and GitHub credentials on any vulnerable dev server that was network-exposed. Developer workstations, remote dev containers, and staging runners frequently hold cloud keys, SSH credentials, and registry tokens—turning an exposed frontend dev server into a full SDLC compromise. CVE-2026-140097 Vite 6.4.6 / 7.3.8 / 8.3.7 Havoc C2 CISA Due Dec 14 NemesIIS Residual Shells Microsoft IIS / ASP.NET Servers (NemesIIS \u0026 OOB KEV) CVE-2026-142748 ESCALATED Classic ASP.NET on .NET Framework 3.5, 4.6.2–4.8.1 over IIS (incl. EOL Windows Server 2012 R2) Active post-patch return visits; ~1/3 compromised hosts have planted shells (as of Dec 12, 2026) CRITICAL • CVSS 9.8 • KEV HUNT \u0026 ROTATE Verify Dec 8 .NET + Dec 10 OOB IIS patches with full OS reboot, hunt patched IIS hosts for residual web shells, rotate compromised machine keys, and isolate 2012 R2. microsoft.com https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/ Huntress Persistence Telemetry (~1/3 Hosts) Huntress telemetry shows attackers moved past initial NemesIIS (CVE-2026-142748, KEV remediation due Dec 12) exploitation on nearly one-third of impacted IIS hosts—planting multi-location remote shells and actively returning to now-patched servers. Unpatchable Windows Server 2012 R2 hosts are re-compromised immediately after quarantine release. Verify both Dec 8 .NET Framework patches and Dec 10 out-of-band Windows updates (CVE-2026-105519 remediation due Dec 13) are installed followed by a full OS reboot (restarting IIS alone leaves binaries locked). Audit every exposed IIS host for planted shells, replace ASP.NET machine keys on suspected/compromised hosts, and isolate EOL Windows Server 2012 R2 immediately. Inspect IIS web roots, scheduled tasks, pending-reboot flags, and w3wp.exe child processes for hands-on-keyboard persistence. Microsoft ties machineKey replacement to suspected or confirmed compromise. Because ~1/3 of hit hosts carried residual persistence, SitRep recommends proactively rotating ASP.NET machine keys on any IIS host exposed unpatched since Dec 9. Patching closes the initial entry point (once rebooted) but leaves previously planted shells and stolen ASP.NET machine keys intact. Every exposed IIS farm requires active post-patch threat hunting. CVE-2026-142748 CVE-2026-105519 Full OS Reboot EOL 2012 R2 1. HUNT SHELLS Inspect IIS web roots and w3wp.exe child processes across all servers exposed since Dec 9 for multi-location web shells. 2. ROTATE \u0026 PATCH Rotate ASP.NET machine keys and verify both Dec 8 .NET and Dec 10 OS OOB updates (CVE-2026-105519) are installed. 3. ISOLATE 2012 R2 Decommission or network-isolate unpatchable EOL Windows Server 2012 R2 IIS hosts immediately. HCP Terraform Breach HashiCorp HCP Terraform \u0026 HCP Waypoint HCSEC-2026-64 UPDATED Hosted HCP Terraform \u0026 HCP Waypoint (self-managed Terraform/Vault/Packer \u0026 published releases unaffected) HashiCorp confirmed subset customer impact Dec 11; full outage continues (as of Dec 12, 2026) HIGH • BREACH CONFIRMED STAGE ROTATION Verify direct HashiCorp customer-impact notices under HCSEC-2026-64, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation. discuss.hashicorp.com https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844 The Hacker News Coverage HashiCorp updated HCSEC-2026-64 on Dec 11 confirming for the first time that unauthorized access inside HCP Terraform impacted a small subset of customers (notified directly). Hosted HCP Terraform and HCP Waypoint remain in full outage since Dec 9 with no restoration ETA. Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current while HashiCorp completes hardening ahead of restoration. Audit AWS, Azure, and GCP IAM telemetry plus remote Terraform state-bucket access logs for anomalous service-principal activity or secret reads dating back to Dec 9. Even if your organization has not received a direct impact notice, SitRep recommends staging immediate IAM key, API token, and OIDC credential rotation runbooks for HCP Terraform workspaces so you can rotate immediately once access resumes. HCP Terraform workspaces frequently store privileged cloud provider credentials, API keys, and sensitive .tfstate data. Preparing rotation runbooks during the outage shrinks exposure time the moment workspaces return. HCSEC-2026-64 HCP Terraform Full Outage IAM Rotation AI Agent Power BI 0-Day Microsoft Power BI Report Server (On-Premises) UNPATCHED 0-DAY NEW On-premises Microsoft Power BI Report Server (no official CVE or Microsoft version matrix as of Dec 12) Zscaler ThreatLabz reported AI-agent exploitation across 50+ orgs using pre-obtained admin creds (as of Dec 12, 2026) HIGH • 50+ ORGS • NO FIX ISOLATE \u0026 LOCK ADMIN Isolate on-prem Power BI Report Servers from internet exposure, harden admin accounts (required in observed chain), and hunt for ASP.NET machine-key abuse. venturebeat.com https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix Zscaler ThreatLabz disclosed a campaign targeting more than 50 organizations in which a China-nexus threat actor—starting with pre-obtained administrative credentials—used the Cairn AI-agent framework to discover and exploit an unpatched on-premises Microsoft Power BI Report Server zero-day, leaking ASP.NET machine keys to forge ViewState payloads for RCE. No Microsoft CVE or official vendor advisory existed as of Dec 12. Lock down Power BI Report Server administrative accounts with phishing-resistant MFA and strict least privilege (blocking the observed initial credential path), and isolate on-premises report servers from public internet exposure pending a Microsoft advisory and fix. Audit Power BI Report Server logs for anomalous administrative queries, ASP.NET machine-key access, or ViewState deserialization artifacts. No official Microsoft advisory or CVE was published as of Dec 12 (VentureBeat reporting of Zscaler ThreatLabz research is cited). SitRep recommends treating internet-exposed or broadly accessible on-prem Power BI Report Servers as high priority for network isolation and admin-credential hygiene. Because stolen ASP.NET machine keys enable durable code execution even after an eventual patch, tightening admin access and isolating on-prem report servers cannot wait for an official CVE assignment. Power BI Report Server Pre-Auth Admin Creds Unpatched 0-Day Machine Key Theft",
     "youtube_url": "https://youtube.com/shorts/0r5Uw7sAYQU"
   },
   {
@@ -943,16 +943,16 @@
         "rank": 1,
         "short_name": "Microsoft IIS OOB 0-Day",
         "cve": "CVE-2026-105519",
-        "status": "",
-        "severity": "CVSS 8.1 • CISA KEV",
-        "deadline": "DEC 13",
-        "summary_order": "Install Dec 10 out-of-band Windows updates (KB5143584 / KB5143579) alongside Dec 8 .NET patches and reboot IIS hosts.",
+        "status": "NEW",
+        "severity": "CRITICAL • CVSS 8.1 • CISA KEV",
+        "deadline": "PATCH BY DEC 13",
+        "summary_order": "Install Dec 10 OOB Windows cumulative updates (e.g., Server 2025 KB5143580, Server 2022 KB5143584, Win 11 KB5143579) alongside Dec 8 .NET patches and run a full OS reboot.",
         "advisory_url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
         "advisory_domain": "microsoft.com",
         "tokens": [
           "CVE-2026-105519",
-          "KB5143584",
-          "KB5143579",
+          "KB5143584 / KB5143580",
+          "Full OS Reboot",
           "CISA Due Dec 13"
         ]
       },
@@ -960,42 +960,43 @@
         "rank": 2,
         "short_name": "JetBrains TeamCity KEV",
         "cve": "CVE-2026-136858",
-        "status": "",
-        "severity": "CVSS 9.1 • CISA KEV",
-        "deadline": "IMMEDIATE",
-        "summary_order": "Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or patch plugin), audit build agents, and rotate CI/CD secrets.",
+        "status": "NEW",
+        "severity": "CRITICAL • CVSS 9.1 • CISA KEV",
+        "deadline": "PATCH BY DEC 13",
+        "summary_order": "Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or apply JetBrains' patch plugin), audit build agents, and rotate exposed CI/CD secrets.",
         "advisory_url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
         "advisory_domain": "blog.jetbrains.com",
         "tokens": [
           "CVE-2026-136858",
           "2026.1.7 / 2026.2.3 / 2026.3",
-          "CI/CD Tier-0"
+          "CI/CD Tier-0",
+          "CISA Due Dec 13"
         ]
       },
       {
         "rank": 3,
         "short_name": "Palo Alto PAN-OS SAML",
         "cve": "CVE-2026-0342",
-        "status": "",
-        "severity": "CVSS 8.3 • CISA KEV",
-        "deadline": "IMMEDIATE",
-        "summary_order": "Patch PAN-OS/Panorama to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces.",
+        "status": "NEW",
+        "severity": "HIGH • CVSS 8.3 • CISA KEV",
+        "deadline": "PATCH BY DEC 24",
+        "summary_order": "Patch PAN-OS/Panorama with active SAML profiles to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces.",
         "advisory_url": "https://security.paloaltonetworks.com/CVE-2026-0342",
         "advisory_domain": "security.paloaltonetworks.com",
         "tokens": [
           "CVE-2026-0342",
-          "12.2.4-h5",
-          "11.2.16-h4",
-          "SAML Profile"
+          "12.2.4-h5 / 11.2.16-h4",
+          "Active SAML Profile",
+          "CISA Due Dec 24"
         ]
       },
       {
         "rank": 4,
         "short_name": "Google Chrome 159 Fleet",
         "cve": "273 FLAWS • 6 CRIT",
-        "status": "",
-        "severity": "6 CRITICAL • DESKTOP",
-        "deadline": "UPDATE NOW",
+        "status": "NEW",
+        "severity": "CRITICAL • 6 CRITICAL • DESKTOP",
+        "deadline": "UPDATE \u0026 RELAUNCH",
         "summary_order": "Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO.",
         "advisory_url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
         "advisory_domain": "chromereleases.googleblog.com",
@@ -1007,7 +1008,7 @@
         ]
       }
     ],
-    "search_text": "2026-12-11 Dec 11, 2026 SitRep 120 Microsoft IIS OOB 0-Day Microsoft Windows / IIS (Out-of-Band Zero-Day) CVE-2026-105519 CVSS 8.1 • CISA KEV DEC 13 Install Dec 10 out-of-band Windows updates (KB5143584 / KB5143579) alongside Dec 8 .NET patches and reboot IIS hosts. microsoft.com https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519 Actively exploited unauthenticated path-equivalence bypass and potential RCE (CVE-2026-105519, CVSS 8.1) hitting IIS servers using ASP.NET Forms authentication. Added to CISA KEV Dec 10 with a December 13 federal deadline—separate from NemesIIS (due Dec 12). Deploy Microsoft's December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. Verify both patch sets are installed across all internet-facing IIS farms; audit IIS access logs, hunt w3wp.exe for web shells, and rotate ASP.NET machine keys if pre-patch exposure is suspected. Uncovered during Microsoft's NemesIIS investigation, CVE-2026-105519 requires a separate Windows OS out-of-band cumulative update. Teams that patched .NET on Dec 8–9 must return to IIS hosts immediately so this second active zero-day is not missed. CVE-2026-105519 KB5143584 KB5143579 CISA Due Dec 13 JetBrains TeamCity KEV JetBrains TeamCity On-Premises (CI/CD) CVE-2026-136858 CVSS 9.1 • CISA KEV IMMEDIATE Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or patch plugin), audit build agents, and rotate CI/CD secrets. blog.jetbrains.com https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/ Actively exploited critical authorization bypass (CVE-2026-136858, CVSS 9.1) added to CISA KEV Dec 10. Unauthenticated HTTP(S) attackers can impersonate authorized build agents to intercept builds, steal deployment secrets, and tamper with artifacts. Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains' official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) Audit registered build agents and recent build logs for unauthorized agent registrations, and rotate cloud, registry, and signing secrets on any internet-reachable TeamCity host. Build-agent impersonation turns a CI/CD server into an automated software supply-chain compromise vector. Even after upgrading, any exposed TeamCity instance should assume build-time cloud and registry credentials may have been harvested. CVE-2026-136858 2026.1.7 / 2026.2.3 / 2026.3 CI/CD Tier-0 1. UPGRADE Patch On-Premises to 2026.1.7, 2026.2.3, or 2026.3—or deploy JetBrains' security patch plugin (2021.2+). 2. AUDIT AGENTS Inspect registered build agents and recent build logs for rogue registrations or unexpected agent tokens. 3. ROTATE SECRETS Rotate cloud, registry, and signing keys exposed on any internet-reachable TeamCity server. Palo Alto PAN-OS SAML Palo Alto Networks PAN-OS \u0026 Panorama CVE-2026-0342 CVSS 8.3 • CISA KEV IMMEDIATE Patch PAN-OS/Panorama to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces. security.paloaltonetworks.com https://security.paloaltonetworks.com/CVE-2026-0342 Actively exploited SAML cryptographic signature verification flaw (CVE-2026-0342, CVSS 8.3) added to CISA KEV Dec 10. Unauthenticated crafted SAML responses can loop firewalls into maintenance-mode DoS or issue unauthorized internal requests. Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. Inventory every GlobalProtect, Captive Portal, and management interface using a SAML Authentication Profile, and restrict management and Captive Portals strictly to trusted internal IPs. Only devices with an active SAML Authentication Profile are exposed. Prioritizing internet-facing GlobalProtect portals and Panorama appliances eliminates both perimeter outage risk and internal request forgery. CVE-2026-0342 12.2.4-h5 11.2.16-h4 SAML Profile Google Chrome 159 Fleet Google Chrome Desktop (Windows, macOS, Linux) 273 FLAWS • 6 CRIT 6 CRITICAL • DESKTOP UPDATE NOW Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO. chromereleases.googleblog.com https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html Google released a massive Chrome 159 stable channel update closing 273 security vulnerabilities—including 6 critical memory-corruption flaws (buffer overflows and use-after-free) in ANGLE, Dawn, WebAudio, and ShapeDetection. Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. Verify endpoint telemetry to confirm Chrome processes actually restarted into build 159.0.8154.58+ rather than sitting staged in background tabs. Enterprise browsers download updates silently but remain vulnerable until relaunched. Enforcing MDM relaunch policies closes 6 critical memory-corruption vectors across the entire workstation fleet. Chrome 159.0.8154.58/.59 273 CVEs 6 Critical Force Restart",
+    "search_text": "2026-12-11 Dec 11, 2026 SitRep 120 Microsoft IIS OOB 0-Day Microsoft Windows / IIS (Out-of-Band Zero-Day) CVE-2026-105519 NEW Windows IIS servers using ASP.NET Forms authentication or configuration-based access controls Active zero-day exploitation; CISA KEV remediation due Dec 13 (as of Dec 11, 2026) CRITICAL • CVSS 8.1 • CISA KEV PATCH BY DEC 13 Install Dec 10 OOB Windows cumulative updates (e.g., Server 2025 KB5143580, Server 2022 KB5143584, Win 11 KB5143579) alongside Dec 8 .NET patches and run a full OS reboot. microsoft.com https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519 CISA Dec 10 KEV Alert (4 Entries) Actively exploited unauthenticated path-equivalence bypass and potential RCE (CVE-2026-105519, CVSS 8.1) hitting IIS servers using ASP.NET Forms authentication. Added to CISA KEV Dec 10 with a December 13 federal remediation deadline—separate from NemesIIS (remediation due Dec 12). Deploy Microsoft's December 10 emergency out-of-band Windows cumulative updates matched to your OS (e.g., KB5143580 Server 2025, KB5143584 Server 2022, KB5143582 Server 2019, KB5143581 Server 2016, KB5143579 Windows 11 24H2–26H2)—which supersede the Dec 8 Windows OS cumulative update—alongside the separate December 8 .NET Framework patch, then execute a full OS reboot. Verify both update tracks (Windows OS cumulative + .NET Framework) and pending-reboot status across internet-facing IIS farms; audit IIS access logs and hunt w3wp.exe for web shells. If pre-patch internet exposure or compromise is suspected, SitRep recommends rotating ASP.NET machine keys farm-wide in addition to patching and full OS reboot. Uncovered during Microsoft's NemesIIS investigation, CVE-2026-105519 requires the Dec 10 Windows OS out-of-band cumulative update (which supersedes Dec 8 OS updates) in addition to the separate Dec 8 .NET Framework patch. CVE-2026-105519 KB5143584 / KB5143580 Full OS Reboot CISA Due Dec 13 JetBrains TeamCity KEV JetBrains TeamCity On-Premises (CI/CD) CVE-2026-136858 NEW TeamCity On-Premises prior to 2026.1.7, 2026.2.3, and 2026.3 (TeamCity Cloud managed \u0026 unaffected) Active exploitation; CISA KEV remediation due Dec 13 (as of Dec 11, 2026) CRITICAL • CVSS 9.1 • CISA KEV PATCH BY DEC 13 Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or apply JetBrains' patch plugin), audit build agents, and rotate exposed CI/CD secrets. blog.jetbrains.com https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/ CISA Dec 10 KEV Alert Actively exploited critical authorization bypass (CVE-2026-136858, CVSS 9.1) added to CISA KEV Dec 10 (remediation due Dec 13). Unauthenticated HTTP(S) attackers can impersonate authorized build agents to intercept builds, steal deployment secrets, and tamper with artifacts. Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains' official security patch plugin for legacy 2021.2+ servers and restrict network access to /app/agents. (TeamCity Cloud is managed and patched by JetBrains.) Audit registered build agents and recent build logs for unauthorized agent registrations or unexpected agent tokens. Beyond upgrading and auditing agents, SitRep recommends proactively rotating cloud, container registry, and artifact-signing credentials on any internet-reachable TeamCity server exposed before patching. Build-agent impersonation turns a CI/CD server into an automated software supply-chain compromise vector. Even after upgrading, any exposed TeamCity instance should assume build-time cloud and registry credentials may have been harvested. CVE-2026-136858 2026.1.7 / 2026.2.3 / 2026.3 CI/CD Tier-0 CISA Due Dec 13 1. UPGRADE Patch On-Premises to 2026.1.7, 2026.2.3, or 2026.3—or deploy JetBrains' security patch plugin (2021.2+). 2. AUDIT AGENTS Inspect registered build agents and recent build logs for rogue registrations or unexpected agent tokens. 3. ROTATE SECRETS Rotate cloud, registry, and signing keys exposed on any internet-reachable TeamCity server. Palo Alto PAN-OS SAML Palo Alto Networks PAN-OS \u0026 Panorama CVE-2026-0342 NEW PA-Series, VM-Series, and Panorama with an actively assigned SAML Authentication Profile (Cloud NGFW \u0026 unused SAML profiles unaffected) Active exploitation; CISA KEV remediation due Dec 24 (as of Dec 11, 2026) HIGH • CVSS 8.3 • CISA KEV PATCH BY DEC 24 Patch PAN-OS/Panorama with active SAML profiles to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces. security.paloaltonetworks.com https://security.paloaltonetworks.com/CVE-2026-0342 CISA Dec 10 KEV Alert Actively exploited SAML cryptographic signature verification flaw (CVE-2026-0342, CVSS 8.3) added to CISA KEV Dec 10 (remediation due Dec 24). Unauthenticated crafted SAML responses can loop firewalls into maintenance-mode DoS or issue unauthorized internal requests. Upgrade affected appliances to fixed PAN-OS hotfixes per Palo Alto's advisory matrix: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. Inventory every GlobalProtect, Captive Portal, and management interface with a SAML Authentication Profile actively assigned, and restrict management and Captive Portals strictly to trusted internal IPs. Only devices with a SAML Authentication Profile actively in use are exposed (unused profiles and Cloud NGFW are unaffected). Prioritizing internet-facing GlobalProtect portals and Panorama eliminates perimeter outage and SSRF risk. CVE-2026-0342 12.2.4-h5 / 11.2.16-h4 Active SAML Profile CISA Due Dec 24 Google Chrome 159 Fleet Google Chrome Desktop (Windows, macOS, Linux) 273 FLAWS • 6 CRIT NEW Google Chrome Desktop prior to 159.0.8154.58/.59 (Win/macOS) and 159.0.8154.58 (Linux) No confirmed in-the-wild exploitation reported; 6 critical memory bugs (as of Dec 11, 2026) CRITICAL • 6 CRITICAL • DESKTOP UPDATE \u0026 RELAUNCH Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO. chromereleases.googleblog.com https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html Google released Chrome 159 stable channel closing 273 security vulnerabilities—including 6 critical memory-corruption flaws (buffer overflows, use-after-free, and uninitialized variable bugs) across ANGLE, Dawn, WebAudio, and ShapeDetection. Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux, or your distro's patched Chromium package) via MDM or GPO and enforce active browser restarts across managed endpoints. Verify endpoint telemetry to confirm Chrome processes actually restarted into build 159.0.8154.58+ rather than sitting staged in background tabs. Enterprise browsers download updates silently but remain vulnerable until relaunched. Enforcing MDM relaunch policies closes 6 critical memory-corruption vectors across the entire workstation fleet. Chrome 159.0.8154.58/.59 273 CVEs 6 Critical Force Restart",
     "youtube_url": "https://youtube.com/shorts/L60Ppgc2FF0"
   },
   {
@@ -1022,16 +1023,16 @@
         "rank": 1,
         "short_name": "Microsoft NemesIIS",
         "cve": "CVE-2026-142748",
-        "status": "",
-        "severity": "CVSS 9.8 • CISA KEV",
-        "deadline": "DEC 12",
-        "summary_order": "Apply Dec 8 .NET patches (KB5137287 / KB5137284), hunt w3wp.exe web shells, and rotate ASP.NET machine keys.",
-        "advisory_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/",
-        "advisory_domain": "crowdstrike.com",
+        "status": "NEW",
+        "severity": "CRITICAL • CVSS 9.8 • CISA KEV",
+        "deadline": "PATCH BY DEC 12",
+        "summary_order": "Apply Dec 8 .NET Framework patches (e.g., Server 2022 KB5137287 / KB5137284) + full OS reboot, hunt w3wp.exe web shells, and rotate compromised ASP.NET machine keys.",
+        "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+        "advisory_domain": "msrc.microsoft.com",
         "tokens": [
           "CVE-2026-142748",
-          "KB5137287",
-          "KB5137284",
+          "KB5137287 / KB5137284",
+          "Full OS Reboot",
           "w3wp.exe"
         ]
       },
@@ -1039,28 +1040,29 @@
         "rank": 2,
         "short_name": "HCP Terraform Breach",
         "cve": "HCSEC-2026-64",
-        "status": "",
-        "severity": "SUSPENDED DEC 9",
-        "deadline": "IMMEDIATE",
-        "summary_order": "Rotate cloud \u0026 OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation.",
+        "status": "NEW",
+        "severity": "HIGH • SERVICE SUSPENDED",
+        "deadline": "PIN \u0026 ROTATE",
+        "summary_order": "Pin Terraform/provider dependencies via lock files (.terraform.lock.hcl), pause automated upgrades, and prepare cloud IAM \u0026 workspace secret rotation.",
         "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
         "advisory_domain": "discuss.hashicorp.com",
         "tokens": [
           "HCSEC-2026-64",
           "HCP Terraform",
-          "ROTATE → PIN → PAUSE"
+          ".terraform.lock.hcl",
+          "PIN → PAUSE → ROTATE"
         ]
       },
       {
         "rank": 3,
         "short_name": "Edge Patch Wave",
         "cve": "4 ACTIVE FLAWS",
-        "status": "",
-        "severity": "CVSS UP TO 10.0",
-        "deadline": "IMMEDIATE",
-        "summary_order": "Emergency-patch FortiManager (8.0.3/7.6.9), Cisco SEG (3.13.3-118+), F5 APM/AI Guardrails, and Ivanti ITSM.",
-        "advisory_url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
-        "advisory_domain": "thehackernews.com",
+        "status": "NEW",
+        "severity": "CRITICAL • CVSS UP TO 10.0",
+        "deadline": "PATCH EDGE NOW",
+        "summary_order": "Patch FortiManager/Analyzer (8.0.3/7.6.9), Cisco SEG Anti-Spam (3.13.3-118+), F5 BIG-IP APM (CVSS 9.8) \u0026 AI Guardrails, and Ivanti ITSM (CVSS 10.0).",
+        "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+        "advisory_domain": "cisa.gov",
         "tokens": [
           "CVE-2026-147577",
           "CVE-2026-131530",
@@ -1072,20 +1074,21 @@
         "rank": 4,
         "short_name": "Exchange Zero-Day",
         "cve": "CVE-2026-145693",
-        "status": "",
-        "severity": "UNPATCHED • KEV",
-        "deadline": "DUE TODAY",
-        "summary_order": "Enforce CISA compensating controls on on-prem Exchange, audit IIS logs, and monitor MSRC for out-of-band fix.",
-        "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
-        "advisory_domain": "cisa.gov",
+        "status": "NEW",
+        "severity": "CRITICAL • CVSS 9.3 • KEV",
+        "deadline": "MITIGATE DEC 10",
+        "summary_order": "Apply Microsoft's EEMS / EOMT.ps1 CSP mitigation across on-prem Exchange OWA (CVSS 9.3 XSS), block legacy IE access, and monitor MSRC for a permanent fix.",
+        "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+        "advisory_domain": "msrc.microsoft.com",
         "tokens": [
           "CVE-2026-145693",
-          "CISA Deadline Today",
+          "CVSS 9.3 OWA XSS",
+          "EEMS / EOMT CSP",
           "MSRC Watch"
         ]
       }
     ],
-    "search_text": "2026-12-10 Dec 10, 2026 SitRep 120 Microsoft NemesIIS Microsoft IIS / ASP.NET (NemesIIS) CVE-2026-142748 CVSS 9.8 • CISA KEV DEC 12 Apply Dec 8 .NET patches (KB5137287 / KB5137284), hunt w3wp.exe web shells, and rotate ASP.NET machine keys. crowdstrike.com https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/ Mass, AI-assisted exploitation active against Microsoft NemesIIS (CVE-2026-142748, CVSS 9.8). CISA KEV 3-day federal deadline expires December 12. Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. Hunt for w3wp.exe child processes, web shells, Cobalt Strike, and cloud metadata queries; rotate ASP.NET machine keys across every web-farm node. CrowdStrike observed attackers stealing ASP.NET \u003cmachineKey\u003e values to maintain persistent ViewState deserialization re-entry even after patching. Any exposed pre-patch host must rotate keys farm-wide. CVE-2026-142748 KB5137287 KB5137284 w3wp.exe HCP Terraform Breach HashiCorp HCP Terraform \u0026 CI/CD Supply Chain HCSEC-2026-64 SUSPENDED DEC 9 IMMEDIATE Rotate cloud \u0026 OIDC credentials, pin verified Terraform/provider versions, and pause upgrades until token rotation. discuss.hashicorp.com https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844 HashiCorp suspended hosted HCP Terraform on Dec 9 after confirming unauthorized access tied to a Dec 5 GitHub CI/CD bot compromise exposing signing and registry tokens (HCSEC-2026-64). Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. Pause future upgrades and audit cloud IAM logs for anomalous Terraform service-account activity until HashiCorp confirms complete token rotation. HashiCorp verified existing published releases are clean; immediate exposure centers on hosted workspace secrets/state files and future releases until stolen signing, Artifactory, GitHub, and Registry tokens are rotated. HCSEC-2026-64 HCP Terraform ROTATE → PIN → PAUSE 1. ROTATE Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables. 2. PIN Lock Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. 3. PAUSE \u0026 AUDIT Hold future upgrades and audit cloud IAM logs until HashiCorp confirms full token rotation. Edge Patch Wave Edge \u0026 Management Wave (Fortinet, Cisco SEG, F5, Ivanti) 4 ACTIVE FLAWS CVSS UP TO 10.0 IMMEDIATE Emergency-patch FortiManager (8.0.3/7.6.9), Cisco SEG (3.13.3-118+), F5 APM/AI Guardrails, and Ivanti ITSM. thehackernews.com https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html Four perimeter/management flaws are actively exploited: FortiManager (CVE-2026-147577, CVSS 9.6), Cisco SEG root RCE (CVE-2026-131530, KEV), F5 BIG-IP APM \u0026 AI Guardrails (CVE-2026-145717 / 144435, KEV), and Ivanti ITSM (CVE-2026-126124, CVSS 10.0). Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti's Dec 8 patch immediately. Restrict Fortinet management to admin IPs/VPN, restore EVERY Cisco SEG cluster node if one is hit (shared SSH keys), and hunt Ivanti hosts for PowerShell execution \u0026 outbound HTTP callbacks. Management planes and email/edge gateways act as force multipliers for fleet-wide compromise. Ivanti CVE-2026-126124 was weaponized within 24 hours of patch release. CVE-2026-147577 CVE-2026-131530 CVE-2026-145717 CVE-2026-126124 Exchange Zero-Day Microsoft Exchange Server Zero-Day (Unpatched) CVE-2026-145693 UNPATCHED • KEV DUE TODAY Enforce CISA compensating controls on on-prem Exchange, audit IIS logs, and monitor MSRC for out-of-band fix. cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog CISA's federal remediation/mitigation deadline for actively exploited, still-unpatched Microsoft Exchange zero-day CVE-2026-145693 expires today, December 10. Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. Audit Exchange IIS and access logs for anomalous activity and maintain emergency watch on Microsoft Security Response Center (MSRC) for an out-of-band fix. Added to CISA KEV on Dec 7 and left unpatched in Dec 8 Patch Tuesday, on-premises Exchange remains exposed until Microsoft ships an out-of-band fix. CVE-2026-145693 CISA Deadline Today MSRC Watch"
+    "search_text": "2026-12-10 Dec 10, 2026 SitRep 120 Microsoft NemesIIS Microsoft IIS / ASP.NET (NemesIIS) CVE-2026-142748 NEW Classic ASP.NET on .NET Framework 3.5, 4.6.2–4.8.1 over IIS (ASP.NET Core / .NET 5+ unaffected) Active mass exploitation; CISA KEV remediation due Dec 12 (as of Dec 10, 2026) CRITICAL • CVSS 9.8 • CISA KEV PATCH BY DEC 12 Apply Dec 8 .NET Framework patches (e.g., Server 2022 KB5137287 / KB5137284) + full OS reboot, hunt w3wp.exe web shells, and rotate compromised ASP.NET machine keys. msrc.microsoft.com https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748 CrowdStrike Exploitation \u0026 IOC Analysis Mass, AI-assisted exploitation is active against Microsoft NemesIIS (CVE-2026-142748, CVSS 9.8) in classic ASP.NET on .NET Framework. Added to CISA KEV Dec 9 with a 3-day federal remediation deadline expiring December 12. Apply Microsoft's December 8 .NET Framework security updates matched to your OS and .NET version (for example, KB5137287 for .NET 3.5/4.8 or KB5137284 for .NET 3.5/4.8.1 on Windows Server 2022; verify the underlying .NET KB even if wrapped in a parent rollup like KB5139776) and execute a full OS reboot—restarting IIS alone leaves locked binaries exploitable. Hunt for w3wp.exe child processes, web shells, Cobalt Strike, and cloud metadata queries; replace ASP.NET \u003cmachineKey\u003e values on any host with suspected or confirmed compromise. Microsoft ties ASP.NET machineKey replacement to suspected or confirmed compromise. Because CrowdStrike observed widespread \u003cmachineKey\u003e harvesting enabling persistent ViewState RCE after patching, SitRep recommends proactively rotating machine keys farm-wide on any internet-facing IIS host that remained unpatched during active exploitation. CrowdStrike observed attackers stealing ASP.NET \u003cmachineKey\u003e values to maintain persistent ViewState deserialization re-entry even after patching. Verifying underlying .NET KBs and a full OS reboot closes the initial RCE vector. CVE-2026-142748 KB5137287 / KB5137284 Full OS Reboot w3wp.exe HCP Terraform Breach HashiCorp HCP Terraform \u0026 CI/CD Supply Chain HCSEC-2026-64 NEW Hosted HCP Terraform workspaces \u0026 HashiCorp CI/CD release pipeline (existing published releases verified clean) Confirmed unauthorized access; HCP Terraform suspended Dec 9 (as of Dec 10, 2026) HIGH • SERVICE SUSPENDED PIN \u0026 ROTATE Pin Terraform/provider dependencies via lock files (.terraform.lock.hcl), pause automated upgrades, and prepare cloud IAM \u0026 workspace secret rotation. discuss.hashicorp.com https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844 HashiCorp suspended hosted HCP Terraform on Dec 9 after confirming unauthorized access tied to a Dec 5 GitHub CI/CD bot compromise exposing signing and registry tokens (HCSEC-2026-64). Existing published releases were verified clean. Pin Terraform and provider dependencies using dependency lock files (.terraform.lock.hcl with terraform init -lockfile=readonly) and pause automated Terraform/provider upgrades (e.g., Dependabot/Renovate) until HashiCorp confirms complete token rotation. Audit cloud IAM logs (AWS, Azure, GCP) for anomalous Terraform service-principal activity and review HCP Terraform workspace variable sets and state exposure. HashiCorp's Dec 9 bulletin focused on dependency pinning and supply-chain verification. Because HCP Terraform workspaces and state files commonly hold privileged static cloud keys and OIDC configurations, SitRep recommends proactively rotating cloud IAM credentials, OIDC trust policies, and sensitive workspace secrets. HashiCorp verified existing published releases are clean; immediate exposure centers on hosted workspace secrets/state files and future releases until stolen signing, Artifactory, GitHub, and Registry tokens are rotated. HCSEC-2026-64 HCP Terraform .terraform.lock.hcl PIN → PAUSE → ROTATE 1. ROTATE Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables. 2. PIN Lock Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. 3. PAUSE \u0026 AUDIT Hold future upgrades and audit cloud IAM logs until HashiCorp confirms full token rotation. Edge Patch Wave Edge \u0026 Management Wave (Fortinet, Cisco SEG, F5, Ivanti) 4 ACTIVE FLAWS NEW FortiManager/Analyzer 8.0.1–8.0.2 \u0026 7.6.8; Cisco SEG (\u003c3.13.3-118); F5 BIG-IP APM (VDI profile) \u0026 AI Guardrails (non-default setting); Ivanti ITSM Active exploitation across all 4 vendors; Cisco \u0026 F5 added to CISA KEV Dec 9 (as of Dec 10, 2026) CRITICAL • CVSS UP TO 10.0 PATCH EDGE NOW Patch FortiManager/Analyzer (8.0.3/7.6.9), Cisco SEG Anti-Spam (3.13.3-118+), F5 BIG-IP APM (CVSS 9.8) \u0026 AI Guardrails, and Ivanti ITSM (CVSS 10.0). cisa.gov https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog Ivanti ITSM Exploitation Report (The Hacker News) Four perimeter/management flaws are actively exploited: FortiManager/Analyzer (CVE-2026-147577, CVSS 9.6), Cisco SEG root RCE (CVE-2026-131530, KEV), F5 BIG-IP APM (CVE-2026-145717, CVSS 9.8, VDI profile) \u0026 AI Guardrails SSRF (CVE-2026-144435, CVSS v3.1 6.5 / v4.0 8.5, requires non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL=True), and Ivanti ITSM (CVE-2026-126124, CVSS 10.0). Upgrade FortiManager/Analyzer to 8.0.3 or 7.6.9 (7.4/7.2 unaffected), update Cisco SEG Anti-Spam engine to 3.13.3-118+ (no reboot required), apply F5 out-of-band hotfixes (K000163963 / K000163962), and deploy Ivanti's Dec 8 ITSM patch immediately. Restrict Fortinet management to admin IPs/VPN and check /tmp/a_auth_keys.bak; audit Cisco SEG logs and restore EVERY cluster node if any node shows IoCs (shared cluster SSH keys); hunt Ivanti hosts for PowerShell execution \u0026 outbound HTTP callbacks. Management planes and email/edge gateways act as force multipliers for fleet-wide compromise. Ivanti CVE-2026-126124 was probed and targeted within 24 hours of patch release. CVE-2026-147577 CVE-2026-131530 CVE-2026-145717 CVE-2026-126124 Exchange Zero-Day Microsoft Exchange Server On-Premises (OWA Zero-Day) CVE-2026-145693 NEW On-premises Microsoft Exchange Server (including Subscription Edition) OWA; Exchange Online unaffected Active exploitation; unpatched; CISA KEV mitigation due Dec 10 (as of Dec 10, 2026) CRITICAL • CVSS 9.3 • KEV MITIGATE DEC 10 Apply Microsoft's EEMS / EOMT.ps1 CSP mitigation across on-prem Exchange OWA (CVSS 9.3 XSS), block legacy IE access, and monitor MSRC for a permanent fix. msrc.microsoft.com https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 CISA KEV Catalog (Added Dec 7) CISA's federal mitigation deadline for actively exploited, still-unpatched Microsoft Exchange Server OWA cross-site scripting zero-day CVE-2026-145693 (CVSS 9.3, added to KEV Dec 7) expires December 10. Crafted emails execute scripts in a victim's OWA session to read or send mail. Verify Microsoft's temporary Content Security Policy (CSP) mitigation is applied across every on-premises Exchange server via Exchange Emergency Mitigation Service (EEMS) or the Exchange On-Premises Mitigation Tool (EOMT), and block legacy browsers like Internet Explorer (which do not honor the CSP mitigation). Audit Exchange OWA and IIS access logs for suspicious session activity or spoofed mail forwarding, and maintain emergency watch on MSRC for a permanent security update. Added to CISA KEV on Dec 7 and left unpatched in Dec 8 Patch Tuesday, on-premises Exchange OWA remains exposed without EEMS/EOMT CSP enforcement until Microsoft ships a permanent fix. CVE-2026-145693 CVSS 9.3 OWA XSS EEMS / EOMT CSP MSRC Watch"
   }
 ];
     let recentLimit = 6;
