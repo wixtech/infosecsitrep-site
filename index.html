@@ -739,11 +739,87 @@
       <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
-    <noscript><section><h2>Published Briefings</h2><ul><li><a href="episodes/2026-12-12.html">Dec 12, 2026 — Active Threats &amp; Immediate Orders — Dec 12, 2026</a>: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day (UNPATCHED 0-DAY)</li><li><a href="episodes/2026-12-11.html">Dec 11, 2026 — Active Threats &amp; Immediate Orders — Dec 11, 2026</a>: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273 FLAWS • 6 CRIT)</li><li><a href="episodes/2026-12-10.html">Dec 10, 2026 — Active Threats &amp; Immediate Orders — Dec 10, 2026</a>: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693)</li></ul></section></noscript>
+    <noscript><section><h2>Published Briefings</h2><ul><li><a href="episodes/2026-12-13.html">Dec 13, 2026 — Active Threats &amp; Immediate Orders — Dec 13, 2026</a>: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI API KEYS)</li><li><a href="episodes/2026-12-12.html">Dec 12, 2026 — Active Threats &amp; Immediate Orders — Dec 12, 2026</a>: Vite Dev Server RCE (CVE-2026-140097), NemesIIS Residual Shells (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), AI Agent Power BI 0-Day (UNPATCHED 0-DAY)</li><li><a href="episodes/2026-12-11.html">Dec 11, 2026 — Active Threats &amp; Immediate Orders — Dec 11, 2026</a>: Microsoft IIS OOB 0-Day (CVE-2026-105519), JetBrains TeamCity KEV (CVE-2026-136858), Palo Alto PAN-OS SAML (CVE-2026-0342), Google Chrome 159 Fleet (273 FLAWS • 6 CRIT)</li><li><a href="episodes/2026-12-10.html">Dec 10, 2026 — Active Threats &amp; Immediate Orders — Dec 10, 2026</a>: Microsoft NemesIIS (CVE-2026-142748), HCP Terraform Breach (HCSEC-2026-64), Edge Patch Wave (4 ACTIVE FLAWS), Exchange Zero-Day (CVE-2026-145693)</li></ul></section></noscript>
   </main>
 
   <script>
     const EPISODES = [
+  {
+    "id": "sitrep120-2026-12-13",
+    "episode_date": "2026-12-13",
+    "date": "Dec 13, 2026",
+    "series": "Daily Briefing",
+    "title": "Active Threats \u0026 Immediate Orders — Dec 13, 2026",
+    "url": "episodes/2026-12-13.html",
+    "priorities": [
+      {
+        "rank": 1,
+        "short_name": "NemesIIS Ransomware",
+        "cve": "CVE-2026-142748",
+        "severity": "RANSOMWARE • 3,395+ HIT",
+        "deadline": "REBOOT \u0026 ROTATE",
+        "summary_order": "Confirm Dec 8 .NET and Dec 10 OOB IIS patches (CVE-2026-105519 remediation due Dec 13) with a full OS reboot; hunt ransomware staging and rotate machine keys \u0026 Exchange Auth Certs.",
+        "advisory_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+        "advisory_domain": "microsoft.com",
+        "tokens": [
+          "CVE-2026-142748",
+          "3,395+ Servers",
+          "Full OS Reboot",
+          "Exchange Auth Cert"
+        ]
+      },
+      {
+        "rank": 2,
+        "short_name": "IIS2Bleed Active Probing",
+        "cve": "CVE-2026-145705",
+        "severity": "ACTIVE PROBES • HTTP.SYS",
+        "deadline": "PATCH DEC 8 OS",
+        "summary_order": "Verify Dec 8 Windows OS cumulative updates + full reboot (separate from .NET/OOB fixes), or disable HTTP/2 \u0026 HTTP/3 in HTTP.sys and enable Akamai Rapid Rule 3000994.",
+        "advisory_url": "https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read",
+        "advisory_domain": "akamai.com",
+        "tokens": [
+          "CVE-2026-145705",
+          "HTTP.sys",
+          "HTTP/2 \u0026 HTTP/3",
+          "Akamai Rule 3000994"
+        ]
+      },
+      {
+        "rank": 3,
+        "short_name": "Apache h2oodwink RCE",
+        "cve": "CVE-2026-137827",
+        "severity": "CRITICAL • MOD_HTTP2",
+        "deadline": "UPGRADE 2.4.72",
+        "summary_order": "Upgrade exposed Apache HTTP Server 2.4.17–2.4.71 proxies and httpd container images to 2.4.72 and audit HTTP/2 configs for Require host or HostnameLookups On.",
+        "advisory_url": "https://nvd.nist.gov/vuln/detail/cve-2026-137827",
+        "advisory_domain": "nvd.nist.gov",
+        "tokens": [
+          "CVE-2026-137827",
+          "Apache 2.4.72",
+          "mod_http2",
+          "Require host"
+        ]
+      },
+      {
+        "rank": 4,
+        "short_name": "PostHog AI Key Breach",
+        "cve": "329 AI API KEYS",
+        "severity": "CONFIRMED • MCP → SQLi",
+        "deadline": "ROTATE \u0026 REDACT",
+        "summary_order": "Check Dec 11–12 PostHog breach notices, rotate exposed AI inference keys in AI Observability settings, and deploy ingestion redaction across all LLM observability pipelines.",
+        "advisory_url": "https://posthog.com/blog/posthog-attack-dec-2026",
+        "advisory_domain": "posthog.com",
+        "tokens": [
+          "PostHog Breach",
+          "329 AI Keys",
+          "MCP → SQLi",
+          "Log Redaction"
+        ]
+      }
+    ],
+    "search_text": "2026-12-13 Dec 13, 2026 SitRep 120 NemesIIS Ransomware Microsoft IIS / ASP.NET \u0026 Exchange Server (NemesIIS) CVE-2026-142748 RANSOMWARE • 3,395+ HIT REBOOT \u0026 ROTATE Confirm Dec 8 .NET and Dec 10 OOB IIS patches (CVE-2026-105519 remediation due Dec 13) with a full OS reboot; hunt ransomware staging and rotate machine keys \u0026 Exchange Auth Certs. microsoft.com https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/ Huntress confirmed on Dec 12 that threat actors exploiting NemesIIS (CVE-2026-142748) have escalated to deploying ransomware as compromised IIS servers climbed to at least 3,395 across ~3,066 organizations. Microsoft also disclosed an Exchange Server artifact (POST /EWS/(X(A))/) exporting the Exchange Server Auth Certificate in HTTP responses. Verify both Dec 8 .NET Framework patches (CVE-2026-142748) and Dec 10 out-of-band IIS updates (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. Rotate ASP.NET machineKey values (CVE-2026-142748_GenerateKeys.ps1) and Exchange Auth Certificates even after restoring from backup. Audit patch telemetry for pending-reboot flags across IIS fleets; hunt for hidden local admin accounts, unexpected WinRM/RDP enablement, Cloudflare tunnel payloads, GodPotato privilege escalation, AD domain-admin enumeration, and /EWS/(X(A))/ requests. Moving from automated cryptomining to hands-on-keyboard ransomware and Exchange Auth-Cert theft sharply increases blast radius. Restoring compromised IIS hosts from backup reintroduces stolen keys unless machineKey and Exchange certificates are rotated. CVE-2026-142748 3,395+ Servers Full OS Reboot Exchange Auth Cert IIS2Bleed Active Probing Microsoft Windows HTTP.sys / IIS (IIS2Bleed) CVE-2026-145705 ACTIVE PROBES • HTTP.SYS PATCH DEC 8 OS Verify Dec 8 Windows OS cumulative updates + full reboot (separate from .NET/OOB fixes), or disable HTTP/2 \u0026 HTTP/3 in HTTP.sys and enable Akamai Rapid Rule 3000994. akamai.com https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read Real-world probing has begun targeting a third IIS flaw, IIS2Bleed (CVE-2026-145705, Microsoft CVSS 7.5; researcher chain CVSS 9.8), an out-of-bounds read in Windows kernel driver HTTP.sys. Researchers demonstrated chaining 39 crafted HTTP/2 or HTTP/3 multi-byte-range requests to leak web.config and ASP.NET machineKey values for ~1-second unauthenticated RCE. Confirm December 8 Windows OS cumulative security updates are installed and rebooted (e.g., KB5134635 / Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11—separate from Dec 8 .NET and Dec 10 OOB patches). If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (HTTP/1.1 is unaffected) or activate Akamai Rapid Rule 3000994. Audit internet-facing IIS and HTTP.sys services for HTTP/2 and HTTP/3 exposure, monitor edge and WAF telemetry for anomalous multipart byte-range probes, and rotate ASP.NET machine keys on any unpatched exposed server. With active probing underway and a published 1-second RCE chain, IIS2Bleed is a prime candidate for imminent weaponization. Teams must verify all three December Windows/IIS update tracks rather than assuming one cumulative patch covers every flaw. CVE-2026-145705 HTTP.sys HTTP/2 \u0026 HTTP/3 Akamai Rule 3000994 1. PATCH DEC 8 OS Verify Dec 8 Windows OS updates (KB5134635 Server 2025, KB5133464 Server 2022, KB5134640 Server 2019) + full reboot. 2. DISABLE OR BLOCK If unpatched, disable HTTP/2 \u0026 HTTP/3 in HTTP.sys (HTTP/1.1 is unaffected) and reboot, or enable Akamai Rapid Rule 3000994. 3. AUDIT \u0026 ROTATE Monitor edge WAF logs for anomalous multipart byte-range probes and rotate ASP.NET machine keys on unpatched exposed hosts. Apache h2oodwink RCE Apache HTTP Server (mod_http2 \u0026 mod_ssl) CVE-2026-137827 CRITICAL • MOD_HTTP2 UPGRADE 2.4.72 Upgrade exposed Apache HTTP Server 2.4.17–2.4.71 proxies and httpd container images to 2.4.72 and audit HTTP/2 configs for Require host or HostnameLookups On. nvd.nist.gov https://nvd.nist.gov/vuln/detail/cve-2026-137827 Apache HTTP Server 2.4.72 patches 14 vulnerabilities led by critical mod_http2 race-condition RCE h2oodwink (CVE-2026-137827, affecting 2.4.17–2.4.71). Concurrent HTTP/2 requests on servers performing client reverse DNS lookups (Require host or HostnameLookups On) corrupt heap memory, enabling unauthenticated RCE. Release 2.4.72 also closes Important mod_ssl UAFs CVE-2026-130807 and CVE-2026-121991. Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72 during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_http2 on exposed virtual hosts. Audit Apache and .htaccess configurations for Require host alongside HTTP/2—Require host triggers reverse DNS lookups even when HostnameLookups is set to Off. Because h2oodwink is a variant of CVE-2026-119618 (fixed in 2.4.71 last month), attackers diffing the 2.4.72 patch can rapidly construct working exploits. Patching before public PoCs emerge closes the window cleanly. CVE-2026-137827 Apache 2.4.72 mod_http2 Require host PostHog AI Key Breach PostHog Analytics \u0026 Enterprise LLM Observability Pipelines 329 AI API KEYS CONFIRMED • MCP → SQLi ROTATE \u0026 REDACT Check Dec 11–12 PostHog breach notices, rotate exposed AI inference keys in AI Observability settings, and deploy ingestion redaction across all LLM observability pipelines. posthog.com https://posthog.com/blog/posthog-attack-dec-2026 PostHog disclosed a December 6–8 intrusion in which an attacker chained a Model Context Protocol (MCP) server bug, internal SQL injection, and privilege escalation to search 14 days of warehouse query logs and steal 329 third-party AI inference keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) sent in plaintext inside LLM traces and SQL queries, plus 321 customer names and emails. Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces. Audit all external LLM observability, prompt-tracing, and analytics tools and enforce automated ingestion secret-scrubbing middleware so OpenAI, Anthropic, Google, and other inference keys never land in plaintext telemetry. Adversaries increasingly target SaaS observability and analytics platforms as high-yield aggregators of plaintext LLM API keys for compute theft and unauthorized model access. Secret redaction must happen before telemetry leaves your boundary. PostHog Breach 329 AI Keys MCP → SQLi Log Redaction",
+    "youtube_url": "https://youtube.com/shorts/cqszrVfJnYA"
+  },
   {
     "id": "sitrep120-2026-12-12",
     "episode_date": "2026-12-12",
