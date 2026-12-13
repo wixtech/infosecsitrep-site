@@ -457,6 +457,101 @@
       color: var(--amber-text);
       border: 1px solid var(--amber-border);
     }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .status-chip.escalated {
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+    .status-chip.updated {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .verified-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .correction-banner {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .correction-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+    }
+    .correction-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fact-val {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .sitrep-note {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .advisory-links-stack {
+      display: grid;
+      gap: 0.3rem;
+    }
     .priority-title {
       font-family: var(--font-head);
       font-size: 1.2rem;
@@ -662,6 +757,7 @@
       .ops-toolbar { grid-template-columns: 1fr; }
       .beats-grid { grid-template-columns: 1fr; }
       .chevron-flow { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .top-nav-inner { padding: 0.65rem 1rem; }
@@ -692,6 +788,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#priorities-section">Priorities</a>
         <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../about.html">About</a>
         <a class="nav-link" href="../feed.xml">RSS</a>
         <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
       </div>
@@ -704,11 +801,12 @@
       <div>
         <div class="masthead-meta">
           <span class="series-badge" id="series-badge">Daily Briefing</span>
-          <span class="date-chip" id="date-chip">Dec 10, 2026</span>
+          <span class="date-chip" id="date-chip">Dec 12, 2026</span>
+          
           <span class="domain-anchor">infosecsitrep.com</span>
         </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Daily Security Show Notes</h1>
-        <p class="masthead-lede" id="edition-lede"></p>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 12, 2026)</h1>
+        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
       </div>
       <div class="corner-bug-slot">
         <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
@@ -737,10 +835,14 @@
         <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
       </div>
     </header>
+    
 
     <!-- Threat Landscape KPI Strip -->
     <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">9.1</div><div class="kpi-label">VITE KEV RCE</div><span class="kpi-note">CVE-2026-140097 • Due Dec 14</span></div>
+<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">~1/3</div><div class="kpi-label">IIS PERSISTENCE</div><span class="kpi-note">NemesIIS shells on patched hosts</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">DAY 4</div><div class="kpi-label">HCP TERRAFORM</div><span class="kpi-note">HCSEC-2026-64 • Breach confirmed</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">50+</div><div class="kpi-label">POWER BI 0-DAY</div><span class="kpi-note">AI agent stealing machine keys</span></div></div>
     </section>
 
     <!-- Streamlined Checklist Progress + Filter Bar -->
@@ -773,29 +875,34 @@
     <section id="priorities-section" aria-label="Top Ranked Priorities">
       <div class="section-head">
         <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked by Severity &amp; Blast Radius</span>
+        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
       </div>
-      <div class="priorities-list" id="priorities-list"></div>
+      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="cve-chip">CVE-2026-140097</span><span class="cve-chip" style="color: var(--text-muted);">CVSS 9.1 • CISA KEV</span><span class="deadline-chip ">DEC 14</span></div><h3 class="priority-title">Vite Development Server (Node.js / Frontend SDLC)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-140097</span><span class="mono-token">Vite 6.4.6 / 7.3.8 / 8.3.7</span><span class="mono-token">Havoc C2</span><span class="mono-token">CISA Due Dec 14</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Actively exploited unauthenticated local file disclosure and RCE (CVE-2026-140097, CVSS 9.1) on network-exposed Vite dev servers (--host / server.host). Added to CISA KEV Dec 11 (remediation due Dec 14) after Unit 42 observed attackers deploying a Rust steganographic loader (cellbudget.exe) and customized Havoc Demon C2 masquerading as Kubernetes API traffic.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Hunt for Unit 42 IOCs (167.254.242[.]39:80, verify.windows-upgrade[.]app/api/v1/pods, cellbudget.exe, 80.exe, and dllhost.exe process hollowing) and rotate cloud, SSH, npm, and GitHub credentials on exposed dev hosts.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Developer workstations, remote dev containers, and staging runners frequently hold cloud keys, SSH credentials, and registry tokens—turning an exposed frontend dev server into a full SDLC compromise.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="cve-chip">CVE-2026-142748</span><span class="cve-chip" style="color: var(--text-muted);">ACTIVE RETURN • KEV</span><span class="deadline-chip ">DEC 12–13</span></div><h3 class="priority-title">Microsoft IIS / ASP.NET Servers (NemesIIS &amp; OOB KEV)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142748</span><span class="mono-token">CVE-2026-105519</span><span class="mono-token">Web Shell Hunt</span><span class="mono-token">EOL 2012 R2</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Huntress telemetry shows attackers moved past initial NemesIIS (CVE-2026-142748, KEV remediation due Dec 12) exploitation on nearly one-third of impacted IIS hosts—planting multi-location remote shells and actively returning to now-patched servers. Unpatchable Windows Server 2012 R2 hosts are re-compromised immediately after quarantine release.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow&#x27;s Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. HUNT SHELLS</span><span class="chevron-step-desc">Inspect IIS web roots and w3wp.exe child processes across all servers exposed since Dec 9 for multi-location web shells.</span></div><div class="chevron-step"><span class="chevron-step-num">2. ROTATE &amp; PATCH</span><span class="chevron-step-desc">Rotate ASP.NET machine keys and verify both Dec 8 .NET and Dec 10 OS OOB updates (CVE-2026-105519) are installed.</span></div><div class="chevron-step"><span class="chevron-step-num">3. ISOLATE 2012 R2</span><span class="chevron-step-desc">Decommission or network-isolate unpatchable EOL Windows Server 2012 R2 IIS hosts immediately.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Inspect IIS web roots, scheduled tasks, and w3wp.exe child processes for hands-on-keyboard persistence, and verify both Dec 8 .NET and Dec 10 Windows OS out-of-band patch sets are installed.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Patching closes the initial entry point but leaves previously planted shells and stolen ASP.NET machine keys intact. Every exposed IIS farm requires active post-patch threat hunting.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">huntress.com/blog/nemesiis-exploitation-iis-aspnet ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="cve-chip">HCSEC-2026-64</span><span class="cve-chip" style="color: var(--text-muted);">CONFIRMED • OUTAGE</span><span class="deadline-chip ">PREP ROTATION</span></div><h3 class="priority-title">HashiCorp HCP Terraform &amp; HCP Waypoint</h3></div><div class="code-tokens"><span class="mono-token">HCSEC-2026-64</span><span class="mono-token">HCP Terraform</span><span class="mono-token">Full Outage</span><span class="mono-token">IAM Rotation</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">HashiCorp updated HCSEC-2026-64 on Dec 11 confirming for the first time that unauthorized access inside HCP Terraform impacted a small subset of customers (notified directly). Hosted HCP Terraform and HCP Waypoint remain in full outage since Dec 9 with no restoration ETA.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit AWS, Azure, and GCP IAM telemetry plus remote Terraform state-bucket access logs for anomalous service-principal activity or secret reads dating back to Dec 9.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">HCP Terraform workspaces frequently store privileged cloud provider credentials, API keys, and sensitive .tfstate data. Preparing rotation runbooks during the outage shrinks exposure time the moment workspaces return.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">Copy URL</button></div></article>
+<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="cve-chip">UNPATCHED 0-DAY</span><span class="cve-chip" style="color: var(--text-muted);">50+ ORGS • NO FIX</span><span class="deadline-chip amber">ISOLATE NOW</span></div><h3 class="priority-title">Microsoft Power BI Report Server (On-Premises)</h3></div><div class="code-tokens"><span class="mono-token">Power BI Report Server</span><span class="mono-token">Unpatched 0-Day</span><span class="mono-token">50+ Orgs</span><span class="mono-token">Machine Key Theft</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Zscaler ThreatLabz disclosed a campaign across more than 50 organizations in which a Chinese-speaking threat actor used an AI agent to exploit an unpatched on-premises Microsoft Power BI Report Server zero-day, leaking ASP.NET machine keys for arbitrary code execution. No CVE or confirmed Microsoft patch exists yet.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit Power BI Report Server logs for anomalous administrative queries, ASP.NET machine-key access, or ViewState deserialization artifacts, and prepare machine-key rotation.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-12::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Because stolen ASP.NET machine keys enable durable code execution even after an eventual patch, defensive isolation and admin-log hunting cannot wait for an official CVE assignment.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix">Copy URL</button></div></article></div>
     </section>
 
     <!-- Direct Technical Advisories & Scannable QR Codes -->
     <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
       <div class="section-head">
         <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">1-to-1 Verified Primary Sources</span>
+        <span class="section-sub">1-to-1 Verified Primary Advisories</span>
       </div>
-      <div class="qr-grid" id="qr-grid"></div>
+      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. Vite Dev Server RCE</div><div class="qr-sub">CVE-2026-140097 • Dec 14</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Vite Dev Server RCE — CVE-2026-140097" /></div><a class="qr-domain" href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. NemesIIS Residual Shells</div><div class="qr-sub">NemesIIS &amp; IIS KEV • Hunt</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for NemesIIS Residual Shells — CVE-2026-142748" /></div><a class="qr-domain" href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer">huntress.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. HCP Terraform Breach</div><div class="qr-sub">HCSEC-2026-64 • Terraform</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for HCP Terraform Breach — HCSEC-2026-64" /></div><a class="qr-domain" href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" target="_blank" rel="noopener noreferrer">thehackernews.com ↗</a></div>
+<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. AI Agent Power BI 0-Day</div><div class="qr-sub">Power BI 0-Day • Isolate</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for AI Agent Power BI 0-Day — UNPATCHED 0-DAY" /></div><a class="qr-domain" href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix" target="_blank" rel="noopener noreferrer">venturebeat.com ↗</a></div></div>
     </section>
 
     <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-11.html">← Older: Dec 11, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action" href="2026-12-13.html">Newer: Dec 13, 2026 →</a></section>
 
     <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 12, 2026</span>
       <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
-    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 12, 2026)</h2><ol><li><strong>1. Vite Development Server (Node.js / Frontend SDLC) (CVE-2026-140097)</strong>: Inventory all network-exposed Vite dev servers across developer laptops, staging boxes, and CI runners; upgrade immediately to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (or vite-plus 1.5.1) and remove public --host bindings. — <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog">cisa.gov</a></li><li><strong>2. Microsoft IIS / ASP.NET Servers (NemesIIS &amp; OOB KEV) (CVE-2026-142748)</strong>: Do not treat patching as clean: audit every IIS host exposed since Dec 9 for planted web shells, rotate ASP.NET machine keys, complete CVE-2026-105519 out-of-band Windows updates ahead of tomorrow&#x27;s Dec 13 KEV deadline, and decommission or isolate EOL Windows Server 2012 R2 IIS hosts immediately. — <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">huntress.com</a></li><li><strong>3. HashiCorp HCP Terraform &amp; HCP Waypoint (HCSEC-2026-64)</strong>: Verify whether your security contacts received direct HashiCorp customer-impact notices and confirm notification routing is current. Stage immediate IAM key, API token, and OIDC credential rotation for all HCP Terraform workspaces once access resumes. — <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">thehackernews.com</a></li><li><strong>4. Microsoft Power BI Report Server (On-Premises) (UNPATCHED 0-DAY)</strong>: Isolate on-premises Power BI Report Servers from public internet exposure immediately, enforce strict network segmentation, and lock down administrative accounts with phishing-resistant MFA pending a Microsoft fix. — <a href="https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix">venturebeat.com</a></li></ol></section></noscript>
   </main>
 
   <script>
@@ -807,8 +914,11 @@
   "episodeDate": "2026-12-12",
   "editionCode": "Daily · 2026-12-12",
   "runtime": "Daily Show Notes",
+  "verifiedAt": "",
+  "verifiedDisplay": "",
+  "corrections": [],
   "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 12, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by severity and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
   "kpis": [
     {
       "label": "VITE KEV RCE",
@@ -842,6 +952,10 @@
       "qrSubtitle": "CVE-2026-140097 • Dec 14",
       "system": "Vite Development Server (Node.js / Frontend SDLC)",
       "cve": "CVE-2026-140097",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CVSS 9.1 • CISA KEV",
       "deadline": "DEC 14",
@@ -867,6 +981,10 @@
       "qrSubtitle": "NemesIIS \u0026 IIS KEV • Hunt",
       "system": "Microsoft IIS / ASP.NET Servers (NemesIIS \u0026 OOB KEV)",
       "cve": "CVE-2026-142748",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "ACTIVE RETURN • KEV",
       "deadline": "DEC 12–13",
@@ -906,6 +1024,10 @@
       "qrSubtitle": "HCSEC-2026-64 • Terraform",
       "system": "HashiCorp HCP Terraform \u0026 HCP Waypoint",
       "cve": "HCSEC-2026-64",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CONFIRMED • OUTAGE",
       "deadline": "PREP ROTATION",
@@ -931,6 +1053,10 @@
       "qrSubtitle": "Power BI 0-Day • Isolate",
       "system": "Microsoft Power BI Report Server (On-Premises)",
       "cve": "UNPATCHED 0-DAY",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "high",
       "cvss": "50+ ORGS • NO FIX",
       "deadline": "ISOLATE NOW",
@@ -1030,6 +1156,13 @@
       document.getElementById('progress-fill').style.width = `${pct}%`;
     }
 
+    function statusClass(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'ESCALATED') return 'escalated';
+      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
+      return '';
+    }
+
     function renderPriorities() {
       const listEl = document.getElementById('priorities-list');
       const q = state.searchQuery.trim().toLowerCase();
@@ -1037,7 +1170,12 @@
       const items = EDITION.priorities.filter(function(p) {
         if (!terms.length) return true;
         const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [p.system, p.cve, p.beat1, p.beat2, p.beat3, p.context || '', flowText, p.domain, p.advisoryPath, (p.tokens || []).join(' ')].join(' ').toLowerCase();
+        const hay = [
+          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
+          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
+          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
+          (p.tokens || []).join(' ')
+        ].join(' ').toLowerCase();
         return terms.every(function(t) { return hay.indexOf(t) !== -1; });
       });
 
@@ -1051,6 +1189,25 @@
         const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
         const orderDone = Boolean(state.completedChecks[orderKey]);
         const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const statusHtml = p.status
+          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
+          : '';
+
+        const factStripHtml = (p.affected || p.exploitationStatus) ? `
+            <div class="fact-strip">
+              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${esc(p.affected)}</span></div>` : ''}
+              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${esc(p.exploitationStatus)}</span></div>` : ''}
+            </div>` : '';
+
+        const sitrepNoteHtml = p.sitrepNote ? `
+            <div class="sitrep-note">
+              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.sitrepNote)}</p>
+            </div>` : '';
+
+        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
+                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
 
         const flowHtml = p.flowSteps ? `
           <div class="chevron-flow">
@@ -1070,6 +1227,7 @@
               <div>
                 <div class="priority-id-group">
                   <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  ${statusHtml}
                   <span class="cve-chip">${esc(p.cve)}</span>
                   <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
                   <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
@@ -1078,7 +1236,7 @@
               </div>
               <div class="code-tokens">${tokensHtml}</div>
             </div>
-
+            ${factStripHtml}
             <div class="beats-grid">
               <div class="beat-box beat-threat">
                 <div class="beat-bar"></div>
@@ -1107,14 +1265,17 @@
                 </label>
               </div>
             </div>
-
+            ${sitrepNoteHtml}
             <div class="context-panel ${state.showContext ? '' : 'hidden'}">
               <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
               <p class="beat-text" style="color: var(--text-soft);">${esc(p.context)}</p>
             </div>
 
             <div class="priority-footer-bar">
-              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+              <div class="advisory-links-stack">
+                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+                ${secondaryLinkHtml}
+              </div>
               <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
             </div>
           </article>
@@ -1211,11 +1372,10 @@
       if (btn) copyText(btn.dataset.copyText, btn);
     });
 
-    renderMasthead();
-    renderKpis();
-    renderPriorities();
-    renderQrCards();
-    renderPager();
+    // Hydrate saved checklist state on top of statically pre-rendered HTML
+    if (Object.keys(state.completedChecks).length > 0) {
+      renderPriorities();
+    }
     updateProgress();
   </script>
 </body>

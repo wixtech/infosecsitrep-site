@@ -12,6 +12,9 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/about.html
+  Cache-Control: public, max-age=300, must-revalidate
+
 /editions.json
   Cache-Control: public, max-age=0, must-revalidate
 

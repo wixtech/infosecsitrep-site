@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="InfoSec SitRep — Dec 13, 2026 | Show Notes | infosecsitrep.com">
   <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 13, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…", "datePublished": "2026-12-13T12:00:00Z", "dateModified": "2026-12-13T12:00:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-13.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "NemesIIS Ransomware, CVE-2026-142748, 3,395+ Servers, IIS2Bleed Active Probing, CVE-2026-145705, HTTP.sys, Apache h2oodwink RCE, CVE-2026-137827, Apache 2.4.72, PostHog AI Key Breach, 329 AI API KEYS, PostHog Breach, 329 AI Keys"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 13, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…", "datePublished": "2026-12-13T12:00:00Z", "dateModified": "2026-12-13T16:40:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-13.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "NemesIIS Ransomware, CVE-2026-142748, 3,395+ Servers, IIS2Bleed Active Probing, CVE-2026-145705, HTTP.sys, Apache h2oodwink RCE, CVE-2026-137827, Apache 2.4.72 / Distro Backport, PostHog AI Key Breach, 329 AI API KEYS, PostHog Breach, 329 AI Keys"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -457,6 +457,101 @@
       color: var(--amber-text);
       border: 1px solid var(--amber-border);
     }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .status-chip.escalated {
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+    .status-chip.updated {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .verified-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .correction-banner {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .correction-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+    }
+    .correction-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fact-val {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .sitrep-note {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .advisory-links-stack {
+      display: grid;
+      gap: 0.3rem;
+    }
     .priority-title {
       font-family: var(--font-head);
       font-size: 1.2rem;
@@ -662,6 +757,7 @@
       .ops-toolbar { grid-template-columns: 1fr; }
       .beats-grid { grid-template-columns: 1fr; }
       .chevron-flow { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .top-nav-inner { padding: 0.65rem 1rem; }
@@ -692,6 +788,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#priorities-section">Priorities</a>
         <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../about.html">About</a>
         <a class="nav-link" href="../feed.xml">RSS</a>
         <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
       </div>
@@ -704,11 +801,12 @@
       <div>
         <div class="masthead-meta">
           <span class="series-badge" id="series-badge">Daily Briefing</span>
-          <span class="date-chip" id="date-chip">Dec 10, 2026</span>
+          <span class="date-chip" id="date-chip">Dec 13, 2026</span>
+          <span class="verified-chip">Verified: Dec 13, 2026 · 10:40 CST</span>
           <span class="domain-anchor">infosecsitrep.com</span>
         </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Daily Security Show Notes</h1>
-        <p class="masthead-lede" id="edition-lede"></p>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 13, 2026)</h1>
+        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
       </div>
       <div class="corner-bug-slot">
         <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
@@ -737,10 +835,14 @@
         <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
       </div>
     </header>
+    <section class="correction-banner" aria-label="Corrections and Updates"><span class="correction-head">Correction &amp; Update Log</span><p class="correction-body"><strong>Dec 13, 2026 · 10:40 CST:</strong> Clarified that Microsoft&#x27;s Dec 10 OOB Windows update supersedes the Dec 8 Windows OS cumulative update (covering IIS2Bleed), separated vendor guidance from SitRep recommendations on proactive machineKey and Exchange Auth Certificate rotation, noted that Microsoft&#x27;s CVE-2026-142748_GenerateKeys.ps1 is a PowerShell function copied from the post that generates XML keys rather than modifying IIS, added Linux distro backport guidance for Apache 2.4.72, and promoted MSRC and Apache advisories to primary source links.</p></section>
 
     <!-- Threat Landscape KPI Strip -->
     <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">3,395+</div><div class="kpi-label">IIS SERVERS HIT</div><span class="kpi-note">NemesIIS ransomware confirmed</span></div>
+<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">1 SEC</div><div class="kpi-label">IIS2BLEED RCE</div><span class="kpi-note">CVE-2026-145705 • Active probes</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">2.4.72</div><div class="kpi-label">APACHE PATCH</div><span class="kpi-note">h2oodwink • CVE-2026-137827</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">329</div><div class="kpi-label">AI KEYS STOLEN</div><span class="kpi-note">PostHog MCP-to-SQLi breach</span></div></div>
     </section>
 
     <!-- Streamlined Checklist Progress + Filter Bar -->
@@ -773,29 +875,34 @@
     <section id="priorities-section" aria-label="Top Ranked Priorities">
       <div class="section-head">
         <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked by Severity &amp; Blast Radius</span>
+        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
       </div>
-      <div class="priorities-list" id="priorities-list"></div>
+      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip escalated">ESCALATED</span><span class="cve-chip">CVE-2026-142748</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.8 • RANSOMWARE</span><span class="deadline-chip ">REBOOT &amp; ROTATE</span></div><h3 class="priority-title">Microsoft IIS / ASP.NET &amp; Exchange Server (NemesIIS)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142748</span><span class="mono-token">3,395+ Servers</span><span class="mono-token">Full OS Reboot</span><span class="mono-token">Exchange Auth Cert</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Microsoft IIS / classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) &amp; on-premises Exchange Server</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Active ransomware exploitation; 3,395+ hosts hit (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Huntress confirmed on Dec 12 that threat actors exploiting NemesIIS (CVE-2026-142748) have escalated to deploying ransomware as compromised IIS servers climbed to at least 3,395 across ~3,066 organizations. Microsoft also disclosed an Exchange Server artifact (POST /EWS/(X(A))/) exporting the Exchange Server Auth Certificate in HTTP responses.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify both the Dec 8 .NET Framework patch (CVE-2026-142748) and the Dec 10 out-of-band Windows IIS update (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. On hosts with suspected or confirmed compromise, copy Microsoft&#x27;s CVE-2026-142748_GenerateKeys.ps1 PowerShell function from the Dec 11 post to generate new &lt;machineKey&gt; XML values, then manually update web.config and recycle/restart IIS.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit patch telemetry for pending-reboot flags across IIS fleets; hunt for hidden local admin accounts, unexpected WinRM/RDP enablement, Cloudflare tunnel payloads, GodPotato privilege escalation, AD domain-admin enumeration, and /EWS/(X(A))/ requests.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Microsoft ties machineKey replacement to suspected or confirmed compromise and does not issue a blanket Exchange certificate rotation instruction in the Dec 11 post. Given active ransomware escalation and observed /EWS/(X(A))/ certificate theft, SitRep recommends proactively rotating ASP.NET machine keys—and Exchange Server Auth Certificates on exposed Exchange hosts—even after restoring from backup, because backups reintroduce previously exposed keys.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Moving from automated cryptomining to hands-on-keyboard ransomware and Exchange Auth-Cert theft sharply increases blast radius. Restoring compromised IIS hosts from backup reintroduces stolen keys unless machineKey and Exchange certificates are rotated.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Huntress Ransomware &amp; IOC Telemetry (huntress.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-145705</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • CVSS 7.5 • ACTIVE PROBES</span><span class="deadline-chip ">PATCH OS + REBOOT</span></div><h3 class="priority-title">Microsoft Windows HTTP.sys / IIS (IIS2Bleed)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-145705</span><span class="mono-token">HTTP.sys</span><span class="mono-token">Dec 10 OOB Supersedes Dec 8 OS</span><span class="mono-token">Akamai Rule 3000994</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Windows HTTP.sys (Windows Server 2019/2022/2025, Windows 11) serving HTTP/2 or HTTP/3</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Active probing observed; 1-sec RCE PoC chain published (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Real-world probing has begun targeting a third IIS flaw, IIS2Bleed (CVE-2026-145705, Microsoft CVSS 7.5; researcher chain CVSS 9.8), an out-of-bounds read in Windows kernel driver HTTP.sys. Researchers demonstrated chaining 39 crafted HTTP/2 or HTTP/3 multi-byte-range requests to leak web.config and ASP.NET machineKey values for ~1-second unauthenticated RCE.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Confirm Windows OS cumulative updates are installed and rebooted: Microsoft&#x27;s December 10 out-of-band Windows update (CVE-2026-105519) supersedes the December 8 Windows OS cumulative update (e.g., KB5134635 / Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11) and already includes the HTTP.sys IIS2Bleed fix—only the Dec 8 .NET Framework patch is a separate track. If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (HTTP/1.1 is unaffected) or activate Akamai Rapid Rule 3000994.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. PATCH OS + REBOOT</span><span class="chevron-step-desc">Confirm Dec 10 OOB Windows updates (supersedes Dec 8 OS KBs &amp; includes IIS2Bleed) or Dec 8 OS KBs + full reboot.</span></div><div class="chevron-step"><span class="chevron-step-num">2. DISABLE OR BLOCK</span><span class="chevron-step-desc">If unpatched, disable HTTP/2 &amp; HTTP/3 in HTTP.sys (HTTP/1.1 is unaffected) and reboot, or enable Akamai Rapid Rule 3000994.</span></div><div class="chevron-step"><span class="chevron-step-num">3. AUDIT &amp; ROTATE</span><span class="chevron-step-desc">Monitor edge WAF logs for anomalous multipart byte-range probes and rotate ASP.NET machine keys on unpatched exposed hosts.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit internet-facing IIS and HTTP.sys services for HTTP/2 and HTTP/3 exposure, verify compliance against either the Dec 10 OOB KB or Dec 8 OS KB plus reboot, and monitor edge/WAF telemetry for anomalous multipart byte-range probes.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Verify two—not three—Windows/IIS patch tracks: the cumulative Windows OS track (Dec 10 OOB supersedes Dec 8 OS) plus the separate Dec 8 .NET Framework update. SitRep also recommends rotating ASP.NET machine keys on any internet-facing IIS host that remained unpatched during active probing.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With active probing underway and a published 1-second RCE chain, IIS2Bleed is a prime candidate for imminent weaponization. Teams verifying compliance must accept the superseding Dec 10 OOB Windows KB rather than flagging hosts that skipped the Dec 8 OS package.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Akamai Research &amp; WAF Rule 3000994 (akamai.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-137827</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.8 • MOD_HTTP2</span><span class="deadline-chip ">PATCH APACHE 2.4.72</span></div><h3 class="priority-title">Apache HTTP Server (mod_http2 &amp; mod_ssl)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-137827</span><span class="mono-token">Apache 2.4.72 / Distro Backport</span><span class="mono-token">mod_http2</span><span class="mono-token">Require host</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Apache HTTP Server 2.4.17–2.4.71 (and standalone mod_http2) with HTTP/2 + reverse DNS lookups</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">No known active exploitation; pre-exploit patch window (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Apache HTTP Server 2.4.72 patches 14 vulnerabilities led by critical mod_http2 race-condition RCE h2oodwink (CVE-2026-137827, affecting 2.4.17–2.4.71). Concurrent HTTP/2 requests on servers performing client reverse DNS lookups (Require host or HostnameLookups On) corrupt heap memory, enabling unauthenticated RCE. Release 2.4.72 also closes Important mod_ssl UAFs CVE-2026-130807 and CVE-2026-121991.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72—or install your Linux distribution&#x27;s backported patched httpd package (for example, RHEL 10 httpd-2.4.63-13.el10_3.9)—during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_http2 on exposed virtual hosts.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit Apache and .htaccess configurations for Require host alongside HTTP/2—Require host triggers reverse DNS lookups even when HostnameLookups is set to Off.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Because h2oodwink is a variant of CVE-2026-119618 (fixed in 2.4.71 last month), attackers diffing the 2.4.72 patch can rapidly construct working exploits. Patching before public PoCs emerge closes the window cleanly.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">httpd.apache.org/security/vulnerabilities_24.html ↗</a></span><span class="control-label">Technical Analysis: <a href="https://nvd.nist.gov/vuln/detail/cve-2026-137827" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">NVD Record (CVE-2026-137827) (nvd.nist.gov) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://httpd.apache.org/security/vulnerabilities_24.html">Copy URL</button></div></article>
+<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip ">NEW</span><span class="cve-chip">329 AI API KEYS</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • CONFIRMED BREACH</span><span class="deadline-chip amber">ROTATE &amp; REDACT</span></div><h3 class="priority-title">PostHog Analytics &amp; Enterprise LLM Observability Pipelines</h3></div><div class="code-tokens"><span class="mono-token">PostHog Breach</span><span class="mono-token">329 AI Keys</span><span class="mono-token">MCP → SQLi</span><span class="mono-token">Log Redaction</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">PostHog Cloud (US/EU) organizations using AI Observability / LLM tracing (321 orgs impacted)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Confirmed SaaS intrusion Dec 6–8; disclosed Dec 11, 2026 (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">PostHog disclosed a December 6–8 intrusion in which an attacker chained a Model Context Protocol (MCP) server bug, internal SQL injection, and privilege escalation to search 14 days of warehouse query logs and steal 329 third-party AI inference keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) sent in plaintext inside LLM traces and SQL queries, plus 321 customer names and emails.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit all external LLM observability, prompt-tracing, and analytics tools for plaintext API keys in traces, prompts, or warehouse SQL logs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Beyond PostHog&#x27;s incident steps, SitRep recommends deploying automated secret-scrubbing middleware before prompts, traces, or SQL queries leave your environment to any third-party LLM analytics platform.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Adversaries increasingly target SaaS observability and analytics platforms as high-yield aggregators of plaintext LLM API keys for compute theft and unauthorized model access. Secret redaction must happen before telemetry leaves your boundary.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">posthog.com/blog/posthog-attack-dec-2026 ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://posthog.com/blog/posthog-attack-dec-2026">Copy URL</button></div></article></div>
     </section>
 
     <!-- Direct Technical Advisories & Scannable QR Codes -->
     <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
       <div class="section-head">
         <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">1-to-1 Verified Primary Sources</span>
+        <span class="section-sub">1-to-1 Verified Primary Advisories</span>
       </div>
-      <div class="qr-grid" id="qr-grid"></div>
+      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. NemesIIS Ransomware</div><div class="qr-sub">NemesIIS • Reboot &amp; Rotate</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for NemesIIS Ransomware — CVE-2026-142748" /></div><a class="qr-domain" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer">microsoft.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. IIS2Bleed Active Probing</div><div class="qr-sub">CVE-2026-145705 • IIS2Bleed</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for IIS2Bleed Active Probing — CVE-2026-145705" /></div><a class="qr-domain" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer">msrc.microsoft.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Apache h2oodwink RCE</div><div class="qr-sub">CVE-2026-137827 • Apache 2.4.72</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAGXklEQVR4nO3dQY7kuBFAUbfhzSx9A9//VHMDL2eZPoDVgAT+IJU17627s1SZ9UEgkqJ+fT6ffwBr/nn6AuAnEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEPjX+kv88e//FFcS++u/f978l4+uf/Fl7//3RyZ+1u/elsuXvX8B3/7X8jtWJAgICQJCgoCQICAkCAgJAsH4+9LQnPfS/Ynq0Ox15/T50sS7vfMTfOdfyyNWJAgICQJCgoCQICAkCAgJAlPj70uLk8ehIemjTcqLv8L67PX4lurLC9i5q/2+nVN1KxIEhAQBIUFASBAQEgSEBIGt428urc/fJ2bij2bHO096eScrEgSEBAEhQUBIEBASBIQEgb/X+Hvx3Oqhfdbrr3n/FY4fif5TWZEgICQICAkCQoKAkCAgJAhsHX+/c0j66KomHn25Pn8/fs740O7vd/7BXLIiQUBIEBASBIQEASFBQEgQEBIEpr5H2nms+33rR/AsfovyAy5gwjv/Wh6xIkFASBAQEgSEBAEhQUBIEPj1+XxOX8M+67v933kXw+LP+qK7FV7LigQBIUFASBAQEgSEBAEhQSAYfx+fqE7saF6fid+3vvl64t3euSP7+Lu9zooEASFBQEgQEBIEhAQBIUHgmw4/+d3g8vike/EChh5iO/QODL3CpXdOui9ZkSAgJAgICQJCgoCQICAkCEyNvyeOk37DadTbJqo7z/4eeobs/f/+yPGTyi9ZkSAgJAgICQJCgoCQICAkCAgJAlPfI126/x3C8TN0Hln8FuX4MUxf9AbO3Z+yyIoEASFBQEgQEBIEhAQBIUEgGH8vDrXXx5ETJ/u84Wfdt3OqPjHrf/QK9+38CKxIEBASBIQEASFBQEgQEBIEgvH3/THr/Wnmo8npxPB3fT/y4i/7XXZ+ATDxya5/BFYkCAgJAkKCgJAgICQICAkCvz6fz+JLHD/6Y+fzat+5+/vS8YnwT93/fsmKBAEhQUBIEBASBIQEASFB4Pz4e/E1h55q+gOeIXvfa09E2fbJ2v0NryAkCAgJAkKCgJAgICQIBOPvSxMz8fWfNWRirL++/XzR0DcQQzvlj291tyJBQEgQEBIEhAQBIUFASBAQEgSCQ/TvG3ok6DvvLFi085cdsvPQqOPvgBUJAkKCgJAgICQICAkCQoLA1G0Ul3Ye1r5zu/7Op5p+0Sn+65wiBH8vQoKAkCAgJAgICQJCgsD5Q/SPP8B0fevxzkN8tr2HQ48RWJ/137dzC78VCQJCgoCQICAkCAgJAkKCwPlD9O/7riHp4jbtnbu/3/lc10d2frNyyYoEASFBQEgQEBIEhAQBIUFgavf3zuM4du5HHnqFRRNfAKw/Q/a+d/5hPGJFgoCQICAkCAgJAkKCgJAgsPXRl5fWZ6+LW4/X9z7fd3zUfv+5kUNXdXyqbvc3vJeQICAkCAgJAkKCgJAgICQInP8e6dLQIfrrJ+tPnA009NXKzscI3PfoHfiix+BakSAgJAgICQJCgoCQICAkCEyNv7ed9T40JB26j2NoJn78IKdLx88G2vnLWpEgICQICAkCQoKAkCAgJAhMPUP2nYaOy7n0zintpePvwKOfNTHWX79UKxIEhAQBIUFASBAQEgSEBIFg9/fx6e2l++flX1o/RP/43udLi2fCrDv+vF2H6MN7CQkCQoKAkCAgJAgICQJTh5/sHGhOTG93Hoc95IvO/n5k8QKG5u9WJAgICQJCgoCQICAkCAgJAkKCwNZnyB7/CuK+R7dRTNzasP4Q28XTdh69A8fvzjh+e4sVCQJCgoCQICAkCAgJAkKCwNbx9zutz0MXb1jYedj8cUNPtj1+J4sVCQJCgoCQICAkCAgJAkKCgPH3s4Hs4qR7fUq7uM156KouDc3fd/4K91mRICAkCAgJAkKCgJAgICQIbB1/v3M/8tDW6cWXPX5yyKMLeMO5NP9v51VZkSAgJAgICQJCgoCQICAkCEyNv4/vxr20fvL1ffdnyuuPcB06U+X+Bdz36Kp2Hqq+yIoEASFBQEgQEBIEhAQBIUHg1+fzOX0N8PWsSBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQ+B9U8dgFaP9PiwAAAABJRU5ErkJggg==" alt="QR code for Apache h2oodwink RCE — CVE-2026-137827" /></div><a class="qr-domain" href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">httpd.apache.org ↗</a></div>
+<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. PostHog AI Key Breach</div><div class="qr-sub">PostHog Breach • 329 AI Keys</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for PostHog AI Key Breach — 329 AI API KEYS" /></div><a class="qr-domain" href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener noreferrer">posthog.com ↗</a></div></div>
     </section>
 
     <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-12.html">← Older: Dec 12, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action primary" href="https://youtube.com/shorts/cqszrVfJnYA" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a></section>
 
     <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 13, 2026</span>
       <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
-    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 13, 2026)</h2><ol><li><strong>1. Microsoft IIS / ASP.NET &amp; Exchange Server (NemesIIS) (CVE-2026-142748)</strong>: Verify both Dec 8 .NET Framework patches (CVE-2026-142748) and Dec 10 out-of-band IIS updates (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. Rotate ASP.NET machineKey values (CVE-2026-142748_GenerateKeys.ps1) and Exchange Auth Certificates even after restoring from backup. — <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">microsoft.com</a></li><li><strong>2. Microsoft Windows HTTP.sys / IIS (IIS2Bleed) (CVE-2026-145705)</strong>: Confirm December 8 Windows OS cumulative security updates are installed and rebooted (e.g., KB5134635 / Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11—separate from Dec 8 .NET and Dec 10 OOB patches). If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (HTTP/1.1 is unaffected) or activate Akamai Rapid Rule 3000994. — <a href="https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read">akamai.com</a></li><li><strong>3. Apache HTTP Server (mod_http2 &amp; mod_ssl) (CVE-2026-137827)</strong>: Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72 during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_http2 on exposed virtual hosts. — <a href="https://nvd.nist.gov/vuln/detail/cve-2026-137827">nvd.nist.gov</a></li><li><strong>4. PostHog Analytics &amp; Enterprise LLM Observability Pipelines (329 AI API KEYS)</strong>: Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces. — <a href="https://posthog.com/blog/posthog-attack-dec-2026">posthog.com</a></li></ol></section></noscript>
   </main>
 
   <script>
@@ -807,8 +914,16 @@
   "episodeDate": "2026-12-13",
   "editionCode": "Daily · 2026-12-13",
   "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-13T16:40:00Z",
+  "verifiedDisplay": "Dec 13, 2026 · 10:40 CST",
+  "corrections": [
+    {
+      "date": "Dec 13, 2026 · 10:40 CST",
+      "summary": "Clarified that Microsoft's Dec 10 OOB Windows update supersedes the Dec 8 Windows OS cumulative update (covering IIS2Bleed), separated vendor guidance from SitRep recommendations on proactive machineKey and Exchange Auth Certificate rotation, noted that Microsoft's CVE-2026-142748_GenerateKeys.ps1 is a PowerShell function copied from the post that generates XML keys rather than modifying IIS, added Linux distro backport guidance for Apache 2.4.72, and promoted MSRC and Apache advisories to primary source links."
+    }
+  ],
   "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 13, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by severity and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
   "kpis": [
     {
       "label": "IIS SERVERS HIT",
@@ -842,11 +957,15 @@
       "qrSubtitle": "NemesIIS • Reboot \u0026 Rotate",
       "system": "Microsoft IIS / ASP.NET \u0026 Exchange Server (NemesIIS)",
       "cve": "CVE-2026-142748",
+      "status": "ESCALATED",
+      "affected": "Microsoft IIS / classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) \u0026 on-premises Exchange Server",
+      "exploitationStatus": "Active ransomware exploitation; 3,395+ hosts hit (as of Dec 13, 2026)",
+      "sitrepNote": "Microsoft ties machineKey replacement to suspected or confirmed compromise and does not issue a blanket Exchange certificate rotation instruction in the Dec 11 post. Given active ransomware escalation and observed /EWS/(X(A))/ certificate theft, SitRep recommends proactively rotating ASP.NET machine keys—and Exchange Server Auth Certificates on exposed Exchange hosts—even after restoring from backup, because backups reintroduce previously exposed keys.",
       "severity": "critical",
-      "cvss": "RANSOMWARE • 3,395+ HIT",
+      "cvss": "CRITICAL • CVSS 9.8 • RANSOMWARE",
       "deadline": "REBOOT \u0026 ROTATE",
       "beat1": "Huntress confirmed on Dec 12 that threat actors exploiting NemesIIS (CVE-2026-142748) have escalated to deploying ransomware as compromised IIS servers climbed to at least 3,395 across ~3,066 organizations. Microsoft also disclosed an Exchange Server artifact (POST /EWS/(X(A))/) exporting the Exchange Server Auth Certificate in HTTP responses.",
-      "beat2": "Verify both Dec 8 .NET Framework patches (CVE-2026-142748) and Dec 10 out-of-band IIS updates (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. Rotate ASP.NET machineKey values (CVE-2026-142748_GenerateKeys.ps1) and Exchange Auth Certificates even after restoring from backup.",
+      "beat2": "Verify both the Dec 8 .NET Framework patch (CVE-2026-142748) and the Dec 10 out-of-band Windows IIS update (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. On hosts with suspected or confirmed compromise, copy Microsoft's CVE-2026-142748_GenerateKeys.ps1 PowerShell function from the Dec 11 post to generate new \u003cmachineKey\u003e XML values, then manually update web.config and recycle/restart IIS.",
       "beat3": "Audit patch telemetry for pending-reboot flags across IIS fleets; hunt for hidden local admin accounts, unexpected WinRM/RDP enablement, Cloudflare tunnel payloads, GodPotato privilege escalation, AD domain-admin enumeration, and /EWS/(X(A))/ requests.",
       "tokens": [
         "CVE-2026-142748",
@@ -859,7 +978,10 @@
       "advisoryPath": "microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
       "advisoryUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
       "advisoryLabel": "NemesIIS Ransomware — CVE-2026-142748",
-      "qrDataUri": "data:image/png;base64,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"
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "secondaryAdvisoryLabel": "Huntress Ransomware \u0026 IOC Telemetry",
+      "secondaryDomain": "huntress.com"
     },
     {
       "rank": 2,
@@ -867,28 +989,35 @@
       "qrSubtitle": "CVE-2026-145705 • IIS2Bleed",
       "system": "Microsoft Windows HTTP.sys / IIS (IIS2Bleed)",
       "cve": "CVE-2026-145705",
+      "status": "NEW",
+      "affected": "Windows HTTP.sys (Windows Server 2019/2022/2025, Windows 11) serving HTTP/2 or HTTP/3",
+      "exploitationStatus": "Active probing observed; 1-sec RCE PoC chain published (as of Dec 13, 2026)",
+      "sitrepNote": "Verify two—not three—Windows/IIS patch tracks: the cumulative Windows OS track (Dec 10 OOB supersedes Dec 8 OS) plus the separate Dec 8 .NET Framework update. SitRep also recommends rotating ASP.NET machine keys on any internet-facing IIS host that remained unpatched during active probing.",
       "severity": "critical",
-      "cvss": "ACTIVE PROBES • HTTP.SYS",
-      "deadline": "PATCH DEC 8 OS",
+      "cvss": "HIGH • CVSS 7.5 • ACTIVE PROBES",
+      "deadline": "PATCH OS + REBOOT",
       "beat1": "Real-world probing has begun targeting a third IIS flaw, IIS2Bleed (CVE-2026-145705, Microsoft CVSS 7.5; researcher chain CVSS 9.8), an out-of-bounds read in Windows kernel driver HTTP.sys. Researchers demonstrated chaining 39 crafted HTTP/2 or HTTP/3 multi-byte-range requests to leak web.config and ASP.NET machineKey values for ~1-second unauthenticated RCE.",
-      "beat2": "Confirm December 8 Windows OS cumulative security updates are installed and rebooted (e.g., KB5134635 / Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11—separate from Dec 8 .NET and Dec 10 OOB patches). If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (HTTP/1.1 is unaffected) or activate Akamai Rapid Rule 3000994.",
-      "beat3": "Audit internet-facing IIS and HTTP.sys services for HTTP/2 and HTTP/3 exposure, monitor edge and WAF telemetry for anomalous multipart byte-range probes, and rotate ASP.NET machine keys on any unpatched exposed server.",
+      "beat2": "Confirm Windows OS cumulative updates are installed and rebooted: Microsoft's December 10 out-of-band Windows update (CVE-2026-105519) supersedes the December 8 Windows OS cumulative update (e.g., KB5134635 / Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11) and already includes the HTTP.sys IIS2Bleed fix—only the Dec 8 .NET Framework patch is a separate track. If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (HTTP/1.1 is unaffected) or activate Akamai Rapid Rule 3000994.",
+      "beat3": "Audit internet-facing IIS and HTTP.sys services for HTTP/2 and HTTP/3 exposure, verify compliance against either the Dec 10 OOB KB or Dec 8 OS KB plus reboot, and monitor edge/WAF telemetry for anomalous multipart byte-range probes.",
       "tokens": [
         "CVE-2026-145705",
         "HTTP.sys",
-        "HTTP/2 \u0026 HTTP/3",
+        "Dec 10 OOB Supersedes Dec 8 OS",
         "Akamai Rule 3000994"
       ],
-      "context": "With active probing underway and a published 1-second RCE chain, IIS2Bleed is a prime candidate for imminent weaponization. Teams must verify all three December Windows/IIS update tracks rather than assuming one cumulative patch covers every flaw.",
-      "domain": "akamai.com",
-      "advisoryPath": "akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read",
-      "advisoryUrl": "https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read",
+      "context": "With active probing underway and a published 1-second RCE chain, IIS2Bleed is a prime candidate for imminent weaponization. Teams verifying compliance must accept the superseding Dec 10 OOB Windows KB rather than flagging hosts that skipped the Dec 8 OS package.",
+      "domain": "msrc.microsoft.com",
+      "advisoryPath": "msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "advisoryUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
       "advisoryLabel": "IIS2Bleed Active Probing — CVE-2026-145705",
-      "qrDataUri": "data:image/png;base64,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",
+      "qrDataUri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAGuklEQVR4nO3dMa7rthZA0bwgTco/gz//UWUGKVM6A7ALhtwi6Yu1ysCWZOduCDiPpn69Xq/fgDW/n74A+AmEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFB4I+VN//5v/93VzLvn7//ev+P79f28WUjb1x878jRVr7J9mjtSdvv7WmDV/uROxIEhAQBIUFASBAQEgSWpnbvVuYeg9rJ2PvL2o/QThQ/mh55tSdtP+k9f0iD3JEgICQICAkCQoKAkCAgJAjE4++PjsxnB00P049cxorp9aMbFvsOuvkPyR0JAkKCgJAgICQICAkCO6Z2R7TjuKeHe4MrPtuTDs7ZVi6jXZ57M3ckCAgJAkKCgJAgICQICAkCP3b8/W5lPvtdU/INI+Yj27vezB0JAkKCgJAgICQICAkCO6Z2l6xTbH8LvbLi85Kfc69sejq90+qKS/6QPnJHgoCQICAkCAgJAkKCgJAgEI+/b1652I5xjwyF7/kIT7v5D+kjdyQICAkCQoKAkCAgJAgsTe1uXkQ4bWU1avuyaStHm17JuuGkN3NHgoCQICAkCAgJAkKCgJAg8Ov1ek2/uV3geGQbgHf3LOWc3re13drho/baWtMbYKx8Re5IEBASBIQEASFBQEgQ2LHTavsMonZINT1Eak86+IUM7ts6eNIVRxatHvmfNcgdCQJCgoCQICAkCAgJAkKCQLxnw8oM9OnljCtj4iOLL9tVvEc+wshlrHyEj46sMHZHgoCQICAkCAgJAkKCwI5Fq4OObFPaLpdsV6MOenoct2Hk9fQ4zqJV+A5CgoCQICAkCAgJAkKCwNJOq++OTKI3bO868sbL59qXrPi85wsZOf44dyQICAkCQoKAkCAgJAicmdpd8qyeDSdd8fRq0Xt+VN8uHd6wyvadOxIEhAQBIUFASBAQEgSEBIGlPRuO/IZ+ev/RlWlv+xC0weNfskXBkZO2W/baaRW+g5AgICQICAkCQoLA0qLV6dHKkWWF9/wsuXXJw4XaoWg77Rzkp+ZwmJAgICQICAkCQoKAkCAQ79kw6Mhwc9CGiWo7Yh486eDRnr6Se3Za9aAxuI6QICAkCAgJAkKCwJmfmq84Mla6Z6o2crQNv+S/5AtpL2OFOxIEhAQBIUFASBAQEgSEBIGl8fe0lYWh0/PZdgZ6ZIuCQSv/CHHkQWODpr9eO63CdxASBIQEASFBQEgQ2PFT86ef6r5hjeb0Sb9u5DXyxny98tO/5B9/7zR3JAgICQJCgoCQICAkCAgJAvGi1fap7kdsGAof+feAm69t0PRJLVqF7yAkCAgJAkKCgJAgEC9avecBPoNHu8SRxyituOTBRxvGcYPckSAgJAgICQJCgoCQICAkCCyNv28eKA96eqOI9mWDV7Jh24mbd6d4Z9EqfAchQUBIEBASBIQEgat3Wm1nWYMnHTzakWWm9+xm+rT2B//j753mjgQBIUFASBAQEgSEBAEhQSBetNrOZ+8Zbk5fxkc3T/AHXfJosCP7tn7kjgQBIUFASBAQEgSEBIEdU7t2XjTo6ZMeWVC7YSPbQZeMCu20Cj+KkCAgJAgICQJCgoCQIPDHypuf3qZ08L0bNhYd9PR8dvBfF9oHtA36AVvPrnBHgoCQICAkCAgJAkKCwNLU7oinl3JuWHc7+BEGT3rkB9jtvgA3r34e5I4EASFBQEgQEBIEhAQBIUFgafx9ycO8Vk76tJXFlzcvqL15I9vpo618KHckCAgJAkKCgJAgICQILO20erN27PP0wtANY6Uj27vaaRX4D4QEASFBQEgQEBIEhASBHYtWn7ZhN9Ppl7Wz40GX/H8Zd/Nce5A7EgSEBAEhQUBIEBASBOKdVjcMW9rFl+3LWhsGgyNHay/jo/ZBW+Hxx7kjQUBIEBASBIQEASFBQEgQ2PGgsenB6JHf92/Yf/TpEfM9H+H9ZUcW1NppFb6DkCAgJAgICQJCgsCOqd0Rl+xm+vFol6xGHbRh0Wp7JYPaC3ZHgoCQICAkCAgJAkKCgJAg8GPH34Oe3qX1yA4QNx9t0MrMfcPq5HfuSBAQEgSEBAEhQUBIENgxtfuuZ90cWds6eIqPb3x6qtY+u2nlaNO/bx+/kmnuSBAQEgSEBAEhQUBIEBASBOLx9z0Ppp+eqH709A4QK0e7ZFHphue4Pb1ng51W4TAhQUBIEBASBIQEgV+v1+v0NcDXc0eCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAj8C3QsyNrEJ99BAAAAAElFTkSuQmCC",
+      "secondaryAdvisoryUrl": "https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read",
+      "secondaryAdvisoryLabel": "Akamai Research \u0026 WAF Rule 3000994",
+      "secondaryDomain": "akamai.com",
       "flowSteps": [
         {
-          "step": "1. PATCH DEC 8 OS",
-          "detail": "Verify Dec 8 Windows OS updates (KB5134635 Server 2025, KB5133464 Server 2022, KB5134640 Server 2019) + full reboot."
+          "step": "1. PATCH OS + REBOOT",
+          "detail": "Confirm Dec 10 OOB Windows updates (supersedes Dec 8 OS KBs \u0026 includes IIS2Bleed) or Dec 8 OS KBs + full reboot."
         },
         {
           "step": "2. DISABLE OR BLOCK",
@@ -906,24 +1035,31 @@
       "qrSubtitle": "CVE-2026-137827 • Apache 2.4.72",
       "system": "Apache HTTP Server (mod_http2 \u0026 mod_ssl)",
       "cve": "CVE-2026-137827",
+      "status": "NEW",
+      "affected": "Apache HTTP Server 2.4.17–2.4.71 (and standalone mod_http2) with HTTP/2 + reverse DNS lookups",
+      "exploitationStatus": "No known active exploitation; pre-exploit patch window (as of Dec 13, 2026)",
+      "sitrepNote": "",
       "severity": "critical",
-      "cvss": "CRITICAL • MOD_HTTP2",
-      "deadline": "UPGRADE 2.4.72",
+      "cvss": "CRITICAL • CVSS 9.8 • MOD_HTTP2",
+      "deadline": "PATCH APACHE 2.4.72",
       "beat1": "Apache HTTP Server 2.4.72 patches 14 vulnerabilities led by critical mod_http2 race-condition RCE h2oodwink (CVE-2026-137827, affecting 2.4.17–2.4.71). Concurrent HTTP/2 requests on servers performing client reverse DNS lookups (Require host or HostnameLookups On) corrupt heap memory, enabling unauthenticated RCE. Release 2.4.72 also closes Important mod_ssl UAFs CVE-2026-130807 and CVE-2026-121991.",
-      "beat2": "Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72 during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_http2 on exposed virtual hosts.",
+      "beat2": "Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72—or install your Linux distribution's backported patched httpd package (for example, RHEL 10 httpd-2.4.63-13.el10_3.9)—during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_http2 on exposed virtual hosts.",
       "beat3": "Audit Apache and .htaccess configurations for Require host alongside HTTP/2—Require host triggers reverse DNS lookups even when HostnameLookups is set to Off.",
       "tokens": [
         "CVE-2026-137827",
-        "Apache 2.4.72",
+        "Apache 2.4.72 / Distro Backport",
         "mod_http2",
         "Require host"
       ],
       "context": "Because h2oodwink is a variant of CVE-2026-119618 (fixed in 2.4.71 last month), attackers diffing the 2.4.72 patch can rapidly construct working exploits. Patching before public PoCs emerge closes the window cleanly.",
-      "domain": "nvd.nist.gov",
-      "advisoryPath": "nvd.nist.gov/vuln/detail/cve-2026-137827",
-      "advisoryUrl": "https://nvd.nist.gov/vuln/detail/cve-2026-137827",
+      "domain": "httpd.apache.org",
+      "advisoryPath": "httpd.apache.org/security/vulnerabilities_24.html",
+      "advisoryUrl": "https://httpd.apache.org/security/vulnerabilities_24.html",
       "advisoryLabel": "Apache h2oodwink RCE — CVE-2026-137827",
-      "qrDataUri": "data:image/png;base64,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"
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://nvd.nist.gov/vuln/detail/cve-2026-137827",
+      "secondaryAdvisoryLabel": "NVD Record (CVE-2026-137827)",
+      "secondaryDomain": "nvd.nist.gov"
     },
     {
       "rank": 4,
@@ -931,12 +1067,16 @@
       "qrSubtitle": "PostHog Breach • 329 AI Keys",
       "system": "PostHog Analytics \u0026 Enterprise LLM Observability Pipelines",
       "cve": "329 AI API KEYS",
+      "status": "NEW",
+      "affected": "PostHog Cloud (US/EU) organizations using AI Observability / LLM tracing (321 orgs impacted)",
+      "exploitationStatus": "Confirmed SaaS intrusion Dec 6–8; disclosed Dec 11, 2026 (as of Dec 13, 2026)",
+      "sitrepNote": "Beyond PostHog's incident steps, SitRep recommends deploying automated secret-scrubbing middleware before prompts, traces, or SQL queries leave your environment to any third-party LLM analytics platform.",
       "severity": "high",
-      "cvss": "CONFIRMED • MCP → SQLi",
+      "cvss": "HIGH • CONFIRMED BREACH",
       "deadline": "ROTATE \u0026 REDACT",
       "beat1": "PostHog disclosed a December 6–8 intrusion in which an attacker chained a Model Context Protocol (MCP) server bug, internal SQL injection, and privilege escalation to search 14 days of warehouse query logs and steal 329 third-party AI inference keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) sent in plaintext inside LLM traces and SQL queries, plus 321 customer names and emails.",
       "beat2": "Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces.",
-      "beat3": "Audit all external LLM observability, prompt-tracing, and analytics tools and enforce automated ingestion secret-scrubbing middleware so OpenAI, Anthropic, Google, and other inference keys never land in plaintext telemetry.",
+      "beat3": "Audit all external LLM observability, prompt-tracing, and analytics tools for plaintext API keys in traces, prompts, or warehouse SQL logs.",
       "tokens": [
         "PostHog Breach",
         "329 AI Keys",
@@ -1030,6 +1170,13 @@
       document.getElementById('progress-fill').style.width = `${pct}%`;
     }
 
+    function statusClass(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'ESCALATED') return 'escalated';
+      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
+      return '';
+    }
+
     function renderPriorities() {
       const listEl = document.getElementById('priorities-list');
       const q = state.searchQuery.trim().toLowerCase();
@@ -1037,7 +1184,12 @@
       const items = EDITION.priorities.filter(function(p) {
         if (!terms.length) return true;
         const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [p.system, p.cve, p.beat1, p.beat2, p.beat3, p.context || '', flowText, p.domain, p.advisoryPath, (p.tokens || []).join(' ')].join(' ').toLowerCase();
+        const hay = [
+          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
+          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
+          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
+          (p.tokens || []).join(' ')
+        ].join(' ').toLowerCase();
         return terms.every(function(t) { return hay.indexOf(t) !== -1; });
       });
 
@@ -1051,6 +1203,25 @@
         const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
         const orderDone = Boolean(state.completedChecks[orderKey]);
         const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const statusHtml = p.status
+          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
+          : '';
+
+        const factStripHtml = (p.affected || p.exploitationStatus) ? `
+            <div class="fact-strip">
+              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${esc(p.affected)}</span></div>` : ''}
+              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${esc(p.exploitationStatus)}</span></div>` : ''}
+            </div>` : '';
+
+        const sitrepNoteHtml = p.sitrepNote ? `
+            <div class="sitrep-note">
+              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.sitrepNote)}</p>
+            </div>` : '';
+
+        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
+                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
 
         const flowHtml = p.flowSteps ? `
           <div class="chevron-flow">
@@ -1070,6 +1241,7 @@
               <div>
                 <div class="priority-id-group">
                   <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  ${statusHtml}
                   <span class="cve-chip">${esc(p.cve)}</span>
                   <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
                   <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
@@ -1078,7 +1250,7 @@
               </div>
               <div class="code-tokens">${tokensHtml}</div>
             </div>
-
+            ${factStripHtml}
             <div class="beats-grid">
               <div class="beat-box beat-threat">
                 <div class="beat-bar"></div>
@@ -1107,14 +1279,17 @@
                 </label>
               </div>
             </div>
-
+            ${sitrepNoteHtml}
             <div class="context-panel ${state.showContext ? '' : 'hidden'}">
               <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
               <p class="beat-text" style="color: var(--text-soft);">${esc(p.context)}</p>
             </div>
 
             <div class="priority-footer-bar">
-              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+              <div class="advisory-links-stack">
+                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+                ${secondaryLinkHtml}
+              </div>
               <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
             </div>
           </article>
@@ -1211,11 +1386,10 @@
       if (btn) copyText(btn.dataset.copyText, btn);
     });
 
-    renderMasthead();
-    renderKpis();
-    renderPriorities();
-    renderQrCards();
-    renderPager();
+    // Hydrate saved checklist state on top of statically pre-rendered HTML
+    if (Object.keys(state.completedChecks).length > 0) {
+      renderPriorities();
+    }
     updateProgress();
   </script>
 </body>

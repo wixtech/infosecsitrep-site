@@ -457,6 +457,101 @@
       color: var(--amber-text);
       border: 1px solid var(--amber-border);
     }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .status-chip.escalated {
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+    .status-chip.updated {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .verified-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .correction-banner {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .correction-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+    }
+    .correction-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fact-val {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .sitrep-note {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .advisory-links-stack {
+      display: grid;
+      gap: 0.3rem;
+    }
     .priority-title {
       font-family: var(--font-head);
       font-size: 1.2rem;
@@ -662,6 +757,7 @@
       .ops-toolbar { grid-template-columns: 1fr; }
       .beats-grid { grid-template-columns: 1fr; }
       .chevron-flow { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .top-nav-inner { padding: 0.65rem 1rem; }
@@ -692,6 +788,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#priorities-section">Priorities</a>
         <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../about.html">About</a>
         <a class="nav-link" href="../feed.xml">RSS</a>
         <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
       </div>
@@ -704,11 +801,12 @@
       <div>
         <div class="masthead-meta">
           <span class="series-badge" id="series-badge">Daily Briefing</span>
-          <span class="date-chip" id="date-chip">Dec 10, 2026</span>
+          <span class="date-chip" id="date-chip">Dec 11, 2026</span>
+          
           <span class="domain-anchor">infosecsitrep.com</span>
         </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Daily Security Show Notes</h1>
-        <p class="masthead-lede" id="edition-lede"></p>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 11, 2026)</h1>
+        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
       </div>
       <div class="corner-bug-slot">
         <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
@@ -737,10 +835,14 @@
         <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
       </div>
     </header>
+    
 
     <!-- Threat Landscape KPI Strip -->
     <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">4</div><div class="kpi-label">NEW CISA KEVs</div><span class="kpi-note">Added Dec 10 (BOD 26-04)</span></div>
+<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">DEC 13</div><div class="kpi-label">IIS OOB DUE</div><span class="kpi-note">CVE-2026-105519 • CVSS 8.1</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">9.1</div><div class="kpi-label">TEAMCITY KEV</div><span class="kpi-note">CVE-2026-136858 • CI/CD</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">273</div><div class="kpi-label">CHROME FLAWS</div><span class="kpi-note">6 Critical • v159 Desktop</span></div></div>
     </section>
 
     <!-- Streamlined Checklist Progress + Filter Bar -->
@@ -773,29 +875,34 @@
     <section id="priorities-section" aria-label="Top Ranked Priorities">
       <div class="section-head">
         <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked by Severity &amp; Blast Radius</span>
+        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
       </div>
-      <div class="priorities-list" id="priorities-list"></div>
+      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="cve-chip">CVE-2026-105519</span><span class="cve-chip" style="color: var(--text-muted);">CVSS 8.1 • CISA KEV</span><span class="deadline-chip ">DEC 13</span></div><h3 class="priority-title">Microsoft Windows / IIS (Out-of-Band Zero-Day)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-105519</span><span class="mono-token">KB5143584</span><span class="mono-token">KB5143579</span><span class="mono-token">CISA Due Dec 13</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Actively exploited unauthenticated path-equivalence bypass and potential RCE (CVE-2026-105519, CVSS 8.1) hitting IIS servers using ASP.NET Forms authentication. Added to CISA KEV Dec 10 with a December 13 federal deadline—separate from NemesIIS (due Dec 12).</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Deploy Microsoft&#x27;s December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Verify both patch sets are installed across all internet-facing IIS farms; audit IIS access logs, hunt w3wp.exe for web shells, and rotate ASP.NET machine keys if pre-patch exposure is suspected.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Uncovered during Microsoft&#x27;s NemesIIS investigation, CVE-2026-105519 requires a separate Windows OS out-of-band cumulative update. Teams that patched .NET on Dec 8–9 must return to IIS hosts immediately so this second active zero-day is not missed.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519 ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="cve-chip">CVE-2026-136858</span><span class="cve-chip" style="color: var(--text-muted);">CVSS 9.1 • CISA KEV</span><span class="deadline-chip ">IMMEDIATE</span></div><h3 class="priority-title">JetBrains TeamCity On-Premises (CI/CD)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-136858</span><span class="mono-token">2026.1.7 / 2026.2.3 / 2026.3</span><span class="mono-token">CI/CD Tier-0</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Actively exploited critical authorization bypass (CVE-2026-136858, CVSS 9.1) added to CISA KEV Dec 10. Unauthenticated HTTP(S) attackers can impersonate authorized build agents to intercept builds, steal deployment secrets, and tamper with artifacts.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains&#x27; official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.)</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. UPGRADE</span><span class="chevron-step-desc">Patch On-Premises to 2026.1.7, 2026.2.3, or 2026.3—or deploy JetBrains&#x27; security patch plugin (2021.2+).</span></div><div class="chevron-step"><span class="chevron-step-num">2. AUDIT AGENTS</span><span class="chevron-step-desc">Inspect registered build agents and recent build logs for rogue registrations or unexpected agent tokens.</span></div><div class="chevron-step"><span class="chevron-step-num">3. ROTATE SECRETS</span><span class="chevron-step-desc">Rotate cloud, registry, and signing keys exposed on any internet-reachable TeamCity server.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit registered build agents and recent build logs for unauthorized agent registrations, and rotate cloud, registry, and signing secrets on any internet-reachable TeamCity host.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Build-agent impersonation turns a CI/CD server into an automated software supply-chain compromise vector. Even after upgrading, any exposed TeamCity instance should assume build-time cloud and registry credentials may have been harvested.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">blog.jetbrains.com/teamcity/2026/12/cve-2026-136858 ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="cve-chip">CVE-2026-0342</span><span class="cve-chip" style="color: var(--text-muted);">CVSS 8.3 • CISA KEV</span><span class="deadline-chip ">IMMEDIATE</span></div><h3 class="priority-title">Palo Alto Networks PAN-OS &amp; Panorama</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-0342</span><span class="mono-token">12.2.4-h5</span><span class="mono-token">11.2.16-h4</span><span class="mono-token">SAML Profile</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Actively exploited SAML cryptographic signature verification flaw (CVE-2026-0342, CVSS 8.3) added to CISA KEV Dec 10. Unauthenticated crafted SAML responses can loop firewalls into maintenance-mode DoS or issue unauthorized internal requests.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Inventory every GlobalProtect, Captive Portal, and management interface using a SAML Authentication Profile, and restrict management and Captive Portals strictly to trusted internal IPs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Only devices with an active SAML Authentication Profile are exposed. Prioritizing internet-facing GlobalProtect portals and Panorama appliances eliminates both perimeter outage risk and internal request forgery.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://security.paloaltonetworks.com/CVE-2026-0342" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">security.paloaltonetworks.com/CVE-2026-0342 ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://security.paloaltonetworks.com/CVE-2026-0342">Copy URL</button></div></article>
+<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="cve-chip">273 FLAWS • 6 CRIT</span><span class="cve-chip" style="color: var(--text-muted);">6 CRITICAL • DESKTOP</span><span class="deadline-chip amber">UPDATE NOW</span></div><h3 class="priority-title">Google Chrome Desktop (Windows, macOS, Linux)</h3></div><div class="code-tokens"><span class="mono-token">Chrome 159.0.8154.58/.59</span><span class="mono-token">273 CVEs</span><span class="mono-token">6 Critical</span><span class="mono-token">Force Restart</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Google released a massive Chrome 159 stable channel update closing 273 security vulnerabilities—including 6 critical memory-corruption flaws (buffer overflows and use-after-free) in ANGLE, Dawn, WebAudio, and ShapeDetection.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Verify endpoint telemetry to confirm Chrome processes actually restarted into build 159.0.8154.58+ rather than sitting staged in background tabs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-11::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Enterprise browsers download updates silently but remain vulnerable until relaunched. Enforcing MDM relaunch policies closes 6 critical memory-corruption vectors across the entire workstation fleet.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">Copy URL</button></div></article></div>
     </section>
 
     <!-- Direct Technical Advisories & Scannable QR Codes -->
     <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
       <div class="section-head">
         <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">1-to-1 Verified Primary Sources</span>
+        <span class="section-sub">1-to-1 Verified Primary Advisories</span>
       </div>
-      <div class="qr-grid" id="qr-grid"></div>
+      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. Microsoft IIS OOB 0-Day</div><div class="qr-sub">CVE-2026-105519 • Dec 13</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Microsoft IIS OOB 0-Day — CVE-2026-105519" /></div><a class="qr-domain" href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener noreferrer">microsoft.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. JetBrains TeamCity KEV</div><div class="qr-sub">CVE-2026-136858 • CVSS 9.1</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for JetBrains TeamCity KEV — CVE-2026-136858" /></div><a class="qr-domain" href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/" target="_blank" rel="noopener noreferrer">blog.jetbrains.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Palo Alto PAN-OS SAML</div><div class="qr-sub">CVE-2026-0342 • PAN-OS</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Palo Alto PAN-OS SAML — CVE-2026-0342" /></div><a class="qr-domain" href="https://security.paloaltonetworks.com/CVE-2026-0342" target="_blank" rel="noopener noreferrer">security.paloaltonetworks.com ↗</a></div>
+<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. Google Chrome 159 Fleet</div><div class="qr-sub">Chrome 159 • 6 Critical</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Google Chrome 159 Fleet — 273 FLAWS • 6 CRIT" /></div><a class="qr-domain" href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html" target="_blank" rel="noopener noreferrer">chromereleases.googleblog.com ↗</a></div></div>
     </section>
 
     <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-10.html">← Older: Dec 10, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action" href="2026-12-12.html">Newer: Dec 12, 2026 →</a></section>
 
     <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 11, 2026</span>
       <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
-    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 11, 2026)</h2><ol><li><strong>1. Microsoft Windows / IIS (Out-of-Band Zero-Day) (CVE-2026-105519)</strong>: Deploy Microsoft&#x27;s December 10 emergency out-of-band Windows cumulative updates (e.g., KB5143584 for Server 2022, KB5143579 for Windows 11) in addition to December 8 .NET Framework patches, then restart servers immediately. — <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">microsoft.com</a></li><li><strong>2. JetBrains TeamCity On-Premises (CI/CD) (CVE-2026-136858)</strong>: Upgrade TeamCity On-Premises immediately to 2026.1.7, 2026.2.3, or 2026.3—or apply JetBrains&#x27; official security patch plugin for legacy 2021.2+ servers. (TeamCity Cloud is auto-patched.) — <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/">blog.jetbrains.com</a></li><li><strong>3. Palo Alto Networks PAN-OS &amp; Panorama (CVE-2026-0342)</strong>: Upgrade to fixed PAN-OS hotfixes immediately: 12.2.4-h5, 12.1.11-h1 (or 12.1.10-h7), 11.2.16-h4, 11.1.16-h8, 10.2.18-h16, or matching Prisma Access hotfixes. — <a href="https://security.paloaltonetworks.com/CVE-2026-0342">security.paloaltonetworks.com</a></li><li><strong>4. Google Chrome Desktop (Windows, macOS, Linux) (273 FLAWS • 6 CRIT)</strong>: Push Chrome 159.0.8154.58/.59 (Windows/macOS) and 159.0.8154.58 (Linux) via MDM or GPO immediately and enforce active browser restarts across managed endpoints. — <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">chromereleases.googleblog.com</a></li></ol></section></noscript>
   </main>
 
   <script>
@@ -807,8 +914,11 @@
   "episodeDate": "2026-12-11",
   "editionCode": "Daily · 2026-12-11",
   "runtime": "Daily Show Notes",
+  "verifiedAt": "",
+  "verifiedDisplay": "",
+  "corrections": [],
   "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 11, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by severity and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
   "kpis": [
     {
       "label": "NEW CISA KEVs",
@@ -842,6 +952,10 @@
       "qrSubtitle": "CVE-2026-105519 • Dec 13",
       "system": "Microsoft Windows / IIS (Out-of-Band Zero-Day)",
       "cve": "CVE-2026-105519",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CVSS 8.1 • CISA KEV",
       "deadline": "DEC 13",
@@ -867,6 +981,10 @@
       "qrSubtitle": "CVE-2026-136858 • CVSS 9.1",
       "system": "JetBrains TeamCity On-Premises (CI/CD)",
       "cve": "CVE-2026-136858",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CVSS 9.1 • CISA KEV",
       "deadline": "IMMEDIATE",
@@ -905,6 +1023,10 @@
       "qrSubtitle": "CVE-2026-0342 • PAN-OS",
       "system": "Palo Alto Networks PAN-OS \u0026 Panorama",
       "cve": "CVE-2026-0342",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CVSS 8.3 • CISA KEV",
       "deadline": "IMMEDIATE",
@@ -930,6 +1052,10 @@
       "qrSubtitle": "Chrome 159 • 6 Critical",
       "system": "Google Chrome Desktop (Windows, macOS, Linux)",
       "cve": "273 FLAWS • 6 CRIT",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "high",
       "cvss": "6 CRITICAL • DESKTOP",
       "deadline": "UPDATE NOW",
@@ -1029,6 +1155,13 @@
       document.getElementById('progress-fill').style.width = `${pct}%`;
     }
 
+    function statusClass(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'ESCALATED') return 'escalated';
+      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
+      return '';
+    }
+
     function renderPriorities() {
       const listEl = document.getElementById('priorities-list');
       const q = state.searchQuery.trim().toLowerCase();
@@ -1036,7 +1169,12 @@
       const items = EDITION.priorities.filter(function(p) {
         if (!terms.length) return true;
         const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [p.system, p.cve, p.beat1, p.beat2, p.beat3, p.context || '', flowText, p.domain, p.advisoryPath, (p.tokens || []).join(' ')].join(' ').toLowerCase();
+        const hay = [
+          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
+          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
+          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
+          (p.tokens || []).join(' ')
+        ].join(' ').toLowerCase();
         return terms.every(function(t) { return hay.indexOf(t) !== -1; });
       });
 
@@ -1050,6 +1188,25 @@
         const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
         const orderDone = Boolean(state.completedChecks[orderKey]);
         const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const statusHtml = p.status
+          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
+          : '';
+
+        const factStripHtml = (p.affected || p.exploitationStatus) ? `
+            <div class="fact-strip">
+              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${esc(p.affected)}</span></div>` : ''}
+              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${esc(p.exploitationStatus)}</span></div>` : ''}
+            </div>` : '';
+
+        const sitrepNoteHtml = p.sitrepNote ? `
+            <div class="sitrep-note">
+              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.sitrepNote)}</p>
+            </div>` : '';
+
+        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
+                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
 
         const flowHtml = p.flowSteps ? `
           <div class="chevron-flow">
@@ -1069,6 +1226,7 @@
               <div>
                 <div class="priority-id-group">
                   <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  ${statusHtml}
                   <span class="cve-chip">${esc(p.cve)}</span>
                   <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
                   <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
@@ -1077,7 +1235,7 @@
               </div>
               <div class="code-tokens">${tokensHtml}</div>
             </div>
-
+            ${factStripHtml}
             <div class="beats-grid">
               <div class="beat-box beat-threat">
                 <div class="beat-bar"></div>
@@ -1106,14 +1264,17 @@
                 </label>
               </div>
             </div>
-
+            ${sitrepNoteHtml}
             <div class="context-panel ${state.showContext ? '' : 'hidden'}">
               <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
               <p class="beat-text" style="color: var(--text-soft);">${esc(p.context)}</p>
             </div>
 
             <div class="priority-footer-bar">
-              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+              <div class="advisory-links-stack">
+                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+                ${secondaryLinkHtml}
+              </div>
               <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
             </div>
           </article>
@@ -1210,11 +1371,10 @@
       if (btn) copyText(btn.dataset.copyText, btn);
     });
 
-    renderMasthead();
-    renderKpis();
-    renderPriorities();
-    renderQrCards();
-    renderPager();
+    // Hydrate saved checklist state on top of statically pre-rendered HTML
+    if (Object.keys(state.completedChecks).length > 0) {
+      renderPriorities();
+    }
     updateProgress();
   </script>
 </body>

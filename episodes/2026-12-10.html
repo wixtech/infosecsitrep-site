@@ -457,6 +457,101 @@
       color: var(--amber-text);
       border: 1px solid var(--amber-border);
     }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .status-chip.escalated {
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+    .status-chip.updated {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .verified-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .correction-banner {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .correction-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+    }
+    .correction-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fact-val {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .sitrep-note {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .advisory-links-stack {
+      display: grid;
+      gap: 0.3rem;
+    }
     .priority-title {
       font-family: var(--font-head);
       font-size: 1.2rem;
@@ -662,6 +757,7 @@
       .ops-toolbar { grid-template-columns: 1fr; }
       .beats-grid { grid-template-columns: 1fr; }
       .chevron-flow { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .top-nav-inner { padding: 0.65rem 1rem; }
@@ -692,6 +788,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#priorities-section">Priorities</a>
         <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../about.html">About</a>
         <a class="nav-link" href="../feed.xml">RSS</a>
         <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
       </div>
@@ -705,10 +802,11 @@
         <div class="masthead-meta">
           <span class="series-badge" id="series-badge">Daily Briefing</span>
           <span class="date-chip" id="date-chip">Dec 10, 2026</span>
+          
           <span class="domain-anchor">infosecsitrep.com</span>
         </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Daily Security Show Notes</h1>
-        <p class="masthead-lede" id="edition-lede"></p>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 10, 2026)</h1>
+        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
       </div>
       <div class="corner-bug-slot">
         <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
@@ -737,10 +835,14 @@
         <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
       </div>
     </header>
+    
 
     <!-- Threat Landscape KPI Strip -->
     <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">6</div><div class="kpi-label">NEW CISA KEVs</div><span class="kpi-note">BOD 26-04 (Dec 9)</span></div>
+<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">TODAY</div><div class="kpi-label">EXCHANGE DUE</div><span class="kpi-note">CVE-2026-145693</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">DEC 12</div><div class="kpi-label">NEMESIIS CAP</div><span class="kpi-note">CVSS 9.8 • 3-Day</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">4</div><div class="kpi-label">EDGE FLAWS</div><span class="kpi-note">Active In-The-Wild</span></div></div>
     </section>
 
     <!-- Streamlined Checklist Progress + Filter Bar -->
@@ -773,29 +875,34 @@
     <section id="priorities-section" aria-label="Top Ranked Priorities">
       <div class="section-head">
         <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked by Severity &amp; Blast Radius</span>
+        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
       </div>
-      <div class="priorities-list" id="priorities-list"></div>
+      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="cve-chip">CVE-2026-142748</span><span class="cve-chip" style="color: var(--text-muted);">CVSS 9.8 • CISA KEV</span><span class="deadline-chip ">DEC 12</span></div><h3 class="priority-title">Microsoft IIS / ASP.NET (NemesIIS)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142748</span><span class="mono-token">KB5137287</span><span class="mono-token">KB5137284</span><span class="mono-token">w3wp.exe</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Mass, AI-assisted exploitation active against Microsoft NemesIIS (CVE-2026-142748, CVSS 9.8). CISA KEV 3-day federal deadline expires December 12.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Hunt for w3wp.exe child processes, web shells, Cobalt Strike, and cloud metadata queries; rotate ASP.NET machine keys across every web-farm node.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">CrowdStrike observed attackers stealing ASP.NET &lt;machineKey&gt; values to maintain persistent ViewState deserialization re-entry even after patching. Any exposed pre-patch host must rotate keys farm-wide.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="cve-chip">HCSEC-2026-64</span><span class="cve-chip" style="color: var(--text-muted);">SUSPENDED DEC 9</span><span class="deadline-chip ">IMMEDIATE</span></div><h3 class="priority-title">HashiCorp HCP Terraform &amp; CI/CD Supply Chain</h3></div><div class="code-tokens"><span class="mono-token">HCSEC-2026-64</span><span class="mono-token">HCP Terraform</span><span class="mono-token">ROTATE → PIN → PAUSE</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">HashiCorp suspended hosted HCP Terraform on Dec 9 after confirming unauthorized access tied to a Dec 5 GitHub CI/CD bot compromise exposing signing and registry tokens (HCSEC-2026-64).</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. ROTATE</span><span class="chevron-step-desc">Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables.</span></div><div class="chevron-step"><span class="chevron-step-num">2. PIN</span><span class="chevron-step-desc">Lock Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums.</span></div><div class="chevron-step"><span class="chevron-step-num">3. PAUSE &amp; AUDIT</span><span class="chevron-step-desc">Hold future upgrades and audit cloud IAM logs until HashiCorp confirms full token rotation.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Pause future upgrades and audit cloud IAM logs for anomalous Terraform service-account activity until HashiCorp confirms complete token rotation.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">HashiCorp verified existing published releases are clean; immediate exposure centers on hosted workspace secrets/state files and future releases until stolen signing, Artifactory, GitHub, and Registry tokens are rotated.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844 ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="cve-chip">4 ACTIVE FLAWS</span><span class="cve-chip" style="color: var(--text-muted);">CVSS UP TO 10.0</span><span class="deadline-chip ">IMMEDIATE</span></div><h3 class="priority-title">Edge &amp; Management Wave (Fortinet, Cisco SEG, F5, Ivanti)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-147577</span><span class="mono-token">CVE-2026-131530</span><span class="mono-token">CVE-2026-145717</span><span class="mono-token">CVE-2026-126124</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Four perimeter/management flaws are actively exploited: FortiManager (CVE-2026-147577, CVSS 9.6), Cisco SEG root RCE (CVE-2026-131530, KEV), F5 BIG-IP APM &amp; AI Guardrails (CVE-2026-145717 / 144435, KEV), and Ivanti ITSM (CVE-2026-126124, CVSS 10.0).</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti&#x27;s Dec 8 patch immediately.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Restrict Fortinet management to admin IPs/VPN, restore EVERY Cisco SEG cluster node if one is hit (shared SSH keys), and hunt Ivanti hosts for PowerShell execution &amp; outbound HTTP callbacks.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Management planes and email/edge gateways act as force multipliers for fleet-wide compromise. Ivanti CVE-2026-126124 was weaponized within 24 hours of patch release.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">Copy URL</button></div></article>
+<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="cve-chip">CVE-2026-145693</span><span class="cve-chip" style="color: var(--text-muted);">UNPATCHED • KEV</span><span class="deadline-chip amber">DUE TODAY</span></div><h3 class="priority-title">Microsoft Exchange Server Zero-Day (Unpatched)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-145693</span><span class="mono-token">CISA Deadline Today</span><span class="mono-token">MSRC Watch</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">CISA&#x27;s federal remediation/mitigation deadline for actively exploited, still-unpatched Microsoft Exchange zero-day CVE-2026-145693 expires today, December 10.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit Exchange IIS and access logs for anomalous activity and maintain emergency watch on Microsoft Security Response Center (MSRC) for an out-of-band fix.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-10::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Added to CISA KEV on Dec 7 and left unpatched in Dec 8 Patch Tuesday, on-premises Exchange remains exposed until Microsoft ships an out-of-band fix.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">Copy URL</button></div></article></div>
     </section>
 
     <!-- Direct Technical Advisories & Scannable QR Codes -->
     <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
       <div class="section-head">
         <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">1-to-1 Verified Primary Sources</span>
+        <span class="section-sub">1-to-1 Verified Primary Advisories</span>
       </div>
-      <div class="qr-grid" id="qr-grid"></div>
+      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. Microsoft NemesIIS</div><div class="qr-sub">CVE-2026-142748 • Dec 12</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Microsoft NemesIIS — CVE-2026-142748" /></div><a class="qr-domain" href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/" target="_blank" rel="noopener noreferrer">crowdstrike.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. HCP Terraform Breach</div><div class="qr-sub">HCSEC-2026-64 • Rotate Keys</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for HCP Terraform Breach — HCSEC-2026-64" /></div><a class="qr-domain" href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank" rel="noopener noreferrer">discuss.hashicorp.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Edge Patch Wave</div><div class="qr-sub">CVE-2026-126124 • Edge Wave</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Edge Patch Wave — 4 ACTIVE FLAWS" /></div><a class="qr-domain" href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html" target="_blank" rel="noopener noreferrer">thehackernews.com ↗</a></div>
+<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. Exchange Zero-Day</div><div class="qr-sub">CVE-2026-145693 • Due Today</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Exchange Zero-Day — CVE-2026-145693" /></div><a class="qr-domain" href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div></div>
     </section>
 
     <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"></section>
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="../index.html">← All Briefings</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action" href="2026-12-11.html">Newer: Dec 11, 2026 →</a></section>
 
     <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com</span>
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 10, 2026</span>
       <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
-    <noscript><section><h2>InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 10, 2026)</h2><ol><li><strong>1. Microsoft IIS / ASP.NET (NemesIIS) (CVE-2026-142748)</strong>: Apply December 8 .NET security updates (KB5137287 or KB5137284 on Windows Server 2022) and restart servers immediately. — <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/">crowdstrike.com</a></li><li><strong>2. HashiCorp HCP Terraform &amp; CI/CD Supply Chain (HCSEC-2026-64)</strong>: Rotate cloud IAM credentials, OIDC trust policies, and sensitive workspace variables; pin Terraform, Vault, Packer, and AWS/Azure/GCP providers to verified versions and checksums. — <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844">discuss.hashicorp.com</a></li><li><strong>3. Edge &amp; Management Wave (Fortinet, Cisco SEG, F5, Ivanti) (4 ACTIVE FLAWS)</strong>: Upgrade FortiManager to 8.0.3/7.6.9, update Cisco Anti-Spam to 3.13.3-118+, apply out-of-band F5 APM/AI Guardrails + 11 NGINX fixes, and deploy Ivanti&#x27;s Dec 8 patch immediately. — <a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">thehackernews.com</a></li><li><strong>4. Microsoft Exchange Server Zero-Day (Unpatched) (CVE-2026-145693)</strong>: Confirm CISA-mandated compensating controls remain strictly enforced across every on-premises Exchange server — no permanent Microsoft patch has shipped yet. — <a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">cisa.gov</a></li></ol></section></noscript>
   </main>
 
   <script>
@@ -807,8 +914,11 @@
   "episodeDate": "2026-12-10",
   "editionCode": "Daily · 2026-12-10",
   "runtime": "Daily Show Notes",
+  "verifiedAt": "",
+  "verifiedDisplay": "",
+  "corrections": [],
   "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 10, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by severity and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
   "kpis": [
     {
       "label": "NEW CISA KEVs",
@@ -842,6 +952,10 @@
       "qrSubtitle": "CVE-2026-142748 • Dec 12",
       "system": "Microsoft IIS / ASP.NET (NemesIIS)",
       "cve": "CVE-2026-142748",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CVSS 9.8 • CISA KEV",
       "deadline": "DEC 12",
@@ -867,6 +981,10 @@
       "qrSubtitle": "HCSEC-2026-64 • Rotate Keys",
       "system": "HashiCorp HCP Terraform \u0026 CI/CD Supply Chain",
       "cve": "HCSEC-2026-64",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "SUSPENDED DEC 9",
       "deadline": "IMMEDIATE",
@@ -905,6 +1023,10 @@
       "qrSubtitle": "CVE-2026-126124 • Edge Wave",
       "system": "Edge \u0026 Management Wave (Fortinet, Cisco SEG, F5, Ivanti)",
       "cve": "4 ACTIVE FLAWS",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "critical",
       "cvss": "CVSS UP TO 10.0",
       "deadline": "IMMEDIATE",
@@ -930,6 +1052,10 @@
       "qrSubtitle": "CVE-2026-145693 • Due Today",
       "system": "Microsoft Exchange Server Zero-Day (Unpatched)",
       "cve": "CVE-2026-145693",
+      "status": "",
+      "affected": "",
+      "exploitationStatus": "",
+      "sitrepNote": "",
       "severity": "high",
       "cvss": "UNPATCHED • KEV",
       "deadline": "DUE TODAY",
@@ -1027,6 +1153,13 @@
       document.getElementById('progress-fill').style.width = `${pct}%`;
     }
 
+    function statusClass(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'ESCALATED') return 'escalated';
+      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
+      return '';
+    }
+
     function renderPriorities() {
       const listEl = document.getElementById('priorities-list');
       const q = state.searchQuery.trim().toLowerCase();
@@ -1034,7 +1167,12 @@
       const items = EDITION.priorities.filter(function(p) {
         if (!terms.length) return true;
         const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [p.system, p.cve, p.beat1, p.beat2, p.beat3, p.context || '', flowText, p.domain, p.advisoryPath, (p.tokens || []).join(' ')].join(' ').toLowerCase();
+        const hay = [
+          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
+          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
+          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
+          (p.tokens || []).join(' ')
+        ].join(' ').toLowerCase();
         return terms.every(function(t) { return hay.indexOf(t) !== -1; });
       });
 
@@ -1048,6 +1186,25 @@
         const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
         const orderDone = Boolean(state.completedChecks[orderKey]);
         const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const statusHtml = p.status
+          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
+          : '';
+
+        const factStripHtml = (p.affected || p.exploitationStatus) ? `
+            <div class="fact-strip">
+              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${esc(p.affected)}</span></div>` : ''}
+              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${esc(p.exploitationStatus)}</span></div>` : ''}
+            </div>` : '';
+
+        const sitrepNoteHtml = p.sitrepNote ? `
+            <div class="sitrep-note">
+              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.sitrepNote)}</p>
+            </div>` : '';
+
+        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
+                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
 
         const flowHtml = p.flowSteps ? `
           <div class="chevron-flow">
@@ -1067,6 +1224,7 @@
               <div>
                 <div class="priority-id-group">
                   <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  ${statusHtml}
                   <span class="cve-chip">${esc(p.cve)}</span>
                   <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
                   <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
@@ -1075,7 +1233,7 @@
               </div>
               <div class="code-tokens">${tokensHtml}</div>
             </div>
-
+            ${factStripHtml}
             <div class="beats-grid">
               <div class="beat-box beat-threat">
                 <div class="beat-bar"></div>
@@ -1104,14 +1262,17 @@
                 </label>
               </div>
             </div>
-
+            ${sitrepNoteHtml}
             <div class="context-panel ${state.showContext ? '' : 'hidden'}">
               <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
               <p class="beat-text" style="color: var(--text-soft);">${esc(p.context)}</p>
             </div>
 
             <div class="priority-footer-bar">
-              <span class="control-label">Official Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+              <div class="advisory-links-stack">
+                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+                ${secondaryLinkHtml}
+              </div>
               <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
             </div>
           </article>
@@ -1208,11 +1369,10 @@
       if (btn) copyText(btn.dataset.copyText, btn);
     });
 
-    renderMasthead();
-    renderKpis();
-    renderPriorities();
-    renderQrCards();
-    renderPager();
+    // Hydrate saved checklist state on top of statically pre-rendered HTML
+    if (Object.keys(state.completedChecks).length > 0) {
+      renderPriorities();
+    }
     updateProgress();
   </script>
 </body>
