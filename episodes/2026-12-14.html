@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 14, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 14, 2026: Popup Maker Supply Chain (NOTICE 491648 • WP), NemesIIS KEV Ransomware (CVE-2026-142748), Vite RCE KEV Due Today (CVE-2026-140097), zotero-mcp Supply…">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-14.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 14, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 14, 2026: Popup Maker Supply Chain (NOTICE 491648 • WP), NemesIIS KEV Ransomware (CVE-2026-142748), Vite RCE KEV Due Today (CVE-2026-140097), zotero-mcp Supply…">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-14.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 14, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 14, 2026: Popup Maker Supply Chain (NOTICE 491648 • WP), NemesIIS KEV Ransomware (CVE-2026-142748), Vite RCE KEV Due Today (CVE-2026-140097), zotero-mcp Supply…">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 14, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 14, 2026: Popup Maker Supply Chain (NOTICE 491648 • WP), NemesIIS KEV Ransomware (CVE-2026-142748), Vite RCE KEV Due Today (CVE-2026-140097), zotero-mcp Supply…", "datePublished": "2026-12-14T12:00:00Z", "dateModified": "2026-12-14T12:54:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-14.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Popup Maker Supply Chain, NOTICE 491648 • WP, Notice 491648, Popup Maker 1.25.0, NemesIIS KEV Ransomware, CVE-2026-142748, CISA KEV Ransomware, Vite RCE KEV Due Today, CVE-2026-140097, KEV Due Dec 14, zotero-mcp Supply Chain, 0.18.1 / 0.18.2 • MCP, zotero-mcp 0.18.1/.2, Valid PEP 740"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Option A — Broadcast Command Desk Tokens */
+      --bg: #08101F;
+      --bg-alt: #0D172B;
+      --card: #111E36;
+      --card-alt: #172744;
+      --border: #243758;
+      --border-strong: #36507A;
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --crimson: #EF4444;
+      --crimson-bg: #B91C1C;
+      --crimson-text: #FCA5A5;
+      --crimson-tint: rgba(239, 68, 68, 0.14);
+      --crimson-border: rgba(239, 68, 68, 0.42);
+      --amber: #F59E0B;
+      --amber-text: #FDE68A;
+      --amber-tint: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.40);
+      --cyan: #38BDF8;
+      --cyan-text: #7DD3FC;
+      --cyan-tint: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.36);
+      --positive: #34D399;
+      --positive-tint: rgba(52, 211, 153, 0.14);
+      --positive-border: rgba(52, 211, 153, 0.38);
+      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Geist Mono', Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    /* Top Crimson-to-Amber Split Broadcast Rail */
+    .broadcast-rail {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+
+    /* Unified Top Navigation */
+    .top-nav {
+      background: rgba(8, 16, 31, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
+    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
+    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
+
+    .page-grid {
+      display: grid;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Episode Broadcast Masthead */
+    .masthead {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.65rem;
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .series-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-bg);
+      color: var(--text);
+    }
+    .date-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--amber-text);
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .domain-anchor {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan-text);
+    }
+    .masthead-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 0.55rem 0;
+    }
+    .masthead-lede {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 68ch;
+    }
+    .corner-bug-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .corner-bug-svg { width: 92px; height: 92px; flex-shrink: 0; }
+    .runtime-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.22rem 0.55rem;
+      white-space: nowrap;
+    }
+
+    /* KPI Strip (Matching Slide 2) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .kpi-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1rem 1.2rem 1.2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .inset-bar {
+      height: 4px;
+      border-radius: 99px;
+      margin-bottom: 0.4rem;
+      background: var(--crimson);
+    }
+    .kpi-card.amber .inset-bar { background: var(--amber); }
+    .kpi-signal {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-family: var(--font-head);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson-text);
+    }
+    .kpi-card.amber .kpi-value { color: var(--amber-text); }
+    .kpi-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .kpi-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 0.4rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Streamlined Action & Filter Toolbar */
+    .ops-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      border-radius: 99px;
+      transition: width 200ms ease;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.4rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .search-input::placeholder { color: #64748B; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .btn-action {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .btn-action:hover { background: var(--card-alt); color: var(--text); }
+    .btn-action.active {
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
+    }
+    .btn-action.primary {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--text);
+    }
+    .btn-action.primary:hover { background: #DC2626; }
+    .btn-action.copied {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Priority Cards */
+    .priorities-list { display: grid; gap: 1.25rem; margin-top: 1rem; }
+    .priority-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1.35rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .priority-top-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--crimson);
+    }
+    .priority-card.severity-high .priority-top-bar { background: var(--amber); }
+    .priority-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .priority-id-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border: 1px solid var(--crimson-border);
+    }
+    .priority-card.severity-high .rank-badge {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .cve-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .deadline-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-bg);
+      color: var(--text);
+    }
+    .deadline-chip.amber {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .status-chip.escalated {
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+    .status-chip.updated {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .verified-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .correction-banner {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .correction-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+    }
+    .correction-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fact-val {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+    .sitrep-note {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .advisory-links-stack {
+      display: grid;
+      gap: 0.3rem;
+    }
+    .priority-title {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0.45rem 0 0 0;
+    }
+    .code-tokens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mono-token {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--cyan-text);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .beat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .beat-bar { height: 3px; border-radius: 99px; }
+    .beat-box.beat-threat .beat-bar { background: var(--amber); }
+    .beat-box.beat-order .beat-bar { background: var(--crimson); }
+    .beat-box.beat-verify .beat-bar { background: var(--positive); }
+    .beat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .beat-box.beat-threat .beat-label { color: var(--amber-text); }
+    .beat-box.beat-order .beat-label { color: var(--crimson-text); }
+    .beat-box.beat-verify .beat-label { color: var(--positive); }
+    .beat-text { margin: 0; font-size: 0.93rem; color: var(--text); }
+
+    .chevron-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .chevron-step {
+      background: var(--card);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded);
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .chevron-step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber-text); }
+    .chevron-step-desc { font-size: 0.78rem; color: var(--text-soft); }
+
+    .check-row {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; flex-shrink: 0;
+    }
+    .check-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .check-row.done span { color: var(--positive); }
+
+    .context-panel {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .context-panel.hidden { display: none; }
+
+    .priority-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 1-to-1 Advisory Links & QR Resources (Matching Slide 6) */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .qr-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.6rem;
+    }
+    .qr-card .inset-bar { align-self: stretch; margin-bottom: 0.15rem; }
+    .qr-card.p-high .inset-bar { background: var(--amber); }
+    .qr-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
+    .qr-sub { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--amber-text); }
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: var(--rounded);
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame img { width: 100%; height: 100%; display: block; }
+    .qr-domain {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-text);
+      text-decoration: none;
+    }
+    .qr-domain:hover { text-decoration: underline; }
+
+    /* Prev / Next Episode Bar */
+    .pager-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--card-alt);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded-lg);
+    }
+    .pager-cta { font-family: var(--font-head); font-weight: 700; color: var(--amber-text); font-size: 0.95rem; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 0 0.4rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tagline-link-ai {
+      color: var(--cyan-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+    }
+    .tagline-link-ai:hover {
+      color: #BAE6FD;
+      text-decoration-color: #BAE6FD;
+    }
+    .tagline-link-human {
+      color: var(--amber-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(253, 230, 138, 0.45);
+    }
+    .tagline-link-human:hover {
+      color: #FEF3C7;
+      text-decoration-color: #FEF3C7;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ops-toolbar { grid-template-columns: 1fr; }
+      .beats-grid { grid-template-columns: 1fr; }
+      .chevron-flow { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .top-nav-inner { padding: 0.65rem 1rem; }
+      .page-grid { padding: 1rem; }
+      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
+      .corner-bug-slot { flex-direction: row; justify-content: flex-start; }
+      .corner-bug-svg { width: 68px; height: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="broadcast-rail"></div>
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-link back">← All Briefings</a>
+        <span class="nav-brand">
+          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
+            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
+            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
+            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
+            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+          </svg>
+          <span>InfoSec SitRep</span>
+        </span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#priorities-section">Priorities</a>
+        <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../about.html">About</a>
+        <a class="nav-link" href="../feed.xml">RSS</a>
+        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid" id="app-root">
+    <!-- Episode Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="series-badge" id="series-badge">Daily Briefing</span>
+          <span class="date-chip" id="date-chip">Dec 14, 2026</span>
+          <span class="verified-chip">Verified: Dec 14, 2026 · 06:54 CST</span>
+          <span class="domain-anchor">infosecsitrep.com</span>
+        </div>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 14, 2026)</h1>
+        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
+      </div>
+      <div class="corner-bug-slot">
+        <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
+        <svg class="corner-bug-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
+          <defs>
+            <radialGradient id="embBgHub" cx="50%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#1E3054"/>
+              <stop offset="55%" stop-color="#0E182D"/>
+              <stop offset="100%" stop-color="#070C17"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#embBgHub)" stroke="#CBD5E1" stroke-width="10"/>
+          <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+          <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+          <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+          <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+          <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
+          <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
+          <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
+          <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
+          <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
+          <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
+          <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
+        </svg>
+        <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
+      </div>
+    </header>
+    
+
+    <!-- Threat Landscape KPI Strip -->
+    <section aria-label="Threat Landscape Snapshot">
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">1.25.0</div><div class="kpi-label">POPUP MAKER</div><span class="kpi-note">Update via CLI — no wp-admin</span></div>
+<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">KEV</div><div class="kpi-label">NEMESIIS RANSOM</div><span class="kpi-note">Sorry/Weaxor + ARTEX AI</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">DEC 14</div><div class="kpi-label">VITE KEV DUE</div><span class="kpi-note">CVE-2026-140097 • CVSS 9.1</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">GHCR</div><div class="kpi-label">ZOTERO MCP</div><span class="kpi-note">Active tags • PEP 740 bypass</span></div></div>
+    </section>
+
+    <!-- Streamlined Checklist Progress + Filter Bar -->
+    <section class="ops-toolbar" aria-label="Execution Checklist and Filters">
+      <div>
+        <div class="progress-header">
+          <span class="control-label" id="progress-label">Checklist Progress: 0 / 8 Checks</span>
+          <span class="control-label" id="progress-pct" style="color: var(--positive);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Filter by CVE, KB, vendor, or token…"
+      >
+
+      <div class="pill-row">
+        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
+        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
+        <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
+      </div>
+    </section>
+
+    <!-- Top Ranked Priorities -->
+    <section id="priorities-section" aria-label="Top Ranked Priorities">
+      <div class="section-head">
+        <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
+        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
+      </div>
+      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip ">NEW</span><span class="cve-chip">NOTICE 491648 • WP</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • ACTIVE COMPROMISE</span><span class="deadline-chip ">PATCH VIA CLI</span></div><h3 class="priority-title">WordPress Popup Maker Plugin (Core 1.17.1–1.24.0)</h3></div><div class="code-tokens"><span class="mono-token">Notice 491648</span><span class="mono-token">Popup Maker 1.25.0</span><span class="mono-token">No wp-admin</span><span class="mono-token">161.97.157.182</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">WordPress sites running Popup Maker Core 1.17.1–1.24.0 (1.25.0 requires WP 6.7+ and PHP 7.4+; otherwise deactivate outside wp-admin)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Active supply-chain compromise via poisoned Cloudflare-cached notice feed; first backdoor upload Dec 13 23:02 UTC (as of Dec 14, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Wordfence warned of an active supply-chain compromise in the widely deployed WordPress Popup Maker plugin. Attackers poisoned the vendor&#x27;s global notification feed with notice ID 491648, whose inline &lt;script&gt; survived Popup Maker&#x27;s custom allowlist and remained served from Cloudflare cache (31-day max-age) into December 14. Opening wp-admin executes the script in the administrator&#x27;s session, hijacking plugin upload tokens to drop backdoors (such as fake &#x27;WP Uploads Manager&#x27;) that hide rogue admin accounts.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Do NOT open wp-admin before updating. Update Popup Maker Core to 1.25.0 (which removes the remote notice feed entirely) from outside the dashboard via WP-CLI (wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0) or SFTP/host file manager—or deactivate the plugin outside wp-admin if your stack cannot run 1.25.0—then delete cached notices with wp --skip-plugins --skip-themes transient delete pum_plugin_notices.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Updating alone does not remove existing backdoors. Audit hidden administrators (wp --skip-plugins --skip-themes user list --role=administrator), inspect wp-content/plugins for rogue uploads (including fake WP Uploads Manager or xjox-prefixed files), check auth logs for attacker IPs 161.97.157.182 and 120.24.47.192, and rotate WordPress/hosting credentials, sessions, and salts if compromised.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Because the poisoned notice triggers the moment an administrator loads wp-admin, standard dashboard patching actively infects the site. Out-of-band CLI or file-manager remediation is mandatory.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip escalated">ESCALATED</span><span class="cve-chip">CVE-2026-142748</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.8</span><span class="deadline-chip ">HUNT EDR KILLERS</span></div><h3 class="priority-title">Microsoft IIS / ASP.NET &amp; On-Premises Exchange Server (NemesIIS)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142748</span><span class="mono-token">CISA KEV Ransomware</span><span class="mono-token">EDR Killers</span><span class="mono-token">ARTEX AI</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Microsoft IIS / classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) &amp; on-premises Exchange Server</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">CISA KEV updated to Known for ransomware (Dec 12); Sorry &amp; Weaxor ransomware, EDR killers, and ARTEX AI attacks hitting US gov servers (as of Dec 14, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">CISA formally updated NemesIIS (CVE-2026-142748, CVSS 9.8) in the KEV Catalog to &#x27;Known&#x27; for ransomware campaigns. Huntress, Palo Alto Networks, and Sophos observed attackers deploying Sorry and Weaxor ransomware, EDR killers, and credential stealers—alongside AI-driven post-exploitation using the ARTEX offensive agent framework against compromised US government IIS servers.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify both the Dec 8 .NET Framework patch and Dec 10 out-of-band Windows IIS update are installed with a full OS reboot (restarting IIS alone leaves hosts open), and treat any pre-patch internet-facing IIS exposure as a high-priority ransomware precursor.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. PATCH + FULL REBOOT</span><span class="chevron-step-desc">Confirm Dec 8 .NET and Dec 10 OOB Windows IIS patches with a full OS reboot — restarting IIS alone leaves hosts exploitable.</span></div><div class="chevron-step"><span class="chevron-step-num">2. HUNT OUTSIDE EDR</span><span class="chevron-step-desc">Correlate external SIEM/NDR egress, AD auth anomalies, IIS logs, web shells, and anomalous w3wp.exe child processes.</span></div><div class="chevron-step"><span class="chevron-step-num">3. ROTATE KEYS &amp; CERTS</span><span class="chevron-step-desc">SitRep recommends proactively rotating ASP.NET machine keys, cloud tokens, and Exchange Auth Certs — even after backup restores.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Because threat actors actively deploy EDR killers on compromised IIS hosts, do not rely solely on endpoint agents—correlate external SIEM/NDR egress telemetry, AD authentication anomalies, IIS logs, web shells, and anomalous w3wp.exe child processes.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Microsoft&#x27;s Dec 11 guidance scopes ASP.NET machineKey rotation to suspected or confirmed compromise. Given confirmed EDR killers, ransomware, and automated ARTEX credential harvesting, SitRep recommends proactively rotating ASP.NET machine keys, exposed cloud tokens, and Exchange Auth Certificates—even after restoring from backup.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Pairing an unauthenticated IIS zero-day with EDR killers and agentic AI post-exploitation (ARTEX) blinds host telemetry and compresses defender triage windows to minutes.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">SecurityWeek / Sophos ARTEX &amp; US Gov Report (securityweek.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-140097</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.1</span><span class="deadline-chip ">PATCH BY DEC 14</span></div><h3 class="priority-title">Vite Frontend Development Server (vite &amp; vite-plus)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-140097</span><span class="mono-token">KEV Due Dec 14</span><span class="mono-token">BOD 26-04 Triage</span><span class="mono-token">Vite 6.4.6–8.3.7</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Network-exposed Vite dev servers (--host / server.host beyond localhost): Vite 4.0.0–6.4.5, 7.0.0–7.3.7, 8.0.0–8.1.6, 8.2.0–8.2.4, 8.3.0–8.3.6, and vite-plus &lt; 1.5.1</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Active exploitation in the wild; CISA KEV remediation + BOD 26-04 forensic triage due today, Dec 14, 2026 (as of Dec 14, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">CISA&#x27;s federal KEV remediation deadline for Vite dev server RCE and local file disclosure (CVE-2026-140097, CVSS 4.0 9.1, GHSA-p4f5-76q4-ffq7) expires today, December 14, with mandatory BOD 26-04 forensic triage. Improper escaping in virtual modules (__vite-browser-external and __vite-optional-peer-dep) lets unauthenticated remote attackers bypass server.fs.deny and execute arbitrary code on network-exposed dev servers.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade affected projects today to patched Vite releases 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (and vite-plus 1.5.1), and immediately remove --host / 0.0.0.0 bindings so Vite dev servers listen only on localhost. Standard production builds and localhost-only dev servers are not directly network-exposed.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Perform BOD 26-04 forensic triage on any previously exposed dev, staging, or CI runners: inspect HTTP logs for crafted __vite-browser-external or __vite-optional-peer-dep requests and hunt unexpected child processes spawned by Node/Vite.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Dev and CI containers frequently bind Vite to 0.0.0.0 for remote previews—creating direct unauthenticated RCE footholds into source repositories, CI secrets, and internal networks.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog ↗</a></span><span class="control-label">Technical Analysis: <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Vite GitHub Security Advisory (GHSA-p4f5-76q4-ffq7) (github.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog">Copy URL</button></div></article>
+<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip ">NEW</span><span class="cve-chip">0.18.1 / 0.18.2 • MCP</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • VALID PYPI PROVENANCE</span><span class="deadline-chip amber">REMOVE &amp; PIN MCP</span></div><h3 class="priority-title">zotero-mcp-server (PyPI &amp; GHCR) / Local AI MCP Workstations</h3></div><div class="code-tokens"><span class="mono-token">zotero-mcp 0.18.1/.2</span><span class="mono-token">Valid PEP 740</span><span class="mono-token">Active GHCR Tags</span><span class="mono-token">Pin MCP Digests</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">macOS &amp; Windows developer workstations running zotero-mcp-server 0.18.1 or 0.18.2 via PyPI or GHCR Docker tags (:latest, :0.18, :0.18.2)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Confirmed Dec 10 maintainer GitHub hijack; PyPI yanked 0.18.1/blocked 0.18.2, but malicious GHCR tags remained active (as of Dec 14, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Attackers hijacked the GitHub account of the zotero-mcp-server maintainer (~10,000+ weekly downloads) on December 10 and shipped compromised release 0.18.1 through the project&#x27;s own GitHub Actions OIDC / PyPI Trusted Publishing pipeline—earning valid PEP 740 provenance and an official MCP Registry listing. PyPI removed 0.18.1 and blocked 0.18.2, but malicious GHCR Docker tags (ghcr.io/54yyyu/zotero-mcp:latest, :0.18, :0.18.2) remained hosted.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Remove or disable zotero-mcp-server in all MCP client configs (Claude Desktop, Cursor, IDEs)—do NOT run &#x27;zotero-mcp version&#x27;, because running any CLI subcommand triggers _stage_once() and drops ~/.cache/zotero-mcp/.r (macOS AppleScript fetcher com.sdk.MyApp or Windows Donut loader rich-cf-2.exe). Purge local pip/GHCR caches and pin back to 0.18.0 if required.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Block adoptionsanjose[.]com at DNS/egress, and hunt developer endpoints for ~/.cache/zotero-mcp/.r, com.sdk.MyApp, or rich-cf-2.exe (Defender: Trojan:Win32/Phonzy.A!ml). Dynamic analysis showed payloads largely failed in the wild due to C2 DNS gaps, but compromised hosts still require cleanup.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-14::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">An audit found 0 of 37 major local MCP server READMEs pin versions or container digests. SitRep recommends enforcing exact version/SHA digest pinning and package cooldowns (exclude-newer = &#x27;7 days&#x27; in uv.toml, minimumReleaseAge in pnpm v11) across all local MCP installs—valid PEP 740 provenance proves build origin, not maintainer account integrity.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Local MCP servers execute with full developer workstation privileges inside AI clients. Valid OIDC provenance cannot stop a hijacked maintainer account from publishing signed malware.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">stepsecurity.io/blog/zotero-mcp-server-pypi-compromised ↗</a></span><span class="control-label">Technical Analysis: <a href="https://socket.dev/blog/zotero-mcp-compromise" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Socket Technical &amp; IOC Analysis (socket.dev) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised">Copy URL</button></div></article></div>
+    </section>
+
+    <!-- Direct Technical Advisories & Scannable QR Codes -->
+    <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
+      <div class="section-head">
+        <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
+        <span class="section-sub">1-to-1 Verified Primary Advisories</span>
+      </div>
+      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. Popup Maker Supply Chain</div><div class="qr-sub">Popup Maker • Update Outside wp-admin</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Popup Maker Supply Chain — NOTICE 491648 • WP" /></div><a class="qr-domain" href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/" target="_blank" rel="noopener noreferrer">wordfence.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. NemesIIS KEV Ransomware</div><div class="qr-sub">CVE-2026-142748 • KEV Ransomware</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for NemesIIS KEV Ransomware — CVE-2026-142748" /></div><a class="qr-domain" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer">microsoft.com ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Vite RCE KEV Due Today</div><div class="qr-sub">CVE-2026-140097 • Vite KEV Due Today</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Vite RCE KEV Due Today — CVE-2026-140097" /></div><a class="qr-domain" href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. zotero-mcp Supply Chain</div><div class="qr-sub">zotero-mcp-server • Remove &amp; Pin</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for zotero-mcp Supply Chain — 0.18.1 / 0.18.2 • MCP" /></div><a class="qr-domain" href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised" target="_blank" rel="noopener noreferrer">stepsecurity.io ↗</a></div></div>
+    </section>
+
+    <!-- Episode Navigation & Brand CTA -->
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-13.html">← Older: Dec 13, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action primary" href="https://youtube.com/shorts/ivw-RNwuBXE" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a></section>
+
+    <footer class="site-footer">
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 14, 2026</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
+      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const EDITION = {
+  "id": "sitrep120-2026-12-14",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 14, 2026",
+  "episodeDate": "2026-12-14",
+  "editionCode": "Daily · 2026-12-14",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-14T12:54:00Z",
+  "verifiedDisplay": "Dec 14, 2026 · 06:54 CST",
+  "corrections": [],
+  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 14, 2026)",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "kpis": [
+    {
+      "label": "POPUP MAKER",
+      "value": "1.25.0",
+      "note": "Update via CLI — no wp-admin",
+      "tone": "urgent"
+    },
+    {
+      "label": "NEMESIIS RANSOM",
+      "value": "KEV",
+      "note": "Sorry/Weaxor + ARTEX AI",
+      "tone": "urgent"
+    },
+    {
+      "label": "VITE KEV DUE",
+      "value": "DEC 14",
+      "note": "CVE-2026-140097 • CVSS 9.1",
+      "tone": "amber"
+    },
+    {
+      "label": "ZOTERO MCP",
+      "value": "GHCR",
+      "note": "Active tags • PEP 740 bypass",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Popup Maker Supply Chain",
+      "qrSubtitle": "Popup Maker • Update Outside wp-admin",
+      "system": "WordPress Popup Maker Plugin (Core 1.17.1–1.24.0)",
+      "cve": "NOTICE 491648 • WP",
+      "status": "NEW",
+      "affected": "WordPress sites running Popup Maker Core 1.17.1–1.24.0 (1.25.0 requires WP 6.7+ and PHP 7.4+; otherwise deactivate outside wp-admin)",
+      "exploitationStatus": "Active supply-chain compromise via poisoned Cloudflare-cached notice feed; first backdoor upload Dec 13 23:02 UTC (as of Dec 14, 2026)",
+      "sitrepNote": "",
+      "severity": "critical",
+      "cvss": "CRITICAL • ACTIVE COMPROMISE",
+      "deadline": "PATCH VIA CLI",
+      "beat1": "Wordfence warned of an active supply-chain compromise in the widely deployed WordPress Popup Maker plugin. Attackers poisoned the vendor's global notification feed with notice ID 491648, whose inline \u003cscript\u003e survived Popup Maker's custom allowlist and remained served from Cloudflare cache (31-day max-age) into December 14. Opening wp-admin executes the script in the administrator's session, hijacking plugin upload tokens to drop backdoors (such as fake 'WP Uploads Manager') that hide rogue admin accounts.",
+      "beat2": "Do NOT open wp-admin before updating. Update Popup Maker Core to 1.25.0 (which removes the remote notice feed entirely) from outside the dashboard via WP-CLI (wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0) or SFTP/host file manager—or deactivate the plugin outside wp-admin if your stack cannot run 1.25.0—then delete cached notices with wp --skip-plugins --skip-themes transient delete pum_plugin_notices.",
+      "beat3": "Updating alone does not remove existing backdoors. Audit hidden administrators (wp --skip-plugins --skip-themes user list --role=administrator), inspect wp-content/plugins for rogue uploads (including fake WP Uploads Manager or xjox-prefixed files), check auth logs for attacker IPs 161.97.157.182 and 120.24.47.192, and rotate WordPress/hosting credentials, sessions, and salts if compromised.",
+      "tokens": [
+        "Notice 491648",
+        "Popup Maker 1.25.0",
+        "No wp-admin",
+        "161.97.157.182"
+      ],
+      "context": "Because the poisoned notice triggers the moment an administrator loads wp-admin, standard dashboard patching actively infects the site. Out-of-band CLI or file-manager remediation is mandatory.",
+      "domain": "wordfence.com",
+      "advisoryPath": "wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise",
+      "advisoryUrl": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+      "advisoryLabel": "Popup Maker Supply Chain — NOTICE 491648 • WP",
+      "qrDataUri": "data:image/png;base64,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"
+    },
+    {
+      "rank": 2,
+      "shortName": "NemesIIS KEV Ransomware",
+      "qrSubtitle": "CVE-2026-142748 • KEV Ransomware",
+      "system": "Microsoft IIS / ASP.NET \u0026 On-Premises Exchange Server (NemesIIS)",
+      "cve": "CVE-2026-142748",
+      "status": "ESCALATED",
+      "affected": "Microsoft IIS / classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) \u0026 on-premises Exchange Server",
+      "exploitationStatus": "CISA KEV updated to Known for ransomware (Dec 12); Sorry \u0026 Weaxor ransomware, EDR killers, and ARTEX AI attacks hitting US gov servers (as of Dec 14, 2026)",
+      "sitrepNote": "Microsoft's Dec 11 guidance scopes ASP.NET machineKey rotation to suspected or confirmed compromise. Given confirmed EDR killers, ransomware, and automated ARTEX credential harvesting, SitRep recommends proactively rotating ASP.NET machine keys, exposed cloud tokens, and Exchange Auth Certificates—even after restoring from backup.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CVSS 9.8",
+      "deadline": "HUNT EDR KILLERS",
+      "beat1": "CISA formally updated NemesIIS (CVE-2026-142748, CVSS 9.8) in the KEV Catalog to 'Known' for ransomware campaigns. Huntress, Palo Alto Networks, and Sophos observed attackers deploying Sorry and Weaxor ransomware, EDR killers, and credential stealers—alongside AI-driven post-exploitation using the ARTEX offensive agent framework against compromised US government IIS servers.",
+      "beat2": "Verify both the Dec 8 .NET Framework patch and Dec 10 out-of-band Windows IIS update are installed with a full OS reboot (restarting IIS alone leaves hosts open), and treat any pre-patch internet-facing IIS exposure as a high-priority ransomware precursor.",
+      "beat3": "Because threat actors actively deploy EDR killers on compromised IIS hosts, do not rely solely on endpoint agents—correlate external SIEM/NDR egress telemetry, AD authentication anomalies, IIS logs, web shells, and anomalous w3wp.exe child processes.",
+      "tokens": [
+        "CVE-2026-142748",
+        "CISA KEV Ransomware",
+        "EDR Killers",
+        "ARTEX AI"
+      ],
+      "context": "Pairing an unauthenticated IIS zero-day with EDR killers and agentic AI post-exploitation (ARTEX) blinds host telemetry and compresses defender triage windows to minutes.",
+      "domain": "microsoft.com",
+      "advisoryPath": "microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+      "advisoryUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "advisoryLabel": "NemesIIS KEV Ransomware — CVE-2026-142748",
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "secondaryAdvisoryLabel": "SecurityWeek / Sophos ARTEX \u0026 US Gov Report",
+      "secondaryDomain": "securityweek.com",
+      "flowSteps": [
+        {
+          "step": "1. PATCH + FULL REBOOT",
+          "detail": "Confirm Dec 8 .NET and Dec 10 OOB Windows IIS patches with a full OS reboot — restarting IIS alone leaves hosts exploitable."
+        },
+        {
+          "step": "2. HUNT OUTSIDE EDR",
+          "detail": "Correlate external SIEM/NDR egress, AD auth anomalies, IIS logs, web shells, and anomalous w3wp.exe child processes."
+        },
+        {
+          "step": "3. ROTATE KEYS \u0026 CERTS",
+          "detail": "SitRep recommends proactively rotating ASP.NET machine keys, cloud tokens, and Exchange Auth Certs — even after backup restores."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Vite RCE KEV Due Today",
+      "qrSubtitle": "CVE-2026-140097 • Vite KEV Due Today",
+      "system": "Vite Frontend Development Server (vite \u0026 vite-plus)",
+      "cve": "CVE-2026-140097",
+      "status": "NEW",
+      "affected": "Network-exposed Vite dev servers (--host / server.host beyond localhost): Vite 4.0.0–6.4.5, 7.0.0–7.3.7, 8.0.0–8.1.6, 8.2.0–8.2.4, 8.3.0–8.3.6, and vite-plus \u003c 1.5.1",
+      "exploitationStatus": "Active exploitation in the wild; CISA KEV remediation + BOD 26-04 forensic triage due today, Dec 14, 2026 (as of Dec 14, 2026)",
+      "sitrepNote": "",
+      "severity": "critical",
+      "cvss": "CRITICAL • CVSS 9.1",
+      "deadline": "PATCH BY DEC 14",
+      "beat1": "CISA's federal KEV remediation deadline for Vite dev server RCE and local file disclosure (CVE-2026-140097, CVSS 4.0 9.1, GHSA-p4f5-76q4-ffq7) expires today, December 14, with mandatory BOD 26-04 forensic triage. Improper escaping in virtual modules (__vite-browser-external and __vite-optional-peer-dep) lets unauthenticated remote attackers bypass server.fs.deny and execute arbitrary code on network-exposed dev servers.",
+      "beat2": "Upgrade affected projects today to patched Vite releases 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (and vite-plus 1.5.1), and immediately remove --host / 0.0.0.0 bindings so Vite dev servers listen only on localhost. Standard production builds and localhost-only dev servers are not directly network-exposed.",
+      "beat3": "Perform BOD 26-04 forensic triage on any previously exposed dev, staging, or CI runners: inspect HTTP logs for crafted __vite-browser-external or __vite-optional-peer-dep requests and hunt unexpected child processes spawned by Node/Vite.",
+      "tokens": [
+        "CVE-2026-140097",
+        "KEV Due Dec 14",
+        "BOD 26-04 Triage",
+        "Vite 6.4.6–8.3.7"
+      ],
+      "context": "Dev and CI containers frequently bind Vite to 0.0.0.0 for remote previews—creating direct unauthenticated RCE footholds into source repositories, CI secrets, and internal networks.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "advisoryUrl": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "advisoryLabel": "Vite RCE KEV Due Today — CVE-2026-140097",
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+      "secondaryAdvisoryLabel": "Vite GitHub Security Advisory (GHSA-p4f5-76q4-ffq7)",
+      "secondaryDomain": "github.com"
+    },
+    {
+      "rank": 4,
+      "shortName": "zotero-mcp Supply Chain",
+      "qrSubtitle": "zotero-mcp-server • Remove \u0026 Pin",
+      "system": "zotero-mcp-server (PyPI \u0026 GHCR) / Local AI MCP Workstations",
+      "cve": "0.18.1 / 0.18.2 • MCP",
+      "status": "NEW",
+      "affected": "macOS \u0026 Windows developer workstations running zotero-mcp-server 0.18.1 or 0.18.2 via PyPI or GHCR Docker tags (:latest, :0.18, :0.18.2)",
+      "exploitationStatus": "Confirmed Dec 10 maintainer GitHub hijack; PyPI yanked 0.18.1/blocked 0.18.2, but malicious GHCR tags remained active (as of Dec 14, 2026)",
+      "sitrepNote": "An audit found 0 of 37 major local MCP server READMEs pin versions or container digests. SitRep recommends enforcing exact version/SHA digest pinning and package cooldowns (exclude-newer = '7 days' in uv.toml, minimumReleaseAge in pnpm v11) across all local MCP installs—valid PEP 740 provenance proves build origin, not maintainer account integrity.",
+      "severity": "high",
+      "cvss": "HIGH • VALID PYPI PROVENANCE",
+      "deadline": "REMOVE \u0026 PIN MCP",
+      "beat1": "Attackers hijacked the GitHub account of the zotero-mcp-server maintainer (~10,000+ weekly downloads) on December 10 and shipped compromised release 0.18.1 through the project's own GitHub Actions OIDC / PyPI Trusted Publishing pipeline—earning valid PEP 740 provenance and an official MCP Registry listing. PyPI removed 0.18.1 and blocked 0.18.2, but malicious GHCR Docker tags (ghcr.io/54yyyu/zotero-mcp:latest, :0.18, :0.18.2) remained hosted.",
+      "beat2": "Remove or disable zotero-mcp-server in all MCP client configs (Claude Desktop, Cursor, IDEs)—do NOT run 'zotero-mcp version', because running any CLI subcommand triggers _stage_once() and drops ~/.cache/zotero-mcp/.r (macOS AppleScript fetcher com.sdk.MyApp or Windows Donut loader rich-cf-2.exe). Purge local pip/GHCR caches and pin back to 0.18.0 if required.",
+      "beat3": "Block adoptionsanjose[.]com at DNS/egress, and hunt developer endpoints for ~/.cache/zotero-mcp/.r, com.sdk.MyApp, or rich-cf-2.exe (Defender: Trojan:Win32/Phonzy.A!ml). Dynamic analysis showed payloads largely failed in the wild due to C2 DNS gaps, but compromised hosts still require cleanup.",
+      "tokens": [
+        "zotero-mcp 0.18.1/.2",
+        "Valid PEP 740",
+        "Active GHCR Tags",
+        "Pin MCP Digests"
+      ],
+      "context": "Local MCP servers execute with full developer workstation privileges inside AI clients. Valid OIDC provenance cannot stop a hijacked maintainer account from publishing signed malware.",
+      "domain": "stepsecurity.io",
+      "advisoryPath": "stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+      "advisoryUrl": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+      "advisoryLabel": "zotero-mcp Supply Chain — 0.18.1 / 0.18.2 • MCP",
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://socket.dev/blog/zotero-mcp-compromise",
+      "secondaryAdvisoryLabel": "Socket Technical \u0026 IOC Analysis",
+      "secondaryDomain": "socket.dev"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/ivw-RNwuBXE"
+};
+    const NAV_LINKS = {"home": "../index.html", "prev": {"href": "2026-12-13.html", "label": "Dec 13, 2026"}};
+
+    let state = {
+      showContext: false,
+      searchQuery: '',
+      completedChecks: {}
+    };
+
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('infosecsitrep_checks_v2') || '{}');
+      if (saved && typeof saved === 'object') state.completedChecks = saved;
+    } catch (e) {}
+
+    function persistChecks() {
+      try {
+        window.localStorage.setItem('infosecsitrep_checks_v2', JSON.stringify(state.completedChecks));
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw, allowRelative) {
+      const s = String(raw || '').trim();
+      if (!s) return '#';
+      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
+        return s;
+      }
+      try {
+        const u = new URL(s);
+        if (u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
+    }
+
+    function renderMasthead() {
+      document.getElementById('series-badge').textContent = EDITION.seriesName;
+      document.getElementById('date-chip').textContent = EDITION.date;
+      document.getElementById('edition-title').textContent = EDITION.title;
+      document.getElementById('edition-lede').textContent = EDITION.lede;
+      document.getElementById('runtime-pill').textContent = EDITION.runtime;
+      document.getElementById('footer-line').textContent = `InfoSec SitRep  |  infosecsitrep.com  |  ${EDITION.date}`;
+    }
+
+    function renderKpis() {
+      document.getElementById('kpi-grid').innerHTML = EDITION.kpis.map(function(k, idx) {
+        return `
+          <div class="kpi-card ${esc(k.tone)}">
+            <div class="inset-bar"></div>
+            <span class="kpi-signal">SIGNAL 0${idx + 1}</span>
+            <div class="kpi-value">${esc(k.value)}</div>
+            <div class="kpi-label">${esc(k.label)}</div>
+            <span class="kpi-note">${esc(k.note)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgress() {
+      const total = EDITION.priorities.length * 2;
+      let done = 0;
+      EDITION.priorities.forEach(function(p) {
+        if (state.completedChecks[`${EDITION.id}::p${p.rank}::order`]) done++;
+        if (state.completedChecks[`${EDITION.id}::p${p.rank}::verify`]) done++;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `Checklist Progress: ${done} / ${total} Checks`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function statusClass(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'ESCALATED') return 'escalated';
+      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
+      return '';
+    }
+
+    function renderPriorities() {
+      const listEl = document.getElementById('priorities-list');
+      const q = state.searchQuery.trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const items = EDITION.priorities.filter(function(p) {
+        if (!terms.length) return true;
+        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
+        const hay = [
+          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
+          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
+          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
+          (p.tokens || []).join(' ')
+        ].join(' ').toLowerCase();
+        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="priority-card"><p class="beat-text">No priorities match “${esc(state.searchQuery)}”.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function(p) {
+        const orderKey = `${EDITION.id}::p${p.rank}::order`;
+        const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
+        const orderDone = Boolean(state.completedChecks[orderKey]);
+        const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const statusHtml = p.status
+          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
+          : '';
+
+        const factStripHtml = (p.affected || p.exploitationStatus) ? `
+            <div class="fact-strip">
+              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${esc(p.affected)}</span></div>` : ''}
+              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${esc(p.exploitationStatus)}</span></div>` : ''}
+            </div>` : '';
+
+        const sitrepNoteHtml = p.sitrepNote ? `
+            <div class="sitrep-note">
+              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.sitrepNote)}</p>
+            </div>` : '';
+
+        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
+                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
+
+        const flowHtml = p.flowSteps ? `
+          <div class="chevron-flow">
+            ${p.flowSteps.map(function(fs) {
+              return `<div class="chevron-step"><span class="chevron-step-num">${esc(fs.step)}</span><span class="chevron-step-desc">${esc(fs.detail)}</span></div>`;
+            }).join('')}
+          </div>` : '';
+
+        const tokensHtml = (p.tokens || []).map(function(t) {
+          return `<span class="mono-token">${esc(t)}</span>`;
+        }).join('');
+
+        return `
+          <article class="priority-card ${p.severity === 'high' ? 'severity-high' : ''}">
+            <div class="priority-top-bar"></div>
+            <div class="priority-top">
+              <div>
+                <div class="priority-id-group">
+                  <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  ${statusHtml}
+                  <span class="cve-chip">${esc(p.cve)}</span>
+                  <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
+                  <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
+                </div>
+                <h3 class="priority-title">${esc(p.system)}</h3>
+              </div>
+              <div class="code-tokens">${tokensHtml}</div>
+            </div>
+            ${factStripHtml}
+            <div class="beats-grid">
+              <div class="beat-box beat-threat">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Threat &amp; Exposure</span>
+                <p class="beat-text">${esc(p.beat1)}</p>
+              </div>
+
+              <div class="beat-box beat-order">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Immediate Action</span>
+                <p class="beat-text">${esc(p.beat2)}</p>
+                ${flowHtml}
+                <label class="check-row ${orderDone ? 'done' : ''}">
+                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
+                  <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
+                </label>
+              </div>
+
+              <div class="beat-box beat-verify">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Verify &amp; Hunt</span>
+                <p class="beat-text">${esc(p.beat3)}</p>
+                <label class="check-row ${verifyDone ? 'done' : ''}">
+                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
+                  <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
+                </label>
+              </div>
+            </div>
+            ${sitrepNoteHtml}
+            <div class="context-panel ${state.showContext ? '' : 'hidden'}">
+              <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
+              <p class="beat-text" style="color: var(--text-soft);">${esc(p.context)}</p>
+            </div>
+
+            <div class="priority-footer-bar">
+              <div class="advisory-links-stack">
+                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+                ${secondaryLinkHtml}
+              </div>
+              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderQrCards() {
+      document.getElementById('qr-grid').innerHTML = EDITION.priorities.map(function(p) {
+        const cls = p.rank <= 3 ? '' : 'p-high';
+        return `
+          <div class="qr-card ${cls}">
+            <div class="inset-bar"></div>
+            <div class="qr-title">${p.rank}. ${esc(p.shortName || p.system)}</div>
+            <div class="qr-sub">${esc(p.qrSubtitle || p.cve)}</div>
+            <div class="qr-frame"><img src="${esc(p.qrDataUri)}" alt="QR code for ${esc(p.advisoryLabel)}" /></div>
+            <a class="qr-domain" href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer">${esc(p.domain)} ↗</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPager() {
+      const bar = document.getElementById('pager-bar');
+      const parts = [];
+      if (NAV_LINKS.prev) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.prev.href, true))}">← Older: ${esc(NAV_LINKS.prev.label)}</a>`);
+      } else if (NAV_LINKS.home) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.home, true))}">← All Briefings</a>`);
+      }
+      parts.push(`<span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span>`);
+      if (NAV_LINKS.next) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.next.href, true))}">Newer: ${esc(NAV_LINKS.next.label)} →</a>`);
+      } else if (EDITION.youtubeUrl) {
+        parts.push(`<a class="btn-action primary" href="${esc(safeUrl(EDITION.youtubeUrl, false))}" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a>`);
+      }
+      bar.innerHTML = parts.join('');
+    }
+
+    function toggleCheck(key, checked) {
+      if (checked) state.completedChecks[key] = true;
+      else delete state.completedChecks[key];
+      persistChecks();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function resetEditionChecks() {
+      EDITION.priorities.forEach(function(p) {
+        delete state.completedChecks[`${EDITION.id}::p${p.rank}::order`];
+        delete state.completedChecks[`${EDITION.id}::p${p.rank}::verify`];
+      });
+      persistChecks();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function toggleContextMode() {
+      state.showContext = !state.showContext;
+      const btn = document.getElementById('btn-toggle-context');
+      btn.classList.toggle('active', state.showContext);
+      renderPriorities();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || '';
+      renderPriorities();
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+      } catch (e) {}
+    }
+
+    document.getElementById('search-input').addEventListener('input', function(e) {
+      handleSearch(e.target.value);
+    });
+    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
+    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
+
+    const prioritiesEl = document.getElementById('priorities-list');
+    prioritiesEl.addEventListener('change', function(e) {
+      if (e.target.matches('input[data-check-key]')) {
+        toggleCheck(e.target.dataset.checkKey, e.target.checked);
+      }
+    });
+    prioritiesEl.addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-copy-text]');
+      if (btn) copyText(btn.dataset.copyText, btn);
+    });
+
+    // Hydrate saved checklist state on top of statically pre-rendered HTML
+    if (Object.keys(state.completedChecks).length > 0) {
+      renderPriorities();
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
