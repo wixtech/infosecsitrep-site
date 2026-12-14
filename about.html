@@ -489,7 +489,7 @@
         <span class="card-kicker">Pre-Publish Gate</span>
         <h2 class="card-heading">Our Verification Standard</h2>
         <ul class="std-list">
-          <li><strong>Primary-source check:</strong> Every priority maps 1-to-1 to a canonical vendor or government advisory URL (MSRC, Apache, CISA KEV, vendor security bulletins). Third-party telemetry, IOCs, or WAF rules are listed separately under <em>Technical Analysis</em>.</li>
+          <li><strong>Primary-source check:</strong> Every priority maps 1-to-1 to a canonical vendor or government advisory URL (MSRC, Apache, CISA KEV, vendor security bulletins) whenever one exists. When no vendor or government advisory has been published yet (such as active supply-chain disclosures), the primary researching organization's technical disclosure serves as the primary link. Supporting telemetry, IOCs, or WAF rules are listed separately under <em>Technical Analysis</em>.</li>
           <li><strong>Action-to-Source Audit:</strong> Imperative remediation orders are checked against the linked primary advisory for patch supersedence, Linux distribution backports, and exact tool/script behavior.</li>
           <li><strong>Vendor vs. Editorial separation:</strong> Defensive recommendations that go beyond vendor text (such as proactive secret rotation after backup restores) are isolated in an explicit <em>SitRep Recommendation</em> callout.</li>
           <li><strong>Freshness stamp:</strong> Each episode displays its verification date and time alongside explicit "as of" exploitation status per item.</li>
