@@ -6,7 +6,18 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Active Threats &amp; Immediate Orders — Dec 15, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-15.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-15.html</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] DEUTZ SerDia Supply Chain (DEUTZ SERDIA)&lt;/strong&gt; [ISOLATE &amp;amp; ROTATE]: Isolate Windows hosts running DEUTZ SerDia DeutzUpdateTool.exe, remove zz9911 Startup/GPO persistence, rotate harvested credentials from a clean device, rebuild compromised endpoints, and test ASR rules in audit mode first. (&lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"&gt;microsoft.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [UPDATED] HCP Terraform Restored (HCSEC-2026-64)&lt;/strong&gt; [AUDIT BY DEC 28]: Review HCP Terraform workspaces before manually re-enabling auto-apply (disabled by HashiCorp across all runs), export extended Audit Trails back to Nov 26 before retention expires Dec 28, and rotate exposed static secrets. (&lt;a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844"&gt;discuss.hashicorp.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] Mailbird Windows Malware (MAILBIRD 4.38.2 (x64))&lt;/strong&gt; [UPGRADE 4.39.1]: Upgrade all Windows Mailbird Next installs to 4.39.1, purge cached 4.38.2 installers, run a full updated AV scan on every 4.38.2 host even without an in-app alert, and rotate passwords from a clean device if alerted. (&lt;a href="https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"&gt;nextsupport.getmailbird.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] Apple 27.3 Fleet Patches (iOS &amp;amp; macOS 27.3)&lt;/strong&gt; [PATCH APPLE 27.3]: Stage MDM rollout of Apple 27.3 (iOS, iPadOS, macOS Golden Gate, watchOS, tvOS, visionOS, Xcode) and legacy backports (iOS/iPadOS 26.7.4, macOS Tahoe 26.7.4, Sequoia 15.8.4), and review Siri AI MDM policies. (&lt;a href="https://support.apple.com/en-us/100100"&gt;support.apple.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/CimFumsQCdI"&gt;https://youtube.com/shorts/CimFumsQCdI&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Active Threats &amp; Immediate Orders — Dec 14, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-14.html</link>
