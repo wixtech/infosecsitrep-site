@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 16, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 &amp; Firefox…">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-16.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 16, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 &amp; Firefox…">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-16.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 16, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 &amp; Firefox…">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 16, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 \u0026 Firefox…", "datePublished": "2026-12-16T12:00:00Z", "dateModified": "2026-12-16T14:02:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-16.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "VMware vCenter Auth Bypass, CVE-2026-123903, No Quick Patch, ONLYOFFICE Zero-Day RCE, CVE-2026-142119, Docker 12.9.1.1989, VMware Tools Ransomware, CVE-2023-20867, KEV Ransomware, Chrome 159 \u0026 Firefox Patch, 236 FIXES • 22 CRIT, Chrome 159.0.8154.107, 236 Fixes / 22 Crit"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Option A — Broadcast Command Desk Tokens */
+      --bg: #08101F;
+      --bg-alt: #0D172B;
+      --card: #111E36;
+      --card-alt: #172744;
+      --border: #243758;
+      --border-strong: #36507A;
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --crimson: #EF4444;
+      --crimson-bg: #B91C1C;
+      --crimson-text: #FCA5A5;
+      --crimson-tint: rgba(239, 68, 68, 0.14);
+      --crimson-border: rgba(239, 68, 68, 0.42);
+      --amber: #F59E0B;
+      --amber-text: #FDE68A;
+      --amber-tint: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.40);
+      --cyan: #38BDF8;
+      --cyan-text: #7DD3FC;
+      --cyan-tint: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.36);
+      --positive: #34D399;
+      --positive-tint: rgba(52, 211, 153, 0.14);
+      --positive-border: rgba(52, 211, 153, 0.38);
+      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Geist Mono', Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    /* Top Crimson-to-Amber Split Broadcast Rail */
+    .broadcast-rail {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+
+    /* Unified Top Navigation */
+    .top-nav {
+      background: rgba(8, 16, 31, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
+    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
+    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
+
+    .page-grid {
+      display: grid;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Episode Broadcast Masthead */
+    .masthead {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.65rem;
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .series-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-bg);
+      color: var(--text);
+    }
+    .date-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--amber-text);
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .domain-anchor {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan-text);
+    }
+    .masthead-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 0.55rem 0;
+    }
+    .masthead-lede {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 68ch;
+    }
+    .corner-bug-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .corner-bug-svg { width: 92px; height: 92px; flex-shrink: 0; }
+    .runtime-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.22rem 0.55rem;
+      white-space: nowrap;
+    }
+
+    /* KPI Strip (Matching Slide 2) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .kpi-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1rem 1.2rem 1.2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .inset-bar {
+      height: 4px;
+      border-radius: 99px;
+      margin-bottom: 0.4rem;
+      background: var(--crimson);
+    }
+    .kpi-card.amber .inset-bar { background: var(--amber); }
+    .kpi-signal {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-family: var(--font-head);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson-text);
+    }
+    .kpi-card.amber .kpi-value { color: var(--amber-text); }
+    .kpi-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .kpi-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 0.4rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Streamlined Action & Filter Toolbar */
+    .ops-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      border-radius: 99px;
+      transition: width 200ms ease;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.4rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--rounded);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .search-input::placeholder { color: #64748B; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .btn-action {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .btn-action:hover { background: var(--card-alt); color: var(--text); }
+    .btn-action.active {
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
+    }
+    .btn-action.primary {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--text);
+    }
+    .btn-action.primary:hover { background: #DC2626; }
+    .btn-action.copied {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Priority Cards */
+    .priorities-list { display: grid; gap: 1.25rem; margin-top: 1rem; }
+    .priority-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1.35rem;
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .priority-top-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--crimson);
+    }
+    .priority-card.severity-high .priority-top-bar { background: var(--amber); }
+    .priority-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .priority-id-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border: 1px solid var(--crimson-border);
+    }
+    .priority-card.severity-high .rank-badge {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .cve-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .deadline-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--crimson-bg);
+      color: var(--text);
+    }
+    .deadline-chip.amber {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .status-chip.escalated {
+      background: var(--crimson-tint);
+      color: var(--crimson-text);
+      border-color: var(--crimson-border);
+    }
+    .status-chip.updated {
+      background: var(--amber-tint);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .verified-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .correction-banner {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 0.9rem 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .correction-head {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+    }
+    .correction-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fact-val {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .sitrep-note {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: grid;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+    .advisory-links-stack {
+      display: grid;
+      gap: 0.3rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .priority-title {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0.45rem 0 0 0;
+    }
+    .code-tokens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mono-token {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--cyan-text);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .beat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+    .beat-bar { height: 3px; border-radius: 99px; }
+    .beat-box.beat-threat .beat-bar { background: var(--amber); }
+    .beat-box.beat-order .beat-bar { background: var(--crimson); }
+    .beat-box.beat-verify .beat-bar { background: var(--positive); }
+    .beat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .beat-box.beat-threat .beat-label { color: var(--amber-text); }
+    .beat-box.beat-order .beat-label { color: var(--crimson-text); }
+    .beat-box.beat-verify .beat-label { color: var(--positive); }
+    .beat-text {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .chevron-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .chevron-step {
+      background: var(--card);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded);
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+    .chevron-step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber-text); }
+    .chevron-step-desc {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .check-row {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; flex-shrink: 0;
+    }
+    .check-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .check-row.done span { color: var(--positive); }
+
+    .context-panel {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .context-panel.hidden { display: none; }
+
+    .priority-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 1-to-1 Advisory Links & QR Resources (Matching Slide 6) */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .qr-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.6rem;
+    }
+    .qr-card .inset-bar { align-self: stretch; margin-bottom: 0.15rem; }
+    .qr-card.p-high .inset-bar { background: var(--amber); }
+    .qr-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
+    .qr-sub { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--amber-text); }
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: var(--rounded);
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame img { width: 100%; height: 100%; display: block; }
+    .qr-domain {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-text);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .qr-domain:hover { text-decoration: underline; }
+
+    /* Prev / Next Episode Bar */
+    .pager-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--card-alt);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--rounded-lg);
+    }
+    .pager-cta { font-family: var(--font-head); font-weight: 700; color: var(--amber-text); font-size: 0.95rem; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 0 0.4rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .tagline-link-ai {
+      color: var(--cyan-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(125, 211, 252, 0.45);
+    }
+    .tagline-link-ai:hover {
+      color: #BAE6FD;
+      text-decoration-color: #BAE6FD;
+    }
+    .tagline-link-human {
+      color: var(--amber-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(253, 230, 138, 0.45);
+    }
+    .tagline-link-human:hover {
+      color: #FEF3C7;
+      text-decoration-color: #FEF3C7;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ops-toolbar { grid-template-columns: 1fr; }
+      .beats-grid { grid-template-columns: 1fr; }
+      .chevron-flow { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .top-nav-inner { padding: 0.65rem 1rem; }
+      .page-grid { padding: 1rem; }
+      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
+      .corner-bug-slot { flex-direction: row; justify-content: flex-start; }
+      .corner-bug-svg { width: 68px; height: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="broadcast-rail"></div>
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-link back">← All Briefings</a>
+        <span class="nav-brand">
+          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
+            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
+            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
+            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
+            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+          </svg>
+          <span>InfoSec SitRep</span>
+        </span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#priorities-section">Priorities</a>
+        <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
+        <a class="nav-link" href="../about.html">About</a>
+        <a class="nav-link" href="../feed.xml">RSS</a>
+        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid" id="app-root">
+    <!-- Episode Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="series-badge" id="series-badge">Daily Briefing</span>
+          <span class="date-chip" id="date-chip">Dec 16, 2026</span>
+          <span class="verified-chip">Verified: Dec 16, 2026 · 08:02 CST</span>
+          <span class="domain-anchor">infosecsitrep.com</span>
+        </div>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 16, 2026)</h1>
+        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
+      </div>
+      <div class="corner-bug-slot">
+        <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
+        <svg class="corner-bug-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
+          <defs>
+            <radialGradient id="embBgHub" cx="50%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#1E3054"/>
+              <stop offset="55%" stop-color="#0E182D"/>
+              <stop offset="100%" stop-color="#070C17"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#embBgHub)" stroke="#CBD5E1" stroke-width="10"/>
+          <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+          <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+          <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
+          <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
+          <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
+          <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
+          <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
+          <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
+          <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
+          <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
+          <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
+        </svg>
+        <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
+      </div>
+    </header>
+    
+
+    <!-- Threat Landscape KPI Strip -->
+    <section aria-label="Threat Landscape Snapshot">
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">9.8</div><div class="kpi-label">VCENTER KEV</div><span class="kpi-note">CVE-2026-123903 • Due Dec 18</span></div>
+<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">DEC 18</div><div class="kpi-label">ONLYOFFICE KEV</div><span class="kpi-note">CVE-2026-142119 • 0-Day RCE</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">12.2.6</div><div class="kpi-label">VMWARE TOOLS</div><span class="kpi-note">CVE-2023-20867 • KEV Ransomware</span></div>
+<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">236</div><div class="kpi-label">CHROME 159</div><span class="kpi-note">22 Critical + Firefox 162.0.1</span></div></div>
+    </section>
+
+    <!-- Streamlined Checklist Progress + Filter Bar -->
+    <section class="ops-toolbar" aria-label="Execution Checklist and Filters">
+      <div>
+        <div class="progress-header">
+          <span class="control-label" id="progress-label">Checklist Progress: 0 / 8 Checks</span>
+          <span class="control-label" id="progress-pct" style="color: var(--positive);">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Filter by CVE, KB, vendor, or token…"
+      >
+
+      <div class="pill-row">
+        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
+        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
+        <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
+      </div>
+    </section>
+
+    <!-- Top Ranked Priorities -->
+    <section id="priorities-section" aria-label="Top Ranked Priorities">
+      <div class="section-head">
+        <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
+        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
+      </div>
+      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-123903</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 18</span></div><h3 class="priority-title">Broadcom VMware vCenter Server (vmdir LDAP Service)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-123903</span><span class="mono-token">No Quick Patch</span><span class="mono-token">FCEB Due Dec 18</span><span class="mono-token">Rotate SSO Key</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">VMware vCenter Server in VCF/<wbr>VVF 9.1.x (&lt;9.1.2), VCF/<wbr>VVF 9.0.x (&lt;9.0.2.0300), vCenter 8.0 (&lt;8.0 U3m), VCF 5.x (&lt;5.2.5, which bundles patched vCenter 8.0 U3m via KB88287), and unsupported 7.0/<wbr>6.7/<wbr>6.5 (7.0 requires extended support)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild; added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026). Separately, Hive Pro reported an unattributed AI-assisted intrusion against an exposed vCenter 8.0.0 completing admin takeover and SSO token-signing key theft in 69 seconds</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA added Broadcom VMware vCenter Server CVE-2026-123903 (CVSS 9.8, originally disclosed in VMSA-2026-0011) to the KEV Catalog with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). The flaw is an unauthenticated LDAP-reachable authentication bypass in VMware Directory Service (vmdir) allowing privileged directory operations, rogue admin creation, and access to sensitive vCenter SSO data. Separately, Hive Pro documented an unattributed AI-assisted intrusion on an internet-facing vCenter 8.0.0 that gained admin access, exfiltrated 1,500+ directory entries, and stole the SSO token-signing key in 69 seconds.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Apply Broadcom&#x27;s full standard vCenter update immediately: 9.1.2 (VCF/<wbr>VVF 9.1.x), 9.0.2.0300 (VCF/<wbr>VVF 9.0.x), 8.0 U3m (vCenter 8.0), or VCF 5.2.5 (Async Patching Guide KB88287; Telco Cloud KB463501). Broadcom lists no workarounds, and per Broadcom&#x27;s supplemental FAQ (cited by Rapid7), vCenter Quick Patch is not eligible for this fix. Hosts already running vCenter 8.0 U3m for CVE-2026-123890 are already patched against CVE-2026-123903.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Verify active vCenter builds meet the fixed versions above. For any vCenter instance reachable from untrusted networks prior to patching, execute BOD 26-04 forensic triage: audit Administrators and SSO directory groups for rogue accounts and inspect vmdir logs before trusting the appliance.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Patching alone does not evict rogue administrators or invalidate a stolen SSO token-signing key. SitRep recommends removing any direct internet exposure of vCenter immediately, restricting management and LDAP/<wbr>LDAPS (389/<wbr>636) to MFA-enforced jump hosts, and—on any previously exposed vCenter—rotating the STS/<wbr>SSO token-signing certificate and resetting vCenter and ESXi credentials.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">A 69-second AI-assisted compromise stealing the vCenter SSO token-signing key means internet-exposed virtualization control planes require full post-exposure identity rotation, not just a version bump.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Broadcom Security Advisory VMSA-2026-0011 (support.broadcom.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-142119</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 18</span></div><h3 class="priority-title">ONLYOFFICE Workspace / Community Server (Linux / Mono / Docker)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142119</span><span class="mono-token">Docker 12.9.1.1989</span><span class="mono-token">Shared machineKey</span><span class="mono-token">FCEB Due Dec 18</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Self-hosted ONLYOFFICE Workspace /<wbr> Community Server &lt;=12.8.0 running on Linux/<wbr>Mono (Docker onlyoffice/<wbr>communityserver &lt;=12.8.0.1971; Linux .deb/<wbr>.rpm 1.0–12.8.0; GitHub tags through v12.8); pre-12.9.0 installations shared a default machineKey</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Exploited in the wild as a zero-day (uncovered by Barricade Cyber Solutions during Oct 2026 IR; public GitHub PoC Dec 7; Nuclei template merged Dec 14). Added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA added ONLYOFFICE Workspace CVE-2026-142119 (CVSS 9.8) to the KEV Catalog under BOD 26-04 with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies (an urgent benchmark for all organizations). Authentication pages on Linux/<wbr>Mono deployments fail to validate ASP.NET ViewState MAC integrity, enabling unauthenticated remote command execution as the ONLYOFFICE service account—compounded by a default shared machineKey in pre-12.9.0 installs. Barricade Cyber Solutions uncovered in-the-wild zero-day exploitation deploying webshells and reverse SSH, and a public PoC (Dec 7) plus Nuclei template (Dec 14) accelerate opportunistic scanning.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Preserve web, application, and host logs before upgrading or recreating containers. Upgrade to ONLYOFFICE Community Server 12.9.1 (recommended; Docker Hub tag onlyoffice/<wbr>communityserver:12.9.1.1989; native .deb/<wbr>.rpm installs running Node.js services require Node.js 24.22.3+) or minimum fixed 12.9.0 (Docker 12.9.0.1980; Linux .deb/<wbr>.rpm 12.9.0). Version 12.9.0+ enables ViewState MAC validation on Mono, generates a unique per-installation machineKey and auth-token signing secret, and scopes Docker onlyoffice sudo permissions. Plan for forced re-authentication: ONLYOFFICE confirms all users must sign in again after upgrading.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. PRESERVE LOGS FIRST</span><span class="chevron-step-desc">Save web, app, and host logs before recreating containers — BOD 26-04 triage requires checking for prior webshells or reverse SSH.</span></div><div class="chevron-step"><span class="chevron-step-num">2. UPGRADE TO 12.9.1+</span><span class="chevron-step-desc">Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/<wbr>.rpm 12.9.1 needs Node.js 24.22.3+). Plan for forced re-login for all users.</span></div><div class="chevron-step"><span class="chevron-step-num">3. ISOLATE &amp; ROTATE</span><span class="chevron-step-desc">Hunt .aspx shells and copied configs. If patching waits, SitRep recommends gating behind VPN and rotating stored secrets.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Confirm running packages or containers report 12.9.0+ (12.9.1.1989 or 12.9.0.1980). Inspect web roots and container filesystems for dropped .aspx webshells, copied web/<wbr>system config files, unauthorized reverse SSH binaries, rogue accounts, or cron jobs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">If change windows delay upgrading, SitRep recommends taking internet-exposed ONLYOFFICE Workspace portals offline or restricting them behind VPN/<wbr>zero-trust access immediately, and rotating credentials or API keys stored on any exposed pre-12.9.0 instance.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With a public Nuclei template and shared pre-12.9.0 signing keys, unpatched self-hosted ONLYOFFICE portals face immediate automated scanning and post-exploit webshell persistence.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">ONLYOFFICE Workspace 12.9 Release Notes (onlyoffice.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip escalated">ESCALATED</span><span class="cve-chip">CVE-2023-20867</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • KEV RANSOMWARE</span><span class="deadline-chip ">PATCH VM TOOLS</span></div><h3 class="priority-title">Broadcom VMware Tools &amp; Linux open-vm-tools (vgauth Module)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2023-20867</span><span class="mono-token">KEV Ransomware</span><span class="mono-token">Win 12.2.6+ (KB93823)</span><span class="mono-token">open-vm-tools</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">VMware Tools 12.x.x (&lt;12.2.5), 11.x.x, and 10.3.x (&lt;10.3.26 on older Linux) plus unpatched Linux distribution open-vm-tools packages across Windows and Linux guest VMs</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild (originally added to CISA KEV June 23, 2023 after UNC3886 exploitation; FCEB due date July 14, 2023 passed; forensicTriage: No). Escalated by CISA on Dec 15, 2026 to Known to be Used in Ransomware Campaigns (as of Dec 16, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA updated VMware Tools CVE-2023-20867 (VMSA-2023-0013, CVSS 3.9 base) in the KEV Catalog to Known to be Used in Ransomware Campaigns. Originally exploited by espionage group UNC3886 in 2023, the vgauth authentication bypass allows an attacker who already holds root access on an ESXi hypervisor to bypass host-to-guest authentication and compromise Windows and Linux guest virtual machines directly.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Update VMware Tools across all guest VMs (Broadcom lists no workarounds). On Windows and modern guests, upgrade to 12.2.5 or later—and per Broadcom KB 93823, upgrade directly to 12.2.6+ on Windows VMs running 12.2.0 to avoid a known SRM and IP-customization regression. On Linux guests, install your distribution&#x27;s patched open-vm-tools package (12.2.5-equivalent or distro backport) or legacy VMware Tools 10.3.26 on older Linux 10.3.x builds.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Query vCenter and CMDB guest inventories for Windows VMs below 12.2.5 (noting 12.2.5 patches the CVE while 12.2.6+ avoids the 12.2.0 upgrade regression) and Linux VMs running unpatched open-vm-tools or &lt;10.3.26. Confirm underlying ESXi hypervisors are patched and locked down per Broadcom&#x27;s vSphere Security guidance.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">SitRep recommends ignoring the low 3.9 CVSS base score now that ransomware operators actively chain hypervisor compromises into guest takeover—treat guest VMware Tools hygiene as a blast-radius control and pair this sweep with Priority 1&#x27;s vCenter and ESXi patching.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">CISA&#x27;s ransomware escalation shows extortion crews weaponizing legacy hypervisor-to-guest pivots that many vulnerability programs deprioritized because of a 3.9 CVSS score.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23675" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Broadcom Security Advisory VMSA-2023-0013 (support.broadcom.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867">Copy URL</button></div></article>
+<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip updated">UPDATED</span><span class="cve-chip">236 FIXES • 22 CRIT</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • FLEET PATCH</span><span class="deadline-chip amber">UPDATE &amp; RELAUNCH</span></div><h3 class="priority-title">Google Chrome 159 Stable &amp; Mozilla Firefox 162</h3></div><div class="code-tokens"><span class="mono-token">Chrome 159.0.8154.107</span><span class="mono-token">236 Fixes / 22 Crit</span><span class="mono-token">Firefox 162.0.1</span><span class="mono-token">Force Relaunch</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Google Chrome Stable &lt;159.0.8154.107/<wbr>.108 (Windows/<wbr>macOS) and &lt;159.0.8154.107 (Linux/<wbr>Android); Mozilla Firefox &lt;162.0.1 (Microsoft Edge Desktop Stable remains on 159.0.4402.55 pending Chromium parity update)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">No known in-the-wild exploitation reported for the December 15 Chrome 159 or Firefox 162.0.1 batches as of Dec 16, 2026</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Just five days after Chrome 159&#x27;s initial 273-flaw rollout, Google shipped a second massive Chrome 159 Stable release on December 15—updating Windows and macOS to 159.0.8154.107/<wbr>.108 and Linux/<wbr>Android to 159.0.8154.107 with 236 additional security fixes, including 22 Critical memory-safety vulnerabilities across Tint/<wbr>WebGPU (CVE-2026-153134, CVE-2026-153207, CVE-2026-153241), Dawn, Network, and SVG. On the same day, Mozilla released Firefox 162.0.1 (MFSA 2026-142) fixing High-impact invalid pointer flaw CVE-2026-151049. No active exploitation is reported for either batch as of December 16.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Deploy Chrome 159.0.8154.107/<wbr>.108 (Windows/<wbr>macOS) and 159.0.8154.107 (Linux/<wbr>Android) alongside Firefox 162.0.1 across enterprise and personal fleets, and ensure users relaunch their browsers so staged updates take effect.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit endpoint and MDM telemetry for active running Chrome &gt;=159.0.8154.107 and Firefox &gt;=162.0.1—not merely downloaded pending-restart builds—and monitor Microsoft Edge Security Release Notes for the impending Chromium 159 parity update.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">With 22 Critical flaws in a single Chromium batch, SitRep recommends enforcing Chrome and Edge RelaunchNotification=2 with a tight RelaunchNotificationPeriod (such as 4 hours) via MDM/<wbr>GPO so critical fixes do not sit unapplied across multi-day sessions.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Two back-to-back 200+ fix Chrome 159 drops within five days make automated relaunch enforcement—and tracking Edge&#x27;s parity release—essential to closing client-side exposure.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Mozilla Security Advisory MFSA 2026-142 (Firefox 162.0.1) (mozilla.org) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">Copy URL</button></div></article></div>
+    </section>
+
+    <!-- Direct Technical Advisories & Scannable QR Codes -->
+    <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
+      <div class="section-head">
+        <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
+        <span class="section-sub">Verified Advisories &amp; Disclosures</span>
+      </div>
+      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. VMware vCenter Auth Bypass</div><div class="qr-sub">CVE-2026-123903 • CISA KEV &amp; VMSA-2026-0011</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for VMware vCenter Auth Bypass — CVE-2026-123903" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. ONLYOFFICE Zero-Day RCE</div><div class="qr-sub">CVE-2026-142119 • CISA KEV &amp; ONLYOFFICE 12.9</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for ONLYOFFICE Zero-Day RCE — CVE-2026-142119" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. VMware Tools Ransomware</div><div class="qr-sub">CVE-2023-20867 • KEV Ransomware &amp; VMSA-2023-0013</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for VMware Tools Ransomware — CVE-2023-20867" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. Chrome 159 &amp; Firefox Patch</div><div class="qr-sub">Chrome 159 (236 Fixes) • Firefox 162.0.1</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Chrome 159 &amp; Firefox Patch — 236 FIXES • 22 CRIT" /></div><a class="qr-domain" href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html" target="_blank" rel="noopener noreferrer">chromereleases.googleblog.com ↗</a></div></div>
+    </section>
+
+    <!-- Episode Navigation & Brand CTA -->
+    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-15.html">← Older: Dec 15, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action primary" href="https://youtube.com/shorts/n-j3sSfDTsc" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a></section>
+
+    <footer class="site-footer">
+      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 16, 2026</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
+      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const EDITION = {
+  "id": "sitrep120-2026-12-16",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 16, 2026",
+  "episodeDate": "2026-12-16",
+  "editionCode": "Daily · 2026-12-16",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-16T14:02:00Z",
+  "verifiedDisplay": "Dec 16, 2026 · 08:02 CST",
+  "corrections": [],
+  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 16, 2026)",
+  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "kpis": [
+    {
+      "label": "VCENTER KEV",
+      "value": "9.8",
+      "note": "CVE-2026-123903 • Due Dec 18",
+      "tone": "urgent"
+    },
+    {
+      "label": "ONLYOFFICE KEV",
+      "value": "DEC 18",
+      "note": "CVE-2026-142119 • 0-Day RCE",
+      "tone": "urgent"
+    },
+    {
+      "label": "VMWARE TOOLS",
+      "value": "12.2.6",
+      "note": "CVE-2023-20867 • KEV Ransomware",
+      "tone": "amber"
+    },
+    {
+      "label": "CHROME 159",
+      "value": "236",
+      "note": "22 Critical + Firefox 162.0.1",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "VMware vCenter Auth Bypass",
+      "qrSubtitle": "CVE-2026-123903 • CISA KEV \u0026 VMSA-2026-0011",
+      "system": "Broadcom VMware vCenter Server (vmdir LDAP Service)",
+      "cve": "CVE-2026-123903",
+      "status": "NEW",
+      "affected": "VMware vCenter Server in VCF/VVF 9.1.x (\u003c9.1.2), VCF/VVF 9.0.x (\u003c9.0.2.0300), vCenter 8.0 (\u003c8.0 U3m), VCF 5.x (\u003c5.2.5, which bundles patched vCenter 8.0 U3m via KB88287), and unsupported 7.0/6.7/6.5 (7.0 requires extended support)",
+      "exploitationStatus": "Actively exploited in the wild; added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026). Separately, Hive Pro reported an unattributed AI-assisted intrusion against an exposed vCenter 8.0.0 completing admin takeover and SSO token-signing key theft in 69 seconds",
+      "sitrepNote": "Patching alone does not evict rogue administrators or invalidate a stolen SSO token-signing key. SitRep recommends removing any direct internet exposure of vCenter immediately, restricting management and LDAP/LDAPS (389/636) to MFA-enforced jump hosts, and—on any previously exposed vCenter—rotating the STS/SSO token-signing certificate and resetting vCenter and ESXi credentials.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CISA KEV",
+      "deadline": "PATCH BY DEC 18",
+      "beat1": "On December 15, CISA added Broadcom VMware vCenter Server CVE-2026-123903 (CVSS 9.8, originally disclosed in VMSA-2026-0011) to the KEV Catalog with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). The flaw is an unauthenticated LDAP-reachable authentication bypass in VMware Directory Service (vmdir) allowing privileged directory operations, rogue admin creation, and access to sensitive vCenter SSO data. Separately, Hive Pro documented an unattributed AI-assisted intrusion on an internet-facing vCenter 8.0.0 that gained admin access, exfiltrated 1,500+ directory entries, and stole the SSO token-signing key in 69 seconds.",
+      "beat2": "Apply Broadcom's full standard vCenter update immediately: 9.1.2 (VCF/VVF 9.1.x), 9.0.2.0300 (VCF/VVF 9.0.x), 8.0 U3m (vCenter 8.0), or VCF 5.2.5 (Async Patching Guide KB88287; Telco Cloud KB463501). Broadcom lists no workarounds, and per Broadcom's supplemental FAQ (cited by Rapid7), vCenter Quick Patch is not eligible for this fix. Hosts already running vCenter 8.0 U3m for CVE-2026-123890 are already patched against CVE-2026-123903.",
+      "beat3": "Verify active vCenter builds meet the fixed versions above. For any vCenter instance reachable from untrusted networks prior to patching, execute BOD 26-04 forensic triage: audit Administrators and SSO directory groups for rogue accounts and inspect vmdir logs before trusting the appliance.",
+      "tokens": [
+        "CVE-2026-123903",
+        "No Quick Patch",
+        "FCEB Due Dec 18",
+        "Rotate SSO Key"
+      ],
+      "context": "A 69-second AI-assisted compromise stealing the vCenter SSO token-signing key means internet-exposed virtualization control planes require full post-exposure identity rotation, not just a version bump.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
+      "advisoryLabel": "VMware vCenter Auth Bypass — CVE-2026-123903",
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
+      "secondaryAdvisoryLabel": "Broadcom Security Advisory VMSA-2026-0011",
+      "secondaryDomain": "support.broadcom.com"
+    },
+    {
+      "rank": 2,
+      "shortName": "ONLYOFFICE Zero-Day RCE",
+      "qrSubtitle": "CVE-2026-142119 • CISA KEV \u0026 ONLYOFFICE 12.9",
+      "system": "ONLYOFFICE Workspace / Community Server (Linux / Mono / Docker)",
+      "cve": "CVE-2026-142119",
+      "status": "NEW",
+      "affected": "Self-hosted ONLYOFFICE Workspace / Community Server \u003c=12.8.0 running on Linux/Mono (Docker onlyoffice/communityserver \u003c=12.8.0.1971; Linux .deb/.rpm 1.0–12.8.0; GitHub tags through v12.8); pre-12.9.0 installations shared a default machineKey",
+      "exploitationStatus": "Exploited in the wild as a zero-day (uncovered by Barricade Cyber Solutions during Oct 2026 IR; public GitHub PoC Dec 7; Nuclei template merged Dec 14). Added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026)",
+      "sitrepNote": "If change windows delay upgrading, SitRep recommends taking internet-exposed ONLYOFFICE Workspace portals offline or restricting them behind VPN/zero-trust access immediately, and rotating credentials or API keys stored on any exposed pre-12.9.0 instance.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CISA KEV",
+      "deadline": "PATCH BY DEC 18",
+      "beat1": "On December 15, CISA added ONLYOFFICE Workspace CVE-2026-142119 (CVSS 9.8) to the KEV Catalog under BOD 26-04 with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies (an urgent benchmark for all organizations). Authentication pages on Linux/Mono deployments fail to validate ASP.NET ViewState MAC integrity, enabling unauthenticated remote command execution as the ONLYOFFICE service account—compounded by a default shared machineKey in pre-12.9.0 installs. Barricade Cyber Solutions uncovered in-the-wild zero-day exploitation deploying webshells and reverse SSH, and a public PoC (Dec 7) plus Nuclei template (Dec 14) accelerate opportunistic scanning.",
+      "beat2": "Preserve web, application, and host logs before upgrading or recreating containers. Upgrade to ONLYOFFICE Community Server 12.9.1 (recommended; Docker Hub tag onlyoffice/communityserver:12.9.1.1989; native .deb/.rpm installs running Node.js services require Node.js 24.22.3+) or minimum fixed 12.9.0 (Docker 12.9.0.1980; Linux .deb/.rpm 12.9.0). Version 12.9.0+ enables ViewState MAC validation on Mono, generates a unique per-installation machineKey and auth-token signing secret, and scopes Docker onlyoffice sudo permissions. Plan for forced re-authentication: ONLYOFFICE confirms all users must sign in again after upgrading.",
+      "beat3": "Confirm running packages or containers report 12.9.0+ (12.9.1.1989 or 12.9.0.1980). Inspect web roots and container filesystems for dropped .aspx webshells, copied web/system config files, unauthorized reverse SSH binaries, rogue accounts, or cron jobs.",
+      "tokens": [
+        "CVE-2026-142119",
+        "Docker 12.9.1.1989",
+        "Shared machineKey",
+        "FCEB Due Dec 18"
+      ],
+      "context": "With a public Nuclei template and shared pre-12.9.0 signing keys, unpatched self-hosted ONLYOFFICE portals face immediate automated scanning and post-exploit webshell persistence.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
+      "advisoryLabel": "ONLYOFFICE Zero-Day RCE — CVE-2026-142119",
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
+      "secondaryAdvisoryLabel": "ONLYOFFICE Workspace 12.9 Release Notes",
+      "secondaryDomain": "onlyoffice.com",
+      "flowSteps": [
+        {
+          "step": "1. PRESERVE LOGS FIRST",
+          "detail": "Save web, app, and host logs before recreating containers — BOD 26-04 triage requires checking for prior webshells or reverse SSH."
+        },
+        {
+          "step": "2. UPGRADE TO 12.9.1+",
+          "detail": "Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/.rpm 12.9.1 needs Node.js 24.22.3+). Plan for forced re-login for all users."
+        },
+        {
+          "step": "3. ISOLATE \u0026 ROTATE",
+          "detail": "Hunt .aspx shells and copied configs. If patching waits, SitRep recommends gating behind VPN and rotating stored secrets."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "VMware Tools Ransomware",
+      "qrSubtitle": "CVE-2023-20867 • KEV Ransomware \u0026 VMSA-2023-0013",
+      "system": "Broadcom VMware Tools \u0026 Linux open-vm-tools (vgauth Module)",
+      "cve": "CVE-2023-20867",
+      "status": "ESCALATED",
+      "affected": "VMware Tools 12.x.x (\u003c12.2.5), 11.x.x, and 10.3.x (\u003c10.3.26 on older Linux) plus unpatched Linux distribution open-vm-tools packages across Windows and Linux guest VMs",
+      "exploitationStatus": "Actively exploited in the wild (originally added to CISA KEV June 23, 2023 after UNC3886 exploitation; FCEB due date July 14, 2023 passed; forensicTriage: No). Escalated by CISA on Dec 15, 2026 to Known to be Used in Ransomware Campaigns (as of Dec 16, 2026)",
+      "sitrepNote": "SitRep recommends ignoring the low 3.9 CVSS base score now that ransomware operators actively chain hypervisor compromises into guest takeover—treat guest VMware Tools hygiene as a blast-radius control and pair this sweep with Priority 1's vCenter and ESXi patching.",
+      "severity": "critical",
+      "cvss": "HIGH • KEV RANSOMWARE",
+      "deadline": "PATCH VM TOOLS",
+      "beat1": "On December 15, CISA updated VMware Tools CVE-2023-20867 (VMSA-2023-0013, CVSS 3.9 base) in the KEV Catalog to Known to be Used in Ransomware Campaigns. Originally exploited by espionage group UNC3886 in 2023, the vgauth authentication bypass allows an attacker who already holds root access on an ESXi hypervisor to bypass host-to-guest authentication and compromise Windows and Linux guest virtual machines directly.",
+      "beat2": "Update VMware Tools across all guest VMs (Broadcom lists no workarounds). On Windows and modern guests, upgrade to 12.2.5 or later—and per Broadcom KB 93823, upgrade directly to 12.2.6+ on Windows VMs running 12.2.0 to avoid a known SRM and IP-customization regression. On Linux guests, install your distribution's patched open-vm-tools package (12.2.5-equivalent or distro backport) or legacy VMware Tools 10.3.26 on older Linux 10.3.x builds.",
+      "beat3": "Query vCenter and CMDB guest inventories for Windows VMs below 12.2.5 (noting 12.2.5 patches the CVE while 12.2.6+ avoids the 12.2.0 upgrade regression) and Linux VMs running unpatched open-vm-tools or \u003c10.3.26. Confirm underlying ESXi hypervisors are patched and locked down per Broadcom's vSphere Security guidance.",
+      "tokens": [
+        "CVE-2023-20867",
+        "KEV Ransomware",
+        "Win 12.2.6+ (KB93823)",
+        "open-vm-tools"
+      ],
+      "context": "CISA's ransomware escalation shows extortion crews weaponizing legacy hypervisor-to-guest pivots that many vulnerability programs deprioritized because of a 3.9 CVSS score.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
+      "advisoryLabel": "VMware Tools Ransomware — CVE-2023-20867",
+      "qrDataUri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHRklEQVR4nO3dMY7suhGGUV/DyQu9A+9/Vd6BwxeO8ysDzUd/RWoG58QjSuruH8QUiuSvr6+vvwH/n7/ffgD4CQQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEFAkCAgSBAQJAgIEgT+sXfZH//8V/0kf8Gf//n3X73k+cDPQaq/qe7+tPHii8+zYu9NN8b5dr8uMxI0BAkCggQBQYKAIEFgs2r3VBWUnoZqOCvD7t36ZPXvrr232PD+X5cZCQKCBAFBgoAgQUCQIJBV7Z7mGrou3vo58slK2t6Hs9f/Vr3Xx3HmXqq61wozEgQECQKCBAFBgoAgQWCwanfRXg1qr3Ns5V7V3ef+5ljX3OjIF5mRICBIEBAkCAgSBAQJAj+zardir3b0tlpW1XK2V2ncq2r+SGYkCAgSBAQJAoIEAUGCwGDV7mS55rcS0/PW1QrQqvvuaaXb7e7+eCc/wzODhMxIEBAkCAgSBAQJAoIEgaxq97aDEn5zd/3pyfNqn972zB9LrE8v/3WZkaAhSBAQJAgIEgQECQK/vr6+bj/DHXfPaFi519Pc7nNzn0ZStXs/MxIEBAkCggQBQYKAIEFgs9euWpg5VAhauWTvb6qrnuY66ypDNcOTbYdzzEgQECQICBIEBAkC32AT/WP/eu5tiLUyzopXLbY7vNH+xsOsXLXyMNVvyYwEAUGCgCBBQJAgIEgQyBb23d2X/eOwK4ZqUN/i7iuG+sLungNQMSNBQJAgIEgQECQICBIENqt2dxdaDRWCVm70NLex/d7zVC5WCL/jyZxmJAgIEgQECQKCBAFBgsDmCtmTyzBX7v5RVcd721LNuedZcawxcu6EgaoQakaCgCBBQJAgIEgQECQIDG6iX9VDNmovd1eS7u0Id7Ju9qpa38kGwrkeUTMSBAQJAoIEAUGCgCBBYLDXrroqqbTcXdJbvfjKyCvjvO3cjY/Dvv88TzMSBAQJAoIEAUGCgCBBYLDXbsXcSttjj7dnbvnwnrnOuo9vsbdCtlpQbIUsvIggQUCQICBIEBAkCGSnUTxVe5Ft1FVOboN298DTkwcuDH3pcx/7SWYkCAgSBAQJAoIEAUGCwGbVbs9c7eVjQenutntPQy2Fi/d6unsA68at3/aFmpEgIEgQECQICBIEBAkCmytkn+6e4PnbvU6uYz3p5Dmzx9797i+nYkaCgCBBQJAgIEgQECQIZCtk724B9/GSp7v7yK04uUL22Imxe8POtSY6jQJeRJAgIEgQECQICBIEsl67ORsVm2qJ5ckzI6qzHp7mNiHcG2ejMfLuRnwrzEgQECQICBIEBAkCggSBzapdVeuYOxv047B7Th6C8DPKWUlVc+7EWL128CKCBAFBgoAgQUCQILBZtTtZ9tlob3tb39pch97KyHe3iUtGfn9x0owEAUGCgCBBQJAgIEgQOLpCdm7p6FAL3Fwlba7697YnXLnq4yDVi8+1SpqRICBIEBAkCAgSBAQJApunUTzNVeSOHRtx8jSK73jSxMlxkmFPHrphRoKAIEFAkCAgSBAQJAhkK2T36irVAs+PXrVL2/8019u2Mk511cZbVH10K/TawasJEgQECQKCBAFBgkC2Qnau9jLUmrU3zs9Yo3ryeVbuteHkF7HCjAQBQYKAIEFAkCAgSBDIVsg+ndy67eNpFCcPJniaq3e9baXt3Dgfh73LjAQBQYKAIEFAkCAgSBA4uq/dyY3jNm79M7rmVkZesfdeG/e6ex5xdS8zEgQECQKCBAFBgoAgQeDoGbIrhprHVi6Z26Fu7jCFk8tCX3UsyNyHs8eMBAFBgoAgQUCQICBIEBg8jWLl7Im9ez0l9Zm5xr+5vebeZugJqzreHDMSBAQJAoIEAUGCgCBBYHBfu6eLrWLf7rSFRXdbzpJPrOqjm2sgXGFGgoAgQUCQICBIEBAkCGxW7eYqLSuSQtCeucLjnPfvmHdR9cMwI0FAkCAgSBAQJAgcbRGac+w0xbv7Qt1d6jfUQnV3R7EnLUJwjSBBQJAgIEgQECQIZC1CJ220CK0MUl31HfeAr2y86auay7aZkSAgSBAQJAgIEgQECQLZ0Zd393xK2rfm6niVk3XFFUObk819fXrt4NUECQKCBAFBgoAgQSCr2j2d7Ib67aqqOFN1xFUlzZMba1W9fx9HnitynmxoNCNBQJAgIEgQECQICBIEBqt2J32s/PzU1aZz71X10Q1tObh367k6nhkJAoIEAUGCgCBBQJAg8EOqdhu9dpXqWIS9BZ531+dWbzrk5IdjRoKAIEFAkCAgSBAQJAgMVu0utrfNVZOqkavd5+4epXpx37+3LV42I0FAkCAgSBAQJAgIEgSyqt3dU2WT0yjmKmB3T7WoOvSOta7NlSvnmJEgIEgQECQICBIEBAkCv76+vm4/A3x7ZiQICBIEBAkCggQBQYKAIEFAkCAgSBAQJAgIEgQECQKCBAFBgoAgQUCQICBIEBAkCPwXPI6rR8xY3K4AAAAASUVORK5CYII=",
+      "secondaryAdvisoryUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23675",
+      "secondaryAdvisoryLabel": "Broadcom Security Advisory VMSA-2023-0013",
+      "secondaryDomain": "support.broadcom.com"
+    },
+    {
+      "rank": 4,
+      "shortName": "Chrome 159 \u0026 Firefox Patch",
+      "qrSubtitle": "Chrome 159 (236 Fixes) • Firefox 162.0.1",
+      "system": "Google Chrome 159 Stable \u0026 Mozilla Firefox 162",
+      "cve": "236 FIXES • 22 CRIT",
+      "status": "UPDATED",
+      "affected": "Google Chrome Stable \u003c159.0.8154.107/.108 (Windows/macOS) and \u003c159.0.8154.107 (Linux/Android); Mozilla Firefox \u003c162.0.1 (Microsoft Edge Desktop Stable remains on 159.0.4402.55 pending Chromium parity update)",
+      "exploitationStatus": "No known in-the-wild exploitation reported for the December 15 Chrome 159 or Firefox 162.0.1 batches as of Dec 16, 2026",
+      "sitrepNote": "With 22 Critical flaws in a single Chromium batch, SitRep recommends enforcing Chrome and Edge RelaunchNotification=2 with a tight RelaunchNotificationPeriod (such as 4 hours) via MDM/GPO so critical fixes do not sit unapplied across multi-day sessions.",
+      "severity": "high",
+      "cvss": "CRITICAL • FLEET PATCH",
+      "deadline": "UPDATE \u0026 RELAUNCH",
+      "beat1": "Just five days after Chrome 159's initial 273-flaw rollout, Google shipped a second massive Chrome 159 Stable release on December 15—updating Windows and macOS to 159.0.8154.107/.108 and Linux/Android to 159.0.8154.107 with 236 additional security fixes, including 22 Critical memory-safety vulnerabilities across Tint/WebGPU (CVE-2026-153134, CVE-2026-153207, CVE-2026-153241), Dawn, Network, and SVG. On the same day, Mozilla released Firefox 162.0.1 (MFSA 2026-142) fixing High-impact invalid pointer flaw CVE-2026-151049. No active exploitation is reported for either batch as of December 16.",
+      "beat2": "Deploy Chrome 159.0.8154.107/.108 (Windows/macOS) and 159.0.8154.107 (Linux/Android) alongside Firefox 162.0.1 across enterprise and personal fleets, and ensure users relaunch their browsers so staged updates take effect.",
+      "beat3": "Audit endpoint and MDM telemetry for active running Chrome \u003e=159.0.8154.107 and Firefox \u003e=162.0.1—not merely downloaded pending-restart builds—and monitor Microsoft Edge Security Release Notes for the impending Chromium 159 parity update.",
+      "tokens": [
+        "Chrome 159.0.8154.107",
+        "236 Fixes / 22 Crit",
+        "Firefox 162.0.1",
+        "Force Relaunch"
+      ],
+      "context": "Two back-to-back 200+ fix Chrome 159 drops within five days make automated relaunch enforcement—and tracking Edge's parity release—essential to closing client-side exposure.",
+      "domain": "chromereleases.googleblog.com",
+      "advisoryPath": "chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+      "advisoryUrl": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+      "advisoryLabel": "Chrome 159 \u0026 Firefox Patch — 236 FIXES • 22 CRIT",
+      "qrDataUri": "data:image/png;base64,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",
+      "secondaryAdvisoryUrl": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/",
+      "secondaryAdvisoryLabel": "Mozilla Security Advisory MFSA 2026-142 (Firefox 162.0.1)",
+      "secondaryDomain": "mozilla.org"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/n-j3sSfDTsc"
+};
+    const NAV_LINKS = {"home": "../index.html", "prev": {"href": "2026-12-15.html", "label": "Dec 15, 2026"}};
+
+    let state = {
+      showContext: false,
+      searchQuery: '',
+      completedChecks: {}
+    };
+
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('infosecsitrep_checks_v2') || '{}');
+      if (saved && typeof saved === 'object') state.completedChecks = saved;
+    } catch (e) {}
+
+    function persistChecks() {
+      try {
+        window.localStorage.setItem('infosecsitrep_checks_v2', JSON.stringify(state.completedChecks));
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw, allowRelative) {
+      const s = String(raw || '').trim();
+      if (!s) return '#';
+      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
+        return s;
+      }
+      try {
+        const u = new URL(s);
+        if (u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
+    }
+
+    function renderMasthead() {
+      document.getElementById('series-badge').textContent = EDITION.seriesName;
+      document.getElementById('date-chip').textContent = EDITION.date;
+      document.getElementById('edition-title').textContent = EDITION.title;
+      document.getElementById('edition-lede').textContent = EDITION.lede;
+      document.getElementById('runtime-pill').textContent = EDITION.runtime;
+      document.getElementById('footer-line').textContent = `InfoSec SitRep  |  infosecsitrep.com  |  ${EDITION.date}`;
+    }
+
+    function renderKpis() {
+      document.getElementById('kpi-grid').innerHTML = EDITION.kpis.map(function(k, idx) {
+        return `
+          <div class="kpi-card ${esc(k.tone)}">
+            <div class="inset-bar"></div>
+            <span class="kpi-signal">SIGNAL 0${idx + 1}</span>
+            <div class="kpi-value">${esc(k.value)}</div>
+            <div class="kpi-label">${esc(k.label)}</div>
+            <span class="kpi-note">${esc(k.note)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgress() {
+      const total = EDITION.priorities.length * 2;
+      let done = 0;
+      EDITION.priorities.forEach(function(p) {
+        if (state.completedChecks[`${EDITION.id}::p${p.rank}::order`]) done++;
+        if (state.completedChecks[`${EDITION.id}::p${p.rank}::verify`]) done++;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `Checklist Progress: ${done} / ${total} Checks`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function escWrap(str) {
+      return esc(str).replace(/([\\/_])/g, '$1<wbr>');
+    }
+
+    function statusClass(status) {
+      const s = String(status || '').toUpperCase();
+      if (s === 'ESCALATED') return 'escalated';
+      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
+      return '';
+    }
+
+    function renderPriorities() {
+      const listEl = document.getElementById('priorities-list');
+      const q = state.searchQuery.trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const items = EDITION.priorities.filter(function(p) {
+        if (!terms.length) return true;
+        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
+        const hay = [
+          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
+          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
+          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
+          (p.tokens || []).join(' ')
+        ].join(' ').toLowerCase();
+        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="priority-card"><p class="beat-text">No priorities match “${esc(state.searchQuery)}”.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function(p) {
+        const orderKey = `${EDITION.id}::p${p.rank}::order`;
+        const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
+        const orderDone = Boolean(state.completedChecks[orderKey]);
+        const verifyDone = Boolean(state.completedChecks[verifyKey]);
+
+        const statusHtml = p.status
+          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
+          : '';
+
+        const factStripHtml = (p.affected || p.exploitationStatus) ? `
+            <div class="fact-strip">
+              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${escWrap(p.affected)}</span></div>` : ''}
+              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${escWrap(p.exploitationStatus)}</span></div>` : ''}
+            </div>` : '';
+
+        const sitrepNoteHtml = p.sitrepNote ? `
+            <div class="sitrep-note">
+              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
+              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.sitrepNote)}</p>
+            </div>` : '';
+
+        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
+                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
+
+        const flowHtml = p.flowSteps ? `
+          <div class="chevron-flow">
+            ${p.flowSteps.map(function(fs) {
+              return `<div class="chevron-step"><span class="chevron-step-num">${esc(fs.step)}</span><span class="chevron-step-desc">${escWrap(fs.detail)}</span></div>`;
+            }).join('')}
+          </div>` : '';
+
+        const tokensHtml = (p.tokens || []).map(function(t) {
+          return `<span class="mono-token">${esc(t)}</span>`;
+        }).join('');
+
+        return `
+          <article class="priority-card ${p.severity === 'high' ? 'severity-high' : ''}">
+            <div class="priority-top-bar"></div>
+            <div class="priority-top">
+              <div>
+                <div class="priority-id-group">
+                  <span class="rank-badge">PRIORITY 0${p.rank}</span>
+                  ${statusHtml}
+                  <span class="cve-chip">${esc(p.cve)}</span>
+                  <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
+                  <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
+                </div>
+                <h3 class="priority-title">${esc(p.system)}</h3>
+              </div>
+              <div class="code-tokens">${tokensHtml}</div>
+            </div>
+            ${factStripHtml}
+            <div class="beats-grid">
+              <div class="beat-box beat-threat">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Threat &amp; Exposure</span>
+                <p class="beat-text">${escWrap(p.beat1)}</p>
+              </div>
+
+              <div class="beat-box beat-order">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Immediate Action</span>
+                <p class="beat-text">${escWrap(p.beat2)}</p>
+                ${flowHtml}
+                <label class="check-row ${orderDone ? 'done' : ''}">
+                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
+                  <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
+                </label>
+              </div>
+
+              <div class="beat-box beat-verify">
+                <div class="beat-bar"></div>
+                <span class="beat-label">Verify &amp; Hunt</span>
+                <p class="beat-text">${escWrap(p.beat3)}</p>
+                <label class="check-row ${verifyDone ? 'done' : ''}">
+                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
+                  <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
+                </label>
+              </div>
+            </div>
+            ${sitrepNoteHtml}
+            <div class="context-panel ${state.showContext ? '' : 'hidden'}">
+              <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
+              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.context)}</p>
+            </div>
+
+            <div class="priority-footer-bar">
+              <div class="advisory-links-stack">
+                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
+                ${secondaryLinkHtml}
+              </div>
+              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderQrCards() {
+      document.getElementById('qr-grid').innerHTML = EDITION.priorities.map(function(p) {
+        const cls = p.rank <= 3 ? '' : 'p-high';
+        return `
+          <div class="qr-card ${cls}">
+            <div class="inset-bar"></div>
+            <div class="qr-title">${p.rank}. ${esc(p.shortName || p.system)}</div>
+            <div class="qr-sub">${esc(p.qrSubtitle || p.cve)}</div>
+            <div class="qr-frame"><img src="${esc(p.qrDataUri)}" alt="QR code for ${esc(p.advisoryLabel)}" /></div>
+            <a class="qr-domain" href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer">${esc(p.domain)} ↗</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPager() {
+      const bar = document.getElementById('pager-bar');
+      const parts = [];
+      if (NAV_LINKS.prev) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.prev.href, true))}">← Older: ${esc(NAV_LINKS.prev.label)}</a>`);
+      } else if (NAV_LINKS.home) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.home, true))}">← All Briefings</a>`);
+      }
+      parts.push(`<span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span>`);
+      if (NAV_LINKS.next) {
+        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.next.href, true))}">Newer: ${esc(NAV_LINKS.next.label)} →</a>`);
+      } else if (EDITION.youtubeUrl) {
+        parts.push(`<a class="btn-action primary" href="${esc(safeUrl(EDITION.youtubeUrl, false))}" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a>`);
+      }
+      bar.innerHTML = parts.join('');
+    }
+
+    function toggleCheck(key, checked) {
+      if (checked) state.completedChecks[key] = true;
+      else delete state.completedChecks[key];
+      persistChecks();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function resetEditionChecks() {
+      EDITION.priorities.forEach(function(p) {
+        delete state.completedChecks[`${EDITION.id}::p${p.rank}::order`];
+        delete state.completedChecks[`${EDITION.id}::p${p.rank}::verify`];
+      });
+      persistChecks();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function toggleContextMode() {
+      state.showContext = !state.showContext;
+      const btn = document.getElementById('btn-toggle-context');
+      btn.classList.toggle('active', state.showContext);
+      renderPriorities();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || '';
+      renderPriorities();
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+      } catch (e) {}
+    }
+
+    document.getElementById('search-input').addEventListener('input', function(e) {
+      handleSearch(e.target.value);
+    });
+    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
+    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
+
+    const prioritiesEl = document.getElementById('priorities-list');
+    prioritiesEl.addEventListener('change', function(e) {
+      if (e.target.matches('input[data-check-key]')) {
+        toggleCheck(e.target.dataset.checkKey, e.target.checked);
+      }
+    });
+    prioritiesEl.addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-copy-text]');
+      if (btn) copyText(btn.dataset.copyText, btn);
+    });
+
+    // Hydrate saved checklist state on top of statically pre-rendered HTML
+    if (Object.keys(state.completedChecks).length > 0) {
+      renderPriorities();
+    }
+    updateProgress();
+  </script>
+</body>
+</html>

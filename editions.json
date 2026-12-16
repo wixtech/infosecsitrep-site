@@ -1,5 +1,85 @@
 [
   {
+    "id": "sitrep120-2026-12-16",
+    "episode_date": "2026-12-16",
+    "date": "Dec 16, 2026",
+    "series": "Daily Briefing",
+    "title": "Active Threats & Immediate Orders \u2014 Dec 16, 2026",
+    "url": "episodes/2026-12-16.html",
+    "priorities": [
+      {
+        "rank": 1,
+        "short_name": "VMware vCenter Auth Bypass",
+        "cve": "CVE-2026-123903",
+        "status": "NEW",
+        "severity": "CRITICAL \u2022 CISA KEV",
+        "deadline": "PATCH BY DEC 18",
+        "summary_order": "Apply Broadcom standard vCenter updates (9.1.2, 9.0.2.0300, 8.0 U3m, or VCF 5.2.5 \u2014 Quick Patch does not cover this fix), complete BOD 26-04 triage by Dec 18 (FCEB agencies; urgent benchmark for all), and audit SSO admins and signing keys on exposed appliances.",
+        "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
+        "advisory_domain": "cisa.gov",
+        "tokens": [
+          "CVE-2026-123903",
+          "No Quick Patch",
+          "FCEB Due Dec 18",
+          "Rotate SSO Key"
+        ]
+      },
+      {
+        "rank": 2,
+        "short_name": "ONLYOFFICE Zero-Day RCE",
+        "cve": "CVE-2026-142119",
+        "status": "NEW",
+        "severity": "CRITICAL \u2022 CISA KEV",
+        "deadline": "PATCH BY DEC 18",
+        "summary_order": "Preserve logs first, upgrade self-hosted ONLYOFFICE Workspace on Linux/Mono to 12.9.1 (Docker 12.9.1.1989) or 12.9.0 (12.9.0.1980), complete BOD 26-04 forensic triage by Dec 18 (FCEB agencies; urgent benchmark for all), and hunt webshells and reverse SSH.",
+        "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
+        "advisory_domain": "cisa.gov",
+        "tokens": [
+          "CVE-2026-142119",
+          "Docker 12.9.1.1989",
+          "Shared machineKey",
+          "FCEB Due Dec 18"
+        ]
+      },
+      {
+        "rank": 3,
+        "short_name": "VMware Tools Ransomware",
+        "cve": "CVE-2023-20867",
+        "status": "ESCALATED",
+        "severity": "HIGH \u2022 KEV RANSOMWARE",
+        "deadline": "PATCH VM TOOLS",
+        "summary_order": "Audit and update guest VMware Tools to 12.2.5+ (jump straight to 12.2.6+ on Windows VMs moving from 12.2.0 per KB 93823) and Linux guests to distro-patched open-vm-tools or legacy 10.3.26, and verify ESXi hosts are hardened.",
+        "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
+        "advisory_domain": "cisa.gov",
+        "tokens": [
+          "CVE-2023-20867",
+          "KEV Ransomware",
+          "Win 12.2.6+ (KB93823)",
+          "open-vm-tools"
+        ]
+      },
+      {
+        "rank": 4,
+        "short_name": "Chrome 159 & Firefox Patch",
+        "cve": "236 FIXES \u2022 22 CRIT",
+        "status": "UPDATED",
+        "severity": "CRITICAL \u2022 FLEET PATCH",
+        "deadline": "UPDATE & RELAUNCH",
+        "summary_order": "Deploy the second Chrome 159 Stable drop (159.0.8154.107/.108 Win/Mac; .107 Linux/Android \u2014 236 fixes, 22 Critical) and Firefox 162.0.1 (MFSA 2026-142), force browser relaunches via MDM/GPO, and track Microsoft's pending Edge parity update.",
+        "advisory_url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+        "advisory_domain": "chromereleases.googleblog.com",
+        "tokens": [
+          "Chrome 159.0.8154.107",
+          "236 Fixes / 22 Crit",
+          "Firefox 162.0.1",
+          "Force Relaunch"
+        ]
+      }
+    ],
+    "search_text": "2026-12-16 Dec 16, 2026 SitRep 120 VMware vCenter Auth Bypass Broadcom VMware vCenter Server (vmdir LDAP Service) CVE-2026-123903 NEW VMware vCenter Server in VCF/VVF 9.1.x (<9.1.2), VCF/VVF 9.0.x (<9.0.2.0300), vCenter 8.0 (<8.0 U3m), VCF 5.x (<5.2.5, which bundles patched vCenter 8.0 U3m via KB88287), and unsupported 7.0/6.7/6.5 (7.0 requires extended support) Actively exploited in the wild; added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026). Separately, Hive Pro reported an unattributed AI-assisted intrusion against an exposed vCenter 8.0.0 completing admin takeover and SSO token-signing key theft in 69 seconds CRITICAL \u2022 CISA KEV PATCH BY DEC 18 Apply Broadcom standard vCenter updates (9.1.2, 9.0.2.0300, 8.0 U3m, or VCF 5.2.5 \u2014 Quick Patch does not cover this fix), complete BOD 26-04 triage by Dec 18 (FCEB agencies; urgent benchmark for all), and audit SSO admins and signing keys on exposed appliances. cisa.gov https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903 Broadcom Security Advisory VMSA-2026-0011 On December 15, CISA added Broadcom VMware vCenter Server CVE-2026-123903 (CVSS 9.8, originally disclosed in VMSA-2026-0011) to the KEV Catalog with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). The flaw is an unauthenticated LDAP-reachable authentication bypass in VMware Directory Service (vmdir) allowing privileged directory operations, rogue admin creation, and access to sensitive vCenter SSO data. Separately, Hive Pro documented an unattributed AI-assisted intrusion on an internet-facing vCenter 8.0.0 that gained admin access, exfiltrated 1,500+ directory entries, and stole the SSO token-signing key in 69 seconds. Apply Broadcom's full standard vCenter update immediately: 9.1.2 (VCF/VVF 9.1.x), 9.0.2.0300 (VCF/VVF 9.0.x), 8.0 U3m (vCenter 8.0), or VCF 5.2.5 (Async Patching Guide KB88287; Telco Cloud KB463501). Broadcom lists no workarounds, and per Broadcom's supplemental FAQ (cited by Rapid7), vCenter Quick Patch is not eligible for this fix. Hosts already running vCenter 8.0 U3m for CVE-2026-123890 are already patched against CVE-2026-123903. Verify active vCenter builds meet the fixed versions above. For any vCenter instance reachable from untrusted networks prior to patching, execute BOD 26-04 forensic triage: audit Administrators and SSO directory groups for rogue accounts and inspect vmdir logs before trusting the appliance. Patching alone does not evict rogue administrators or invalidate a stolen SSO token-signing key. SitRep recommends removing any direct internet exposure of vCenter immediately, restricting management and LDAP/LDAPS (389/636) to MFA-enforced jump hosts, and\u2014on any previously exposed vCenter\u2014rotating the STS/SSO token-signing certificate and resetting vCenter and ESXi credentials. A 69-second AI-assisted compromise stealing the vCenter SSO token-signing key means internet-exposed virtualization control planes require full post-exposure identity rotation, not just a version bump. CVE-2026-123903 No Quick Patch FCEB Due Dec 18 Rotate SSO Key ONLYOFFICE Zero-Day RCE ONLYOFFICE Workspace / Community Server (Linux / Mono / Docker) CVE-2026-142119 NEW Self-hosted ONLYOFFICE Workspace / Community Server <=12.8.0 running on Linux/Mono (Docker onlyoffice/communityserver <=12.8.0.1971; Linux .deb/.rpm 1.0\u201312.8.0; GitHub tags through v12.8); pre-12.9.0 installations shared a default machineKey Exploited in the wild as a zero-day (uncovered by Barricade Cyber Solutions during Oct 2026 IR; public GitHub PoC Dec 7; Nuclei template merged Dec 14). Added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026) CRITICAL \u2022 CISA KEV PATCH BY DEC 18 Preserve logs first, upgrade self-hosted ONLYOFFICE Workspace on Linux/Mono to 12.9.1 (Docker 12.9.1.1989) or 12.9.0 (12.9.0.1980), complete BOD 26-04 forensic triage by Dec 18 (FCEB agencies; urgent benchmark for all), and hunt webshells and reverse SSH. cisa.gov https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119 ONLYOFFICE Workspace 12.9 Release Notes On December 15, CISA added ONLYOFFICE Workspace CVE-2026-142119 (CVSS 9.8) to the KEV Catalog under BOD 26-04 with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies (an urgent benchmark for all organizations). Authentication pages on Linux/Mono deployments fail to validate ASP.NET ViewState MAC integrity, enabling unauthenticated remote command execution as the ONLYOFFICE service account\u2014compounded by a default shared machineKey in pre-12.9.0 installs. Barricade Cyber Solutions uncovered in-the-wild zero-day exploitation deploying webshells and reverse SSH, and a public PoC (Dec 7) plus Nuclei template (Dec 14) accelerate opportunistic scanning. Preserve web, application, and host logs before upgrading or recreating containers. Upgrade to ONLYOFFICE Community Server 12.9.1 (recommended; Docker Hub tag onlyoffice/communityserver:12.9.1.1989; native .deb/.rpm installs running Node.js services require Node.js 24.22.3+) or minimum fixed 12.9.0 (Docker 12.9.0.1980; Linux .deb/.rpm 12.9.0). Version 12.9.0+ enables ViewState MAC validation on Mono, generates a unique per-installation machineKey and auth-token signing secret, and scopes Docker onlyoffice sudo permissions. Plan for forced re-authentication: ONLYOFFICE confirms all users must sign in again after upgrading. Confirm running packages or containers report 12.9.0+ (12.9.1.1989 or 12.9.0.1980). Inspect web roots and container filesystems for dropped .aspx webshells, copied web/system config files, unauthorized reverse SSH binaries, rogue accounts, or cron jobs. If change windows delay upgrading, SitRep recommends taking internet-exposed ONLYOFFICE Workspace portals offline or restricting them behind VPN/zero-trust access immediately, and rotating credentials or API keys stored on any exposed pre-12.9.0 instance. With a public Nuclei template and shared pre-12.9.0 signing keys, unpatched self-hosted ONLYOFFICE portals face immediate automated scanning and post-exploit webshell persistence. CVE-2026-142119 Docker 12.9.1.1989 Shared machineKey FCEB Due Dec 18 1. PRESERVE LOGS FIRST Save web, app, and host logs before recreating containers \u2014 BOD 26-04 triage requires checking for prior webshells or reverse SSH. 2. UPGRADE TO 12.9.1+ Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/.rpm 12.9.1 needs Node.js 24.22.3+). Plan for forced re-login for all users. 3. ISOLATE & ROTATE Hunt .aspx shells and copied configs. If patching waits, SitRep recommends gating behind VPN and rotating stored secrets. VMware Tools Ransomware Broadcom VMware Tools & Linux open-vm-tools (vgauth Module) CVE-2023-20867 ESCALATED VMware Tools 12.x.x (<12.2.5), 11.x.x, and 10.3.x (<10.3.26 on older Linux) plus unpatched Linux distribution open-vm-tools packages across Windows and Linux guest VMs Actively exploited in the wild (originally added to CISA KEV June 23, 2023 after UNC3886 exploitation; FCEB due date July 14, 2023 passed; forensicTriage: No). Escalated by CISA on Dec 15, 2026 to Known to be Used in Ransomware Campaigns (as of Dec 16, 2026) HIGH \u2022 KEV RANSOMWARE PATCH VM TOOLS Audit and update guest VMware Tools to 12.2.5+ (jump straight to 12.2.6+ on Windows VMs moving from 12.2.0 per KB 93823) and Linux guests to distro-patched open-vm-tools or legacy 10.3.26, and verify ESXi hosts are hardened. cisa.gov https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867 Broadcom Security Advisory VMSA-2023-0013 On December 15, CISA updated VMware Tools CVE-2023-20867 (VMSA-2023-0013, CVSS 3.9 base) in the KEV Catalog to Known to be Used in Ransomware Campaigns. Originally exploited by espionage group UNC3886 in 2023, the vgauth authentication bypass allows an attacker who already holds root access on an ESXi hypervisor to bypass host-to-guest authentication and compromise Windows and Linux guest virtual machines directly. Update VMware Tools across all guest VMs (Broadcom lists no workarounds). On Windows and modern guests, upgrade to 12.2.5 or later\u2014and per Broadcom KB 93823, upgrade directly to 12.2.6+ on Windows VMs running 12.2.0 to avoid a known SRM and IP-customization regression. On Linux guests, install your distribution's patched open-vm-tools package (12.2.5-equivalent or distro backport) or legacy VMware Tools 10.3.26 on older Linux 10.3.x builds. Query vCenter and CMDB guest inventories for Windows VMs below 12.2.5 (noting 12.2.5 patches the CVE while 12.2.6+ avoids the 12.2.0 upgrade regression) and Linux VMs running unpatched open-vm-tools or <10.3.26. Confirm underlying ESXi hypervisors are patched and locked down per Broadcom's vSphere Security guidance. SitRep recommends ignoring the low 3.9 CVSS base score now that ransomware operators actively chain hypervisor compromises into guest takeover\u2014treat guest VMware Tools hygiene as a blast-radius control and pair this sweep with Priority 1's vCenter and ESXi patching. CISA's ransomware escalation shows extortion crews weaponizing legacy hypervisor-to-guest pivots that many vulnerability programs deprioritized because of a 3.9 CVSS score. CVE-2023-20867 KEV Ransomware Win 12.2.6+ (KB93823) open-vm-tools Chrome 159 & Firefox Patch Google Chrome 159 Stable & Mozilla Firefox 162 236 FIXES \u2022 22 CRIT UPDATED Google Chrome Stable <159.0.8154.107/.108 (Windows/macOS) and <159.0.8154.107 (Linux/Android); Mozilla Firefox <162.0.1 (Microsoft Edge Desktop Stable remains on 159.0.4402.55 pending Chromium parity update) No known in-the-wild exploitation reported for the December 15 Chrome 159 or Firefox 162.0.1 batches as of Dec 16, 2026 CRITICAL \u2022 FLEET PATCH UPDATE & RELAUNCH Deploy the second Chrome 159 Stable drop (159.0.8154.107/.108 Win/Mac; .107 Linux/Android \u2014 236 fixes, 22 Critical) and Firefox 162.0.1 (MFSA 2026-142), force browser relaunches via MDM/GPO, and track Microsoft's pending Edge parity update. chromereleases.googleblog.com https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html Mozilla Security Advisory MFSA 2026-142 (Firefox 162.0.1) Just five days after Chrome 159's initial 273-flaw rollout, Google shipped a second massive Chrome 159 Stable release on December 15\u2014updating Windows and macOS to 159.0.8154.107/.108 and Linux/Android to 159.0.8154.107 with 236 additional security fixes, including 22 Critical memory-safety vulnerabilities across Tint/WebGPU (CVE-2026-153134, CVE-2026-153207, CVE-2026-153241), Dawn, Network, and SVG. On the same day, Mozilla released Firefox 162.0.1 (MFSA 2026-142) fixing High-impact invalid pointer flaw CVE-2026-151049. No active exploitation is reported for either batch as of December 16. Deploy Chrome 159.0.8154.107/.108 (Windows/macOS) and 159.0.8154.107 (Linux/Android) alongside Firefox 162.0.1 across enterprise and personal fleets, and ensure users relaunch their browsers so staged updates take effect. Audit endpoint and MDM telemetry for active running Chrome >=159.0.8154.107 and Firefox >=162.0.1\u2014not merely downloaded pending-restart builds\u2014and monitor Microsoft Edge Security Release Notes for the impending Chromium 159 parity update. With 22 Critical flaws in a single Chromium batch, SitRep recommends enforcing Chrome and Edge RelaunchNotification=2 with a tight RelaunchNotificationPeriod (such as 4 hours) via MDM/GPO so critical fixes do not sit unapplied across multi-day sessions. Two back-to-back 200+ fix Chrome 159 drops within five days make automated relaunch enforcement\u2014and tracking Edge's parity release\u2014essential to closing client-side exposure. Chrome 159.0.8154.107 236 Fixes / 22 Crit Firefox 162.0.1 Force Relaunch",
+    "youtube_url": "https://youtube.com/shorts/n-j3sSfDTsc"
+  },
+  {
     "id": "sitrep120-2026-12-15",
     "episode_date": "2026-12-15",
     "date": "Dec 15, 2026",

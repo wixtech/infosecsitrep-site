@@ -6,7 +6,18 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Active Threats &amp; Immediate Orders — Dec 16, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-16.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-16.html</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] VMware vCenter Auth Bypass (CVE-2026-123903)&lt;/strong&gt; [PATCH BY DEC 18]: Apply Broadcom standard vCenter updates (9.1.2, 9.0.2.0300, 8.0 U3m, or VCF 5.2.5 — Quick Patch does not cover this fix), complete BOD 26-04 triage by Dec 18 (FCEB agencies; urgent benchmark for all), and audit SSO admins and signing keys on exposed appliances. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [NEW] ONLYOFFICE Zero-Day RCE (CVE-2026-142119)&lt;/strong&gt; [PATCH BY DEC 18]: Preserve logs first, upgrade self-hosted ONLYOFFICE Workspace on Linux/Mono to 12.9.1 (Docker 12.9.1.1989) or 12.9.0 (12.9.0.1980), complete BOD 26-04 forensic triage by Dec 18 (FCEB agencies; urgent benchmark for all), and hunt webshells and reverse SSH. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [ESCALATED] VMware Tools Ransomware (CVE-2023-20867)&lt;/strong&gt; [PATCH VM TOOLS]: Audit and update guest VMware Tools to 12.2.5+ (jump straight to 12.2.6+ on Windows VMs moving from 12.2.0 per KB 93823) and Linux guests to distro-patched open-vm-tools or legacy 10.3.26, and verify ESXi hosts are hardened. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [UPDATED] Chrome 159 &amp;amp; Firefox Patch (236 FIXES • 22 CRIT)&lt;/strong&gt; [UPDATE &amp;amp; RELAUNCH]: Deploy the second Chrome 159 Stable drop (159.0.8154.107/.108 Win/Mac; .107 Linux/Android — 236 fixes, 22 Critical) and Firefox 162.0.1 (MFSA 2026-142), force browser relaunches via MDM/GPO, and track Microsoft&amp;#x27;s pending Edge parity update. (&lt;a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"&gt;chromereleases.googleblog.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/n-j3sSfDTsc"&gt;https://youtube.com/shorts/n-j3sSfDTsc&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Active Threats &amp; Immediate Orders — Dec 15, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-15.html</link>
