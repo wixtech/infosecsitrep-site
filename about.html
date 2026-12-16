@@ -477,10 +477,10 @@
         <span class="card-kicker">Workflow Transparency</span>
         <h2 class="card-heading">What "AI-Generated, Human-Verified" Means</h2>
         <p class="card-body">
-          Every daily briefing is drafted with <a class="inline-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Google Gemini</a> to aggregate vendor advisories, CISA KEV additions, and security research—then reviewed, edited, and explicitly approved by <a class="inline-link" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">Kevin Wixted</a> (retired CISO, 30+ years in IT and information security) before anything renders or publishes.
+          Every daily briefing is drafted with <a class="inline-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Google Gemini</a> to aggregate vendor advisories, CISA KEV additions, and security research, then independently cross-checked by <a class="inline-link" href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer">Anthropic Claude</a> for factual omissions, attribution precision, and remediation parity. Finally, <a class="inline-link" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">Kevin Wixted</a> (retired CISO, 30+ years in IT and information security) reviews, edits, and explicitly approves every priority and source link before anything renders or publishes.
         </p>
         <p class="card-body">
-          We do not run fully autonomous publishing. AI handles drafting, summarization, and deterministic asset generation; the human editor owns priority selection, technical accuracy review, and final release approval.
+          We do not run fully autonomous publishing. AI handles drafting, cross-checking, and deterministic asset generation; the human editor owns priority selection, technical accuracy review, and final release approval.
         </p>
       </article>
 
@@ -524,6 +524,9 @@
       </div>
       <div>
         <p class="card-body" style="margin-bottom: 0.5rem;">
+          <strong>Also on Our Radar:</strong> Notable developments beyond the Top 4 are surfaced below the main orders on each episode page as concise situational-awareness pointers with verified primary links (without step-by-step remediation orders), keeping operational triage focused on the Top 4 while preserving broader visibility.
+        </p>
+        <p class="card-body" style="margin-bottom: 0.5rem;">
           <strong>Roll-off &amp; carry-over:</strong> Items roll off the daily Top 4 as newer priorities displace them—this does not mean they are resolved; check <a class="inline-link" href="index.html#archive-section">earlier briefings in the archive</a> for open issues. Stories that return on subsequent days due to significant developments carry an explicit status tag:
         </p>
         <div class="badge-legend">
@@ -548,6 +551,9 @@
         <p class="card-body">
           Speed never overrides accuracy. When an error, patch-supersedence nuance, broken link, or source discrepancy is identified after publication, we correct the affected show notes page, update its <em>Verified</em> timestamp, and publish a dated <strong>Correction &amp; Update Log</strong> banner at the top of that episode page.
         </p>
+        <p class="card-body">
+          <strong>YouTube Shorts vs. Show Notes:</strong> Published YouTube Shorts are immutable point-in-time video snapshots, while episode pages on infosecsitrep.com are the living source of record. When a post-publish fix changes a critical patch version or could cause operational harm, we replace the Short or pin a correction on YouTube; supplemental context, expanded IOCs, and link fixes are logged on the episode page.
+        </p>
         <div class="correction-box">
           <p class="card-body">
             <strong>Spot an inaccuracy or missing primary source?</strong> Send the episode date, priority number, and canonical source link to:
@@ -569,7 +575,7 @@
 
     <footer class="site-footer">
       <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
   </main>

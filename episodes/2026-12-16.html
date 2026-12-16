@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="InfoSec SitRep — Dec 16, 2026 | Show Notes | infosecsitrep.com">
   <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 &amp; Firefox…">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 16, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 \u0026 Firefox…", "datePublished": "2026-12-16T12:00:00Z", "dateModified": "2026-12-16T15:20:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-16.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "VMware vCenter Auth Bypass, CVE-2026-123903, No Quick Patch, ONLYOFFICE Zero-Day RCE, CVE-2026-142119, Docker 12.9.1.1989, VMware Tools Ransomware, CVE-2023-20867, Hunt ESXi First, Chrome 159 \u0026 Firefox Patch, 236 FIXES • 22 CRIT, Chrome 159.0.8154.107, Ext Stable 156.0.8078.157"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 16, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 16, 2026: VMware vCenter Auth Bypass (CVE-2026-123903), ONLYOFFICE Zero-Day RCE (CVE-2026-142119), VMware Tools Ransomware (CVE-2023-20867), Chrome 159 \u0026 Firefox…", "datePublished": "2026-12-16T12:00:00Z", "dateModified": "2026-12-16T15:45:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-16.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "VMware vCenter Auth Bypass, CVE-2026-123903, No Quick Patch, ONLYOFFICE Zero-Day RCE, CVE-2026-142119, Docker 12.9.1.1989, VMware Tools Ransomware, CVE-2023-20867, Hunt ESXi First, Chrome 159 \u0026 Firefox Patch, 236 FIXES • 22 CRIT, Chrome 159.0.8154.107, Ext Stable 156.0.8078.157"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -208,7 +208,9 @@
       letter-spacing: -0.025em;
       line-height: 1.12;
       margin: 0 0 0.55rem 0;
+      text-wrap: balance;
     }
+    .nowrap-date { white-space: nowrap; }
     .masthead-lede {
       margin: 0;
       color: var(--text-soft);
@@ -718,6 +720,67 @@
     }
     .qr-domain:hover { text-decoration: underline; }
 
+    /* Tier 2 — Also on Our Radar (Situational Awareness) */
+    .radar-section { display: grid; gap: 0.9rem; }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+    .radar-card {
+      background: var(--panel-gradient);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: 1rem 1.15rem;
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+      min-width: 0;
+    }
+    .radar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+    .radar-title {
+      margin: 0;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .radar-source {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+    .radar-summary {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .radar-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cyan-text);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .radar-link:hover { text-decoration: underline; }
+
     /* Prev / Next Episode Bar */
     .pager-bar {
       display: flex;
@@ -781,6 +844,7 @@
       .beats-grid { grid-template-columns: 1fr; }
       .chevron-flow { grid-template-columns: 1fr; }
       .fact-strip { grid-template-columns: 1fr; }
+      .radar-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .top-nav-inner { padding: 0.65rem 1rem; }
@@ -825,10 +889,10 @@
         <div class="masthead-meta">
           <span class="series-badge" id="series-badge">Daily Briefing</span>
           <span class="date-chip" id="date-chip">Dec 16, 2026</span>
-          <span class="verified-chip">Verified: Dec 16, 2026 · 09:20 CST</span>
+          <span class="verified-chip">Verified: Dec 16, 2026 · 09:45 CST</span>
           <span class="domain-anchor">infosecsitrep.com</span>
         </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders (Dec 16, 2026)</h1>
+        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders <span class="nowrap-date">(Dec 16, 2026)</span></h1>
         <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
       </div>
       <div class="corner-bug-slot">
@@ -858,11 +922,11 @@
         <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
       </div>
     </header>
-    
+    <section class="correction-banner" aria-label="Corrections and Updates"><span class="correction-head">Correction &amp; Update Log</span><p class="correction-body"><strong>Dec 16, 2026 · 09:45 CST:</strong> Added VMSA-2026-0011&#x27;s concurrent CVSS 9.8 ESXi flaws (CVE-2026-123910, CVE-2026-123911) and fixed ESXi builds plus Hive Pro&#x27;s vCenter intrusion details (rogue admin svcmon, Kerberos master key, SRP verifiers, Nov 29 hunt window, and no observed forged Golden SAML tokens); clarified that ONLYOFFICE CVE-2026-142119 stems from enableViewStateMac=&quot;false&quot; and an omitted &lt;machineKey&gt; on Mono (separate from the shared core.machinekey for portal auth tokens), added Barricade&#x27;s interim Web.config stopgap, post-upgrade web.machinekey.config verification, and early Oct 2026 hunt window; reframed Priority 3 (CVE-2023-20867) to prioritize ESXi hypervisor patching and compromise checks before guest VMware Tools; and added Chrome Extended Stable 156.0.8078.157 (9 fixes, including Critical CVE-2026-121035) to Priority 4.</p></section>
 
     <!-- Threat Landscape KPI Strip -->
     <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">9.8</div><div class="kpi-label">VCENTER KEV</div><span class="kpi-note">CVE-2026-123903 • Due Dec 18</span></div>
+      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">9.8</div><div class="kpi-label">VCENTER KEV</div><span class="kpi-note">CVE-2026-123903 • Patch Dec 18</span></div>
 <div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">DEC 18</div><div class="kpi-label">ONLYOFFICE KEV</div><span class="kpi-note">CVE-2026-142119 • 0-Day RCE</span></div>
 <div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">12.2.6</div><div class="kpi-label">VMWARE TOOLS</div><span class="kpi-note">CVE-2023-20867 • KEV Ransomware</span></div>
 <div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">236</div><div class="kpi-label">CHROME 159</div><span class="kpi-note">22 Critical + Firefox 162.0.1</span></div></div>
@@ -884,7 +948,7 @@
         id="search-input"
         class="search-input"
         type="search"
-        placeholder="Filter by CVE, KB, vendor, or token…"
+        placeholder="Filter by CVE, KB, or vendor…"
       >
 
       <div class="pill-row">
@@ -901,10 +965,12 @@
         <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
       </div>
       <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-123903</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 18</span></div><h3 class="priority-title">Broadcom VMware vCenter Server (vmdir LDAP Service) &amp; VMSA-2026-0011 ESXi</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-123903</span><span class="mono-token">No Quick Patch</span><span class="mono-token">FCEB Due Dec 18</span><span class="mono-token">Hunt Since Nov 29</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">VMware vCenter Server in VCF/<wbr>VVF 9.1.x (&lt;9.1.2), VCF/<wbr>VVF 9.0.x (&lt;9.0.2.0300), vCenter 8.0 (&lt;8.0 U3m), VCF 5.x (&lt;5.2.5, bundling patched vCenter 8.0 U3m via KB88287), and unsupported 7.0/<wbr>6.7/<wbr>6.5 (7.0 requires extended support). Same advisory VMSA-2026-0011 also covers two CVSS 9.8 ESXi flaws (CVE-2026-123910, CVE-2026-123911)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild with a public GitHub PoC; Broadcom disclosed Nov 24 and CISA added CVE-2026-123903 to KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026). Separately, Hive Pro reported an unattributed, assessed AI-assisted intrusion first seen Nov 29, 2026 against an exposed vCenter 8.0.0 that stole the STS SAML signing key, Kerberos master key, and SRP verifiers in 69 seconds (no forged Golden SAML tokens were observed)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA added Broadcom VMware vCenter Server CVE-2026-123903 (CVSS 9.8, disclosed November 24 in VMSA-2026-0011 alongside two CVSS 9.8 ESXi flaws, CVE-2026-123910 and CVE-2026-123911) to the KEV Catalog with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). The flaw is an unauthenticated LDAP-reachable authentication bypass in VMware Directory Service (vmdir) with a public GitHub PoC. Separately, Hive Pro documented an unattributed, assessed AI-assisted intrusion first observed November 29 on an internet-facing vCenter 8.0.0 that planted rogue administrator &#x27;Service Monitor&#x27; (svcmon), dumped 1,500+ directory entries, and extracted the STS SAML signing private key, Kerberos master key, and 28 account SRP password verifiers in 69 seconds (Hive Pro noted a Golden SAML plan was drafted, though no forged tokens were observed).</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Apply Broadcom&#x27;s full standard vCenter update immediately: 9.1.2 (VCF/<wbr>VVF 9.1.x), 9.0.2.0300 (VCF/<wbr>VVF 9.0.x), 8.0 U3m (vCenter 8.0), or VCF 5.2.5 (Async Patching Guide KB88287; Telco Cloud KB463501)—and pair with VMSA-2026-0011 ESXi builds (ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133, ESXi80U3m-25926933) to close the concurrent CVSS 9.8 ESXi flaws. Broadcom lists no workarounds, and per Broadcom&#x27;s supplemental FAQ (cited by Rapid7), vCenter Quick Patch is not eligible for this fix. Hosts already running vCenter 8.0 U3m for CVE-2026-123890 are already patched against CVE-2026-123903.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Verify active vCenter and ESXi builds meet the fixed versions above. Treat any vCenter appliance reachable from untrusted networks since November 29, 2026 (prior to patching) as requiring full BOD 26-04 forensic triage: audit Administrators and SSO directory groups for rogue accounts such as &#x27;Service Monitor&#x27; (svcmon), verify identity source settings have not been repointed, and alert in vmdir/<wbr>LDAP telemetry on failed SASL SRP binds or unauthorized reads of STS signing key attributes.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Patching alone does not evict rogue administrators or invalidate stolen STS SAML signing keys, Kerberos master keys, or harvested SRP password verifiers. SitRep recommends removing any direct internet exposure of vCenter immediately, restricting management and LDAP/<wbr>LDAPS (389/<wbr>636) to MFA-enforced jump hosts, and—on any appliance exposed since Nov 29—rotating the STS signing certificate and private key, rotating Kerberos/<wbr>vCenter SSO/<wbr>service/<wbr>machine account passwords, and resetting ESXi root credentials.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With a public PoC and Hive Pro&#x27;s report of a 69-second, assessed AI-assisted intrusion extracting STS SAML and Kerberos master keys (no token forgery observed), any vCenter exposed since November 29 requires full post-exposure identity rotation alongside VMSA-2026-0011 ESXi patching.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Broadcom Security Advisory VMSA-2026-0011 (support.broadcom.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-142119</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 18</span></div><h3 class="priority-title">ONLYOFFICE Workspace / Community Server (Linux / Mono / Docker)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142119</span><span class="mono-token">Docker 12.9.1.1989</span><span class="mono-token">Hunt Since Oct 2026</span><span class="mono-token">FCEB Due Dec 18</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Self-hosted ONLYOFFICE Workspace /<wbr> Community Server &lt;=12.8.0 running on Linux/<wbr>Mono (Docker onlyoffice/<wbr>communityserver &lt;=12.8.0.1971; Linux .deb/<wbr>.rpm 1.0–12.8.0; GitHub tags through v12.8), where shipped WebStudio/<wbr>Web.config sets enableViewStateMac=&quot;false&quot; and defines no &lt;machineKey&gt;</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Exploited in the wild as a zero-day since at least early October 2026 (uncovered by Barricade Cyber Solutions during Oct 2026 IR; public GitHub PoC Dec 7; Nuclei template merged Dec 14). Added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA added ONLYOFFICE Workspace CVE-2026-142119 (CVSS 9.8) to the KEV Catalog under BOD 26-04 with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies (an urgent benchmark for all organizations). Per Barricade Cyber Solutions, shipped pre-12.9.0 Linux/<wbr>Mono installs set enableViewStateMac=&quot;false&quot; and define no &lt;machineKey&gt; in WebStudio/<wbr>Web.config, letting unauthenticated attackers send crafted _<wbr>_<wbr>VIEWSTATE payloads for remote code execution as the ONLYOFFICE service user (separately, ONLYOFFICE 12.9.0 also replaced the shared core.machinekey used for portal auth tokens with a per-installation secret). Barricade observed live zero-day exploitation in October 2026 deploying webshells and reverse SSH, and a public PoC (Dec 7) plus Nuclei template (Dec 14) accelerate opportunistic scanning.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Preserve web, application, and host logs before upgrading or recreating containers. Upgrade to ONLYOFFICE Community Server 12.9.1 (recommended; Docker Hub tag onlyoffice/<wbr>communityserver:12.9.1.1989; native .deb/<wbr>.rpm installs running Node.js services require Node.js 24.22.3+) or minimum fixed 12.9.0 (Docker 12.9.0.1980; Linux .deb/<wbr>.rpm 12.9.0). Version 12.9.0+ enables ViewState MAC validation on Mono, generates unique per-installation signing keys, and scopes Docker onlyoffice sudo permissions—note all users must sign in again after upgrading. Interim mitigation (per Barricade, if you cannot upgrade immediately): set enableViewStateMac=&quot;true&quot; in WebStudio/<wbr>Web.config, add an explicit &lt;machineKey&gt; with unique randomly generated validation and decryption keys, and restart—then remove any bind-mounted Web.config override when upgrading so 12.9&#x27;s config takes effect.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. PRESERVE LOGS FIRST</span><span class="chevron-step-desc">Save web, app, and host logs before recreating containers — BOD 26-04 triage requires checking for prior webshells or reverse SSH.</span></div><div class="chevron-step"><span class="chevron-step-num">2. UPGRADE TO 12.9.1+</span><span class="chevron-step-desc">Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/<wbr>.rpm 12.9.1 needs Node.js 24.22.3+). Plan for forced re-login for all users.</span></div><div class="chevron-step"><span class="chevron-step-num">3. ISOLATE &amp; ROTATE</span><span class="chevron-step-desc">Hunt .aspx shells and copied configs. If patching waits, SitRep recommends gating behind VPN and rotating stored secrets.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Confirm running packages or containers report 12.9.0+ (12.9.1.1989 or 12.9.0.1980), and per Barricade verify that WebStudio/<wbr>Web.config contains enableViewStateMac=&quot;true&quot; and WebStudio/<wbr>web.machinekey.config holds a unique random key rather than AutoGenerate. Extend BOD 26-04 forensic triage back to early October 2026 across web roots and container filesystems for dropped .aspx webshells, copied web/<wbr>system config files, unauthorized reverse SSH binaries, rogue accounts, or cron jobs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">If change windows delay upgrading, SitRep recommends layering VPN or IP-allowlist gating in front of Barricade&#x27;s interim Web.config mitigation (or taking exposed portals offline) and rotating credentials or API keys stored on any pre-12.9.0 exposed instance.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With live exploitation dating back to October 2026 and a public Nuclei template now available, unpatched self-hosted ONLYOFFICE portals require immediate patching (or Barricade&#x27;s interim Web.config stopgap) plus post-upgrade key verification.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">ONLYOFFICE Workspace 12.9 Release Notes (onlyoffice.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119">Copy URL</button></div></article>
+<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-142119</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 18</span></div><h3 class="priority-title">ONLYOFFICE Workspace / Community Server (Linux / Mono / Docker)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142119</span><span class="mono-token">Docker 12.9.1.1989</span><span class="mono-token">Hunt Since Oct 2026</span><span class="mono-token">FCEB Due Dec 18</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Self-hosted ONLYOFFICE Workspace /<wbr> Community Server &lt;=12.8.0 running on Linux/<wbr>Mono (Docker onlyoffice/<wbr>communityserver &lt;=12.8.0.1971; Linux .deb/<wbr>.rpm 1.0–12.8.0; GitHub tags through v12.8), where shipped WebStudio/<wbr>Web.config sets enableViewStateMac=&quot;false&quot; and defines no &lt;machineKey&gt;</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Exploited in the wild as a zero-day since at least early October 2026 (uncovered by Barricade Cyber Solutions during Oct 2026 IR; public GitHub PoC Dec 7; Nuclei template merged Dec 14). Added to CISA KEV Dec 15, 2026 (forensicTriage: Yes; ransomware use: Unknown per CISA as of Dec 16, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA added ONLYOFFICE Workspace CVE-2026-142119 (CVSS 9.8) to the KEV Catalog under BOD 26-04 with a December 18, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies (an urgent benchmark for all organizations). Per Barricade Cyber Solutions, shipped pre-12.9.0 Linux/<wbr>Mono installs set enableViewStateMac=&quot;false&quot; and define no &lt;machineKey&gt; in WebStudio/<wbr>Web.config, letting unauthenticated attackers send crafted _<wbr>_<wbr>VIEWSTATE payloads for remote code execution as the ONLYOFFICE service user (separately, ONLYOFFICE 12.9.0 also replaced the shared core.machinekey used for portal auth tokens with a per-installation secret). Barricade observed live zero-day exploitation in October 2026 deploying webshells and reverse SSH, and a public PoC (Dec 7) plus Nuclei template (Dec 14) accelerate opportunistic scanning.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Preserve web, application, and host logs before upgrading or recreating containers. Upgrade to ONLYOFFICE Community Server 12.9.1 (recommended; Docker Hub tag onlyoffice/<wbr>communityserver:12.9.1.1989; native .deb/<wbr>.rpm installs running Node.js services require Node.js 24.22.3+) or minimum fixed 12.9.0 (Docker 12.9.0.1980; Linux .deb/<wbr>.rpm 12.9.0). Version 12.9.0+ enables ViewState MAC validation on Mono, generates unique per-installation signing keys, and scopes Docker onlyoffice sudo permissions—note all users must sign in again after upgrading. Interim mitigation (per Barricade, if you cannot upgrade immediately): set enableViewStateMac=&quot;true&quot; in WebStudio/<wbr>Web.config, add an explicit &lt;machineKey&gt; with unique randomly generated validation and decryption keys, and restart—then remove any bind-mounted Web.config override when upgrading so 12.9&#x27;s config takes effect.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. PRESERVE LOGS FIRST</span><span class="chevron-step-desc">Save web, app, and host logs before upgrading or recreating containers — BOD 26-04 forensic triage must reach back to early Oct 2026 for webshells or reverse SSH.</span></div><div class="chevron-step"><span class="chevron-step-num">2. UPGRADE 12.9.1+ (OR INTERIM STOPGAP)</span><span class="chevron-step-desc">Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/<wbr>.rpm 12.9.1 needs Node.js 24.22.3+; forces re-login) — or apply Barricade&#x27;s interim Web.config ViewState MAC + unique machineKey stopgap and restart.</span></div><div class="chevron-step"><span class="chevron-step-num">3. VERIFY KEYS, HUNT &amp; ROTATE</span><span class="chevron-step-desc">Confirm enableViewStateMac=&quot;true&quot; and a unique random key in web.machinekey.config; hunt .aspx shells since Oct 2026. If delayed, SitRep recommends VPN gating and rotating stored secrets.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Confirm running packages or containers report 12.9.0+ (12.9.1.1989 or 12.9.0.1980), and per Barricade verify that WebStudio/<wbr>Web.config contains enableViewStateMac=&quot;true&quot; and WebStudio/<wbr>web.machinekey.config holds a unique random key rather than AutoGenerate. Extend BOD 26-04 forensic triage back to early October 2026 across web roots and container filesystems for dropped .aspx webshells, copied web/<wbr>system config files, unauthorized reverse SSH binaries, rogue accounts, or cron jobs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">If change windows delay upgrading, SitRep recommends layering VPN or IP-allowlist gating in front of Barricade&#x27;s interim Web.config mitigation (or taking exposed portals offline) and rotating credentials or API keys stored on any pre-12.9.0 exposed instance.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With live exploitation dating back to October 2026 and a public Nuclei template now available, unpatched self-hosted ONLYOFFICE portals require immediate patching (or Barricade&#x27;s interim Web.config stopgap) plus post-upgrade key verification.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">ONLYOFFICE Workspace 12.9 Release Notes (onlyoffice.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119">Copy URL</button></div></article>
 <article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip escalated">ESCALATED</span><span class="cve-chip">CVE-2023-20867</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • KEV RANSOMWARE</span><span class="deadline-chip ">PATCH VM TOOLS</span></div><h3 class="priority-title">Broadcom VMware Tools &amp; Linux open-vm-tools (vgauth Module)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2023-20867</span><span class="mono-token">Hunt ESXi First</span><span class="mono-token">Win 12.2.6+ (KB93823)</span><span class="mono-token">open-vm-tools</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">VMware Tools 12.x.x (&lt;12.2.5), 11.x.x, and 10.3.x (&lt;10.3.26 on older Linux) plus unpatched Linux distribution open-vm-tools packages across Windows and Linux guest VMs</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild (originally added to CISA KEV June 23, 2023 after UNC3886 exploitation; FCEB due date July 14, 2023 passed; forensicTriage: No). Escalated by CISA on Dec 15, 2026 to Known to be Used in Ransomware Campaigns (as of Dec 16, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 15, CISA updated VMware Tools CVE-2023-20867 (VMSA-2023-0013, CVSS 3.9 base) in the KEV Catalog to Known to be Used in Ransomware Campaigns. Originally exploited by espionage group UNC3886 in 2023, the vgauth authentication bypass allows an attacker who already holds root access on an ESXi hypervisor to bypass host-to-guest authentication and compromise Windows and Linux guest virtual machines directly.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">First confirm underlying ESXi hosts are patched (including Priority 1&#x27;s VMSA-2026-0011 CVSS 9.8 ESXi fixes) and audited for unauthorized root access, because CVE-2023-20867 cannot be exploited without prior ESXi root. Then update VMware Tools across guest VMs as defense-in-depth (Broadcom lists no workarounds): Windows and modern guests to 12.2.5+ (jumping directly to 12.2.6+ from 12.2.0 per KB 93823 to avoid an SRM/<wbr>IP-customization regression), and Linux guests to your distribution&#x27;s patched open-vm-tools package (12.2.5-equivalent or backport) or legacy 10.3.26 on older Linux 10.3.x builds.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit ESXi hypervisors for rogue VIBs, SSH enablement, and root auth anomalies first; then query vCenter and CMDB guest inventories for Windows VMs below 12.2.5 (noting 12.2.5 patches the CVE while 12.2.6+ avoids the 12.2.0 upgrade regression) and Linux VMs running unpatched open-vm-tools or &lt;10.3.26.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Because exploiting CVE-2023-20867 presupposes a rooted ESXi host, SitRep recommends treating CISA&#x27;s ransomware escalation primarily as a trigger to patch and hunt ESXi hypervisors for compromise—paired with guest VMware Tools hygiene as a blast-radius barrier rather than deprioritizing it on its 3.9 CVSS score.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">CISA&#x27;s ransomware escalation signals extortion crews are actively chaining ESXi hypervisor compromises into guest VM takeover—making ESXi integrity checks plus guest VMware Tools patching essential together.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23675" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Broadcom Security Advisory VMSA-2023-0013 (support.broadcom.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867">Copy URL</button></div></article>
 <article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip updated">UPDATED</span><span class="cve-chip">236 FIXES • 22 CRIT</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • FLEET PATCH</span><span class="deadline-chip amber">UPDATE &amp; RELAUNCH</span></div><h3 class="priority-title">Google Chrome 159 Stable / 156 Extended Stable &amp; Mozilla Firefox 162</h3></div><div class="code-tokens"><span class="mono-token">Chrome 159.0.8154.107</span><span class="mono-token">Ext Stable 156.0.8078.157</span><span class="mono-token">Firefox 162.0.1</span><span class="mono-token">Force Relaunch</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Google Chrome Stable &lt;159.0.8154.107/<wbr>.108 (Windows/<wbr>macOS) and &lt;159.0.8154.107 (Linux/<wbr>Android); Chrome Extended Stable &lt;156.0.8078.157 (Windows/<wbr>macOS); Mozilla Firefox &lt;162.0.1 (Microsoft Edge Desktop Stable remains on 159.0.4402.55 pending Chromium parity update)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">No known in-the-wild exploitation reported for the December 15 Chrome 159, Chrome Extended Stable 156, or Firefox 162.0.1 batches as of Dec 16, 2026</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Seven days after Chrome 159&#x27;s initial December 8 Stable rollout, Google shipped a second massive Chrome 159 Stable release on December 15—updating Windows and macOS to 159.0.8154.107/<wbr>.108 and Linux/<wbr>Android to 159.0.8154.107 with 236 additional security fixes, including 22 Critical memory-safety vulnerabilities across Tint/<wbr>WebGPU (CVE-2026-153134, CVE-2026-153207, CVE-2026-153241), Dawn, Network, and SVG. Google simultaneously shipped Chrome Extended Stable 156.0.8078.157 (Windows/<wbr>macOS) with 9 security fixes (including Critical CVE-2026-121035), while Mozilla released Firefox 162.0.1 (MFSA 2026-142) fixing High-impact invalid pointer flaw CVE-2026-151049. No active exploitation is reported for any of these batches as of December 16.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Deploy Chrome Stable 159.0.8154.107/<wbr>.108 (Windows/<wbr>macOS) and 159.0.8154.107 (Linux/<wbr>Android), Chrome Extended Stable 156.0.8078.157 for enterprise Extended Stable rings, and Firefox 162.0.1 across fleets—ensuring users relaunch browsers so staged builds activate.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit endpoint and MDM telemetry for active running Chrome Stable &gt;=159.0.8154.107, Extended Stable &gt;=156.0.8078.157, and Firefox &gt;=162.0.1—not merely downloaded pending-restart builds—and monitor Microsoft Edge Security Release Notes for the impending Chromium 159 parity update.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-16::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">With 22 Critical flaws in a single Chromium batch, SitRep recommends enforcing Chrome and Edge RelaunchNotification=2 with a tight RelaunchNotificationPeriod (such as 4 hours) via MDM/<wbr>GPO so critical fixes do not sit unapplied across multi-day sessions.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Two back-to-back 200+ fix Chrome 159 drops within seven days—plus an Extended Stable 156 update—make automated relaunch enforcement and tracking Edge&#x27;s parity release essential to closing client-side exposure.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Mozilla Security Advisory MFSA 2026-142 (Firefox 162.0.1) (mozilla.org) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">Copy URL</button></div></article></div>
     </section>
+
+    <section id="radar-section" class="radar-section" aria-label="Also on Our Radar"><div class="section-head"><h2 class="section-title">Also on Our Radar — Situational Awareness</h2><span class="section-sub">Notable developments with verified links · Operational orders stay capped at Top 4</span></div><div class="radar-grid"><article class="radar-card"><div class="radar-top"><h3 class="radar-title">bex-co/bex Zero-Egress GitHub Actions Secret Exfiltration</h3><span class="radar-source">StepSecurity</span></div><p class="radar-summary">StepSecurity detailed a three-stage compromise where an attacker bypassed GitHub&#x27;s log redactor using an EXFILB64:: prefix to leak ~264k characters of CI and Kubernetes secrets directly into public Actions logs.</p><a class="radar-link" href="https://www.stepsecurity.io/blog/bex-co-bex-compromise" target="_blank" rel="noopener noreferrer">Read primary source (stepsecurity.io) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">ESET Discloses RandReaper Rust UEFI Data Wiper</h3><span class="radar-source">ESET Research</span></div><p class="radar-summary">ESET Research analyzed RandReaper (tracked under unattributed cluster Rusty Boots), an unsigned Rust UEFI bootloader wiper targeting an Israeli firm that overwrites bootx64.efi/<wbr>bootmgfw.efi or legacy BIOS MBR.</p><a class="radar-link" href="https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/" target="_blank" rel="noopener noreferrer">Read primary source (eset.com) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Trend Micro Confirms Partner Portal Breach via NemesIIS</h3><span class="radar-source">The Record</span></div><p class="radar-summary">Trend Micro disclosed a partner-portal breach after attackers exploited CVE-2026-142748 on one exposed IIS server; customer products and contracts were unaffected, while separate reporting noted automated Weaxor worm scans.</p><a class="radar-link" href="https://therecord.media/trend-micro-nemesiis-breach" target="_blank" rel="noopener noreferrer">Read primary source (therecord.media) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Spain&#x27;s Redsys Confirms ~500,000 Exposed Payment Cards</h3><span class="radar-source">BleepingComputer</span></div><p class="radar-summary">Bank-owned payment processor Redsys confirmed a Black Friday e-commerce gateway breach affecting roughly 500,000 manually entered payment cards (saved cards, POS terminals, and Bizum transfers were unaffected).</p><a class="radar-link" href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/" target="_blank" rel="noopener noreferrer">Read primary source (bleepingcomputer.com) ↗</a></article></div></section>
 
     <!-- Direct Technical Advisories & Scannable QR Codes -->
     <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
@@ -923,7 +989,7 @@
 
     <footer class="site-footer">
       <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 16, 2026</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
+      <span class="tagline-pill"><a class="tagline-link-ai" href="../about.html#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
       <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
     </footer>
   </main>
@@ -937,16 +1003,21 @@
   "episodeDate": "2026-12-16",
   "editionCode": "Daily · 2026-12-16",
   "runtime": "Daily Show Notes",
-  "verifiedAt": "2026-12-16T15:20:00Z",
-  "verifiedDisplay": "Dec 16, 2026 · 09:20 CST",
-  "corrections": [],
+  "verifiedAt": "2026-12-16T15:45:00Z",
+  "verifiedDisplay": "Dec 16, 2026 · 09:45 CST",
+  "corrections": [
+    {
+      "date": "Dec 16, 2026 · 09:45 CST",
+      "summary": "Added VMSA-2026-0011's concurrent CVSS 9.8 ESXi flaws (CVE-2026-123910, CVE-2026-123911) and fixed ESXi builds plus Hive Pro's vCenter intrusion details (rogue admin svcmon, Kerberos master key, SRP verifiers, Nov 29 hunt window, and no observed forged Golden SAML tokens); clarified that ONLYOFFICE CVE-2026-142119 stems from enableViewStateMac=\"false\" and an omitted \u003cmachineKey\u003e on Mono (separate from the shared core.machinekey for portal auth tokens), added Barricade's interim Web.config stopgap, post-upgrade web.machinekey.config verification, and early Oct 2026 hunt window; reframed Priority 3 (CVE-2023-20867) to prioritize ESXi hypervisor patching and compromise checks before guest VMware Tools; and added Chrome Extended Stable 156.0.8078.157 (9 fixes, including Critical CVE-2026-121035) to Priority 4."
+    }
+  ],
   "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 16, 2026)",
   "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
   "kpis": [
     {
       "label": "VCENTER KEV",
       "value": "9.8",
-      "note": "CVE-2026-123903 • Due Dec 18",
+      "note": "CVE-2026-123903 • Patch Dec 18",
       "tone": "urgent"
     },
     {
@@ -996,7 +1067,6 @@
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
       "advisoryLabel": "VMware vCenter Auth Bypass — CVE-2026-123903",
-      "qrDataUri": "data:image/png;base64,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",
       "secondaryAdvisoryUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
       "secondaryAdvisoryLabel": "Broadcom Security Advisory VMSA-2026-0011",
       "secondaryDomain": "support.broadcom.com"
@@ -1028,22 +1098,21 @@
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
       "advisoryLabel": "ONLYOFFICE Zero-Day RCE — CVE-2026-142119",
-      "qrDataUri": "data:image/png;base64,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",
       "secondaryAdvisoryUrl": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
       "secondaryAdvisoryLabel": "ONLYOFFICE Workspace 12.9 Release Notes",
       "secondaryDomain": "onlyoffice.com",
       "flowSteps": [
         {
           "step": "1. PRESERVE LOGS FIRST",
-          "detail": "Save web, app, and host logs before recreating containers — BOD 26-04 triage requires checking for prior webshells or reverse SSH."
+          "detail": "Save web, app, and host logs before upgrading or recreating containers — BOD 26-04 forensic triage must reach back to early Oct 2026 for webshells or reverse SSH."
         },
         {
-          "step": "2. UPGRADE TO 12.9.1+",
-          "detail": "Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/.rpm 12.9.1 needs Node.js 24.22.3+). Plan for forced re-login for all users."
+          "step": "2. UPGRADE 12.9.1+ (OR INTERIM STOPGAP)",
+          "detail": "Pull Docker 12.9.1.1989 (or 12.9.0.1980; native .deb/.rpm 12.9.1 needs Node.js 24.22.3+; forces re-login) — or apply Barricade's interim Web.config ViewState MAC + unique machineKey stopgap and restart."
         },
         {
-          "step": "3. ISOLATE \u0026 ROTATE",
-          "detail": "Hunt .aspx shells and copied configs. If patching waits, SitRep recommends gating behind VPN and rotating stored secrets."
+          "step": "3. VERIFY KEYS, HUNT \u0026 ROTATE",
+          "detail": "Confirm enableViewStateMac=\"true\" and a unique random key in web.machinekey.config; hunt .aspx shells since Oct 2026. If delayed, SitRep recommends VPN gating and rotating stored secrets."
         }
       ]
     },
@@ -1074,7 +1143,6 @@
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
       "advisoryLabel": "VMware Tools Ransomware — CVE-2023-20867",
-      "qrDataUri": "data:image/png;base64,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",
       "secondaryAdvisoryUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23675",
       "secondaryAdvisoryLabel": "Broadcom Security Advisory VMSA-2023-0013",
       "secondaryDomain": "support.broadcom.com"
@@ -1106,15 +1174,43 @@
       "advisoryPath": "chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
       "advisoryUrl": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
       "advisoryLabel": "Chrome 159 \u0026 Firefox Patch — 236 FIXES • 22 CRIT",
-      "qrDataUri": "data:image/png;base64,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",
       "secondaryAdvisoryUrl": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/",
       "secondaryAdvisoryLabel": "Mozilla Security Advisory MFSA 2026-142 (Firefox 162.0.1)",
       "secondaryDomain": "mozilla.org"
     }
   ],
+  "radarItems": [
+    {
+      "title": "bex-co/bex Zero-Egress GitHub Actions Secret Exfiltration",
+      "summary": "StepSecurity detailed a three-stage compromise where an attacker bypassed GitHub's log redactor using an EXFILB64:: prefix to leak ~264k characters of CI and Kubernetes secrets directly into public Actions logs.",
+      "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+      "domain": "stepsecurity.io",
+      "source": "StepSecurity"
+    },
+    {
+      "title": "ESET Discloses RandReaper Rust UEFI Data Wiper",
+      "summary": "ESET Research analyzed RandReaper (tracked under unattributed cluster Rusty Boots), an unsigned Rust UEFI bootloader wiper targeting an Israeli firm that overwrites bootx64.efi/bootmgfw.efi or legacy BIOS MBR.",
+      "url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/",
+      "domain": "eset.com",
+      "source": "ESET Research"
+    },
+    {
+      "title": "Trend Micro Confirms Partner Portal Breach via NemesIIS",
+      "summary": "Trend Micro disclosed a partner-portal breach after attackers exploited CVE-2026-142748 on one exposed IIS server; customer products and contracts were unaffected, while separate reporting noted automated Weaxor worm scans.",
+      "url": "https://therecord.media/trend-micro-nemesiis-breach",
+      "domain": "therecord.media",
+      "source": "The Record"
+    },
+    {
+      "title": "Spain's Redsys Confirms ~500,000 Exposed Payment Cards",
+      "summary": "Bank-owned payment processor Redsys confirmed a Black Friday e-commerce gateway breach affecting roughly 500,000 manually entered payment cards (saved cards, POS terminals, and Bizum transfers were unaffected).",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer"
+    }
+  ],
   "youtubeUrl": "https://youtube.com/shorts/n-j3sSfDTsc"
 };
-    const NAV_LINKS = {"home": "../index.html", "prev": {"href": "2026-12-15.html", "label": "Dec 15, 2026"}};
 
     let state = {
       showContext: false,
@@ -1153,29 +1249,6 @@
         if (u.protocol === 'https:') return u.href;
       } catch (e) {}
       return '#';
-    }
-
-    function renderMasthead() {
-      document.getElementById('series-badge').textContent = EDITION.seriesName;
-      document.getElementById('date-chip').textContent = EDITION.date;
-      document.getElementById('edition-title').textContent = EDITION.title;
-      document.getElementById('edition-lede').textContent = EDITION.lede;
-      document.getElementById('runtime-pill').textContent = EDITION.runtime;
-      document.getElementById('footer-line').textContent = `InfoSec SitRep  |  infosecsitrep.com  |  ${EDITION.date}`;
-    }
-
-    function renderKpis() {
-      document.getElementById('kpi-grid').innerHTML = EDITION.kpis.map(function(k, idx) {
-        return `
-          <div class="kpi-card ${esc(k.tone)}">
-            <div class="inset-bar"></div>
-            <span class="kpi-signal">SIGNAL 0${idx + 1}</span>
-            <div class="kpi-value">${esc(k.value)}</div>
-            <div class="kpi-label">${esc(k.label)}</div>
-            <span class="kpi-note">${esc(k.note)}</span>
-          </div>
-        `;
-      }).join('');
     }
 
     function updateProgress() {
@@ -1320,38 +1393,6 @@
           </article>
         `;
       }).join('');
-    }
-
-    function renderQrCards() {
-      document.getElementById('qr-grid').innerHTML = EDITION.priorities.map(function(p) {
-        const cls = p.rank <= 3 ? '' : 'p-high';
-        return `
-          <div class="qr-card ${cls}">
-            <div class="inset-bar"></div>
-            <div class="qr-title">${p.rank}. ${esc(p.shortName || p.system)}</div>
-            <div class="qr-sub">${esc(p.qrSubtitle || p.cve)}</div>
-            <div class="qr-frame"><img src="${esc(p.qrDataUri)}" alt="QR code for ${esc(p.advisoryLabel)}" /></div>
-            <a class="qr-domain" href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer">${esc(p.domain)} ↗</a>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderPager() {
-      const bar = document.getElementById('pager-bar');
-      const parts = [];
-      if (NAV_LINKS.prev) {
-        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.prev.href, true))}">← Older: ${esc(NAV_LINKS.prev.label)}</a>`);
-      } else if (NAV_LINKS.home) {
-        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.home, true))}">← All Briefings</a>`);
-      }
-      parts.push(`<span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span>`);
-      if (NAV_LINKS.next) {
-        parts.push(`<a class="btn-action" href="${esc(safeUrl(NAV_LINKS.next.href, true))}">Newer: ${esc(NAV_LINKS.next.label)} →</a>`);
-      } else if (EDITION.youtubeUrl) {
-        parts.push(`<a class="btn-action primary" href="${esc(safeUrl(EDITION.youtubeUrl, false))}" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a>`);
-      }
-      bar.innerHTML = parts.join('');
     }
 
     function toggleCheck(key, checked) {
