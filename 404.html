@@ -5,46 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 — Briefing Not Found | infosecsitrep.com</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #08101F;
-      --panel: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
-      --fg: #F8FAFC;
-      --muted: #94A3B8;
-      --border: #243758;
-      --amber: #F59E0B;
-      --crimson: #EF4444;
-      --crimson-bg: #B91C1C;
+      --bg: #ffffff; --surface: #f8fafc; --ink: #0f172a; --muted: #64748b;
+      --line: #e2e8f0; --red: #dc2626; --amber: #f59e0b; --blue: #0369a1;
+      --cta-bg: #0f172a; --cta-fg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0b1117; --surface: #111822; --ink: #f1f5f9; --muted: #8b9bb0;
+        --line: #1f2b3a; --red: #f87171; --amber: #fbbf24; --blue: #38bdf8;
+        --cta-bg: #f1f5f9; --cta-fg: #0b1117;
+      }
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
-      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
-      font-family: 'Plus Jakarta Sans', 'Avenir Next', Arial, sans-serif;
-      display: grid; place-items: center; padding: 1.5rem;
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: var(--sans); display: grid; place-items: center; padding: 1.5rem;
     }
     .card {
-      position: relative; max-width: 560px; width: 100%; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 0.75rem; padding: 2rem; text-align: center; overflow: hidden;
-    }
-    .card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+      max-width: 540px; width: 100%; background: var(--surface);
+      border: 1px solid var(--line); border-top: 3px solid var(--red);
+      padding: 2rem; text-align: center;
     }
     .code {
-      display: inline-block; font-family: 'Geist Mono', monospace; font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber);
-      border: 1px solid var(--border); padding: 0.25rem 0.65rem; border-radius: 0.5rem; margin-bottom: 1rem;
+      display: inline-block; font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue);
+      border: 1px solid var(--line); padding: 0.2rem 0.6rem; margin-bottom: 1rem;
     }
-    h1 { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 1.75rem; margin: 0 0 0.75rem 0; }
-    p { color: var(--muted); margin: 0 0 1.5rem 0; line-height: 1.55; }
+    h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 0.7rem 0; }
+    p { color: var(--muted); margin: 0 0 1.4rem 0; line-height: 1.55; font-size: 0.94rem; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55rem 1.2rem;
-      border-radius: 0.5rem; background: var(--crimson-bg); border: 1px solid var(--crimson); color: var(--fg);
-      font-family: 'Geist Mono', monospace; font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.55rem 1.15rem;
+      border-radius: 2px; background: var(--cta-bg); color: var(--cta-fg);
+      font-family: var(--mono); font-size: 0.82rem; font-weight: 700; text-decoration: none;
     }
-    .btn:hover { background: #DC2626; }
+    .btn:hover { opacity: 0.9; }
   </style>
 </head>
 <body>

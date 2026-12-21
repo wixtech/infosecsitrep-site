@@ -21,563 +21,382 @@
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About, Verification \u0026 Corrections — InfoSec SitRep", "url": "https://infosecsitrep.com/about.html", "description": "How InfoSec SitRep produces, verifies, and ranks daily cybersecurity briefings, plus our corrections policy and contact address for error reports.", "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com/"}}</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      /* Option A — Broadcast Command Desk Tokens */
-      --bg: #08101F;
-      --bg-alt: #0D172B;
-      --card: #111E36;
-      --card-alt: #172744;
-      --border: #243758;
-      --border-strong: #36507A;
-      --text: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --crimson: #EF4444;
-      --crimson-bg: #B91C1C;
-      --crimson-text: #FCA5A5;
-      --crimson-tint: rgba(239, 68, 68, 0.14);
-      --crimson-border: rgba(239, 68, 68, 0.42);
-      --amber: #F59E0B;
-      --amber-text: #FDE68A;
-      --amber-tint: rgba(245, 158, 11, 0.13);
-      --amber-border: rgba(245, 158, 11, 0.40);
-      --cyan: #38BDF8;
-      --cyan-text: #7DD3FC;
-      --cyan-tint: rgba(56, 189, 248, 0.12);
-      --cyan-border: rgba(56, 189, 248, 0.36);
-      --positive: #34D399;
-      --positive-tint: rgba(52, 211, 153, 0.14);
-      --positive-border: rgba(52, 211, 153, 0.38);
-      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
-      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Geist Mono', Menlo, monospace;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --nav-bg: #0d141c;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
-    a { color: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
-    .broadcast-rail {
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
-    }
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
 
-    .top-nav {
-      background: rgba(8, 16, 31, 0.92);
-      border-bottom: 1px solid var(--border);
-    }
-    .top-nav-inner {
-      max-width: 1120px;
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.7rem 1.5rem;
+      padding: 0.8rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 1rem;
     }
-    .nav-brand {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      text-decoration: none;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      text-decoration: none;
-      padding: 0.35rem 0.7rem;
-      border-radius: var(--rounded);
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
-    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
-    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
-    .nav-link.current { color: var(--amber-text); border-color: var(--amber-border); background: var(--amber-tint); }
-
-    .page-grid {
-      display: grid;
-      gap: 1.6rem;
-      padding: 1.6rem 1.5rem 2.2rem 1.5rem;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .masthead {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.75rem;
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-    }
-    .masthead::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
-    }
-    .masthead-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-    .brand-tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text);
-      background: var(--crimson-bg);
-      padding: 0.24rem 0.65rem;
-      border-radius: var(--rounded);
-    }
-    .domain-anchor {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--cyan-text);
-    }
-    .masthead-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.25rem);
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin: 0 0 0.6rem 0;
+      text-decoration: none;
     }
-    .masthead-lede {
-      margin: 0;
-      color: var(--text-soft);
-      max-width: 72ch;
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
     }
-    .umbrella-emblem { width: 96px; height: 96px; flex-shrink: 0; }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
 
-    .cards-two-col {
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 2rem 0 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 0.45rem;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.55rem;
+      line-height: 1.14;
+    }
+    .lede { margin: 0; color: var(--ink-soft); max-width: 74ch; }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
+      margin: 1.5rem 0;
     }
     .info-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.35rem 1.45rem;
-      display: grid;
-      gap: 0.85rem;
-      align-content: start;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      background: var(--bg);
+      padding: 1.25rem 1.35rem;
     }
-    .card-bar {
-      height: 4px;
-      border-radius: 99px;
-      background: var(--crimson);
-    }
-    .info-card.amber .card-bar { background: var(--amber); }
-    .info-card.cyan .card-bar { background: var(--cyan); }
-    .info-card.positive .card-bar { background: var(--positive); }
+    .info-card.red { border-left-color: var(--red); }
+    .info-card.amber { border-left-color: var(--amber); }
     .card-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--amber-text);
+      color: var(--muted);
+      margin-bottom: 0.35rem;
     }
-    .info-card.cyan .card-kicker { color: var(--cyan-text); }
-    .info-card.positive .card-kicker { color: var(--positive); }
-    .card-heading {
-      font-family: var(--font-head);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin: 0;
-    }
-    .card-body {
-      margin: 0;
-      color: var(--text-soft);
-      font-size: 0.94rem;
-    }
-    .std-list {
-      margin: 0;
-      padding-left: 1.2rem;
-      display: grid;
-      gap: 0.55rem;
-      color: var(--text-soft);
-      font-size: 0.93rem;
-    }
-    .std-list strong { color: var(--text); }
-    .inline-link {
-      color: var(--cyan-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(125, 211, 252, 0.45);
-    }
-    .inline-link:hover { color: #BAE6FD; }
+    .info-card h2 { font-size: 1.15rem; font-weight: 800; margin: 0 0 0.65rem; letter-spacing: -0.015em; }
+    .info-card p { margin: 0 0 0.65rem; font-size: 0.92rem; color: var(--ink-soft); }
+    .info-card p:last-child { margin-bottom: 0; }
+    .std-list { margin: 0; padding-left: 1.15rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .std-list li { margin-bottom: 0.45rem; }
+    .std-list strong { color: var(--ink); }
 
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: 0.85rem;
+      margin: 0.9rem 0 1rem;
     }
     .tier-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.95rem 1rem;
-      display: grid;
-      gap: 0.4rem;
-      align-content: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      padding: 0.9rem 1rem;
     }
+    .tier-box.amber { border-top-color: var(--amber); }
+    .tier-box.blue { border-top-color: var(--blue); }
     .tier-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--crimson-text);
+      letter-spacing: 0.05em;
+      color: var(--red);
+      margin-bottom: 0.25rem;
     }
     .tier-box.amber .tier-tag { color: var(--amber-text); }
-    .tier-box.cyan .tier-tag { color: var(--cyan-text); }
-    .tier-title {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-    }
-    .tier-desc {
-      margin: 0;
-      font-size: 0.87rem;
-      color: var(--text-soft);
-    }
+    .tier-box.blue .tier-tag { color: var(--blue); }
+    .tier-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 0.3rem; }
+    .tier-desc { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 
-    .badge-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-      padding-top: 0.25rem;
-    }
-    .status-chip {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
+    .badge-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; margin-top: 0.6rem; font-size: 0.84rem; color: var(--ink-soft); }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border: 1px solid var(--cyan-border);
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue-bd);
+      margin-right: 0.25rem;
     }
-    .status-chip.escalated {
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border-color: var(--crimson-border);
-    }
-    .status-chip.updated {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
 
     .correction-box {
-      background: var(--bg);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid var(--amber);
-      border-radius: var(--rounded);
-      padding: 1rem 1.15rem;
-      display: grid;
-      gap: 0.55rem;
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
     }
     .mailto-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      width: fit-content;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--amber-text);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      padding: 0.45rem 0.9rem;
-      border-radius: var(--rounded);
-      text-decoration: none;
+      background: var(--bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.38rem 0.75rem;
+      border-radius: 2px;
     }
-    .mailto-pill:hover { background: rgba(245, 158, 11, 0.22); }
 
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 1.1rem 0 0.4rem 0;
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
-    .tagline-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.22rem 0.7rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      white-space: nowrap;
-    }
-    .tagline-link-ai {
-      color: var(--cyan-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(125, 211, 252, 0.45);
-    }
-    .tagline-link-ai:hover { color: #BAE6FD; text-decoration-color: #BAE6FD; }
-    .tagline-link-human {
-      color: var(--amber-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(253, 230, 138, 0.45);
-    }
-    .tagline-link-human:hover { color: #FEF3C7; text-decoration-color: #FEF3C7; }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
 
-    @media (max-width: 860px) {
-      .cards-two-col { grid-template-columns: 1fr; }
-      .tier-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .grid-2, .tier-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) {
-      .top-nav-inner { padding: 0.65rem 1rem; }
-      .page-grid { padding: 1rem; }
-      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
-      .umbrella-emblem { width: 76px; height: 76px; }
+    @media (max-width: 600px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
     }
   </style>
 </head>
 <body>
-  <div class="broadcast-rail"></div>
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="top-nav-inner">
-      <div class="nav-left">
-        <a href="index.html" class="nav-link back">← All Briefings</a>
-        <a class="nav-brand" href="index.html">
-          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
-            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
-            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
-            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
-            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
           </svg>
-          <span>InfoSec SitRep</span>
-        </a>
-      </div>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
       <div class="nav-links">
-        <a class="nav-link" href="#methodology">Verification</a>
-        <a class="nav-link" href="#ranking">Ranking</a>
-        <a class="nav-link" href="#corrections">Corrections</a>
-        <a class="nav-link current" href="about.html" aria-current="page">About</a>
-        <a class="nav-link" href="feed.xml">RSS</a>
-        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+        <a href="index.html">← All Editions</a>
+        <a href="#methodology">Verification</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#corrections">Corrections</a>
+        <a href="feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       </div>
     </div>
   </nav>
 
-  <main class="page-grid">
-    <!-- Masthead -->
-    <header class="masthead">
-      <div>
-        <div class="masthead-meta">
-          <span class="brand-tag">Editorial Standards</span>
-          <span class="domain-anchor">infosecsitrep.com/about.html</span>
-        </div>
-        <h1 class="masthead-title">About InfoSec SitRep — Verification, Ranking &amp; Corrections</h1>
-        <p class="masthead-lede">
-          InfoSec SitRep (Information Security Situation Report) distills each day's highest-priority security threats into concise, operational show notes and 2-minute briefings—built for defenders worldwide, from the wiring closet to the C-suite.
-        </p>
-      </div>
-      <svg class="umbrella-emblem" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
-        <defs>
-          <radialGradient id="embBgAbout" cx="50%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="#1E3054"/>
-            <stop offset="55%" stop-color="#0E182D"/>
-            <stop offset="100%" stop-color="#070C17"/>
-          </radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="url(#embBgAbout)" stroke="#CBD5E1" stroke-width="10"/>
-        <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
-        <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-        <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-        <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-        <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-        <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
-        <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
-        <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
-        <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
-        <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
-        <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
-        <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
-      </svg>
+  <main class="wrap">
+    <header class="head">
+      <div class="eyebrow">Editorial Standards · infosecsitrep.com/about.html</div>
+      <h1>About InfoSec SitRep — Verification, Ranking &amp; Corrections</h1>
+      <p class="lede">
+        InfoSec SitRep (Information Security Situation Report) distills each day's highest-priority security threats into concise, operational show notes and 2-minute briefings—built for defenders worldwide, from the wiring closet to the C-suite.
+      </p>
     </header>
 
-    <!-- Editorial Workflow & What Human-Verified Means -->
-    <section id="methodology" class="cards-two-col" aria-label="Editorial Workflow and Verification">
-      <article class="info-card cyan">
-        <div class="card-bar"></div>
+    <section id="methodology" class="grid-2" aria-label="Editorial Workflow and Verification">
+      <article class="info-card">
         <span class="card-kicker">Workflow Transparency</span>
-        <h2 class="card-heading">What "AI-Generated, Human-Verified" Means</h2>
-        <p class="card-body">
-          Every daily briefing is drafted with <a class="inline-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Google Gemini</a> to aggregate vendor advisories, CISA KEV additions, and security research, then independently cross-checked by <a class="inline-link" href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer">Anthropic Claude</a> for factual omissions, attribution precision, and remediation parity. Finally, <a class="inline-link" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">Kevin Wixted</a> (retired CISO, 30+ years in IT and information security) reviews, edits, and explicitly approves every priority and source link before anything renders or publishes.
+        <h2>What "AI-Generated, Human-Verified" Means</h2>
+        <p>
+          Every daily briefing is drafted with <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Google Gemini</a> to aggregate vendor advisories, CISA KEV additions, and security research, then independently cross-checked by <a href="https://www.anthropic.com/claude" target="_blank" rel="noopener noreferrer">Anthropic Claude</a> for factual omissions, attribution precision, and remediation parity. Finally, <a href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">Kevin Wixted</a> (retired CISO, 30+ years in IT and information security) reviews, edits, and explicitly approves every priority and source link before anything renders or publishes.
         </p>
-        <p class="card-body">
+        <p>
           We do not run fully autonomous publishing. AI handles drafting, cross-checking, and deterministic asset generation; the human editor owns priority selection, technical accuracy review, and final release approval.
         </p>
       </article>
 
-      <article class="info-card positive">
-        <div class="card-bar"></div>
+      <article class="info-card">
         <span class="card-kicker">Pre-Publish Gate</span>
-        <h2 class="card-heading">Our Verification Standard</h2>
+        <h2>Our Verification Standard</h2>
         <ul class="std-list">
-          <li><strong>Primary-source check:</strong> Every priority maps 1-to-1 to a canonical vendor or government advisory URL (MSRC, Apache, CISA KEV, vendor security bulletins) whenever one exists. When no vendor or government advisory has been published yet (such as active supply-chain disclosures), the primary researching organization's technical disclosure serves as the primary link. Supporting telemetry, IOCs, or WAF rules are listed separately under <em>Technical Analysis</em>.</li>
-          <li><strong>Action-to-Source Audit:</strong> Imperative remediation orders are checked against the linked primary advisory for patch supersedence, Linux distribution backports, and exact tool/script behavior.</li>
+          <li><strong>Primary-source check:</strong> Every priority maps 1-to-1 to a canonical vendor or government advisory URL (MSRC, Apache, CISA KEV, vendor security bulletins) whenever one exists. When no vendor or government advisory has been published yet, the primary researching organization's technical disclosure serves as the primary link. Supporting telemetry, IOCs, or news coverage are labeled explicitly by source type.</li>
+          <li><strong>Action-to-Source Audit:</strong> Priority remediation steps are checked against the linked primary advisory for patch supersedence, Linux distribution backports, package registry existence, and exact tool behavior.</li>
           <li><strong>Vendor vs. Editorial separation:</strong> Defensive recommendations that go beyond vendor text (such as proactive secret rotation after backup restores) are isolated in an explicit <em>SitRep Recommendation</em> callout.</li>
           <li><strong>Freshness stamp:</strong> Each episode displays its verification date and time alongside explicit "as of" exploitation status per item.</li>
         </ul>
       </article>
     </section>
 
-    <!-- Ranking Criteria & Status Labels -->
     <section id="ranking" class="info-card amber" aria-label="Ranking Criteria and Status Labels">
-      <div class="card-bar"></div>
       <span class="card-kicker">Prioritization Rubric</span>
-      <h2 class="card-heading">How Daily Top 4 Priorities Are Ranked</h2>
-      <p class="card-body">
+      <h2>How Daily Top 4 Priorities Are Ranked</h2>
+      <p>
         Daily briefings cap at four operational priorities so security teams can triage signal over noise. Items are ordered by immediate operational urgency rather than raw CVSS score alone:
       </p>
       <div class="tier-grid">
         <div class="tier-box">
-          <span class="tier-tag">Tier 1 · Highest Priority</span>
+          <span class="tier-tag">Tier 1 · Confirmed KEV / Active</span>
           <div class="tier-title">Active Exploitation &amp; Escalation</div>
           <p class="tier-desc">Confirmed ransomware deployment, active in-the-wild exploitation, CISA KEV remediation deadlines, or active SaaS/supply-chain breaches requiring immediate containment.</p>
         </div>
         <div class="tier-box amber">
-          <span class="tier-tag">Tier 2 · Imminent Risk</span>
-          <div class="tier-title">Active Probing &amp; Weaponizable Chains</div>
-          <p class="tier-desc">Observed internet scanning or published exploit chains targeting high-exposure edge, identity, or web-server infrastructure.</p>
+          <span class="tier-tag">Tier 2 · Suspected / Urgent</span>
+          <div class="tier-title">Suspected Attacks &amp; Active Probing</div>
+          <p class="tier-desc">Vendor-warned suspected exploitation, observed internet scanning, or weaponizable chains targeting high-exposure edge, identity, or web-server infrastructure.</p>
         </div>
-        <div class="tier-box cyan">
-          <span class="tier-tag">Tier 3 · Pre-Exploit Window</span>
+        <div class="tier-box blue">
+          <span class="tier-tag">Tier 3 · PoC / Pre-Exploit</span>
           <div class="tier-title">Critical Blast Radius</div>
-          <p class="tier-desc">High-impact unauthenticated RCE or auth-bypass fixes where patch diffing enables fast exploit development, giving teams a narrow pre-exploitation patch window.</p>
+          <p class="tier-desc">High-impact unauthenticated RCE or auth-bypass fixes where public PoCs or patch diffing enable rapid exploit development, giving teams a narrow pre-exploitation window.</p>
         </div>
       </div>
-      <div>
-        <p class="card-body" style="margin-bottom: 0.5rem;">
-          <strong>Also on Our Radar:</strong> Notable developments beyond the Top 4 are surfaced below the main orders on each episode page as concise situational-awareness pointers with verified primary links (without step-by-step remediation orders), keeping operational triage focused on the Top 4 while preserving broader visibility.
-        </p>
-        <p class="card-body" style="margin-bottom: 0.5rem;">
-          <strong>Roll-off &amp; carry-over:</strong> Items roll off the daily Top 4 as newer priorities displace them—this does not mean they are resolved; check <a class="inline-link" href="index.html#archive-section">earlier briefings in the archive</a> for open issues. Stories that return on subsequent days due to significant developments carry an explicit status tag:
-        </p>
-        <div class="badge-legend">
-          <span class="status-chip">NEW</span>
-          <span class="card-body" style="font-size: 0.85rem;">First appearance in daily Top 4</span>
-          <span class="status-chip escalated">ESCALATED</span>
-          <span class="card-body" style="font-size: 0.85rem;">Material severity jump (e.g., ransomware or new exploit chain)</span>
-          <span class="status-chip updated">UPDATED</span>
-          <span class="card-body" style="font-size: 0.85rem;">New patch, mitigation, or IOC guidance</span>
-          <span class="status-chip updated">STILL OPEN</span>
-          <span class="card-body" style="font-size: 0.85rem;">Ongoing unresolved deadline or outage</span>
-        </div>
+      <p>
+        <strong>Also on Our Radar:</strong> Notable developments beyond the Top 4 are surfaced below the main priorities as concise situational-awareness pointers with verified links, keeping operational triage focused on the Top 4 while preserving broader visibility.
+      </p>
+      <p>
+        <strong>Roll-off &amp; carry-over:</strong> Items roll off the daily Top 4 as newer priorities displace them—this does not mean they are resolved; check <a href="index.html#archive-section">earlier briefings in the archive</a> for open issues.
+      </p>
+      <div class="badge-legend">
+        <span><span class="pill">NEW</span> First appearance</span>
+        <span><span class="pill red">ESCALATED</span> Material severity jump</span>
+        <span><span class="pill amber">UPDATED</span> New patch or IOC guidance</span>
+        <span><span class="pill amber">STILL OPEN</span> Ongoing unresolved deadline</span>
       </div>
     </section>
 
-    <!-- Corrections Policy & Scope -->
-    <section id="corrections" class="cards-two-col" aria-label="Corrections Policy and Operational Scope">
-      <article class="info-card">
-        <div class="card-bar"></div>
+    <section id="corrections" class="grid-2" aria-label="Corrections Policy and Operational Scope">
+      <article class="info-card red">
         <span class="card-kicker">Accountability</span>
-        <h2 class="card-heading">Corrections Policy &amp; Error Reports</h2>
-        <p class="card-body">
+        <h2>Corrections Policy &amp; Error Reports</h2>
+        <p>
           Speed never overrides accuracy. When an error, patch-supersedence nuance, broken link, or source discrepancy is identified after publication, we correct the affected show notes page, update its <em>Verified</em> timestamp, and publish a dated <strong>Correction &amp; Update Log</strong> banner at the top of that episode page.
         </p>
-        <p class="card-body">
+        <p>
           <strong>YouTube Shorts vs. Show Notes:</strong> Published YouTube Shorts are immutable point-in-time video snapshots, while episode pages on infosecsitrep.com are the living source of record. When a post-publish fix changes a critical patch version or could cause operational harm, we replace the Short or pin a correction on YouTube; supplemental context, expanded IOCs, and link fixes are logged on the episode page.
         </p>
         <div class="correction-box">
-          <p class="card-body">
-            <strong>Spot an inaccuracy or missing primary source?</strong> Send the episode date, priority number, and canonical source link to:
-          </p>
+          <p style="margin:0;"><strong>Spot an inaccuracy or missing primary source?</strong> Send the episode date, priority number, and canonical source link to:</p>
           <a class="mailto-pill" href="mailto:cic@infosecsitrep.com?subject=InfoSec%20SitRep%20Correction">cic@infosecsitrep.com</a>
         </div>
       </article>
 
-      <article class="info-card cyan">
-        <div class="card-bar"></div>
+      <article class="info-card">
         <span class="card-kicker">Operational Disclaimer</span>
-        <h2 class="card-heading">How to Use These Briefings</h2>
+        <h2>How to Use These Briefings</h2>
         <ul class="std-list">
           <li><strong>Starting point, not a substitute for vendor docs:</strong> We provide rapid triage and direct links to authoritative advisories. Always validate KB numbers, distro package versions, and change-control impacts against your own environment before deploying patches or workarounds.</li>
-          <li><strong>On-demand access:</strong> Browse any episode on <a class="inline-link" href="index.html">infosecsitrep.com</a>, subscribe via <a class="inline-link" href="feed.xml">RSS (/feed.xml)</a>, or watch the daily 2-minute briefings on <a class="inline-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube (@InfoSecSitRep)</a>.</li>
+          <li><strong>On-demand access:</strong> Browse any episode on <a href="index.html">infosecsitrep.com</a>, subscribe via <a href="feed.xml">RSS (/feed.xml)</a>, or watch the daily 2-minute briefings on <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube (@InfoSecSitRep)</a>.</li>
         </ul>
       </article>
     </section>
 
-    <footer class="site-footer">
-      <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="index.html">← All Editions</a> · <a href="feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a></div>
     </footer>
   </main>
+
+  <script src="assets/site.js"></script>
 </body>
 </html>

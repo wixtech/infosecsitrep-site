@@ -4,998 +4,794 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfoSec SitRep — Dec 18, 2026 | Show Notes | infosecsitrep.com</title>
-  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 18, 2026: PingAM Privilege Escalation (CVE-2026-133146), SonicWall SMA1000 Auth Bypass (CVE-2026-152654), Drupal Core JSON:API Auth (CVE-2026-154269), Node.js 26…">
+  <meta name="description" content="InfoSec SitRep (Dec 18, 2026): PingAM, SonicWall, Drupal &amp; Node.js — verified vendor &amp; CISA advisories.">
   <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-18.html">
   <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InfoSec SitRep">
   <meta property="og:title" content="InfoSec SitRep — Dec 18, 2026 | Show Notes | infosecsitrep.com">
-  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 18, 2026: PingAM Privilege Escalation (CVE-2026-133146), SonicWall SMA1000 Auth Bypass (CVE-2026-152654), Drupal Core JSON:API Auth (CVE-2026-154269), Node.js 26…">
+  <meta property="og:description" content="InfoSec SitRep (Dec 18, 2026): PingAM, SonicWall, Drupal &amp; Node.js — verified vendor &amp; CISA advisories.">
   <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-18.html">
   <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="InfoSec SitRep — Dec 18, 2026 | Show Notes | infosecsitrep.com">
-  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 18, 2026: PingAM Privilege Escalation (CVE-2026-133146), SonicWall SMA1000 Auth Bypass (CVE-2026-152654), Drupal Core JSON:API Auth (CVE-2026-154269), Node.js 26…">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 18, 2026): PingAM, SonicWall, Drupal &amp; Node.js — verified vendor &amp; CISA advisories.">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 18, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 18, 2026: PingAM Privilege Escalation (CVE-2026-133146), SonicWall SMA1000 Auth Bypass (CVE-2026-152654), Drupal Core JSON:API Auth (CVE-2026-154269), Node.js 26…", "datePublished": "2026-12-18T12:00:00Z", "dateModified": "2026-12-18T14:20:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-18.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "PingAM Privilege Escalation, CVE-2026-133146, CVSS 4.0 9.5, SonicWall SMA1000 Auth Bypass, CVE-2026-152654, 12.4.3-04052+, Drupal Core JSON:API Auth, CVE-2026-154269, 12.0.1 / 11.5.1 / 10.6.24, Node.js 26 JSON.parse() RCE, CVE-2026-143945, Upgrade 26.15.1+"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 18, 2026)", "description": "InfoSec SitRep (Dec 18, 2026): PingAM, SonicWall, Drupal \u0026 Node.js — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-18T12:00:00Z", "dateModified": "2026-12-18T14:20:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-18.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "PingAM Privilege Escalation, CVE-2026-133146, CVSS 4.0 9.5, SonicWall SMA1000 Auth Bypass, CVE-2026-152654, 12.4.3-04052+, Drupal Core JSON:API Auth, CVE-2026-154269, 12.0.1 / 11.5.1 / 10.6.24, Node.js 26 JSON.parse() RCE, CVE-2026-143945, Upgrade 26.15.1+"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      /* Option A — Broadcast Command Desk Tokens */
-      --bg: #08101F;
-      --bg-alt: #0D172B;
-      --card: #111E36;
-      --card-alt: #172744;
-      --border: #243758;
-      --border-strong: #36507A;
-      --text: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --crimson: #EF4444;
-      --crimson-bg: #B91C1C;
-      --crimson-text: #FCA5A5;
-      --crimson-tint: rgba(239, 68, 68, 0.14);
-      --crimson-border: rgba(239, 68, 68, 0.42);
-      --amber: #F59E0B;
-      --amber-text: #FDE68A;
-      --amber-tint: rgba(245, 158, 11, 0.13);
-      --amber-border: rgba(245, 158, 11, 0.40);
-      --cyan: #38BDF8;
-      --cyan-text: #7DD3FC;
-      --cyan-tint: rgba(56, 189, 248, 0.12);
-      --cyan-border: rgba(56, 189, 248, 0.36);
-      --positive: #34D399;
-      --positive-tint: rgba(52, 211, 153, 0.14);
-      --positive-border: rgba(52, 211, 153, 0.38);
-      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
-      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Geist Mono', Menlo, monospace;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
-    a { color: inherit; }
-    button, input { font-family: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-
-    /* Top Crimson-to-Amber Split Broadcast Rail */
-    .broadcast-rail {
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
     }
 
-    /* Unified Top Navigation */
-    .top-nav {
-      background: rgba(8, 16, 31, 0.92);
-      border-bottom: 1px solid var(--border);
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
     }
-    .top-nav-inner {
-      max-width: 1200px;
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.7rem 1.5rem;
+      padding: 0.8rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 1rem;
     }
-    .nav-brand {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      text-decoration: none;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      text-decoration: none;
-      padding: 0.35rem 0.7rem;
-      border-radius: var(--rounded);
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
-    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
-    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
-
-    .page-grid {
-      display: grid;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Episode Broadcast Masthead */
-    .masthead {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.65rem;
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-    }
-    .masthead::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
-    }
-    .masthead-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-    .series-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.24rem 0.65rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
-    }
-    .date-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--amber-text);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-    }
-    .domain-anchor {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--cyan-text);
-    }
-    .masthead-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin: 0 0 0.55rem 0;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
       text-wrap: balance;
     }
     .nowrap-date { white-space: nowrap; }
-    .masthead-lede {
-      margin: 0;
-      color: var(--text-soft);
-      max-width: 68ch;
-    }
-    .corner-bug-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .corner-bug-svg { width: 92px; height: 92px; flex-shrink: 0; }
-    .runtime-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.22rem 0.55rem;
-      white-space: nowrap;
-    }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
 
-    /* KPI Strip (Matching Slide 2) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
     }
-    .kpi-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1rem 1.2rem 1.2rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
     }
-    .inset-bar {
-      height: 4px;
-      border-radius: 99px;
-      margin-bottom: 0.4rem;
-      background: var(--crimson);
-    }
-    .kpi-card.amber .inset-bar { background: var(--amber); }
-    .kpi-signal {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .kpi-value {
-      font-family: var(--font-head);
-      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
-      line-height: 1.1;
-      color: var(--crimson-text);
-    }
-    .kpi-card.amber .kpi-value { color: var(--amber-text); }
-    .kpi-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .kpi-note {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      padding-top: 0.4rem;
-      margin-top: 0.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Streamlined Action & Filter Toolbar */
-    .ops-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) auto;
-      gap: 1rem;
-      align-items: center;
-      padding: 1rem 1.25rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
-    .control-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
     }
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 99px;
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
-      background: var(--positive);
-      border-radius: 99px;
-      transition: width 200ms ease;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
     }
-    .search-input {
-      width: 100%;
-      min-height: 42px;
-      padding: 0.4rem 0.85rem;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--rounded);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-    .search-input::placeholder { color: #64748B; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
-    .btn-action {
-      min-height: 40px;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--rounded);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text-soft);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      text-decoration: none;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .btn-action:hover { background: var(--card-alt); color: var(--text); }
-    .btn-action.active {
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border-color: var(--cyan-border);
-    }
-    .btn-action.primary {
-      background: var(--crimson-bg);
-      border-color: var(--crimson);
-      color: var(--text);
-    }
-    .btn-action.primary:hover { background: #DC2626; }
-    .btn-action.copied {
-      background: var(--positive-tint);
-      color: var(--positive);
-      border-color: var(--positive-border);
-    }
-
-    /* Section Headings */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .section-sub {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    /* Priority Cards */
-    .priorities-list { display: grid; gap: 1.25rem; margin-top: 1rem; }
-    .priority-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.35rem;
-      display: grid;
-      gap: 1rem;
-      min-width: 0;
-    }
-    .priority-top-bar {
-      height: 4px;
-      border-radius: 99px;
-      background: var(--crimson);
-    }
-    .priority-card.severity-high .priority-top-bar { background: var(--amber); }
-    .priority-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-    .priority-id-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    .rank-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border: 1px solid var(--crimson-border);
-    }
-    .priority-card.severity-high .rank-badge {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .cve-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-    }
-    .deadline-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
-    }
-    .deadline-chip.amber {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-    .status-chip {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: var(--rounded);
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border: 1px solid var(--cyan-border);
-    }
-    .status-chip.escalated {
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border-color: var(--crimson-border);
-    }
-    .status-chip.updated {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .verified-chip {
-      font-family: var(--font-mono);
+    .progress-pct {
+      font-family: var(--mono);
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--positive);
-      background: var(--positive-tint);
-      border: 1px solid var(--positive-border);
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-    }
-    .correction-banner {
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid var(--amber);
-      border-radius: var(--rounded-lg);
-      padding: 0.9rem 1.15rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-    .correction-head {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--amber-text);
+      color: var(--green);
     }
-    .correction-body {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-soft);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .fact-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.65rem 0.9rem;
-    }
-    .fact-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
-    .fact-label {
-      font-family: var(--font-mono);
+    .btn-reset {
+      font-family: var(--mono);
       font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .fact-val {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .sitrep-note {
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--rounded);
-      padding: 0.75rem 1rem;
-      display: grid;
-      gap: 0.25rem;
-      min-width: 0;
-    }
-    .advisory-links-stack {
-      display: grid;
-      gap: 0.3rem;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .priority-title {
-      font-family: var(--font-head);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 0.45rem 0 0 0;
-    }
-    .code-tokens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .mono-token {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--cyan-text);
-      padding: 0.18rem 0.5rem;
-      border-radius: var(--rounded);
-    }
-
-    .beats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-    .beat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.95rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      min-width: 0;
-    }
-    .beat-bar { height: 3px; border-radius: 99px; }
-    .beat-box.beat-threat .beat-bar { background: var(--amber); }
-    .beat-box.beat-order .beat-bar { background: var(--crimson); }
-    .beat-box.beat-verify .beat-bar { background: var(--positive); }
-    .beat-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .beat-box.beat-threat .beat-label { color: var(--amber-text); }
-    .beat-box.beat-order .beat-label { color: var(--crimson-text); }
-    .beat-box.beat-verify .beat-label { color: var(--positive); }
-    .beat-text {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .chevron-flow {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.45rem;
-    }
-    .chevron-step {
-      background: var(--card);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--rounded);
-      padding: 0.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
-    .chevron-step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber-text); }
-    .chevron-step-desc {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .check-row {
-      margin-top: auto;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 38px;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
       cursor: pointer;
     }
-    .check-row input[type="checkbox"] {
-      width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; flex-shrink: 0;
-    }
-    .check-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
-    .check-row.done span { color: var(--positive); }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
 
-    .context-panel {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--cyan);
-      border-radius: var(--rounded);
-      padding: 0.85rem 1rem;
-      display: grid;
-      gap: 0.3rem;
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
     }
-    .context-panel.hidden { display: none; }
 
-    .priority-footer-bar {
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* 1-to-1 Advisory Links & QR Resources (Matching Slide 6) */
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .qr-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      flex-wrap: wrap;
       gap: 0.6rem;
     }
-    .qr-card .inset-bar { align-self: stretch; margin-bottom: 0.15rem; }
-    .qr-card.p-high .inset-bar { background: var(--amber); }
-    .qr-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
-    .qr-sub { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--amber-text); }
-    .qr-frame {
-      background: #FFFFFF;
-      padding: 8px;
-      border-radius: var(--rounded);
-      width: 152px;
-      height: 152px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
     }
-    .qr-frame img { width: 100%; height: 100%; display: block; }
-    .qr-domain {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--cyan-text);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    .qr-domain:hover { text-decoration: underline; }
-
-    /* Tier 2 — Also on Our Radar (Situational Awareness) */
-    .radar-section { display: grid; gap: 0.9rem; }
-    .radar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
-    .radar-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--rounded-lg);
-      padding: 1rem 1.15rem;
-      display: grid;
-      gap: 0.5rem;
-      align-content: start;
-      min-width: 0;
-    }
-    .radar-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.45rem;
-    }
-    .radar-title {
-      margin: 0;
-      font-family: var(--font-head);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .radar-source {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.16rem 0.5rem;
-      border-radius: var(--rounded);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-text);
+      color: var(--muted);
     }
-    .radar-summary {
-      margin: 0;
-      font-size: 0.89rem;
-      color: var(--text-soft);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
     }
-    .radar-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--cyan-text);
-      text-decoration: none;
-      width: fit-content;
-    }
-    .radar-link:hover { text-decoration: underline; }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
 
-    /* Prev / Next Episode Bar */
-    .pager-bar {
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: var(--card-alt);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--rounded-lg);
+      font-size: 0.8rem;
     }
-    .pager-cta { font-family: var(--font-head); font-weight: 700; color: var(--amber-text); font-size: 0.95rem; }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 1rem 0 0.4rem 0;
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
     }
-    .tagline-pill {
-      display: inline-flex;
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 0.22rem 0.7rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tagline-link-ai {
-      color: var(--cyan-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(125, 211, 252, 0.45);
-    }
-    .tagline-link-ai:hover {
-      color: #BAE6FD;
-      text-decoration-color: #BAE6FD;
-    }
-    .tagline-link-human {
-      color: var(--amber-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(253, 230, 138, 0.45);
-    }
-    .tagline-link-human:hover {
-      color: #FEF3C7;
-      text-decoration-color: #FEF3C7;
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ops-toolbar { grid-template-columns: 1fr; }
-      .beats-grid { grid-template-columns: 1fr; }
-      .chevron-flow { grid-template-columns: 1fr; }
-      .fact-strip { grid-template-columns: 1fr; }
-      .radar-grid { grid-template-columns: 1fr; }
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
     }
     @media (max-width: 640px) {
-      .top-nav-inner { padding: 0.65rem 1rem; }
-      .page-grid { padding: 1rem; }
-      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
-      .corner-bug-slot { flex-direction: row; justify-content: flex-start; }
-      .corner-bug-svg { width: 68px; height: 68px; }
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="broadcast-rail"></div>
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="top-nav-inner">
-      <div class="nav-left">
-        <a href="../index.html" class="nav-link back">← All Briefings</a>
-        <span class="nav-brand">
-          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
-            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
-            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
-            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
-            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
           </svg>
-          <span>InfoSec SitRep</span>
         </span>
-      </div>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
       <div class="nav-links">
-        <a class="nav-link" href="#priorities-section">Priorities</a>
-        <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
-        <a class="nav-link" href="../about.html">About</a>
-        <a class="nav-link" href="../feed.xml">RSS</a>
-        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/8taNgYNYiaI" target="_blank" rel="noopener noreferrer">Video ↗</a>
       </div>
     </div>
   </nav>
 
-  <main class="page-grid" id="app-root">
-    <!-- Episode Masthead -->
-    <header class="masthead">
-      <div>
-        <div class="masthead-meta">
-          <span class="series-badge" id="series-badge">Daily Briefing</span>
-          <span class="date-chip" id="date-chip">Dec 18, 2026</span>
-          <span class="verified-chip">Verified: Dec 18, 2026 · 08:20 CST</span>
-          <span class="domain-anchor">infosecsitrep.com</span>
-        </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders <span class="nowrap-date">(Dec 18, 2026)</span></h1>
-        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 18, 2026</div>
+        <span class="verified-chip">Verified: Dec 18, 2026 · 08:20 CST</span>
       </div>
-      <div class="corner-bug-slot">
-        <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
-        <svg class="corner-bug-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
-          <defs>
-            <radialGradient id="embBgHub" cx="50%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#1E3054"/>
-              <stop offset="55%" stop-color="#0E182D"/>
-              <stop offset="100%" stop-color="#070C17"/>
-            </radialGradient>
-          </defs>
-          <circle cx="200" cy="200" r="190" fill="url(#embBgHub)" stroke="#CBD5E1" stroke-width="10"/>
-          <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
-          <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-          <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-          <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-          <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-          <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
-          <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
-          <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
-          <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
-          <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
-          <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
-          <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
-        </svg>
-        <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 18, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
       </div>
     </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-133146</span></div><div class="tc-name">PingAM Privilege Escalation</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.5 · KEV</span><span class="tc-dl">PATCH BY DEC 20</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell amber" href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-152654</span></div><div class="tc-name">SonicWall SMA1000 Auth Bypass</div><div class="tc-meta"><span class="tc-scale">CVSS 3.0 9.8 · Suspected</span><span class="tc-dl">PATCH &amp; ISOLATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-154269</span></div><div class="tc-name">Drupal Core JSON:API Auth</div><div class="tc-meta"><span class="tc-scale">Drupal 17/25 · KEV</span><span class="tc-dl">PATCH BY DEC 20</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-143945</span></div><div class="tc-name">Node.js 26 JSON.parse() RCE</div><div class="tc-meta"><span class="tc-scale">CVSS 3.0 9.8 · PoC</span><span class="tc-dl">PATCH NODE 26.15.1</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
     
 
-    <!-- Threat Landscape KPI Strip -->
-    <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">9.5</div><div class="kpi-label">PINGAM KEV</div><span class="kpi-note">CVE-2026-133146 • KEV Dec 20</span></div>
-<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">9.8</div><div class="kpi-label">SMA1000 BYPASS</div><span class="kpi-note">CVE-2026-152654 • Block 8443/22</span></div>
-<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">KEV</div><div class="kpi-label">DRUPAL CORE</div><span class="kpi-note">CVE-2026-154269 • JSON:API</span></div>
-<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">9.8</div><div class="kpi-label">NODE.JS 26 RCE</div><span class="kpi-note">CVE-2026-143945 • Patch 26.15.1</span></div></div>
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">PingAM Privilege Escalation</h2></div><div class="p-sub">Ping Identity PingAM (formerly ForgeRock Access Management)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 4.0 9.5 · KEV</span><span class="pill">CVE-2026-133146</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 20</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Default, unhardened self-hosted PingAM deployments (including standalone PingAM with PingIDM and ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm: versions 8.1.0–8.1.1, 8.0.0–8.0.2, 7.5.0–7.5.3, 7.4.0–7.4.2, 7.3.0–7.3.3, 7.2.0–7.2.2, 7.1.0–7.1.4, and 7.0.0–7.0.2 (defaultStatus: unaffected)</p><p class="meta-line"><strong>Status:</strong> Actively exploited in the wild (Ping Identity CNA CVSS 4.0 9.5 with E:A Attacked; CISA-ADP SSVC Exploitation: active, Automatable: no, Technical Impact: total). Added to CISA KEV Dec 17, 2026 with a Dec 20, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (ransomware use: Unknown per CISA as of Dec 18). CISA has not publicly disclosed threat actor attribution or campaign specifics</p><p>On December 17, CISA added Ping Identity PingAM CVE-2026-133146 (SECADV202609, CVSS 4.0 9.5, CWE-184, CAPEC-233) to the KEV Catalog with a December 20, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB agencies under BOD 26-04 (an urgent benchmark for all organizations). In default, unhardened self-hosted deployments of PingAM—including standalone PingAM with PingIDM and ForgeOps deployments—where self-service registration journeys are exposed in the top-level realm, an unauthenticated remote attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access on the enterprise SSO and federation plane.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Because Ping Identity&#x27;s SECADV202609 advisory requires a customer support login, fixed release numbers are not publicly disclosed. Administrators must log in to Ping Identity Support (SECADV202609) and Product Downloads (product-downloads.pingidentity.com/<wbr>browse/<wbr>am/<wbr>all/<wbr>productId:am) immediately to pull and apply vendor mitigations or patches by December 20 (FCEB legal deadline; urgent benchmark for all), or discontinue use of the product if mitigations are unavailable per CISA KEV.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Inventory all self-hosted PingAM, PingAM with PingIDM, and ForgeOps deployments across versions 7.0.0–8.1.1 to verify whether self-service registration journeys are exposed in the top-level realm. Execute BOD 26-04 pre-patch forensic triage by auditing registration and access logs for anomalous usernames matching reserved identities and signs of unintended privilege elevation.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>While retrieving support-gated patches, SitRep recommends disabling or restricting unauthenticated self-service registration journeys in the top-level realm as an interim hardening control (eliminating the precondition documented in Ping Identity&#x27;s CNA record), and rotating privileged sessions or tokens on any internet-exposed unhardened deployment.</div><details class="why-details"><summary>Why it matters</summary><p>With active exploitation targeting a CVSS 4.0 9.5 privilege escalation on the enterprise SSO/<wbr>federation identity plane, checking top-level self-service registration exposure and pulling SECADV202609 fixes cannot wait.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146" target="_blank" rel="noopener noreferrer">CVE-2026-133146 (cisa.gov) ↗</a></span><span><span class="src-tag">CISA Alert</span><a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Dec 17 KEV Alert (Ping Identity SECADV202609 is customer-login gated) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-133146] PingAM Privilege Escalation — CVSS 4.0 9.5 · KEV (PATCH BY DEC 20)
+Action: Retrieve Ping Identity&#x27;s portal-gated SECADV202609 patch for self-hosted PingAM (7.0.0–8.1.1) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all); audit exposed top-level realm self-service registration journeys.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146">Copy URL</button></div></div></article>
+<article class="p-card amber" id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">SonicWall SMA1000 Auth Bypass</h2></div><div class="p-sub">SonicWall SMA 1000 Series Appliances (Management Console REST API)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill amber">CVSS 3.0 9.8 · Suspected</span><span class="pill">CVE-2026-152654</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH &amp; ISOLATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> SonicWall SMA1000 models 6210, 7210, and 8200v running Linux firmware 12.4.3-03670 (platform-hotfix) and older 12.4.* versions. Explicitly NOT affected: SMA1000 models running 12.5.0-03082 (platform-hotfix) or earlier 12.5.* versions, SonicWall firewall SSL-VPN, and SMA 100 Series</p><p class="meta-line"><strong>Status:</strong> Not in CISA KEV as of Dec 18, 2026 (CISA-ADP SSVC Exploitation: none, Automatable: yes, Technical Impact: total). Per SonicWall SNWLID-2026-0024 (published Dec 17), SonicWall has been made aware of suspected exploitation attempts targeting CVE-2026-152654, though exploitation affecting customer systems remains unconfirmed. Reported by Vlad Stolyarov (Defense Threats at Anthropic). Shadowserver tracks nearly 400 internet-exposed SMA1000 appliances (some may already be patched)</p><p>On December 17, SonicWall published advisory SNWLID-2026-0024 for CVE-2026-152654 (CVSS v3.0 9.8, CWE-288), an unauthenticated authentication bypass in the management console REST API of SMA 1000 Series appliances (6210, 7210, 8200v) running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.* builds. A remote, unauthenticated attacker who can reach the management interface can read appliance configurations and alter security-relevant settings; where SSH is reachable, the attacker may take control of the underlying operating system. SonicWall warned of suspected exploitation attempts, though customer compromise remains unconfirmed as of December 18.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE TO 12.4.3-04052+</strong>Patch SMA1000 models 6210, 7210, and 8200v on 12.4.3-03670 or older 12.4.* immediately (12.5.* and SMA 100 are unaffected).</div><div class="flow-item"><strong>2. BLOCK 8443 &amp; 22 UPSTREAM</strong>Restrict TCP 8443 and block inbound TCP 22 at an upstream firewall—do not rely on the appliance&#x27;s own SSH settings, which attackers can alter.</div><div class="flow-item"><strong>3. HUNT API, SSH &amp; CRON IOCS</strong>Audit central logs for unauthenticated API calls, config exports, SSH authorized_<wbr>keys or root logins, and rogue accounts, cron jobs, or startup scripts.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Review appliance and centrally collected logs on any SMA1000 whose management interface was reachable from untrusted networks for SonicWall&#x27;s six IOCs: management API requests from outside admin subnets (especially succeeding without an admin login), unexpected config exports, unauthorized SSH setting or allowed-host changes, unknown SSH authorized_<wbr>keys entries, unfamiliar SSH logins (especially as root), and new or modified accounts, scheduled tasks, or startup scripts.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Because an attacker reaching both TCP 8443 and TCP 22 can gain underlying OS control, SitRep recommends keeping management and SSH ports permanently isolated behind an upstream firewall even after patching, and treating any internet-exposed 12.4.x SMA1000 with reachable SSH as potentially OS-compromised until forensic log review is complete.</div><details class="why-details"><summary>Why it matters</summary><p>With CVSS 9.8 unauthenticated config manipulation escalating to OS takeover via SSH and suspected targeting already reported, upstream firewall isolation and patching to 12.4.3-04052+ are urgent.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer">CVE-2026-152654 (psirt.global.sonicwall.com) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer Coverage of SNWLID-2026-0024 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-152654] SonicWall SMA1000 Auth Bypass — CVSS 3.0 9.8 · Suspected (PATCH &amp; ISOLATE)
+Action: Upgrade SMA1000 12.4.3-03670 and older 12.4.* models (6210, 7210, 8200v) immediately to 12.4.3-04052 (platform-hotfix)+, block TCP 8443 and TCP 22 at an upstream firewall (do not rely on appliance SSH settings), and hunt management API, SSH, and cron logs.
+Ref: https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024">Copy URL</button></div></div></article>
+<article class="p-card " id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Drupal Core JSON:API Auth</h2></div><div class="p-sub">Drupal Core (JSON:API Module)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">Drupal 17/25 · KEV</span><span class="pill">CVE-2026-154269</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 20</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Drupal Core &lt;10.6.24, 11.0.0–&lt;11.4.15, 11.5.0–&lt;11.5.1, and 12.0.0–&lt;12.0.1 with the core JSON:API module installed. Sites without JSON:API installed are not vulnerable. Drupal 8, Drupal 9, and 11.3.x and below are EOL without coverage; Drupal 10 is EOL but received an exceptional 10.6.24 backport</p><p class="meta-line"><strong>Status:</strong> Actively exploited in the wild (confirmed by both Drupal SA-CORE-2026-020 on Dec 16 and CISA KEV on Dec 17; Drupal severity Critical 17/<wbr>25, CISA-ADP CVSS 3.1 5.3 Medium, SSVC Exploitation: active, Automatable: yes, Technical Impact: partial). FCEB remediation &amp; BOD 26-04 Forensics Triage due Dec 20, 2026 (ransomware use: Unknown per CISA as of Dec 18). Discovered by Anthropic&#x27;s OSS Scanner (ANT-2026-A0G3R7C7, ANT-2026-5W3IZJDE, ANT-2026-6Q59KHDW) alongside community reporters</p><p>On December 17, CISA added Drupal Core CVE-2026-154269 (SA-CORE-2026-020, Drupal Critical 17/<wbr>25; CISA-ADP CVSS 3.1 5.3 Medium; KEV CWE-862 /<wbr> CNA CWE-863) to the KEV Catalog with a December 20, 2026 remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements for FCEB agencies (urgent benchmark for all organizations). Both Drupal and CISA confirm active in-the-wild exploitation: insufficient access checks in the core JSON:API module allow an unauthenticated remote attacker to access and disclose restricted data and values.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Upgrade immediately to Drupal 12.0.1, 11.5.1, 11.4.15, or the exceptional EOL backport 10.6.24 (Drupal advises moving Drupal 10 sites to 11.4 or higher ASAP). Sites unable to patch immediately may uninstall the JSON:API module as an interim mitigation. Critical caveat: Drupal warns that Drupal Steward blocks some, not all, known attack vectors—Steward-protected sites must still upgrade immediately. Sites using other web services modules (such as GraphQL) should also ensure they have installed the latest security updates for those modules.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Inventory all Drupal properties to confirm whether the JSON:API module is installed and verify patched core versions (10.6.24, 11.4.15, 11.5.1, or 12.0.1). Complete BOD 26-04 pre-patch triage on internet-exposed instances before or alongside patching.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>SitRep recommends inspecting web server and reverse-proxy logs for unauthenticated /<wbr>jsonapi/<wbr> requests targeting restricted entities or fields; if sensitive records (user profiles, tokens, private fields) were accessed, treat disclosed values as exposed and rotate affected credentials after upgrading.</div><details class="why-details"><summary>Why it matters</summary><p>Active unauthenticated exploitation of JSON:API coupled with only partial Drupal Steward coverage means exposed Drupal sites must patch—or uninstall JSON:API—ahead of the Dec 20 FCEB deadline.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269" target="_blank" rel="noopener noreferrer">CVE-2026-154269 (cisa.gov) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.drupal.org/sa-core-2026-020" target="_blank" rel="noopener noreferrer">Drupal Security Advisory SA-CORE-2026-020 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-154269] Drupal Core JSON:API Auth — Drupal 17/25 · KEV (PATCH BY DEC 20)
+Action: Upgrade Drupal sites running JSON:API to 12.0.1, 11.5.1, 11.4.15, or EOL backport 10.6.24 (or uninstall JSON:API) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all)—Drupal Steward does not block all vectors.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Node.js 26 JSON.parse() RCE</h2></div><div class="p-sub">Node.js 26.x &amp; 27 Alpha Runtime (V8 14.6 JSON.parse)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.0 9.8 · PoC</span><span class="pill">CVE-2026-143945</span><span class="pill ">PATCH NODE 26.15.1</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> All Node.js 26.x releases up to 26.15.0 (fixed in 26.15.1, shipped Dec 17 as a regular release before full security impact was confirmed) and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0 (fixed in 27.0.0-alpha.0.4.0). Node.js 24 and 22 are NOT affected (older V8 versions without the affected code)</p><p class="meta-line"><strong>Status:</strong> Not in CISA KEV as of Dec 18, 2026. No in-the-wild exploitation reported by Node.js or CISA-ADP SSVC (Exploitation: none as of Dec 17 21:21 UTC; Automatable: yes, Technical Impact: total). However, a working RCE exploit against an official 26.15.0 binary running a minimal HTTP app was reported by Tyler Nighswander (with Claude and Anthropic Research) and reproduced by the Node.js security team, and the CVE record lists a public GitHub reference (badrelhouari/<wbr>cve-2026-143945; contents unverified)</p><p>On December 17, the Node.js project published an out-of-band critical notice for CVE-2026-143945 (OpenJS CVSS 3.0 9.8, CWE-416 Use After Free) in V8 14.6 bundled with Node.js 26. When JSON.parse() rejects deeply nested malformed JSON, V8&#x27;s iterative JsonParser::ParseJsonValue() returns early without unwinding its continuation stack, releasing an active handle block while leaving the process running with corrupted memory. Wrapping JSON.parse() in try/<wbr>catch or using a framework JSON body parser does not prevent corruption. While the reproduced RCE exploit required an echoing endpoint, exact binary match, and no reverse proxy (failing behind nginx), Node.js stresses remote DoS crashes still succeed behind nginx and other exploit paths may exist.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>No workaround exists—upgrading is the only fix. Upgrade every Node.js 26.x host and container image to 26.15.1 or later (and any 27 alpha builds to 27.0.0-alpha.0.4.0+), then restart every Node.js process including long-running services and rebuild container images built from older base images. Node.js 24 and 22 require no action.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit servers, CI runners, and container images using node --version (flagging any v26.x.x below v26.15.1 or 27 alpha below 27.0.0-alpha.0.4.0). Review Node.js 26 application logs for unexplained worker crashes, segfault restarts, or deeply nested malformed JSON payloads.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>SitRep recommends prioritizing internet-facing Node.js 26.x APIs exposed without an HTTP reverse proxy (highest RCE exposure) first, then rebuilding CI/<wbr>CD base images and internal microservices to close both remote crash and residual RCE risk.</div><details class="why-details"><summary>Why it matters</summary><p>With a reproduced RCE exploit, CVSS 9.8 heap corruption immune to try/<wbr>catch, and remote DoS even behind nginx, treating Node.js 26.15.1 as an emergency upgrade and container rebuild is essential.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener noreferrer">CVE-2026-143945 (nodejs.org) ↗</a></span><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" target="_blank" rel="noopener noreferrer">MITRE CVE JSON Record CVE-2026-143945 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-143945] Node.js 26 JSON.parse() RCE — CVSS 3.0 9.8 · PoC (PATCH NODE 26.15.1)
+Action: Upgrade all Node.js 26.x deployments to 26.15.1+ (and 27 alphas to 27.0.0-alpha.0.4.0+), restart every running Node.js process, and rebuild container images—Node.js 24 and 22 are unaffected, and try/catch does not stop heap corruption.
+Ref: https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Copy URL</button></div></div></article>
     </section>
 
-    <!-- Streamlined Checklist Progress + Filter Bar -->
-    <section class="ops-toolbar" aria-label="Execution Checklist and Filters">
-      <div>
-        <div class="progress-header">
-          <span class="control-label" id="progress-label">Checklist Progress: 0 / 8 Checks</span>
-          <span class="control-label" id="progress-pct" style="color: var(--positive);">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
-        </div>
-      </div>
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>Barracuda ESG CVE-2026-151754 Escalated to CISA KEV (FCEB Due Dec 20 / BOD 26-04)</strong> — Yesterday&#x27;s P3 unauthenticated OS command injection in Barracuda Email Security Gateway (BNSF-40690 /<wbr> firmware 9.4.0.033) was added to CISA&#x27;s KEV Catalog on Dec 17 with a Dec 20 remediation deadline and mandatory BOD 26-04 forensic triage for FCEB agencies (urgent benchmark for all).</td><td class="r-src"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754" target="_blank" rel="noopener noreferrer">CISA KEV ↗</a></td></tr><tr><td><strong>Google Chrome 159.0.8154.112/.113 &amp; Extended Stable 156.0.8078.159 Address Critical FileAPI UAF</strong> — Google released Dec 17 Chrome Desktop, Android (159.0.8154.112), and Extended Stable (156.0.8078.159, 17 fixes) updates resolving Critical sandbox-escaping FileAPI use-after-free CVE-2026-155242 (CISA-ADP CVSS 3.1 9.6); no active exploitation is reported as of Dec 18.</td><td class="r-src"><a href="https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html" target="_blank" rel="noopener noreferrer">Vendor Release ↗</a></td></tr><tr><td><strong>PHP Ships 15-Flaw Critical Release (8.6.1–8.2.37) Ahead of PHP 8.2 Dec 31 EOL</strong> — PHP published Dec 17 updates fixing five Critical non-default-configuration vulnerabilities—led by MySQLnd gb18030 SQL injection CVE-2026-151070 (CVSS 4.0 9.3) and legacy-charset shell bypass CVE-2026-128988 (CVSS 4.0 9.2)—in what is likely PHP 8.2&#x27;s final upstream security release before Dec 31 EOL.</td><td class="r-src"><a href="https://www.aikido.dev/blog/php-security-release-17-december-2026" target="_blank" rel="noopener noreferrer">Security Analysis ↗</a></td></tr><tr><td><strong>1Password November Breach RCA Details Fake Job Interview Pivot &amp; Git Tag-Protection Bypass</strong> — Per BleepingComputer&#x27;s summary of 1Password&#x27;s root cause analysis, a fake LinkedIn coding challenge infected a developer&#x27;s personal computer, pivoted via SSH to a partially monitored corporate Linux host, stole a GitHub CLI OAuth token, and abused misconfigured tag-protection rules to exfiltrate US-environment names, emails, account/<wbr>user IDs, SRP parameters, invitation/<wbr>provisioning/<wbr>recovery tokens, and internal metadata via CDN-signed URLs, with no evidence that zero-knowledge encrypted customer vaults were accessed or stolen.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Redis Completes Release Integrity Audit: No Software Modified; Signing Moved to AWS KMS</strong> — Following its Dec 16 CI compromise disclosure (which exposed credentials and 8.4 MB of backups across 26 entry-tier databases), Redis confirmed on Dec 17 (23:26 UTC) that no Open Source, Enterprise, Cloud, module, container, client library, or Terraform provider (2.21.0, byte-for-byte rebuilt) releases were altered, and moved packages.redis.io APT/<wbr>RPM signing into AWS KMS to keep private keys out of GitHub Actions.</td><td class="r-src"><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Vendor Blog ↗</a></td></tr></tbody></table></section>
 
-      <input
-        id="search-input"
-        class="search-input"
-        type="search"
-        placeholder="Filter by CVE, KB, or vendor…"
-      >
-
-      <div class="pill-row">
-        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
-        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
-        <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · PingAM Privilege Escalation">P1 · PingAM Privilege Escalation</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for PingAM Privilege Escalation — CVE-2026-133146" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · SonicWall SMA1000 Auth Bypass">P2 · SonicWall SMA1000 Auth Bypass</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for SonicWall SMA1000 Auth Bypass — CVE-2026-152654" /></div><a class="qr-domain" href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer">psirt.global.sonicwall.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Drupal Core JSON:API Auth">P3 · Drupal Core JSON:API Auth</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Drupal Core JSON:API Auth — CVE-2026-154269" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Node.js 26 JSON.parse() RCE">P4 · Node.js 26 JSON.parse() RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Node.js 26 JSON.parse() RCE — CVE-2026-143945" /></div><a class="qr-domain" href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener noreferrer">nodejs.org ↗</a></div>
       </div>
     </section>
 
-    <!-- Top Ranked Priorities -->
-    <section id="priorities-section" aria-label="Top Ranked Priorities">
-      <div class="section-head">
-        <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-17.html">← Older: Dec 17, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="2026-12-21.html">Newer: Dec 21, 2026 →</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
       </div>
-      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-133146</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 20</span></div><h3 class="priority-title">Ping Identity PingAM (formerly ForgeRock Access Management)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-133146</span><span class="mono-token">CVSS 4.0 9.5</span><span class="mono-token">SECADV202609</span><span class="mono-token">FCEB Due Dec 20</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Default, unhardened self-hosted PingAM deployments (including standalone PingAM with PingIDM and ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm: versions 8.1.0–8.1.1, 8.0.0–8.0.2, 7.5.0–7.5.3, 7.4.0–7.4.2, 7.3.0–7.3.3, 7.2.0–7.2.2, 7.1.0–7.1.4, and 7.0.0–7.0.2 (defaultStatus: unaffected)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild (Ping Identity CNA CVSS 4.0 9.5 with E:A Attacked; CISA-ADP SSVC Exploitation: active, Automatable: no, Technical Impact: total). Added to CISA KEV Dec 17, 2026 with a Dec 20, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (ransomware use: Unknown per CISA as of Dec 18). CISA has not publicly disclosed threat actor attribution or campaign specifics</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 17, CISA added Ping Identity PingAM CVE-2026-133146 (SECADV202609, CVSS 4.0 9.5, CWE-184, CAPEC-233) to the KEV Catalog with a December 20, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB agencies under BOD 26-04 (an urgent benchmark for all organizations). In default, unhardened self-hosted deployments of PingAM—including standalone PingAM with PingIDM and ForgeOps deployments—where self-service registration journeys are exposed in the top-level realm, an unauthenticated remote attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access on the enterprise SSO and federation plane.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Because Ping Identity&#x27;s SECADV202609 advisory requires a customer support login, fixed release numbers are not publicly disclosed. Administrators must log in to Ping Identity Support (SECADV202609) and Product Downloads (product-downloads.pingidentity.com/<wbr>browse/<wbr>am/<wbr>all/<wbr>productId:am) immediately to pull and apply vendor mitigations or patches by December 20 (FCEB legal deadline; urgent benchmark for all), or discontinue use of the product if mitigations are unavailable per CISA KEV.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Inventory all self-hosted PingAM, PingAM with PingIDM, and ForgeOps deployments across versions 7.0.0–8.1.1 to verify whether self-service registration journeys are exposed in the top-level realm. Execute BOD 26-04 pre-patch forensic triage by auditing registration and access logs for anomalous usernames matching reserved identities and signs of unintended privilege elevation.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">While retrieving support-gated patches, SitRep recommends disabling or restricting unauthenticated self-service registration journeys in the top-level realm as an interim hardening control (eliminating the precondition documented in Ping Identity&#x27;s CNA record), and rotating privileged sessions or tokens on any internet-exposed unhardened deployment.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With active exploitation targeting a CVSS 4.0 9.5 privilege escalation on the enterprise SSO/<wbr>federation identity plane, checking top-level self-service registration exposure and pulling SECADV202609 fixes cannot wait.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">CISA Dec 17 KEV Alert (Ping Identity SECADV202609 is customer-login gated) (cisa.gov) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-152654</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • SUSPECTED</span><span class="deadline-chip ">PATCH &amp; ISOLATE</span></div><h3 class="priority-title">SonicWall SMA 1000 Series Appliances (Management Console REST API)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-152654</span><span class="mono-token">12.4.3-04052+</span><span class="mono-token">Upstream Block 8443/22</span><span class="mono-token">12.5.* Unaffected</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">SonicWall SMA1000 models 6210, 7210, and 8200v running Linux firmware 12.4.3-03670 (platform-hotfix) and older 12.4.* versions. Explicitly NOT affected: SMA1000 models running 12.5.0-03082 (platform-hotfix) or earlier 12.5.* versions, SonicWall firewall SSL-VPN, and SMA 100 Series</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Not in CISA KEV as of Dec 18, 2026 (CISA-ADP SSVC Exploitation: none, Automatable: yes, Technical Impact: total). Per SonicWall SNWLID-2026-0024 (published Dec 17), SonicWall has been made aware of suspected exploitation attempts targeting CVE-2026-152654, though exploitation affecting customer systems remains unconfirmed. Reported by Vlad Stolyarov (Defense Threats at Anthropic). Shadowserver tracks nearly 400 internet-exposed SMA1000 appliances (some may already be patched)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 17, SonicWall published advisory SNWLID-2026-0024 for CVE-2026-152654 (CVSS v3.0 9.8, CWE-288), an unauthenticated authentication bypass in the management console REST API of SMA 1000 Series appliances (6210, 7210, 8200v) running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.* builds. A remote, unauthenticated attacker who can reach the management interface can read appliance configurations and alter security-relevant settings; where SSH is reachable, the attacker may take control of the underlying operating system. SonicWall warned of suspected exploitation attempts, though customer compromise remains unconfirmed as of December 18.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Immediately upgrade affected 12.4.x SMA1000 appliances to 12.4.3-04052 (platform-hotfix) or higher and follow SonicWall&#x27;s SMA 1000 network hardening KB. Until patched, SonicWall strongly recommends restricting management interface access (TCP 8443) strictly to trusted administrative networks via an upstream firewall or ACL and blocking inbound SSH (TCP 22) at the upstream firewall—explicitly warning not to rely on the appliance&#x27;s own SSH allow-list settings because CVE-2026-152654 lets an attacker modify them.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. UPGRADE TO 12.4.3-04052+</span><span class="chevron-step-desc">Patch SMA1000 models 6210, 7210, and 8200v on 12.4.3-03670 or older 12.4.* immediately (12.5.* and SMA 100 are unaffected).</span></div><div class="chevron-step"><span class="chevron-step-num">2. BLOCK 8443 &amp; 22 UPSTREAM</span><span class="chevron-step-desc">Restrict TCP 8443 and block inbound TCP 22 at an upstream firewall—do not rely on the appliance&#x27;s own SSH settings, which attackers can alter.</span></div><div class="chevron-step"><span class="chevron-step-num">3. HUNT API, SSH &amp; CRON IOCS</span><span class="chevron-step-desc">Audit central logs for unauthenticated API calls, config exports, SSH authorized_<wbr>keys or root logins, and rogue accounts, cron jobs, or startup scripts.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Review appliance and centrally collected logs on any SMA1000 whose management interface was reachable from untrusted networks for SonicWall&#x27;s six IOCs: management API requests from outside admin subnets (especially succeeding without an admin login), unexpected config exports, unauthorized SSH setting or allowed-host changes, unknown SSH authorized_<wbr>keys entries, unfamiliar SSH logins (especially as root), and new or modified accounts, scheduled tasks, or startup scripts.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Because an attacker reaching both TCP 8443 and TCP 22 can gain underlying OS control, SitRep recommends keeping management and SSH ports permanently isolated behind an upstream firewall even after patching, and treating any internet-exposed 12.4.x SMA1000 with reachable SSH as potentially OS-compromised until forensic log review is complete.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With CVSS 9.8 unauthenticated config manipulation escalating to OS takeover via SSH and suspected targeting already reported, upstream firewall isolation and patching to 12.4.3-04052+ are urgent.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">BleepingComputer Coverage of SNWLID-2026-0024 (bleepingcomputer.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-154269</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 20</span></div><h3 class="priority-title">Drupal Core (JSON:API Module)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-154269</span><span class="mono-token">12.0.1 / 11.5.1 / 10.6.24</span><span class="mono-token">Steward Partial Only</span><span class="mono-token">FCEB Due Dec 20</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Drupal Core &lt;10.6.24, 11.0.0–&lt;11.4.15, 11.5.0–&lt;11.5.1, and 12.0.0–&lt;12.0.1 with the core JSON:API module installed. Sites without JSON:API installed are not vulnerable. Drupal 8, Drupal 9, and 11.3.x and below are EOL without coverage; Drupal 10 is EOL but received an exceptional 10.6.24 backport</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild (confirmed by both Drupal SA-CORE-2026-020 on Dec 16 and CISA KEV on Dec 17; Drupal severity Critical 17/<wbr>25, CISA-ADP CVSS 3.1 5.3 Medium, SSVC Exploitation: active, Automatable: yes, Technical Impact: partial). FCEB remediation &amp; BOD 26-04 Forensics Triage due Dec 20, 2026 (ransomware use: Unknown per CISA as of Dec 18). Discovered by Anthropic&#x27;s OSS Scanner (ANT-2026-A0G3R7C7, ANT-2026-5W3IZJDE, ANT-2026-6Q59KHDW) alongside community reporters</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 17, CISA added Drupal Core CVE-2026-154269 (SA-CORE-2026-020, Drupal Critical 17/<wbr>25; CISA-ADP CVSS 3.1 5.3 Medium; KEV CWE-862 /<wbr> CNA CWE-863) to the KEV Catalog with a December 20, 2026 remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements for FCEB agencies (urgent benchmark for all organizations). Both Drupal and CISA confirm active in-the-wild exploitation: insufficient access checks in the core JSON:API module allow an unauthenticated remote attacker to access and disclose restricted data and values.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade immediately to Drupal 12.0.1, 11.5.1, 11.4.15, or the exceptional EOL backport 10.6.24 (Drupal advises moving Drupal 10 sites to 11.4 or higher ASAP). Sites unable to patch immediately may uninstall the JSON:API module as an interim mitigation. Critical caveat: Drupal warns that Drupal Steward blocks some, not all, known attack vectors—Steward-protected sites must still upgrade immediately. Sites using other web services modules (such as GraphQL) should also ensure they have installed the latest security updates for those modules.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Inventory all Drupal properties to confirm whether the JSON:API module is installed and verify patched core versions (10.6.24, 11.4.15, 11.5.1, or 12.0.1). Complete BOD 26-04 pre-patch triage on internet-exposed instances before or alongside patching.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">SitRep recommends inspecting web server and reverse-proxy logs for unauthenticated /<wbr>jsonapi/<wbr> requests targeting restricted entities or fields; if sensitive records (user profiles, tokens, private fields) were accessed, treat disclosed values as exposed and rotate affected credentials after upgrading.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Active unauthenticated exploitation of JSON:API coupled with only partial Drupal Steward coverage means exposed Drupal sites must patch—or uninstall JSON:API—ahead of the Dec 20 FCEB deadline.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.drupal.org/sa-core-2026-020" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Drupal Security Advisory SA-CORE-2026-020 (drupal.org) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269">Copy URL</button></div></article>
-<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-143945</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.8</span><span class="deadline-chip amber">PATCH NODE 26.15.1</span></div><h3 class="priority-title">Node.js 26.x &amp; 27 Alpha Runtime (V8 14.6 JSON.parse)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-143945</span><span class="mono-token">Upgrade 26.15.1+</span><span class="mono-token">Node 22/24 Safe</span><span class="mono-token">Restart &amp; Rebuild</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">All Node.js 26.x releases up to 26.15.0 (fixed in 26.15.1, shipped Dec 17 as a regular release before full security impact was confirmed) and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0 (fixed in 27.0.0-alpha.0.4.0). Node.js 24 and 22 are NOT affected (older V8 versions without the affected code)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Not in CISA KEV as of Dec 18, 2026. No in-the-wild exploitation reported by Node.js or CISA-ADP SSVC (Exploitation: none as of Dec 17 21:21 UTC; Automatable: yes, Technical Impact: total). However, a working RCE exploit against an official 26.15.0 binary running a minimal HTTP app was reported by Tyler Nighswander (with Claude and Anthropic Research) and reproduced by the Node.js security team, and the CVE record lists a public GitHub reference (badrelhouari/<wbr>cve-2026-143945; contents unverified)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 17, the Node.js project published an out-of-band critical notice for CVE-2026-143945 (OpenJS CVSS 3.0 9.8, CWE-416 Use After Free) in V8 14.6 bundled with Node.js 26. When JSON.parse() rejects deeply nested malformed JSON, V8&#x27;s iterative JsonParser::ParseJsonValue() returns early without unwinding its continuation stack, releasing an active handle block while leaving the process running with corrupted memory. Wrapping JSON.parse() in try/<wbr>catch or using a framework JSON body parser does not prevent corruption. While the reproduced RCE exploit required an echoing endpoint, exact binary match, and no reverse proxy (failing behind nginx), Node.js stresses remote DoS crashes still succeed behind nginx and other exploit paths may exist.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">No workaround exists—upgrading is the only fix. Upgrade every Node.js 26.x host and container image to 26.15.1 or later (and any 27 alpha builds to 27.0.0-alpha.0.4.0+), then restart every Node.js process including long-running services and rebuild container images built from older base images. Node.js 24 and 22 require no action.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit servers, CI runners, and container images using node --version (flagging any v26.x.x below v26.15.1 or 27 alpha below 27.0.0-alpha.0.4.0). Review Node.js 26 application logs for unexplained worker crashes, segfault restarts, or deeply nested malformed JSON payloads.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-18::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">SitRep recommends prioritizing internet-facing Node.js 26.x APIs exposed without an HTTP reverse proxy (highest RCE exposure) first, then rebuilding CI/<wbr>CD base images and internal microservices to close both remote crash and residual RCE risk.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With a reproduced RCE exploit, CVSS 9.8 heap corruption immune to try/<wbr>catch, and remote DoS even behind nginx, treating Node.js 26.15.1 as an emergency upgrade and container rebuild is essential.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability ↗</a></span><span class="control-label">Technical Analysis: <a href="https://cveawg.mitre.org/api/cve/CVE-2026-143945" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">MITRE CVE JSON Record CVE-2026-143945 (cveawg.mitre.org) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">Copy URL</button></div></article></div>
-    </section>
-
-    <section id="radar-section" class="radar-section" aria-label="Also on Our Radar"><div class="section-head"><h2 class="section-title">Also on Our Radar — Situational Awareness</h2><span class="section-sub">Notable developments with verified links · Operational orders stay capped at Top 4</span></div><div class="radar-grid"><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Barracuda ESG CVE-2026-151754 Escalated to CISA KEV (FCEB Due Dec 20 / BOD 26-04)</h3><span class="radar-source">CISA KEV Catalog</span></div><p class="radar-summary">Yesterday&#x27;s P3 unauthenticated OS command injection in Barracuda Email Security Gateway (BNSF-40690 /<wbr> firmware 9.4.0.033) was added to CISA&#x27;s KEV Catalog on Dec 17 with a Dec 20 remediation deadline and mandatory BOD 26-04 forensic triage for FCEB agencies (urgent benchmark for all).</p><a class="radar-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754" target="_blank" rel="noopener noreferrer">Read primary source (cisa.gov) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Google Chrome 159.0.8154.112/.113 &amp; Extended Stable 156.0.8078.159 Address Critical FileAPI UAF</h3><span class="radar-source">Chrome Releases</span></div><p class="radar-summary">Google released Dec 17 Chrome Desktop, Android (159.0.8154.112), and Extended Stable (156.0.8078.159, 17 fixes) updates resolving Critical sandbox-escaping FileAPI use-after-free CVE-2026-155242 (CISA-ADP CVSS 3.1 9.6); no active exploitation is reported as of Dec 18.</p><a class="radar-link" href="https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html" target="_blank" rel="noopener noreferrer">Read primary source (chromereleases.googleblog.com) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">PHP Ships 15-Flaw Critical Release (8.6.1–8.2.37) Ahead of PHP 8.2 Dec 31 EOL</h3><span class="radar-source">Aikido Security</span></div><p class="radar-summary">PHP published Dec 17 updates fixing five Critical non-default-configuration vulnerabilities—led by MySQLnd gb18030 SQL injection CVE-2026-151070 (CVSS 4.0 9.3) and legacy-charset shell bypass CVE-2026-128988 (CVSS 4.0 9.2)—in what is likely PHP 8.2&#x27;s final upstream security release before Dec 31 EOL.</p><a class="radar-link" href="https://www.aikido.dev/blog/php-security-release-17-december-2026" target="_blank" rel="noopener noreferrer">Read primary source (aikido.dev) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">1Password November Breach RCA Details Fake Job Interview Pivot &amp; Git Tag-Protection Bypass</h3><span class="radar-source">BleepingComputer</span></div><p class="radar-summary">Per BleepingComputer&#x27;s summary of 1Password&#x27;s root cause analysis, a fake LinkedIn coding challenge infected a developer&#x27;s personal computer, pivoted via SSH to a partially monitored corporate Linux host, stole a GitHub CLI OAuth token, and abused misconfigured tag-protection rules to exfiltrate US-environment names, emails, account/<wbr>user IDs, SRP parameters, invitation/<wbr>provisioning/<wbr>recovery tokens, and internal metadata via CDN-signed URLs, with no evidence that zero-knowledge encrypted customer vaults were accessed or stolen.</p><a class="radar-link" href="https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/" target="_blank" rel="noopener noreferrer">Read primary source (bleepingcomputer.com) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Redis Completes Release Integrity Audit: No Software Modified; Signing Moved to AWS KMS</h3><span class="radar-source">Redis Official Blog</span></div><p class="radar-summary">Following its Dec 16 CI compromise disclosure (which exposed credentials and 8.4 MB of backups across 26 entry-tier databases), Redis confirmed on Dec 17 (23:26 UTC) that no Open Source, Enterprise, Cloud, module, container, client library, or Terraform provider (2.21.0, byte-for-byte rebuilt) releases were altered, and moved packages.redis.io APT/<wbr>RPM signing into AWS KMS to keep private keys out of GitHub Actions.</p><a class="radar-link" href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Read primary source (redis.io) ↗</a></article></div></section>
-
-    <!-- Direct Technical Advisories & Scannable QR Codes -->
-    <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
-      <div class="section-head">
-        <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">Verified Advisories &amp; Disclosures</span>
-      </div>
-      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. PingAM Privilege Escalation</div><div class="qr-sub">CVE-2026-133146 • CISA KEV &amp; SECADV202609</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for PingAM Privilege Escalation — CVE-2026-133146" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
-<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. SonicWall SMA1000 Auth Bypass</div><div class="qr-sub">CVE-2026-152654 • SonicWall SNWLID-2026-0024</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for SonicWall SMA1000 Auth Bypass — CVE-2026-152654" /></div><a class="qr-domain" href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer">psirt.global.sonicwall.com ↗</a></div>
-<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Drupal Core JSON:API Auth</div><div class="qr-sub">CVE-2026-154269 • CISA KEV &amp; SA-CORE-2026-020</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHLElEQVR4nO3dPZIkSRWFUQZDQWQH7H9V7AARsVCxijEycL7n7tVzjtwZERlZ19z6mv/89vX19Sfg//Pn0w8AvwJBgoAgQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggSBv6x97K9/+3v9JP+Df/3zH//9Hzwf7/mRnV/h4wO/fObqU2uG3tjZn+Zp7QUakSAgSBAQJAgIEgQECQKLrd3T5WXR2kXeFEprpdPOtm1N9cYSl/91GZGgIUgQECQICBIEBAkCWWv3tLP2+XavtSbtza2r+mjuOmvfdK6NXHiYN64qFY1I0BAkCAgSBAQJAoIEgcHW7g9irT6q1sM+3d9Y/pKMSBAQJAgIEgQECQKCBIE/bmtXtWRvVDPZqp3uzs7H+3iRn8iIBAFBgoAgQUCQICBIEBhs7S5vY950UGvN1Zt7Pc3tjzd3zsXc2/jotr8uIxIEBAkCggQBQYKAIEEga+3Onvu5oOqgnub6rjnVMw99r/v/uoxIEBAkCAgSBAQJAoIEgd++vr5OP0NgaGHmbUceVOVVsrJ17uiQn8iIBAFBgoAgQUCQICBIEFhs7Ya2OHvpY89z2zrWtevs3MXuzROu3f3jp676y1lmRIKAIEFAkCAgSBDYuon+3M7xCzeq/t95doHg2qeuOq7z7Lyn6scyIkFAkCAgSBAQJAgIEgQGF/bt3GH925XPHv84Z64PXHNwYd9cpbnGiAQBQYKAIEFAkCAgSBDIWrtq1txQ17fz1mebtKezveKQ2wpVIxIEBAkCggQBQYKAIEFgcYXs5adEVnVN1UGtva6DJefL5xnq6Hb+fObawUUECQKCBAFBgoAgQSDbRH/NUD+zc4v6OZdPX3xp4Y2d3enOvnZwjCBBQJAgIEgQECQIbF0h+3T2eIXkYebcv6p37cpDy5nXrlMxIkFAkCAgSBAQJAgIEgQG59rt7Ey+qRbezn3NnTPZ5t7G0E+886AQZ8jCRQQJAoIEAUGCgCBB4AecRvHmOtvm2j3tnH33RvVytnWYOyvWJ/vawUUECQKCBAFBgoAgQSCba7dzieWbT3207WyF5bvPzXY7u3HcxEWOr6s1IkFAkCAgSBAQJAgIEgQWz5DdWTr9ko3cm0/dZu0JtzV7b/665l6yEQkCggQBQYKAIEFAkCCw2No9VR3dtsljZxdUnj0f9s29qlrsthXEQ4xIEBAkCAgSBAQJAoIEgetWyCb32rkCdOccubkTNM5uS7hw2bkvboUsHCNIEBAkCAgSBAQJAoOnUeycKvaxsdl55Ojc0QlrftyWg0+3lZNPRiQICBIEBAkCggQBQYLA1jNkn+aKsoUbvbn12pXvP7zjqiNZzzbAa4xIEBAkCAgSBAQJAoIEgWxfu6e1IujgRLW1y85N39rZGe7s6L7dq3o5zpCFH0+QICBIEBAkCAgSBH6RuXYL5rZBu+3E2F91l79vzr52IxIEBAkCggQBQYKAIEEgO41izbYjWbcdTfvy7j+u5JzrOee2+Nv5uoxIEBAkCAgSBAQJAoIEgWyu3dPB8wLOrlpdM9fs3TY/cOgdnq00jUgQECQICBIEBAkCggSBxX3tbjsC9eNWac8Hvm2229zptGvF1NypuwsXeXPZN49nhSxcTZAgIEgQECQICBIEshWy1VkAb2zb1+6Ns1/8trl/yQrZnYd3WCELFxEkCAgSBAQJAoIEga2t3ZvrPA11dDvnv+18njVXrZCdKwzf0NrBMYIEAUGCgCBBQJAgcF1rl3Qv1fy3ubltO2fozUmaxrNz5CpGJAgIEgQECQKCBAFBgsDhFbJDXd/cAt5t60aXn/DN3d/YOZ3yo7PHZ7xhRIKAIEFAkCAgSBAQJAgsnkbxxsHq7Oxiyerucy+wmsW3bcLb3Au0rx1cRJAgIEgQECQILE4Rus3HsuHjRzZP/5mb4XL2ygvObplfPY8RCQKCBAFBgoAgQUCQILA4RejsTlHPXmVhh6ens2vFqvZvbqv7uX5y4bJP1XyuNUYkCAgSBAQJAoIEAUGCQLawb67OWlipdtXeYL+rel07j75c+zcLPd7OH8LCPriIIEFAkCAgSBAQJAhs3Y7rjbMHGH7zptLZudp0bsXuzoLr42XXbJsK+LuMSBAQJAgIEgQECQKCBIHB1u4qc/PEdm60P9et/biDLqufxgpZuIggQUCQICBIEBAkCPyard3ZaX5r/dtaj1fVWXNF2cd/8/wH1RffyYgEAUGCgCBBQJAgIEgQGGztdrYoC6dRzK0kfaNq0t5cuXqeg/PxqpWtc12fEQkCggQBQYKAIEFAkCDw29fX18LHbjtDdug0ip2nys6tbJ3rMLfNaZzb+65iRIKAIEFAkCAgSBAQJAgstnbAfzIiQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEHg390Mw1FPeJXBAAAAAElFTkSuQmCC" alt="QR code for Drupal Core JSON:API Auth — CVE-2026-154269" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
-<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. Node.js 26 JSON.parse() RCE</div><div class="qr-sub">CVE-2026-143945 • Node.js 26.15.1 Security Notice</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Node.js 26 JSON.parse() RCE — CVE-2026-143945" /></div><a class="qr-domain" href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener noreferrer">nodejs.org ↗</a></div></div>
-    </section>
-
-    <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-17.html">← Older: Dec 17, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action primary" href="https://youtube.com/shorts/8taNgYNYiaI" target="_blank" rel="noopener noreferrer">Watch Short on YouTube ↗</a></section>
-
-    <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 18, 2026</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="../about.html#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 18, 2026</div>
     </footer>
   </main>
 
-  <script>
-    const EDITION = {
+  <script id="sitrep-edition-data" type="application/json">{
   "id": "sitrep120-2026-12-18",
   "type": "daily",
   "seriesName": "Daily Briefing",
@@ -1006,8 +802,9 @@
   "verifiedAt": "2026-12-18T14:20:00Z",
   "verifiedDisplay": "Dec 18, 2026 · 08:20 CST",
   "corrections": [],
-  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 18, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 18, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
   "kpis": [
     {
       "label": "PINGAM KEV",
@@ -1045,8 +842,10 @@
       "affected": "Default, unhardened self-hosted PingAM deployments (including standalone PingAM with PingIDM and ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm: versions 8.1.0–8.1.1, 8.0.0–8.0.2, 7.5.0–7.5.3, 7.4.0–7.4.2, 7.3.0–7.3.3, 7.2.0–7.2.2, 7.1.0–7.1.4, and 7.0.0–7.0.2 (defaultStatus: unaffected)",
       "exploitationStatus": "Actively exploited in the wild (Ping Identity CNA CVSS 4.0 9.5 with E:A Attacked; CISA-ADP SSVC Exploitation: active, Automatable: no, Technical Impact: total). Added to CISA KEV Dec 17, 2026 with a Dec 20, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (ransomware use: Unknown per CISA as of Dec 18). CISA has not publicly disclosed threat actor attribution or campaign specifics",
       "sitrepNote": "While retrieving support-gated patches, SitRep recommends disabling or restricting unauthenticated self-service registration journeys in the top-level realm as an interim hardening control (eliminating the precondition documented in Ping Identity's CNA record), and rotating privileged sessions or tokens on any internet-exposed unhardened deployment.",
+      "summaryOrder": "Retrieve Ping Identity's portal-gated SECADV202609 patch for self-hosted PingAM (7.0.0–8.1.1) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all); audit exposed top-level realm self-service registration journeys.",
       "severity": "critical",
       "cvss": "CRITICAL • CISA KEV",
+      "cvss_display": "",
       "deadline": "PATCH BY DEC 20",
       "beat1": "On December 17, CISA added Ping Identity PingAM CVE-2026-133146 (SECADV202609, CVSS 4.0 9.5, CWE-184, CAPEC-233) to the KEV Catalog with a December 20, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB agencies under BOD 26-04 (an urgent benchmark for all organizations). In default, unhardened self-hosted deployments of PingAM—including standalone PingAM with PingIDM and ForgeOps deployments—where self-service registration journeys are exposed in the top-level realm, an unauthenticated remote attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access on the enterprise SSO and federation plane.",
       "beat2": "Because Ping Identity's SECADV202609 advisory requires a customer support login, fixed release numbers are not publicly disclosed. Administrators must log in to Ping Identity Support (SECADV202609) and Product Downloads (product-downloads.pingidentity.com/browse/am/all/productId:am) immediately to pull and apply vendor mitigations or patches by December 20 (FCEB legal deadline; urgent benchmark for all), or discontinue use of the product if mitigations are unavailable per CISA KEV.",
@@ -1061,8 +860,10 @@
       "domain": "cisa.gov",
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146",
+      "advisoryType": "CISA KEV",
       "advisoryLabel": "PingAM Privilege Escalation — CVE-2026-133146",
       "secondaryAdvisoryUrl": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "secondaryAdvisoryType": "CISA Alert",
       "secondaryAdvisoryLabel": "CISA Dec 17 KEV Alert (Ping Identity SECADV202609 is customer-login gated)",
       "secondaryDomain": "cisa.gov"
     },
@@ -1076,8 +877,10 @@
       "affected": "SonicWall SMA1000 models 6210, 7210, and 8200v running Linux firmware 12.4.3-03670 (platform-hotfix) and older 12.4.* versions. Explicitly NOT affected: SMA1000 models running 12.5.0-03082 (platform-hotfix) or earlier 12.5.* versions, SonicWall firewall SSL-VPN, and SMA 100 Series",
       "exploitationStatus": "Not in CISA KEV as of Dec 18, 2026 (CISA-ADP SSVC Exploitation: none, Automatable: yes, Technical Impact: total). Per SonicWall SNWLID-2026-0024 (published Dec 17), SonicWall has been made aware of suspected exploitation attempts targeting CVE-2026-152654, though exploitation affecting customer systems remains unconfirmed. Reported by Vlad Stolyarov (Defense Threats at Anthropic). Shadowserver tracks nearly 400 internet-exposed SMA1000 appliances (some may already be patched)",
       "sitrepNote": "Because an attacker reaching both TCP 8443 and TCP 22 can gain underlying OS control, SitRep recommends keeping management and SSH ports permanently isolated behind an upstream firewall even after patching, and treating any internet-exposed 12.4.x SMA1000 with reachable SSH as potentially OS-compromised until forensic log review is complete.",
+      "summaryOrder": "Upgrade SMA1000 12.4.3-03670 and older 12.4.* models (6210, 7210, 8200v) immediately to 12.4.3-04052 (platform-hotfix)+, block TCP 8443 and TCP 22 at an upstream firewall (do not rely on appliance SSH settings), and hunt management API, SSH, and cron logs.",
       "severity": "critical",
       "cvss": "CRITICAL • SUSPECTED",
+      "cvss_display": "",
       "deadline": "PATCH \u0026 ISOLATE",
       "beat1": "On December 17, SonicWall published advisory SNWLID-2026-0024 for CVE-2026-152654 (CVSS v3.0 9.8, CWE-288), an unauthenticated authentication bypass in the management console REST API of SMA 1000 Series appliances (6210, 7210, 8200v) running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.* builds. A remote, unauthenticated attacker who can reach the management interface can read appliance configurations and alter security-relevant settings; where SSH is reachable, the attacker may take control of the underlying operating system. SonicWall warned of suspected exploitation attempts, though customer compromise remains unconfirmed as of December 18.",
       "beat2": "Immediately upgrade affected 12.4.x SMA1000 appliances to 12.4.3-04052 (platform-hotfix) or higher and follow SonicWall's SMA 1000 network hardening KB. Until patched, SonicWall strongly recommends restricting management interface access (TCP 8443) strictly to trusted administrative networks via an upstream firewall or ACL and blocking inbound SSH (TCP 22) at the upstream firewall—explicitly warning not to rely on the appliance's own SSH allow-list settings because CVE-2026-152654 lets an attacker modify them.",
@@ -1092,8 +895,10 @@
       "domain": "psirt.global.sonicwall.com",
       "advisoryPath": "psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
       "advisoryUrl": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+      "advisoryType": "Vendor Advisory",
       "advisoryLabel": "SonicWall SMA1000 Auth Bypass — CVE-2026-152654",
       "secondaryAdvisoryUrl": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+      "secondaryAdvisoryType": "News Report",
       "secondaryAdvisoryLabel": "BleepingComputer Coverage of SNWLID-2026-0024",
       "secondaryDomain": "bleepingcomputer.com",
       "flowSteps": [
@@ -1121,8 +926,10 @@
       "affected": "Drupal Core \u003c10.6.24, 11.0.0–\u003c11.4.15, 11.5.0–\u003c11.5.1, and 12.0.0–\u003c12.0.1 with the core JSON:API module installed. Sites without JSON:API installed are not vulnerable. Drupal 8, Drupal 9, and 11.3.x and below are EOL without coverage; Drupal 10 is EOL but received an exceptional 10.6.24 backport",
       "exploitationStatus": "Actively exploited in the wild (confirmed by both Drupal SA-CORE-2026-020 on Dec 16 and CISA KEV on Dec 17; Drupal severity Critical 17/25, CISA-ADP CVSS 3.1 5.3 Medium, SSVC Exploitation: active, Automatable: yes, Technical Impact: partial). FCEB remediation \u0026 BOD 26-04 Forensics Triage due Dec 20, 2026 (ransomware use: Unknown per CISA as of Dec 18). Discovered by Anthropic's OSS Scanner (ANT-2026-A0G3R7C7, ANT-2026-5W3IZJDE, ANT-2026-6Q59KHDW) alongside community reporters",
       "sitrepNote": "SitRep recommends inspecting web server and reverse-proxy logs for unauthenticated /jsonapi/ requests targeting restricted entities or fields; if sensitive records (user profiles, tokens, private fields) were accessed, treat disclosed values as exposed and rotate affected credentials after upgrading.",
+      "summaryOrder": "Upgrade Drupal sites running JSON:API to 12.0.1, 11.5.1, 11.4.15, or EOL backport 10.6.24 (or uninstall JSON:API) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all)—Drupal Steward does not block all vectors.",
       "severity": "critical",
       "cvss": "CRITICAL • CISA KEV",
+      "cvss_display": "",
       "deadline": "PATCH BY DEC 20",
       "beat1": "On December 17, CISA added Drupal Core CVE-2026-154269 (SA-CORE-2026-020, Drupal Critical 17/25; CISA-ADP CVSS 3.1 5.3 Medium; KEV CWE-862 / CNA CWE-863) to the KEV Catalog with a December 20, 2026 remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements for FCEB agencies (urgent benchmark for all organizations). Both Drupal and CISA confirm active in-the-wild exploitation: insufficient access checks in the core JSON:API module allow an unauthenticated remote attacker to access and disclose restricted data and values.",
       "beat2": "Upgrade immediately to Drupal 12.0.1, 11.5.1, 11.4.15, or the exceptional EOL backport 10.6.24 (Drupal advises moving Drupal 10 sites to 11.4 or higher ASAP). Sites unable to patch immediately may uninstall the JSON:API module as an interim mitigation. Critical caveat: Drupal warns that Drupal Steward blocks some, not all, known attack vectors—Steward-protected sites must still upgrade immediately. Sites using other web services modules (such as GraphQL) should also ensure they have installed the latest security updates for those modules.",
@@ -1137,8 +944,10 @@
       "domain": "cisa.gov",
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269",
+      "advisoryType": "CISA KEV",
       "advisoryLabel": "Drupal Core JSON:API Auth — CVE-2026-154269",
       "secondaryAdvisoryUrl": "https://www.drupal.org/sa-core-2026-020",
+      "secondaryAdvisoryType": "Vendor Advisory",
       "secondaryAdvisoryLabel": "Drupal Security Advisory SA-CORE-2026-020",
       "secondaryDomain": "drupal.org"
     },
@@ -1152,8 +961,10 @@
       "affected": "All Node.js 26.x releases up to 26.15.0 (fixed in 26.15.1, shipped Dec 17 as a regular release before full security impact was confirmed) and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0 (fixed in 27.0.0-alpha.0.4.0). Node.js 24 and 22 are NOT affected (older V8 versions without the affected code)",
       "exploitationStatus": "Not in CISA KEV as of Dec 18, 2026. No in-the-wild exploitation reported by Node.js or CISA-ADP SSVC (Exploitation: none as of Dec 17 21:21 UTC; Automatable: yes, Technical Impact: total). However, a working RCE exploit against an official 26.15.0 binary running a minimal HTTP app was reported by Tyler Nighswander (with Claude and Anthropic Research) and reproduced by the Node.js security team, and the CVE record lists a public GitHub reference (badrelhouari/cve-2026-143945; contents unverified)",
       "sitrepNote": "SitRep recommends prioritizing internet-facing Node.js 26.x APIs exposed without an HTTP reverse proxy (highest RCE exposure) first, then rebuilding CI/CD base images and internal microservices to close both remote crash and residual RCE risk.",
+      "summaryOrder": "Upgrade all Node.js 26.x deployments to 26.15.1+ (and 27 alphas to 27.0.0-alpha.0.4.0+), restart every running Node.js process, and rebuild container images—Node.js 24 and 22 are unaffected, and try/catch does not stop heap corruption.",
       "severity": "high",
       "cvss": "CRITICAL • CVSS 9.8",
+      "cvss_display": "",
       "deadline": "PATCH NODE 26.15.1",
       "beat1": "On December 17, the Node.js project published an out-of-band critical notice for CVE-2026-143945 (OpenJS CVSS 3.0 9.8, CWE-416 Use After Free) in V8 14.6 bundled with Node.js 26. When JSON.parse() rejects deeply nested malformed JSON, V8's iterative JsonParser::ParseJsonValue() returns early without unwinding its continuation stack, releasing an active handle block while leaving the process running with corrupted memory. Wrapping JSON.parse() in try/catch or using a framework JSON body parser does not prevent corruption. While the reproduced RCE exploit required an echoing endpoint, exact binary match, and no reverse proxy (failing behind nginx), Node.js stresses remote DoS crashes still succeed behind nginx and other exploit paths may exist.",
       "beat2": "No workaround exists—upgrading is the only fix. Upgrade every Node.js 26.x host and container image to 26.15.1 or later (and any 27 alpha builds to 27.0.0-alpha.0.4.0+), then restart every Node.js process including long-running services and rebuild container images built from older base images. Node.js 24 and 22 require no action.",
@@ -1168,10 +979,12 @@
       "domain": "nodejs.org",
       "advisoryPath": "nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
       "advisoryUrl": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "advisoryType": "Vendor Advisory",
       "advisoryLabel": "Node.js 26 JSON.parse() RCE — CVE-2026-143945",
-      "secondaryAdvisoryUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-143945",
+      "secondaryAdvisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+      "secondaryAdvisoryType": "CVE Record",
       "secondaryAdvisoryLabel": "MITRE CVE JSON Record CVE-2026-143945",
-      "secondaryDomain": "cveawg.mitre.org"
+      "secondaryDomain": "cve.org"
     }
   ],
   "radarItems": [
@@ -1180,285 +993,44 @@
       "summary": "Yesterday's P3 unauthenticated OS command injection in Barracuda Email Security Gateway (BNSF-40690 / firmware 9.4.0.033) was added to CISA's KEV Catalog on Dec 17 with a Dec 20 remediation deadline and mandatory BOD 26-04 forensic triage for FCEB agencies (urgent benchmark for all).",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754",
       "domain": "cisa.gov",
-      "source": "CISA KEV Catalog"
+      "source": "CISA KEV Catalog",
+      "sourceType": "CISA KEV"
     },
     {
       "title": "Google Chrome 159.0.8154.112/.113 \u0026 Extended Stable 156.0.8078.159 Address Critical FileAPI UAF",
       "summary": "Google released Dec 17 Chrome Desktop, Android (159.0.8154.112), and Extended Stable (156.0.8078.159, 17 fixes) updates resolving Critical sandbox-escaping FileAPI use-after-free CVE-2026-155242 (CISA-ADP CVSS 3.1 9.6); no active exploitation is reported as of Dec 18.",
       "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html",
       "domain": "chromereleases.googleblog.com",
-      "source": "Chrome Releases"
+      "source": "Chrome Releases",
+      "sourceType": "Vendor Release"
     },
     {
       "title": "PHP Ships 15-Flaw Critical Release (8.6.1–8.2.37) Ahead of PHP 8.2 Dec 31 EOL",
       "summary": "PHP published Dec 17 updates fixing five Critical non-default-configuration vulnerabilities—led by MySQLnd gb18030 SQL injection CVE-2026-151070 (CVSS 4.0 9.3) and legacy-charset shell bypass CVE-2026-128988 (CVSS 4.0 9.2)—in what is likely PHP 8.2's final upstream security release before Dec 31 EOL.",
       "url": "https://www.aikido.dev/blog/php-security-release-17-december-2026",
       "domain": "aikido.dev",
-      "source": "Aikido Security"
+      "source": "Aikido Security",
+      "sourceType": "Security Analysis"
     },
     {
       "title": "1Password November Breach RCA Details Fake Job Interview Pivot \u0026 Git Tag-Protection Bypass",
       "summary": "Per BleepingComputer's summary of 1Password's root cause analysis, a fake LinkedIn coding challenge infected a developer's personal computer, pivoted via SSH to a partially monitored corporate Linux host, stole a GitHub CLI OAuth token, and abused misconfigured tag-protection rules to exfiltrate US-environment names, emails, account/user IDs, SRP parameters, invitation/provisioning/recovery tokens, and internal metadata via CDN-signed URLs, with no evidence that zero-knowledge encrypted customer vaults were accessed or stolen.",
       "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
       "domain": "bleepingcomputer.com",
-      "source": "BleepingComputer"
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
     },
     {
       "title": "Redis Completes Release Integrity Audit: No Software Modified; Signing Moved to AWS KMS",
       "summary": "Following its Dec 16 CI compromise disclosure (which exposed credentials and 8.4 MB of backups across 26 entry-tier databases), Redis confirmed on Dec 17 (23:26 UTC) that no Open Source, Enterprise, Cloud, module, container, client library, or Terraform provider (2.21.0, byte-for-byte rebuilt) releases were altered, and moved packages.redis.io APT/RPM signing into AWS KMS to keep private keys out of GitHub Actions.",
       "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
       "domain": "redis.io",
-      "source": "Redis Official Blog"
+      "source": "Redis Official Blog",
+      "sourceType": "Vendor Blog"
     }
   ],
   "youtubeUrl": "https://youtube.com/shorts/8taNgYNYiaI"
-};
-
-    let state = {
-      showContext: false,
-      searchQuery: '',
-      completedChecks: {}
-    };
-
-    try {
-      const saved = JSON.parse(window.localStorage.getItem('infosecsitrep_checks_v2') || '{}');
-      if (saved && typeof saved === 'object') state.completedChecks = saved;
-    } catch (e) {}
-
-    function persistChecks() {
-      try {
-        window.localStorage.setItem('infosecsitrep_checks_v2', JSON.stringify(state.completedChecks));
-      } catch (e) {}
-    }
-
-    function esc(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function safeUrl(raw, allowRelative) {
-      const s = String(raw || '').trim();
-      if (!s) return '#';
-      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
-        return s;
-      }
-      try {
-        const u = new URL(s);
-        if (u.protocol === 'https:') return u.href;
-      } catch (e) {}
-      return '#';
-    }
-
-    function updateProgress() {
-      const total = EDITION.priorities.length * 2;
-      let done = 0;
-      EDITION.priorities.forEach(function(p) {
-        if (state.completedChecks[`${EDITION.id}::p${p.rank}::order`]) done++;
-        if (state.completedChecks[`${EDITION.id}::p${p.rank}::verify`]) done++;
-      });
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('progress-label').textContent = `Checklist Progress: ${done} / ${total} Checks`;
-      document.getElementById('progress-pct').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-    }
-
-    function escWrap(str) {
-      return esc(str).replace(/([\\/_])/g, '$1<wbr>');
-    }
-
-    function statusClass(status) {
-      const s = String(status || '').toUpperCase();
-      if (s === 'ESCALATED') return 'escalated';
-      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
-      return '';
-    }
-
-    function renderPriorities() {
-      const listEl = document.getElementById('priorities-list');
-      const q = state.searchQuery.trim().toLowerCase();
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-      const items = EDITION.priorities.filter(function(p) {
-        if (!terms.length) return true;
-        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [
-          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
-          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
-          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
-          (p.tokens || []).join(' ')
-        ].join(' ').toLowerCase();
-        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
-      });
-
-      if (!items.length) {
-        listEl.innerHTML = `<div class="priority-card"><p class="beat-text">No priorities match “${esc(state.searchQuery)}”.</p></div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map(function(p) {
-        const orderKey = `${EDITION.id}::p${p.rank}::order`;
-        const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
-        const orderDone = Boolean(state.completedChecks[orderKey]);
-        const verifyDone = Boolean(state.completedChecks[verifyKey]);
-
-        const statusHtml = p.status
-          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
-          : '';
-
-        const factStripHtml = (p.affected || p.exploitationStatus) ? `
-            <div class="fact-strip">
-              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${escWrap(p.affected)}</span></div>` : ''}
-              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${escWrap(p.exploitationStatus)}</span></div>` : ''}
-            </div>` : '';
-
-        const sitrepNoteHtml = p.sitrepNote ? `
-            <div class="sitrep-note">
-              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
-              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.sitrepNote)}</p>
-            </div>` : '';
-
-        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
-                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
-
-        const flowHtml = p.flowSteps ? `
-          <div class="chevron-flow">
-            ${p.flowSteps.map(function(fs) {
-              return `<div class="chevron-step"><span class="chevron-step-num">${esc(fs.step)}</span><span class="chevron-step-desc">${escWrap(fs.detail)}</span></div>`;
-            }).join('')}
-          </div>` : '';
-
-        const tokensHtml = (p.tokens || []).map(function(t) {
-          return `<span class="mono-token">${esc(t)}</span>`;
-        }).join('');
-
-        return `
-          <article class="priority-card ${p.severity === 'high' ? 'severity-high' : ''}">
-            <div class="priority-top-bar"></div>
-            <div class="priority-top">
-              <div>
-                <div class="priority-id-group">
-                  <span class="rank-badge">PRIORITY 0${p.rank}</span>
-                  ${statusHtml}
-                  <span class="cve-chip">${esc(p.cve)}</span>
-                  <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
-                  <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
-                </div>
-                <h3 class="priority-title">${esc(p.system)}</h3>
-              </div>
-              <div class="code-tokens">${tokensHtml}</div>
-            </div>
-            ${factStripHtml}
-            <div class="beats-grid">
-              <div class="beat-box beat-threat">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Threat &amp; Exposure</span>
-                <p class="beat-text">${escWrap(p.beat1)}</p>
-              </div>
-
-              <div class="beat-box beat-order">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Immediate Action</span>
-                <p class="beat-text">${escWrap(p.beat2)}</p>
-                ${flowHtml}
-                <label class="check-row ${orderDone ? 'done' : ''}">
-                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
-                  <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
-                </label>
-              </div>
-
-              <div class="beat-box beat-verify">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Verify &amp; Hunt</span>
-                <p class="beat-text">${escWrap(p.beat3)}</p>
-                <label class="check-row ${verifyDone ? 'done' : ''}">
-                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
-                  <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
-                </label>
-              </div>
-            </div>
-            ${sitrepNoteHtml}
-            <div class="context-panel ${state.showContext ? '' : 'hidden'}">
-              <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
-              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.context)}</p>
-            </div>
-
-            <div class="priority-footer-bar">
-              <div class="advisory-links-stack">
-                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
-                ${secondaryLinkHtml}
-              </div>
-              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function toggleCheck(key, checked) {
-      if (checked) state.completedChecks[key] = true;
-      else delete state.completedChecks[key];
-      persistChecks();
-      renderPriorities();
-      updateProgress();
-    }
-
-    function resetEditionChecks() {
-      EDITION.priorities.forEach(function(p) {
-        delete state.completedChecks[`${EDITION.id}::p${p.rank}::order`];
-        delete state.completedChecks[`${EDITION.id}::p${p.rank}::verify`];
-      });
-      persistChecks();
-      renderPriorities();
-      updateProgress();
-    }
-
-    function toggleContextMode() {
-      state.showContext = !state.showContext;
-      const btn = document.getElementById('btn-toggle-context');
-      btn.classList.toggle('active', state.showContext);
-      renderPriorities();
-    }
-
-    function handleSearch(val) {
-      state.searchQuery = val || '';
-      renderPriorities();
-    }
-
-    async function copyText(text, btn) {
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.classList.add('copied');
-        setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
-      } catch (e) {}
-    }
-
-    document.getElementById('search-input').addEventListener('input', function(e) {
-      handleSearch(e.target.value);
-    });
-    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
-    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
-
-    const prioritiesEl = document.getElementById('priorities-list');
-    prioritiesEl.addEventListener('change', function(e) {
-      if (e.target.matches('input[data-check-key]')) {
-        toggleCheck(e.target.dataset.checkKey, e.target.checked);
-      }
-    });
-    prioritiesEl.addEventListener('click', function(e) {
-      const btn = e.target.closest('button[data-copy-text]');
-      if (btn) copyText(btn.dataset.copyText, btn);
-    });
-
-    // Hydrate saved checklist state on top of statically pre-rendered HTML
-    if (Object.keys(state.completedChecks).length > 0) {
-      renderPriorities();
-    }
-    updateProgress();
-  </script>
+}</script>
+  <script src="../assets/site.js"></script>
 </body>
 </html>

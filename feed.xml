@@ -4,11 +4,23 @@
     <title>InfoSec SitRep — Daily Cybersecurity Briefings</title>
     <link>https://infosecsitrep.com/</link>
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Information Security Situation Report — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
+    <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 18, 2026</title>
+      <title>Top 4 Priority Actions — Dec 21, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-21.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-21.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] Keycloak Identity-Broker Bypass (CVE-2026-127227)&lt;/strong&gt; [PATCH IMMEDIATELY]: Upgrade upstream Keycloak to 26.8.3, Red Hat Build of Keycloak 26.4/26.6, and Red Hat SSO 7.6.15 immediately; hunt downstream apps and IdP logs for unexpected admin logins since Dec 15. (&lt;a href="https://access.redhat.com/security/cve/cve-2026-127227"&gt;access.redhat.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [NEW] Quantum CatDV Server Zero-Days (CVE-2026-156441)&lt;/strong&gt; [UPGRADE &amp;amp; AUDIT]: Upgrade all Quantum CatDV Server (formerly Square Box / Squarebox CatDV) instances to 10.8.1 immediately, verifying official MD5 checksums—then audit all user rosters for rogue admin accounts created pre-patch. (&lt;a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/"&gt;quantum.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] Mitel MiCollab &amp;amp; MiVB SVI KEVs (MISA-2026-0015)&lt;/strong&gt; [REMEDIATE TODAY]: Verify patching or discontinuation for all 8 Mitel MiCollab / MiVB SVI vulnerabilities (MISA-2026-0015) added to CISA KEV Dec 18—FCEB remediation deadline is today, Dec 21, with BOD 26-04 triage on exposed assets. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] DPRK TraderTraitor: CITA Lab (FBI PSA261217)&lt;/strong&gt; [BLOCK &amp;amp; ALERT]: Block the four FBI-published CITA Lab domains (citalab[.]com/.net and git.citalab[.]com/.net), warn DevOps teams against cloning unverified interview repos on work devices, and verify EDR coverage. (&lt;a href="https://www.ic3.gov/PSA/2026/PSA261217"&gt;ic3.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html"&gt;ChromeOS &amp;amp; ChromeOS Flex 16868.42.0 (Browser 158.0.8127.138)&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/"&gt;Eurostar Discloses Customer Data Breach via Supplier App&lt;/a&gt; · &lt;a href="https://imisofts.com/blog/freshbooks-outage/"&gt;FreshBooks Outage Resolved; AI &amp;amp; MCP Features Remain Offline&lt;/a&gt; · &lt;a href="https://www.helpnetsecurity.com/2026/12/21/github-ai-scan-cryptography-default/"&gt;GitHub AI Scan Enables Default Cryptography Alerts&lt;/a&gt; · &lt;a href="https://thenextweb.com/news/palo-alto-networks-clutch-security-ai-agent-identities"&gt;Palo Alto Networks Agrees to Acquire Clutch Security&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/8XV96qk-RMU"&gt;https://youtube.com/shorts/8XV96qk-RMU&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Top 4 Priority Actions — Dec 18, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-18.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-18.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
@@ -20,7 +32,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/8taNgYNYiaI"&gt;https://youtube.com/shorts/8taNgYNYiaI&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 17, 2026</title>
+      <title>Top 4 Priority Actions — Dec 17, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-17.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-17.html</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
@@ -32,7 +44,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/FlXSOMvROaA"&gt;https://youtube.com/shorts/FlXSOMvROaA&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 16, 2026</title>
+      <title>Top 4 Priority Actions — Dec 16, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-16.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-16.html</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
@@ -44,7 +56,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/n-j3sSfDTsc"&gt;https://youtube.com/shorts/n-j3sSfDTsc&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 15, 2026</title>
+      <title>Top 4 Priority Actions — Dec 15, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-15.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-15.html</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
@@ -55,7 +67,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/CimFumsQCdI"&gt;https://youtube.com/shorts/CimFumsQCdI&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 14, 2026</title>
+      <title>Top 4 Priority Actions — Dec 14, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-14.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-14.html</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
@@ -66,7 +78,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/8NP74E0Ez3g"&gt;https://youtube.com/shorts/8NP74E0Ez3g&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 13, 2026</title>
+      <title>Top 4 Priority Actions — Dec 13, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-13.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-13.html</guid>
       <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
@@ -77,7 +89,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/P8bKJCe4MPM"&gt;https://youtube.com/shorts/P8bKJCe4MPM&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 12, 2026</title>
+      <title>Top 4 Priority Actions — Dec 12, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-12.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-12.html</guid>
       <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
@@ -88,7 +100,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/0r5Uw7sAYQU"&gt;https://youtube.com/shorts/0r5Uw7sAYQU&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 11, 2026</title>
+      <title>Top 4 Priority Actions — Dec 11, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-11.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-11.html</guid>
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
@@ -99,7 +111,7 @@
 &lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/L60Ppgc2FF0"&gt;https://youtube.com/shorts/L60Ppgc2FF0&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Active Threats &amp; Immediate Orders — Dec 10, 2026</title>
+      <title>Top 4 Priority Actions — Dec 10, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-10.html</link>
       <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-10.html</guid>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>

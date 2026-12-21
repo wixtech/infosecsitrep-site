@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 21, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 21, 2026): Keycloak, Quantum, Mitel &amp; DPRK — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-21.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 21, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 21, 2026): Keycloak, Quantum, Mitel &amp; DPRK — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-21.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 21, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 21, 2026): Keycloak, Quantum, Mitel &amp; DPRK — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 21, 2026)", "description": "InfoSec SitRep (Dec 21, 2026): Keycloak, Quantum, Mitel \u0026 DPRK — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-21T12:00:00Z", "dateModified": "2026-12-21T14:07:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-21.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Keycloak Identity-Broker Bypass, CVE-2026-127227, CVSS 9.6 • CWE-841, Quantum CatDV Server Zero-Days, CVE-2026-156441, CVE-2026-156442, Mitel MiCollab \u0026 MiVB SVI KEVs, MISA-2026-0015, 8 Mitel KEVs, DPRK TraderTraitor: CITA Lab, FBI PSA261217, 4 CITA Lab Domains"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/8XV96qk-RMU" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 21, 2026</div>
+        <span class="verified-chip">Verified: Dec 21, 2026 · 08:07 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 21, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell blue" href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-127227</span></div><div class="tc-name">Keycloak Identity-Broker Bypass</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.6 · PoC</span><span class="tc-dl">PATCH IMMEDIATELY</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-156441</span></div><div class="tc-name">Quantum CatDV Server Zero-Days</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.1</span><span class="tc-dl">UPGRADE &amp; AUDIT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>MISA-2026-0015</span></div><div class="tc-name">Mitel MiCollab &amp; MiVB SVI KEVs</div><div class="tc-meta"><span class="tc-scale">ACTIVE • CISA KEV</span><span class="tc-dl">REMEDIATE TODAY</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>FBI PSA261217</span></div><div class="tc-name">DPRK TraderTraitor: CITA Lab</div><div class="tc-meta"><span class="tc-scale">HIGH • DPRK CAMPAIGN</span><span class="tc-dl">BLOCK &amp; ALERT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card blue" id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Keycloak Identity-Broker Bypass</h2></div><div class="p-sub">Keycloak, Red Hat Build of Keycloak (26.4 &amp; 26.6) &amp; Red Hat SSO 7.6</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 9.6 · PoC</span><span class="pill">CVE-2026-127227</span><span class="pill ">PATCH IMMEDIATELY</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Deployments with external identity brokering configured (e.g., Google, GitHub, Microsoft Entra ID): upstream Keycloak (full affected range not yet established per BleepingComputer), Red Hat Build of Keycloak 26.4 and 26.6, and Red Hat Single Sign-On 7.6.</p><p class="meta-line"><strong>Status:</strong> Not in CISA KEV as of Dec 21, 2026 (catalogVersion 2026.12.18); CISA-ADP SSVC lists Exploitation: none (Dec 18). Public PoC exploit code is available. BleepingComputer (Dec 20) reports incident responders suspect active exploitation in real-world intrusions, though limitations in Keycloak&#x27;s default logging prevent conclusive forensic confirmation (an earlier Dec 17 Hacker News claim lacked evidence and was retitled).</p><p>CVE-2026-127227 (CVSS v3.1 9.6 Critical, AV:N/<wbr>AC:L/<wbr>PR:L/<wbr>UI:N/<wbr>S:C/<wbr>C:H/<wbr>I:H/<wbr>A:N, CWE-841) is an authentication bypass in Keycloak identity brokering disclosed December 15. When an external IdP login completes, Keycloak records completion in the authentication session without binding it to the originating user. A remote attacker holding any valid brokered account and a victim&#x27;s username can hijack any local realm account—including realm administrators—without the victim&#x27;s password, MFA, or interaction.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE KEYCLOAK / RHBK / SSO</strong>Patch upstream Keycloak to 26.8.3, RHBK 26.4/<wbr>26.6 (26.4.19-2 /<wbr> 26.6.10-2+), or Red Hat SSO to 7.6.15.</div><div class="flow-item"><strong>2. VERIFY BROKERED REALMS</strong>Identify every realm configured with external IdP brokering (Google, GitHub, Entra ID) or self-registration.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Inventory all upstream Keycloak, RHBK 26.4/<wbr>26.6, and RH-SSO 7.6 realms with external identity brokering or self-service registration enabled. Because Keycloak&#x27;s default logging limits forensic certainty on the session swap itself, review downstream connected applications and external IdP audit logs for anomalous admin sessions, configuration changes, or newly issued tokens since December 15.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Inference beyond vendor advisory text: if patching cannot complete immediately, temporarily disabling non-essential external identity brokers or self-service registration may reduce exposure. SitRep also advises checking downstream relying parties for unexpected OIDC client registrations, modified realm settings, or newly issued refresh tokens since December 15.</div><details class="why-details"><summary>Why it matters</summary><p>A single brokered login yielding passwordless, MFA-bypassing realm-admin takeover across SSO-connected apps—with public PoC code and suspected intrusions—demands immediate patching.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://access.redhat.com/security/cve/cve-2026-127227" target="_blank" rel="noopener noreferrer">CVE-2026-127227 (access.redhat.com) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://github.com/advisories/GHSA-rhfc-r2wr-85hh" target="_blank" rel="noopener noreferrer">GitHub Advisory GHSA-rhfc-r2wr-85hh ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-127227] Keycloak Identity-Broker Bypass — CVSS 3.1 9.6 · PoC (PATCH IMMEDIATELY)
+Action: Upgrade upstream Keycloak to 26.8.3, Red Hat Build of Keycloak 26.4/26.6, and Red Hat SSO 7.6.15 immediately; hunt downstream apps and IdP logs for unexpected admin logins since Dec 15.
+Ref: https://access.redhat.com/security/cve/cve-2026-127227">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://access.redhat.com/security/cve/cve-2026-127227">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Quantum CatDV Server Zero-Days</h2></div><div class="p-sub">Quantum CatDV Server (formerly Square Box / Squarebox CatDV)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 9.1</span><span class="pill">CVE-2026-156441</span><span class="pill ">UPGRADE &amp; AUDIT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> All Quantum CatDV Server versions prior to 10.8.1 across macOS (ARM/<wbr>Intel), Windows, and Generic Unix/<wbr>Linux. Rescana reports confirmed customer exploitation on version 10.8.0.</p><p class="meta-line"><strong>Status:</strong> Exploited in the wild in December 2026 (confirmed verbatim in both MITRE CNA records, published Dec 20 EST /<wbr> Dec 21 UTC). Not in CISA KEV as of Dec 21, 2026 (catalogVersion 2026.12.18). CISA-ADP SSVC on CVE-2026-156441 (Dec 21) lists Automatable: yes, Technical Impact: total, Exploitation: none (lagging). Neither Quantum nor MITRE has confirmed whether attackers chained both flaws in one intrusion; Rescana assesses chaining is plausible.</p><p>MITRE published two actively exploited zero-day records for Quantum CatDV Server on December 20 EST: CVE-2026-156441 (CVSS v3.1 9.1 Critical, CWE-306, PR:N, S:U) allows unauthenticated remote attackers to create user accounts—including administrator accounts—and log in; CVE-2026-156442 (CVSS v3.1 7.7 High, CWE-89, PR:H/<wbr>AC:H, S:C) allows authenticated high-privilege SQL injection with changed scope. Rescana reports attackers could plausibly chain the admin-creation flaw to satisfy SQLi privileges.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. BACK UP &amp; CHECK REPORTS</strong>Per Rescana: back up H2, MySQL 5.7, or MS SQL Server DBs and test custom SQL reports for RAW_<wbr>SQL removal.</div><div class="flow-item"><strong>2. UPGRADE TO 10.8.1</strong>Install CatDV Server 10.8.1 and verify Quantum&#x27;s published MD5 checksum for your platform.</div><div class="flow-item"><strong>3. AUDIT ADMIN ROSTERS</strong>Review all user/<wbr>admin accounts and logs—upgrading closes the flaw but leaves pre-patch rogue accounts active.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Inventory CMDBs and reverse proxies for both Quantum CatDV and legacy Square Box /<wbr> Squarebox naming. After upgrading, audit every CatDV user account and admin role—patching does not remove rogue admin accounts created pre-patch—and inspect CatDV, Tomcat, and DMZ reverse-proxy logs for unauthenticated POST/<wbr>PUT user-creation calls and database audit logs for anomalous queries. No vendor IOCs have been published.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>If you cannot upgrade immediately, isolate CatDV Server behind VPN, ZTNA, or strict firewall allow-lists. Note: Dec 4 release date, Tomcat/<wbr>RAW_<wbr>SQL notes, backup guidance, and 10.8.0 incident context are attributed to Rescana&#x27;s analysis; Quantum&#x27;s downloads page confirms the mandatory 10.8.1 update and MD5 checksums.</div><details class="why-details"><summary>Why it matters</summary><p>With confirmed in-the-wild exploitation, Automatable: yes on CVE-2026-156441, and scanner feeds lagging late-Dec 20 CVE publication, teams running CatDV must patch and audit rosters directly.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/" target="_blank" rel="noopener noreferrer">CVE-2026-156441 (quantum.com) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.rescana.com/post/quantum-catdv-server-cve-2026-156441-cve-2026-156442-admin-account-creation-sql-injection-upgrade-now" target="_blank" rel="noopener noreferrer">Rescana Analysis of CVE-2026-156441 &amp; CVE-2026-156442 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-156441] Quantum CatDV Server Zero-Days — CVSS 3.1 9.1 (UPGRADE &amp; AUDIT)
+Action: Upgrade all Quantum CatDV Server (formerly Square Box / Squarebox CatDV) instances to 10.8.1 immediately, verifying official MD5 checksums—then audit all user rosters for rogue admin accounts created pre-patch.
+Ref: https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/">Copy URL</button></div></div></article>
+<article class="p-card " id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Mitel MiCollab &amp; MiVB SVI KEVs</h2></div><div class="p-sub">Mitel MiCollab &amp; MiVoice Business Solution Virtual Instance (MiVB SVI)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">ACTIVE • CISA KEV</span><span class="pill">MISA-2026-0015</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>REMEDIATE TODAY</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Mitel MiCollab (all 8 CVEs) and MiVoice Business SVI (CVE-2026-146868). Note: CISA&#x27;s Dec 18 drop included 10 total KEVs; the other 2 are Acronis Backup flaws (CVE-2026-152070, CVE-2026-152079, FCEB remediation due Jan 1, 2027).</p><p class="meta-line"><strong>Status:</strong> All 8 Mitel CVEs are actively exploited per CISA KEV (added Dec 18, 2026; catalogVersion 2026.12.18; knownRansomwareCampaignUse: Unknown). FCEB remediation deadline is today, Dec 21, 2026, with mandatory BOD 26-04 Forensics Triage Requirements on internet-exposed assets.</p><p>Today (December 21, 2026) is the binding FCEB remediation deadline for eight Mitel vulnerabilities in MISA-2026-0015 added to CISA KEV on December 18. Preconditions vary across the official KEV JSON feed—three are unauthenticated: CVE-2026-146879 (AWV hard-coded creds, CWE-798), CVE-2026-146888 (OS cmd inj, CWE-78), and CVE-2026-155111 (AWV Initialization of a Resource with an Insecure Default, CWE-1188). Two require authentication: CVE-2026-146868 (MiCollab &amp; MiVB SVI unrestricted file upload, CWE-434) and CVE-2026-155112 (AWV OS cmd inj, CWE-78). Two require admin auth: CVE-2026-146857 (AWV SQLi, CWE-89) and CVE-2026-146859 (AWV OS cmd inj, CWE-78). One is local auth: CVE-2026-155117 (NPM Untrusted Search Path, CWE-426).</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. APPLY MISA-2026-0015</strong>Deploy Mitel&#x27;s vendor mitigations across MiCollab and MiVB SVI—or discontinue use if unavailable.</div><div class="flow-item"><strong>2. CHECK EXPOSURE &amp; TRIAGE</strong>Verify internet exposure and complete BOD 26-04 forensic triage today (Dec 21 FCEB deadline).</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Confirm internet exposure for every MiCollab and MiVB SVI asset, prioritizing the three unauthenticated flaws (CVE-2026-146879, CVE-2026-146888, CVE-2026-155111) and Client Service upload flaw (CVE-2026-146868). Execute BOD 26-04 forensic triage checks to determine whether compromise occurred before patching.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Source discrepancy note: CISA&#x27;s Dec 18 alert page headlines CVE-2026-155111 as OS Command Injection and CVE-2026-155117 as Improper Input Validation Privilege Escalation, whereas CISA&#x27;s authoritative KEV JSON feed lists CWE-1188 (Insecure Default) and CWE-426 (Untrusted Search Path). KEV JSON feed classifications are used here.</div><details class="why-details"><summary>Why it matters</summary><p>Three unauthenticated MiCollab KEVs alongside five authenticated/<wbr>admin/<wbr>local flaws hit their FCEB remediation deadline today, making exposure checks and BOD 26-04 triage mandatory.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868" target="_blank" rel="noopener noreferrer">MISA-2026-0015 (cisa.gov) ↗</a></span><span><span class="src-tag">CISA Alert</span><a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Dec 18 KEV Alert (8 Mitel + 2 Acronis) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | MISA-2026-0015] Mitel MiCollab &amp; MiVB SVI KEVs — ACTIVE • CISA KEV (REMEDIATE TODAY)
+Action: Verify patching or discontinuation for all 8 Mitel MiCollab / MiVB SVI vulnerabilities (MISA-2026-0015) added to CISA KEV Dec 18—FCEB remediation deadline is today, Dec 21, with BOD 26-04 triage on exposed assets.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">DPRK TraderTraitor: CITA Lab</h2></div><div class="p-sub">Blockchain &amp; Cryptocurrency DevOps Workstations (macOS / Linux / Windows)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">HIGH • DPRK CAMPAIGN</span><span class="pill">FBI PSA261217</span><span class="pill ">BLOCK &amp; ALERT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> DevOps and engineering personnel at blockchain and cryptocurrency companies—especially staff approached on LinkedIn or Maimai by unfamiliar recruiters requesting code-review tests.</p><p class="meta-line"><strong>Status:</strong> FBI IC3 PSA261217 warns that North Korean TraderTraitor actors operated fictitious firm &#x27;CITA Lab&#x27; from at least late July 2026 until infrastructure was taken offline in October 2026; the FBI notified known affected companies and released the PSA publicly to surface unreported compromises.</p><p>In PSA261217, the FBI exposed &#x27;CITA Lab,&#x27; a fake blockchain infrastructure company run by North Korean TraderTraitor actors from late July 2026 until October 2026 takedown. Actors posted job listings on Job3.co, medium.com, dejob.ai, bebee.com, jooble.org, X, and Facebook, and directly messaged DevOps staff on LinkedIn and Maimai. Fake &#x27;code review tests&#x27; instructed victims to clone repositories from git.citalab[.]com or git.citalab[.]net; once cloned and run locally, staged malware stole credentials, escalated privileges, and exfiltrated company cryptocurrency.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. BLOCK 4 CITA LAB DOMAINS</strong>Sinkhole citalab[.]com, git.citalab[.]com, citalab[.]net, and git.citalab[.]net across DNS and proxy.</div><div class="flow-item"><strong>2. BAN UNVERIFIED REPOS</strong>Prohibit cloning or running interview/<wbr>code-test repos on corporate or work-connected personal devices.</div><div class="flow-item"><strong>3. HUNT BACK TO JULY 2026</strong>Check historical DNS/<wbr>EDR logs for CITA Lab domains and verify EDR coverage on DevOps/<wbr>BYOD endpoints.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Hunt historical DNS, proxy, and endpoint logs back to late July 2026 for connections to citalab[.]com, git.citalab[.]com, citalab[.]net, or git.citalab[.]net, and survey engineering teams for any CITA Lab or similar unsolicited recruiter outreach. Report suspected compromises to www.ic3.gov with social profiles, phone numbers, and websites.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Scope is limited to FBI IC3 PSA261217. SitRep recommends treating unsolicited recruiter coding tests from unfamiliar firms as high-risk regardless of platform, requiring independent company verification before any repository interaction.</div><details class="why-details"><summary>Why it matters</summary><p>Even after October&#x27;s takedown, historical DNS/<wbr>EDR hunting back to late July and hard rules against running interview repos on work endpoints close a proven DPRK intrusion path.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (4)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="citalab[.]com
+git.citalab[.]com
+citalab[.]net
+git.citalab[.]net">Copy IOCs</button></div><div class="ioc-list"><code>citalab[.]com</code><code>git.citalab[.]com</code><code>citalab[.]net</code><code>git.citalab[.]net</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-21::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://www.ic3.gov/PSA/2026/PSA261217" target="_blank" rel="noopener noreferrer">FBI PSA261217 (ic3.gov) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center (IC3) Reporting ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | FBI PSA261217] DPRK TraderTraitor: CITA Lab — HIGH • DPRK CAMPAIGN (BLOCK &amp; ALERT)
+Action: Block the four FBI-published CITA Lab domains (citalab[.]com/.net and git.citalab[.]com/.net), warn DevOps teams against cloning unverified interview repos on work devices, and verify EDR coverage.
+Ref: https://www.ic3.gov/PSA/2026/PSA261217">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.ic3.gov/PSA/2026/PSA261217">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>ChromeOS &amp; ChromeOS Flex 16868.42.0 (Browser 158.0.8127.138)</strong> — Google&#x27;s Dec 18 Stable ChromeOS release (distinct from desktop Chrome 159) fixes CVE-2026-155242 (FileAPI UAF; Chrome CNA Critical, CISA-ADP CVSS 9.6) and CVE-2026-147984 (CSS OOB read; Chrome CNA High, CISA-ADP CVSS 8.8; Brandefense reports ChromeOS lists both Critical). Neither is in KEV as of Dec 21.</td><td class="r-src"><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html" target="_blank" rel="noopener noreferrer">Vendor Release ↗</a></td></tr><tr><td><strong>Eurostar Discloses Customer Data Breach via Supplier App</strong> — Western European rail operator Eurostar disclosed Dec 19 that attackers accessed customer data Dec 17 through an unnamed third-party supplier app. No payment, passport, or password data was compromised; total affected count remains undisclosed.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>FreshBooks Outage Resolved; AI &amp; MCP Features Remain Offline</strong> — Core FreshBooks services returned Dec 20 after a precautionary isolation triggered by a security threat (~80.5 hours start-to-resolved by imisofts&#x27; count). Per imisofts&#x27; review of FreshBooks&#x27; FAQ, three features remain offline, with FreshBooks MCP explicitly unavailable on its status page Dec 21.</td><td class="r-src"><a href="https://imisofts.com/blog/freshbooks-outage/" target="_blank" rel="noopener noreferrer">Vendor Blog ↗</a></td></tr><tr><td><strong>GitHub AI Scan Enables Default Cryptography Alerts</strong> — GitHub turned on weak and classical (PQC-migration) cryptography alerts by default for repositories already using AI Scan on GitHub.com (public repos, plus private/<wbr>internal repos with Code Security/<wbr>GHAS; not supported on GHES), noting alerts are a starting point rather than a full cryptographic inventory.</td><td class="r-src"><a href="https://www.helpnetsecurity.com/2026/12/21/github-ai-scan-cryptography-default/" target="_blank" rel="noopener noreferrer">Vendor Advisory ↗</a></td></tr><tr><td><strong>Palo Alto Networks Agrees to Acquire Clutch Security</strong> — Palo Alto Networks agreed to acquire non-human identity and AI agent governance startup Clutch Security (reportedly ~$500M, unconfirmed by either company; expected close fiscal Q3 2027) for integration into Prisma AIRS and Idira.</td><td class="r-src"><a href="https://thenextweb.com/news/palo-alto-networks-clutch-security-ai-agent-identities" target="_blank" rel="noopener noreferrer">Vendor Advisory ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Keycloak Identity-Broker Bypass">P1 · Keycloak Identity-Broker Bypass</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Keycloak Identity-Broker Bypass — CVE-2026-127227" /></div><a class="qr-domain" href="https://access.redhat.com/security/cve/cve-2026-127227" target="_blank" rel="noopener noreferrer">access.redhat.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Quantum CatDV Server Zero-Days">P2 · Quantum CatDV Server Zero-Days</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAG10lEQVR4nO3du40kNxRAUa0gR6YyUP5RKQOZMlsB1BhE8fIzu+fYO1XdPXNB4C2b9ePz+fwGzPn99AuAn4GQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQI/DHzw3/+9Xf3St77799/Rv5Z+2q/vOnzFoP/bPAWG97CoMF3+vpqR8y8BSsSBIQEASFBQEgQEBIEpqZ2TzNzj0GDE57XA7SZOdvgD77+lO55C6vd84c0yIoEASFBQEgQEBIEhAQBIUEgHn9/6fWcccMMdPAWg/tHX2+fnXmnr/e2vt47O+6Sva0b/pCsSBAQEgSEBAEhQUBIENgxtbvEzJCq3QL7es7WfnH9S8+rtftuf1ZWJAgICQJCgoCQICAkCAgJAj/t+Pv1NtOZae/qs1E3XG3wLbS7UX8CViQICAkCQoKAkCAgJAjsmNr9OvOc1c9Hmrnp6+vf8+u755U8WZEgICQICAkCQoKAkCAgJAjE4+9LnvO+4UFj7Sh2w02/1wdyzx/SICsSBIQEASFBQEgQEBIEfnw+n9OvYYlfZ/r0em9re7Wbd5RuYEWCgJAgICQICAkCQoKAkCAwNf4+MgNdfS7ChudqXfK5bdA+Uu1p5k21n7kVCQJCgoCQICAkCAgJAlNfNX8995gZ3awecM3MAAev9vr6M1dbPZ9sB2j3XG2QFQkCQoKAkCAgJAgICQJCgkC8aXVGu8GxHVi/3mZ6ZK49+LPtua2tI69t5qZWJAgICQJCgoCQICAkCJw5afXm7ZIzLjm3dcMMcNDqL/zfM8a0IkFASBAQEgSEBAEhQUBIEJg6s+GS59fPOHIYw+tPaeYDueTJa+1N73m6mRUJAkKCgJAgICQICAkCO75qvvohOV9aPaSa2VU58oPjNz1ytSOnDBx5mNUgKxIEhAQBIUFASBAQEgSEBIGpTauDVm8zveSYgXHtoQLPf3bPY8sGb/p63+2gDb9TKxIEhAQBIUFASBAQEgTiqd2R59ev3kB5avB45Bvpr692z6/+yJkFViQICAkCQoKAkCAgJAgICQI7zmx42jCffW3D5sv2TIXB67fT3plX8tQesHHkD8mKBAEhQUBIEBASBIQEgamp3VN78uWRczRnpltHHkw/cv1Tp8Cu/tXfcyCrFQkCQoKAkCAgJAgICQJCgsDUmQ1HTr5c/QSxe544//pTak+BnZkdr96NOvM7bf8TwooEASFBQEgQEBIEhASB7/d8pNUnrbZDqhmrd7JuGHkNPrvp9Ss5sq35S1YkCAgJAkKCgJAgICQICAkCO85seJoZULZ7DVcfnzB40y8dGX8fOZD16Z4jVAdZkSAgJAgICQJCgoCQIBBvWm2HLRsO73z9z9rnI828ttU7PtujZ9vf6T2DRysSBIQEASFBQEgQEBIEhASBqU2rR44oaDdfrn402IbHlr2+abvZd8aRmfvID46zIkFASBAQEgSEBAEhQWDHptWndo/mkW9ub7D6m9Ub9o8O3vTINtP278GKBAEhQUBIEBASBIQEASFBYMem1XZgfcnDvDacJ3Fk0L96e+6GHcZHWJEgICQICAkCQoKAkCBw5qTVmfHL6n2xG97C08xNV58gu2FHaXv07Mj1c1YkCAgJAkKCgJAgICQICAkC8fh7xpGHv69+EtbMfLZ9bZccZDszTG+fWPfkpFU4TEgQEBIEhAQBIUFgx9SufTD96yFVOy+amZUdOVj06cgziGaudvOZBVYkCAgJAkKCgJAgICQICAkC8UmrR6a9Rw7vbCf4R6a9Gz63Swb9zmyA70FIEBASBIQEASFBYGrTavsl50ts2Ae5+tzWL938pfrXt7jnT8uKBAEhQUBIEBASBIQEASFBYGr8ffOWxPZg0devpH1g1s1u/v8AJ63C9yAkCAgJAkKCgJAgEJ+0umETYTvgak8MHbn+jHab6eAtNhwfsPrPxkmr8D0ICQJCgoCQICAkCAgJAjseNPZ6znjkG/n3DKxXb+U8clrqhu25R3YAW5EgICQICAkCQoKAkCCwY2r3vdwzZ2tvuvrr1keOUG1/WTOsSBAQEgSEBAEhQUBIEBASBH6h8fc9c+1B7VD46Z63sPqVbNjGakWCgJAgICQICAkCQoLAjqndPc9wf3o94BqcAbYDtJmrXfKoopmbtmcW2LQK1xESBIQEASFBQEgQEBIE4vH3PY+5fz1RvWd2vPpc1Xt+WU/t/y5sYEWCgJAgICQICAkCQoLAj8/nc/o1wLdnRYKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCPwPDADNPMPtKlEAAAAASUVORK5CYII=" alt="QR code for Quantum CatDV Server Zero-Days — CVE-2026-156441" /></div><a class="qr-domain" href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/" target="_blank" rel="noopener noreferrer">quantum.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Mitel MiCollab &amp; MiVB SVI KEVs">P3 · Mitel MiCollab &amp; MiVB SVI KEVs</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHTklEQVR4nO3dO45kRRCGUQbhYLID9r8qdoCJWfhcpJuTfPno4Ry776Or6ldKociMb5/P5yfgv/n59AvAj0CQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEHgl7nLfv3t9/pNvsNff/7xvZfMvfDEg6adfcORpz+fteidv9yvy4oEDUGCgCBBQJAgIEgQmKzaPa0rcE3UcJ6XrKtujdx55Kqz9be5itzIVcn/ddWv619ZkSAgSBAQJAgIEgQECQJZ1e7p/va2CdvqVP9qXUfcuva21zvPfVy3/bqsSBAQJAgIEgQECQKCBIGFVbsvp6pczd2nqv6N3Gfds0ZcXpidY0WCgCBBQJAgIEgQECQI/F+qdrftUX2ae3q1s/Xpqh2y97MiQUCQICBIEBAkCAgSBBZW7Q6OchipJq2rrVVPnzt9rqrIjbzP3N7by0+6m2NFgoAgQUCQICBIEBAkCGRVu7NzPyfMVcBu+5sRt73za4n16f5flxUJAoIEAUGCgCBBQJAg8O3z+Zx+h95cfemsahbtnHVzLpKq3f2sSBAQJAgIEgQECQKCBIHJXrtqY+a2QlBVo9s5H3bnhIi5Oyefxs62w3WsSBAQJAgIEgQECQJZi1B1dvvcs17vfPb1Rly12S4s2CT3uf/UfysSBAQJAoIEAUGCgCBBYLJqt65FaO6qbSc87Tw0a+TpOy36+s7OAahYkSAgSBAQJAgIEgQECQILe+0O9ked3SS3s4C5zrYK4bo9lzu3A1qRICBIEBAkCAgSBAQJAgsP0T/YzLbzSPidT597n6ezNcOJr+9sJ+cIKxIEBAkCggQBQYKAIEFg67l2cyZqLwcP0Dt7/tvgnUfcf279P5w9jN+KBAFBgoAgQUCQICBIEJgcfTlnrjC1beLi086JDDtnRlxVjVxXrhyh1w4uIkgQECQICBIEBAkCWdVurtaxaODpyE1uq8g93Va8mnufpCxWdc2tqxBakSAgSBAQJAgIEgQECQILz7V7Wlca2nZU2jrr9rFe1Vk3csnIy9y2XdeKBAFBgoAgQUCQICBIEMh67apRDiNXvT5r54lw6yp76z7Sylx726uqqW+OHbJwjCBBQJAgIEgQECQIbD3X7mnuELZX6057q9oFd24oXnfVUzLw97Y2yBFWJAgIEgQECQKCBAFBgsBk1W7dXtenbTWcRZ1j4SbQnR/7uskXr7etXmZn9c+KBAFBgoAgQUCQICBIEJg81+5sheSqw9MWHcQ3aF2tb1sZtmpNPPtFWJEgIEgQECQICBIEBAkCC3fInt1MOvEyc1ft7Har7BzukHw+c1/EyH2qj8KKBAFBgoAgQUCQICBIEJis2q0beDpy1at1+1iftu0knbZzSOuiGubZ/dcjrEgQECQICBIEBAkCggSBhefaHRwJsbOX7Gldk2H1f+18w5GrJm5S0WsHFxEkCAgSBAQJAoIEgclz7Z7WbUE9OC30Kw5KWLcN+eABdDt/S6p2cIwgQUCQICBIEBAkCGS9dnN/c9sk0D23nX5WVdLcOQn39T5nD9mrWJEgIEgQECQICBIEBAkC2TSKs9s5J+68rjnwad3M1qqOt7NR7R/32XlG4rr7WJEgIEgQECQICBIEBAkCkztkdzahTZSP1pUQR6zrf7t/p21yn7Nf3xwrEgQECQKCBAFBgoAgQWDhuXZPVTfUhLOnvY34MZ61rddujnPt4GqCBAFBgoAgQUCQIJDtkJ2zaBPozhrdbbMnRu5c7fMdedbrfaqP9Gw/nhUJAoIEAUGCgCBBQJAgkO2QvWp06dlBGD/q/tw5EyXWudueHdVhRYKAIEFAkCAgSBAQJAhkO2RHrDsYLanaPa3rmts5OuGqsbwjdvbamUYBFxEkCAgSBAQJAoIEgcO9dk+Lxq3uLOCs2/I5Yl1d8ctV/0ZUTYZWJAgIEgQECQKCBIHJ47iq05uqZy169NPOPpSdp0mte9Zr0eJst5QWIbiIIEFAkCAgSBAQJAhMVu3O9n086yoTG/uqRy+aA7D0hLOnkeLVtmPGbttPOcKKBAFBgoAgQUCQICBIEMhGX549FX7RMMzbDqSvKnIjd64qnxP3mfs3R/6FdZU9KxIEBAkCggQBQYKAIEEgq9o97Sx5vfba7exS2znocs7OLr7XZ51tjHQcF1xEkCAgSBAQJAgIEgQWVu12ej0qbV25pmrxelo373FEdV5fUpSb+5B3bvK1IkFAkCAgSBAQJAgIEgR+kKrda6WlqmXtPDxtrjC1c2Bm1X2XWLfJd4QVCQKCBAFBgoAgQUCQILCwandwW2hVudo5MXauInd2cMPBE/Pmviw7ZOFqggQBQYKAIEFAkCCQVe3OTpVdNI3ibAfaunkQO2faTlhXrlzHigQBQYKAIEFAkCAgSBD49vl8Tr8DfHlWJAgIEgQECQKCBAFBgoAgQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQI/A01WNh7N4QERAAAAABJRU5ErkJggg==" alt="QR code for Mitel MiCollab &amp; MiVB SVI KEVs — MISA-2026-0015" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · DPRK TraderTraitor: CITA Lab">P4 · DPRK TraderTraitor: CITA Lab</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAFaElEQVR4nO3dQYokNxBAUbeZzSx9A9//VL6Bl17WXMDCCP9AUvPechgys7r6I+hAyq/P5/Mb8P/8fvoB4DsQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhASBH9WFfv7xZ3WpUf/8/de//nv1/Kvrr6zuu/uc1X1Xpq9/yu7nWrEiQUBIEBASBIQEASFBQEgQEBIEsjnSSvV3+l3VnOS2Oc+pn2flld+HXVYkCAgJAkKCgJAgICQICAkCQoLA+Bxp5dT+n+r608+/e/1X9v+svPL7sGJFgoCQICAkCAgJAkKCgJAgICQIHJsj3aba/1PNhab3O+36rvujKlYkCAgJAkKCgJAgICQICAkCQoKAOdI39/o+n1dYkSAgJAgICQJCgoCQICAkCAgJAsfmSK/MJU69H2nl1H6nU5/rFVYkCAgJAkKCgJAgICQICAkCQoLA+Bzp9ff2VPOiU/Oo6efZ9frvw4oVCQJCgoCQICAkCAgJAkKCgJAg8PX5fE4/wxVuO//t1Lzl9X1Bp1iRICAkCAgJAkKCgJAgICQICAkC2Rxp+tyzU/tndp9/ev4z/Xlvu+9K9b1Uv59WJAgICQJCgoCQICAkCAgJAkKCwPh+pFfOf3t9P9Kped3udW5jjgQXERIEhAQBIUFASBAQEgSEBIFj+5Gm5ySn9i+t3HbfXdX39fp8bMWKBAEhQUBIEBASBIQEASFBQEgQ+DF9g+l5zvR8YPo5d++769R8r7rvbfPAFSsSBIQEASFBQEgQEBIEhAQBIUFg/Fy7XbfNMXbdtv9q1237iHZNzxVXrEgQEBIEhAQBIUFASBAQEgSEBIFj59pV11+5bb40bXpOcuo9V9OcawcXERIEhAQBIUFASBAQEgSEBIHsXLvpecL0eWiV6nOt7H7eld373jb/WTn1nFYkCAgJAkKCgJAgICQICAkCQoLA+PuRVm57D9KuU/Oi6TnJqfPrTu1bq1iRICAkCAgJAkKCgJAgICQICAkC43Ok6ff8TL8X6NR5cdNOzYtu2ydWsSJBQEgQEBIEhAQBIUFASBAQEgSyOdL0POT19/CsTO9TmvbKPqjpn5sVCQJCgoCQICAkCAgJAkKCgJAg8PX5fI7c+NR7k3a9ct7aK/umbnuPljkSXERIEBASBIQEASFBQEgQEBIErpsjrdw2f9j1+vPsXueUU89vRYKAkCAgJAgICQJCgoCQICAkCGRzpNvmQqfcNp+Z/l5Oca4dfENCgoCQICAkCAgJAkKCgJAgkL0fqfp7/O51puctp+Yqp85tu23eddt+pxUrEgSEBAEhQUBIEBASBIQEASFBIJsj3bZfZeW2ucSpfTW3zcF2r7Ny6vu1IkFASBAQEgSEBAEhQUBIEBASBLI50sqpv+vfdp7b9Lzo9c9bXefUviYrEgSEBAEhQUBIEBASBIQEASFBYHyOtHLbvKKa29x2Pt5Kdd9X9jVNsyJBQEgQEBIEhAQBIUFASBAQEgSOzZFuM/3eod37njL9PKd+ntP3tSJBQEgQEBIEhAQBIUFASBAQEgTMkf5DNZe47X1B0/upVv//tvc4VaxIEBASBIQEASFBQEgQEBIEhASBY3Ok2/bhrOzOMW47h2167jR9ruDKbecEWpEgICQICAkCQoKAkCAgJAgICQLjc6RX9pNUc4zq+rv3fX1+tfLK+YFWJAgICQJCgoCQICAkCAgJAkKCwNfn8zn9DPA8KxIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFB4BdN7z8RxYIo9gAAAABJRU5ErkJggg==" alt="QR code for DPRK TraderTraitor: CITA Lab — FBI PSA261217" /></div><a class="qr-domain" href="https://www.ic3.gov/PSA/2026/PSA261217" target="_blank" rel="noopener noreferrer">ic3.gov ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-18.html">← Older: Dec 18, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/8XV96qk-RMU" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 21, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-21",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 21, 2026",
+  "episodeDate": "2026-12-21",
+  "editionCode": "Daily · 2026-12-21",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-21T14:07:00Z",
+  "verifiedDisplay": "Dec 21, 2026 · 08:07 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 21, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "KEYCLOAK BYPASS",
+      "value": "9.6",
+      "note": "CVE-2026-127227 • Suspected ITW",
+      "tone": "urgent"
+    },
+    {
+      "label": "CATDV 0-DAY",
+      "value": "9.1",
+      "note": "CVE-2026-156441 • Upgrade 10.8.1",
+      "tone": "urgent"
+    },
+    {
+      "label": "MITEL KEVS",
+      "value": "8",
+      "note": "MISA-2026-0015 • FCEB Dec 21",
+      "tone": "urgent"
+    },
+    {
+      "label": "CITA LAB IOCS",
+      "value": "4",
+      "note": "FBI PSA261217 • DPRK DevOps",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Keycloak Identity-Broker Bypass",
+      "qrSubtitle": "CVE-2026-127227 • Red Hat \u0026 Keycloak 26.8.3",
+      "system": "Keycloak, Red Hat Build of Keycloak (26.4 \u0026 26.6) \u0026 Red Hat SSO 7.6",
+      "cve": "CVE-2026-127227",
+      "status": "NEW",
+      "affected": "Deployments with external identity brokering configured (e.g., Google, GitHub, Microsoft Entra ID): upstream Keycloak (full affected range not yet established per BleepingComputer), Red Hat Build of Keycloak 26.4 and 26.6, and Red Hat Single Sign-On 7.6.",
+      "exploitationStatus": "Not in CISA KEV as of Dec 21, 2026 (catalogVersion 2026.12.18); CISA-ADP SSVC lists Exploitation: none (Dec 18). Public PoC exploit code is available. BleepingComputer (Dec 20) reports incident responders suspect active exploitation in real-world intrusions, though limitations in Keycloak's default logging prevent conclusive forensic confirmation (an earlier Dec 17 Hacker News claim lacked evidence and was retitled).",
+      "sitrepNote": "Inference beyond vendor advisory text: if patching cannot complete immediately, temporarily disabling non-essential external identity brokers or self-service registration may reduce exposure. SitRep also advises checking downstream relying parties for unexpected OIDC client registrations, modified realm settings, or newly issued refresh tokens since December 15.",
+      "summaryOrder": "Upgrade upstream Keycloak to 26.8.3, Red Hat Build of Keycloak 26.4/26.6, and Red Hat SSO 7.6.15 immediately; hunt downstream apps and IdP logs for unexpected admin logins since Dec 15.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CVSS 9.6",
+      "cvss_display": "",
+      "deadline": "PATCH IMMEDIATELY",
+      "beat1": "CVE-2026-127227 (CVSS v3.1 9.6 Critical, AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N, CWE-841) is an authentication bypass in Keycloak identity brokering disclosed December 15. When an external IdP login completes, Keycloak records completion in the authentication session without binding it to the originating user. A remote attacker holding any valid brokered account and a victim's username can hijack any local realm account—including realm administrators—without the victim's password, MFA, or interaction.",
+      "beat2": "Upgrade immediately: upstream Keycloak 26.8.3; Red Hat Build of Keycloak 26.4 (rhbk/keycloak-operator-bundle 26.4.19-2, keycloak-rhel9 26.4-33, operator 26.4-34) and 26.6 (26.6.10-2, 26.6-28, 26.6-29); and Red Hat SSO 7.6.15 (0:18.0.22-1.redhat_00002.1.el7/8/9sso, OpenShift container 7.6-89). Red Hat states mitigation is either not available or does not meet Product Security criteria.",
+      "beat3": "Inventory all upstream Keycloak, RHBK 26.4/26.6, and RH-SSO 7.6 realms with external identity brokering or self-service registration enabled. Because Keycloak's default logging limits forensic certainty on the session swap itself, review downstream connected applications and external IdP audit logs for anomalous admin sessions, configuration changes, or newly issued tokens since December 15.",
+      "tokens": [
+        "CVE-2026-127227",
+        "CVSS 9.6 • CWE-841",
+        "26.8.3 / RHBK 26.4 \u0026 26.6",
+        "Suspected Exploitation"
+      ],
+      "context": "A single brokered login yielding passwordless, MFA-bypassing realm-admin takeover across SSO-connected apps—with public PoC code and suspected intrusions—demands immediate patching.",
+      "domain": "access.redhat.com",
+      "advisoryPath": "access.redhat.com/security/cve/cve-2026-127227",
+      "advisoryUrl": "https://access.redhat.com/security/cve/cve-2026-127227",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Keycloak Identity-Broker Bypass — CVE-2026-127227",
+      "secondaryAdvisoryUrl": "https://github.com/advisories/GHSA-rhfc-r2wr-85hh",
+      "secondaryAdvisoryType": "Vendor Advisory",
+      "secondaryAdvisoryLabel": "GitHub Advisory GHSA-rhfc-r2wr-85hh",
+      "secondaryDomain": "github.com",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE KEYCLOAK / RHBK / SSO",
+          "detail": "Patch upstream Keycloak to 26.8.3, RHBK 26.4/26.6 (26.4.19-2 / 26.6.10-2+), or Red Hat SSO to 7.6.15."
+        },
+        {
+          "step": "2. VERIFY BROKERED REALMS",
+          "detail": "Identify every realm configured with external IdP brokering (Google, GitHub, Entra ID) or self-registration."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "Quantum CatDV Server Zero-Days",
+      "qrSubtitle": "CVE-2026-156441 / 156442 • Quantum CatDV 10.8.1",
+      "system": "Quantum CatDV Server (formerly Square Box / Squarebox CatDV)",
+      "cve": "CVE-2026-156441",
+      "status": "NEW",
+      "affected": "All Quantum CatDV Server versions prior to 10.8.1 across macOS (ARM/Intel), Windows, and Generic Unix/Linux. Rescana reports confirmed customer exploitation on version 10.8.0.",
+      "exploitationStatus": "Exploited in the wild in December 2026 (confirmed verbatim in both MITRE CNA records, published Dec 20 EST / Dec 21 UTC). Not in CISA KEV as of Dec 21, 2026 (catalogVersion 2026.12.18). CISA-ADP SSVC on CVE-2026-156441 (Dec 21) lists Automatable: yes, Technical Impact: total, Exploitation: none (lagging). Neither Quantum nor MITRE has confirmed whether attackers chained both flaws in one intrusion; Rescana assesses chaining is plausible.",
+      "sitrepNote": "If you cannot upgrade immediately, isolate CatDV Server behind VPN, ZTNA, or strict firewall allow-lists. Note: Dec 4 release date, Tomcat/RAW_SQL notes, backup guidance, and 10.8.0 incident context are attributed to Rescana's analysis; Quantum's downloads page confirms the mandatory 10.8.1 update and MD5 checksums.",
+      "summaryOrder": "Upgrade all Quantum CatDV Server (formerly Square Box / Squarebox CatDV) instances to 10.8.1 immediately, verifying official MD5 checksums—then audit all user rosters for rogue admin accounts created pre-patch.",
+      "severity": "critical",
+      "cvss": "CRITICAL • ITW 0-DAY",
+      "cvss_display": "",
+      "deadline": "UPGRADE \u0026 AUDIT",
+      "beat1": "MITRE published two actively exploited zero-day records for Quantum CatDV Server on December 20 EST: CVE-2026-156441 (CVSS v3.1 9.1 Critical, CWE-306, PR:N, S:U) allows unauthenticated remote attackers to create user accounts—including administrator accounts—and log in; CVE-2026-156442 (CVSS v3.1 7.7 High, CWE-89, PR:H/AC:H, S:C) allows authenticated high-privilege SQL injection with changed scope. Rescana reports attackers could plausibly chain the admin-creation flaw to satisfy SQLi privileges.",
+      "beat2": "Quantum's CatDV downloads page flags version 10.8.1 as a mandatory security update and provides official installers with MD5 checksums for macOS ARM (CatDV Server 10.8.1-ARM.dmg), macOS Intel, Windows, and Generic Unix/Linux. Per Rescana (referencing Quantum's Dec 4 release notes), 10.8.1 also updates embedded Apache Tomcat to 10.1.61, removes moment.js, enforces stricter report SQL validation, and removes RAW_SQL support—Quantum has not publicly mapped those changes to CVE-2026-156442.",
+      "beat3": "Inventory CMDBs and reverse proxies for both Quantum CatDV and legacy Square Box / Squarebox naming. After upgrading, audit every CatDV user account and admin role—patching does not remove rogue admin accounts created pre-patch—and inspect CatDV, Tomcat, and DMZ reverse-proxy logs for unauthenticated POST/PUT user-creation calls and database audit logs for anomalous queries. No vendor IOCs have been published.",
+      "tokens": [
+        "CVE-2026-156441",
+        "CVE-2026-156442",
+        "Upgrade 10.8.1",
+        "Audit Admin Accounts"
+      ],
+      "context": "With confirmed in-the-wild exploitation, Automatable: yes on CVE-2026-156441, and scanner feeds lagging late-Dec 20 CVE publication, teams running CatDV must patch and audit rosters directly.",
+      "domain": "quantum.com",
+      "advisoryPath": "quantum.com/en/service-support/downloads-and-firmware/catdv",
+      "advisoryUrl": "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Quantum CatDV Server Zero-Days — CVE-2026-156441",
+      "secondaryAdvisoryUrl": "https://www.rescana.com/post/quantum-catdv-server-cve-2026-156441-cve-2026-156442-admin-account-creation-sql-injection-upgrade-now",
+      "secondaryAdvisoryType": "Vendor Advisory",
+      "secondaryAdvisoryLabel": "Rescana Analysis of CVE-2026-156441 \u0026 CVE-2026-156442",
+      "secondaryDomain": "rescana.com",
+      "flowSteps": [
+        {
+          "step": "1. BACK UP \u0026 CHECK REPORTS",
+          "detail": "Per Rescana: back up H2, MySQL 5.7, or MS SQL Server DBs and test custom SQL reports for RAW_SQL removal."
+        },
+        {
+          "step": "2. UPGRADE TO 10.8.1",
+          "detail": "Install CatDV Server 10.8.1 and verify Quantum's published MD5 checksum for your platform."
+        },
+        {
+          "step": "3. AUDIT ADMIN ROSTERS",
+          "detail": "Review all user/admin accounts and logs—upgrading closes the flaw but leaves pre-patch rogue accounts active."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Mitel MiCollab \u0026 MiVB SVI KEVs",
+      "qrSubtitle": "MISA-2026-0015 • 8 Mitel KEVs Due Dec 21 (FCEB)",
+      "system": "Mitel MiCollab \u0026 MiVoice Business Solution Virtual Instance (MiVB SVI)",
+      "cve": "MISA-2026-0015",
+      "status": "NEW",
+      "affected": "Mitel MiCollab (all 8 CVEs) and MiVoice Business SVI (CVE-2026-146868). Note: CISA's Dec 18 drop included 10 total KEVs; the other 2 are Acronis Backup flaws (CVE-2026-152070, CVE-2026-152079, FCEB remediation due Jan 1, 2027).",
+      "exploitationStatus": "All 8 Mitel CVEs are actively exploited per CISA KEV (added Dec 18, 2026; catalogVersion 2026.12.18; knownRansomwareCampaignUse: Unknown). FCEB remediation deadline is today, Dec 21, 2026, with mandatory BOD 26-04 Forensics Triage Requirements on internet-exposed assets.",
+      "sitrepNote": "Source discrepancy note: CISA's Dec 18 alert page headlines CVE-2026-155111 as OS Command Injection and CVE-2026-155117 as Improper Input Validation Privilege Escalation, whereas CISA's authoritative KEV JSON feed lists CWE-1188 (Insecure Default) and CWE-426 (Untrusted Search Path). KEV JSON feed classifications are used here.",
+      "summaryOrder": "Verify patching or discontinuation for all 8 Mitel MiCollab / MiVB SVI vulnerabilities (MISA-2026-0015) added to CISA KEV Dec 18—FCEB remediation deadline is today, Dec 21, with BOD 26-04 triage on exposed assets.",
+      "severity": "critical",
+      "cvss": "ACTIVE • CISA KEV",
+      "cvss_display": "",
+      "deadline": "REMEDIATE TODAY",
+      "beat1": "Today (December 21, 2026) is the binding FCEB remediation deadline for eight Mitel vulnerabilities in MISA-2026-0015 added to CISA KEV on December 18. Preconditions vary across the official KEV JSON feed—three are unauthenticated: CVE-2026-146879 (AWV hard-coded creds, CWE-798), CVE-2026-146888 (OS cmd inj, CWE-78), and CVE-2026-155111 (AWV Initialization of a Resource with an Insecure Default, CWE-1188). Two require authentication: CVE-2026-146868 (MiCollab \u0026 MiVB SVI unrestricted file upload, CWE-434) and CVE-2026-155112 (AWV OS cmd inj, CWE-78). Two require admin auth: CVE-2026-146857 (AWV SQLi, CWE-89) and CVE-2026-146859 (AWV OS cmd inj, CWE-78). One is local auth: CVE-2026-155117 (NPM Untrusted Search Path, CWE-426).",
+      "beat2": "Apply vendor mitigations in accordance with Mitel advisory MISA-2026-0015, ensuring compliance with CISA BOD 26-04 prioritization and Forensics Triage Requirements (urgent benchmark for non-federal enterprises). Discontinue use of the product if vendor mitigations are unavailable.",
+      "beat3": "Confirm internet exposure for every MiCollab and MiVB SVI asset, prioritizing the three unauthenticated flaws (CVE-2026-146879, CVE-2026-146888, CVE-2026-155111) and Client Service upload flaw (CVE-2026-146868). Execute BOD 26-04 forensic triage checks to determine whether compromise occurred before patching.",
+      "tokens": [
+        "8 Mitel KEVs",
+        "MISA-2026-0015",
+        "FCEB Due Dec 21",
+        "BOD 26-04 Triage"
+      ],
+      "context": "Three unauthenticated MiCollab KEVs alongside five authenticated/admin/local flaws hit their FCEB remediation deadline today, making exposure checks and BOD 26-04 triage mandatory.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868",
+      "advisoryType": "CISA KEV",
+      "advisoryLabel": "Mitel MiCollab \u0026 MiVB SVI KEVs — MISA-2026-0015",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "secondaryAdvisoryType": "CISA Alert",
+      "secondaryAdvisoryLabel": "CISA Dec 18 KEV Alert (8 Mitel + 2 Acronis)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. APPLY MISA-2026-0015",
+          "detail": "Deploy Mitel's vendor mitigations across MiCollab and MiVB SVI—or discontinue use if unavailable."
+        },
+        {
+          "step": "2. CHECK EXPOSURE \u0026 TRIAGE",
+          "detail": "Verify internet exposure and complete BOD 26-04 forensic triage today (Dec 21 FCEB deadline)."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "DPRK TraderTraitor: CITA Lab",
+      "qrSubtitle": "FBI IC3 PSA261217 • TraderTraitor CITA Lab IOCs",
+      "system": "Blockchain \u0026 Cryptocurrency DevOps Workstations (macOS / Linux / Windows)",
+      "cve": "FBI PSA261217",
+      "status": "NEW",
+      "affected": "DevOps and engineering personnel at blockchain and cryptocurrency companies—especially staff approached on LinkedIn or Maimai by unfamiliar recruiters requesting code-review tests.",
+      "exploitationStatus": "FBI IC3 PSA261217 warns that North Korean TraderTraitor actors operated fictitious firm 'CITA Lab' from at least late July 2026 until infrastructure was taken offline in October 2026; the FBI notified known affected companies and released the PSA publicly to surface unreported compromises.",
+      "sitrepNote": "Scope is limited to FBI IC3 PSA261217. SitRep recommends treating unsolicited recruiter coding tests from unfamiliar firms as high-risk regardless of platform, requiring independent company verification before any repository interaction.",
+      "summaryOrder": "Block the four FBI-published CITA Lab domains (citalab[.]com/.net and git.citalab[.]com/.net), warn DevOps teams against cloning unverified interview repos on work devices, and verify EDR coverage.",
+      "severity": "high",
+      "cvss": "HIGH • DPRK CAMPAIGN",
+      "cvss_display": "",
+      "deadline": "BLOCK \u0026 ALERT",
+      "beat1": "In PSA261217, the FBI exposed 'CITA Lab,' a fake blockchain infrastructure company run by North Korean TraderTraitor actors from late July 2026 until October 2026 takedown. Actors posted job listings on Job3.co, medium.com, dejob.ai, bebee.com, jooble.org, X, and Facebook, and directly messaged DevOps staff on LinkedIn and Maimai. Fake 'code review tests' instructed victims to clone repositories from git.citalab[.]com or git.citalab[.]net; once cloned and run locally, staged malware stole credentials, escalated privileges, and exfiltrated company cryptocurrency.",
+      "beat2": "Block all four FBI-published CITA Lab domains at DNS/proxy layers, establish strict policy prohibiting employees from cloning or executing unverified recruitment repositories on corporate or personal work devices (use contained environments if needed), and deploy EDR on all devices accessing company networks—including BYOD if permitted.",
+      "beat3": "Hunt historical DNS, proxy, and endpoint logs back to late July 2026 for connections to citalab[.]com, git.citalab[.]com, citalab[.]net, or git.citalab[.]net, and survey engineering teams for any CITA Lab or similar unsolicited recruiter outreach. Report suspected compromises to www.ic3.gov with social profiles, phone numbers, and websites.",
+      "tokens": [
+        "FBI PSA261217",
+        "4 CITA Lab Domains",
+        "DPRK TraderTraitor",
+        "Hunt to July 2026"
+      ],
+      "context": "Even after October's takedown, historical DNS/EDR hunting back to late July and hard rules against running interview repos on work endpoints close a proven DPRK intrusion path.",
+      "domain": "ic3.gov",
+      "advisoryPath": "ic3.gov/PSA/2026/PSA261217",
+      "advisoryUrl": "https://www.ic3.gov/PSA/2026/PSA261217",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "DPRK TraderTraitor: CITA Lab — FBI PSA261217",
+      "iocs": [
+        "citalab[.]com",
+        "git.citalab[.]com",
+        "citalab[.]net",
+        "git.citalab[.]net"
+      ],
+      "secondaryAdvisoryUrl": "https://www.ic3.gov/",
+      "secondaryAdvisoryType": "Vendor Advisory",
+      "secondaryAdvisoryLabel": "FBI Internet Crime Complaint Center (IC3) Reporting",
+      "secondaryDomain": "ic3.gov",
+      "flowSteps": [
+        {
+          "step": "1. BLOCK 4 CITA LAB DOMAINS",
+          "detail": "Sinkhole citalab[.]com, git.citalab[.]com, citalab[.]net, and git.citalab[.]net across DNS and proxy."
+        },
+        {
+          "step": "2. BAN UNVERIFIED REPOS",
+          "detail": "Prohibit cloning or running interview/code-test repos on corporate or work-connected personal devices."
+        },
+        {
+          "step": "3. HUNT BACK TO JULY 2026",
+          "detail": "Check historical DNS/EDR logs for CITA Lab domains and verify EDR coverage on DevOps/BYOD endpoints."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "ChromeOS \u0026 ChromeOS Flex 16868.42.0 (Browser 158.0.8127.138)",
+      "summary": "Google's Dec 18 Stable ChromeOS release (distinct from desktop Chrome 159) fixes CVE-2026-155242 (FileAPI UAF; Chrome CNA Critical, CISA-ADP CVSS 9.6) and CVE-2026-147984 (CSS OOB read; Chrome CNA High, CISA-ADP CVSS 8.8; Brandefense reports ChromeOS lists both Critical). Neither is in KEV as of Dec 21.",
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html",
+      "domain": "chromereleases.googleblog.com",
+      "source": "Chrome Releases",
+      "sourceType": "Vendor Release"
+    },
+    {
+      "title": "Eurostar Discloses Customer Data Breach via Supplier App",
+      "summary": "Western European rail operator Eurostar disclosed Dec 19 that attackers accessed customer data Dec 17 through an unnamed third-party supplier app. No payment, passport, or password data was compromised; total affected count remains undisclosed.",
+      "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "FreshBooks Outage Resolved; AI \u0026 MCP Features Remain Offline",
+      "summary": "Core FreshBooks services returned Dec 20 after a precautionary isolation triggered by a security threat (~80.5 hours start-to-resolved by imisofts' count). Per imisofts' review of FreshBooks' FAQ, three features remain offline, with FreshBooks MCP explicitly unavailable on its status page Dec 21.",
+      "url": "https://imisofts.com/blog/freshbooks-outage/",
+      "domain": "imisofts.com",
+      "source": "imisofts",
+      "sourceType": "Vendor Blog"
+    },
+    {
+      "title": "GitHub AI Scan Enables Default Cryptography Alerts",
+      "summary": "GitHub turned on weak and classical (PQC-migration) cryptography alerts by default for repositories already using AI Scan on GitHub.com (public repos, plus private/internal repos with Code Security/GHAS; not supported on GHES), noting alerts are a starting point rather than a full cryptographic inventory.",
+      "url": "https://www.helpnetsecurity.com/2026/12/21/github-ai-scan-cryptography-default/",
+      "domain": "helpnetsecurity.com",
+      "source": "Help Net Security",
+      "sourceType": "Vendor Advisory"
+    },
+    {
+      "title": "Palo Alto Networks Agrees to Acquire Clutch Security",
+      "summary": "Palo Alto Networks agreed to acquire non-human identity and AI agent governance startup Clutch Security (reportedly ~$500M, unconfirmed by either company; expected close fiscal Q3 2027) for integration into Prisma AIRS and Idira.",
+      "url": "https://thenextweb.com/news/palo-alto-networks-clutch-security-ai-agent-identities",
+      "domain": "thenextweb.com",
+      "source": "The Next Web",
+      "sourceType": "Vendor Advisory"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/8XV96qk-RMU"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

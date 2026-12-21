@@ -3,952 +3,452 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InfoSec SitRep — Information Security Situation Report | infosecsitrep.com</title>
-  <meta name="description" content="InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links.">
+  <title>InfoSec SitRep — Daily Cybersecurity Briefings &amp; Verified Advisories | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Information Security Situation Report) — daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links.">
   <link rel="canonical" href="https://infosecsitrep.com/">
   <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InfoSec SitRep">
-  <meta property="og:title" content="InfoSec SitRep — Information Security Situation Report">
-  <meta property="og:description" content="InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links.">
+  <meta property="og:title" content="InfoSec SitRep — Daily Cybersecurity Briefings &amp; Verified Advisories">
+  <meta property="og:description" content="InfoSec SitRep (Information Security Situation Report) — daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links.">
   <meta property="og:url" content="https://infosecsitrep.com/">
   <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="InfoSec SitRep — Information Security Situation Report">
-  <meta name="twitter:description" content="InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor &amp; CISA advisory links.">
+  <meta name="twitter:title" content="InfoSec SitRep — Daily Cybersecurity Briefings">
+  <meta name="twitter:description" content="InfoSec SitRep (Information Security Situation Report) — daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links.">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "InfoSec SitRep", "alternateName": "Information Security Situation Report", "url": "https://infosecsitrep.com/", "description": "InfoSec SitRep (Information Security Situation Report) — actionable daily cybersecurity briefings, immediate remediation orders, and verified vendor \u0026 CISA advisory links."}, {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com/", "logo": "https://infosecsitrep.com/assets/og-card.png", "sameAs": ["https://www.youtube.com/@InfoSecSitRep"]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "InfoSec SitRep", "alternateName": "Information Security Situation Report", "url": "https://infosecsitrep.com/", "description": "InfoSec SitRep (Information Security Situation Report) — daily cybersecurity briefings, ranked priority actions, and verified vendor \u0026 CISA advisory links."}, {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com/", "logo": "https://infosecsitrep.com/assets/og-card.png", "sameAs": ["https://www.youtube.com/@InfoSecSitRep"]}]}</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      /* Option A — Broadcast Command Desk Tokens */
-      --bg: #08101F;
-      --bg-alt: #0D172B;
-      --card: #111E36;
-      --card-alt: #172744;
-      --border: #243758;
-      --border-strong: #36507A;
-      --text: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --crimson: #EF4444;
-      --crimson-bg: #B91C1C;
-      --crimson-text: #FCA5A5;
-      --crimson-tint: rgba(239, 68, 68, 0.14);
-      --crimson-border: rgba(239, 68, 68, 0.42);
-      --amber: #F59E0B;
-      --amber-text: #FDE68A;
-      --amber-tint: rgba(245, 158, 11, 0.13);
-      --amber-border: rgba(245, 158, 11, 0.40);
-      --cyan: #38BDF8;
-      --cyan-text: #7DD3FC;
-      --cyan-tint: rgba(56, 189, 248, 0.12);
-      --cyan-border: rgba(56, 189, 248, 0.36);
-      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
-      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Geist Mono', Menlo, monospace;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --nav-bg: #ffffff;
+      --cta-bg: #0f172a;
+      --cta-fg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --nav-bg: #0d141c;
+      --cta-bg: #f1f5f9;
+      --cta-fg: #0b1117;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.32rem;
+      border-radius: 0;
+    }
 
-    a { color: inherit; }
-
-    /* Top Crimson-to-Amber Split Broadcast Bar */
-    .broadcast-rail {
-      height: 4px;
+    /* E1 3px Split Triage Rail */
+    .triage-rail {
+      height: 3px;
+      display: flex;
       width: 100%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
     }
 
-    /* Slim Unified Navigation Bar */
-    .top-nav {
-      background: rgba(8, 16, 31, 0.92);
-      border-bottom: 1px solid var(--border);
+    .navbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--nav-bg);
     }
-    .top-nav-inner {
+    .nav-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0.7rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
-    .nav-brand {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.025em;
       text-decoration: none;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.98rem;
-      letter-spacing: -0.01em;
     }
-    .nav-brand-dot {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.15rem; font-size: 0.86rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .nav-cta {
+      background: var(--cta-bg);
+      color: var(--cta-fg) !important;
+      padding: 0.38rem 0.8rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
     }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      text-decoration: none;
-      padding: 0.35rem 0.7rem;
-      border-radius: var(--rounded);
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-link:hover {
-      background: var(--card-alt);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .nav-link.yt {
-      color: var(--cyan-text);
-      border-color: var(--cyan-border);
-      background: var(--cyan-tint);
-    }
-    .nav-link.yt:hover { background: rgba(56, 189, 248, 0.22); }
-
-    .page-grid {
-      display: grid;
-      gap: 1.85rem;
-      padding: 1.6rem 1.5rem 2.2rem 1.5rem;
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    /* Umbrella Brand Masthead */
-    .masthead {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.85rem;
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-    }
-    .masthead::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
-    }
-
-    .masthead-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .brand-tag {
-      font-family: var(--font-mono);
+    .theme-btn {
+      font-family: var(--mono);
       font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.34rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero Band */
+    .hero {
+      padding: 2.3rem 0 1.9rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: end;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 0.55rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 0 0 0.75rem;
+      text-wrap: balance;
+    }
+    .lede { color: var(--ink-soft); font-size: 1rem; max-width: 60ch; margin: 0; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .stat { padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .stat:nth-child(even) { border-right: none; }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+    .stat-v { font-size: 1.28rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .stat-v.red { color: var(--red); }
+    .stat-k { font-family: var(--mono); font-size: 0.67rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+    /* Latest Edition Matrix */
+    .matrix-section { padding: 2rem 0; border-bottom: 1px solid var(--line); }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .section-bar h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text);
-      background: var(--crimson-bg);
-      padding: 0.24rem 0.65rem;
-      border-radius: var(--rounded);
+      margin: 0;
     }
-
-    .domain-anchor {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--cyan-text);
-      letter-spacing: 0.02em;
-    }
-
-    .masthead-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.55rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
-      margin: 0 0 0.65rem 0;
-    }
-
-    .masthead-lede {
-      margin: 0 0 1.25rem 0;
-      color: var(--text-soft);
-      max-width: 65ch;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
-    }
-
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0.5rem 1.05rem;
-      border-radius: var(--rounded);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      gap: 0.35rem;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      color: var(--ink);
       background: var(--bg);
-      color: var(--text);
-      cursor: pointer;
-      transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .btn:hover { background: var(--card-alt); }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn.solid { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg); }
+    .btn.solid:hover { opacity: 0.9; }
 
-    .btn-primary {
-      background: var(--crimson-bg);
-      border-color: var(--crimson);
-      color: var(--text);
-    }
-    .btn-primary:hover { background: #DC2626; }
-
-    .btn-amber {
-      background: var(--amber-tint);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
-    }
-    .btn-amber:hover { background: rgba(245, 158, 11, 0.22); }
-
-    .umbrella-emblem {
-      width: 108px;
-      height: 108px;
-      flex-shrink: 0;
-    }
-
-    /* Section Header */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    thead th {
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .section-sub {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
     }
-
-    /* Featured Latest Episode Card */
-    .spotlight-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--rounded-lg);
-      padding: 1.5rem;
-      display: grid;
-      gap: 1.2rem;
+    tbody td {
+      padding: 0.85rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
     }
-
-    .spotlight-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.85rem;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .series-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface); }
+    .rank-num { font-family: var(--mono); font-weight: 700; color: var(--muted); }
+    .t-title { font-weight: 700; color: var(--ink); display: block; margin-bottom: 0.15rem; }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      border: 1px solid transparent;
     }
-
-    .date-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--amber-text);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      padding: 0.2rem 0.55rem;
-      border-radius: var(--rounded);
-    }
-
-    .card-title {
-      font-family: var(--font-head);
-      font-size: 1.38rem;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.2;
-      text-wrap: balance;
-    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+    .mono-sm { font-family: var(--mono); font-size: 0.78rem; white-space: nowrap; }
     .nowrap-date { white-space: nowrap; }
 
-    .priority-mini-grid {
+    /* Single Deduplicated Archive Grid */
+    .archive-section { padding: 2rem 0 3rem; }
+    .search-wrap { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .search-box {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.44rem 0.68rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      width: 260px;
+      max-width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .search-status { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .arch-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 0.85rem;
     }
-
-    .priority-mini {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.85rem 1rem 1rem 1rem;
-      display: grid;
-      gap: 0.45rem;
-      align-content: start;
-    }
-
-    .inset-bar {
-      height: 4px;
-      border-radius: 99px;
-      background: var(--crimson);
-      margin-bottom: 0.15rem;
-    }
-    .priority-mini.p-high .inset-bar { background: var(--amber); }
-
-    .mini-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-    }
-
-    .mini-rank { color: var(--crimson-text); font-weight: 700; }
-    .priority-mini.p-high .mini-rank { color: var(--amber-text); }
-    .mini-status {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.1rem 0.4rem;
-      border-radius: 0.35rem;
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border: 1px solid var(--cyan-border);
-    }
-    .mini-status.escalated {
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border-color: var(--crimson-border);
-    }
-    .mini-status.updated {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .mini-cve { color: var(--amber-text); font-weight: 600; }
-    .mini-name { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
-    .mini-order { font-size: 0.84rem; color: var(--text-soft); margin: 0; line-height: 1.45; }
-
-    /* Recent Shows Summary Grid */
-    .recent-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
-      gap: 1rem;
-    }
-
-    .episode-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.25rem;
+    .arch-card {
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
+      gap: 0.35rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .arch-card:hover { border-color: var(--blue); background: var(--surface); text-decoration: none; }
+    .arch-date { font-family: var(--mono); font-size: 0.72rem; color: var(--blue); font-weight: 700; }
+    .arch-topics { color: var(--ink); font-weight: 700; font-size: 0.94rem; line-height: 1.35; }
+    .arch-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); overflow-wrap: anywhere; }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 1.5rem;
+      border: 1px dashed var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.4rem 0 2.4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
       justify-content: space-between;
-      gap: 0.95rem;
-      transition: border-color 140ms ease;
-    }
-    .episode-card:hover { border-color: var(--border-strong); }
-
-    .episode-summary-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.45rem;
-    }
-
-    .episode-summary-list li {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 0.45rem;
-      align-items: baseline;
-    }
-
-    .li-num {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--amber);
-      flex-shrink: 0;
-    }
-
-    .li-name { color: var(--text); font-weight: 600; }
-
-    /* Archive Search & Table */
-    .archive-panel {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.25rem;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .archive-controls {
-      display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 0.75rem;
     }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
 
-    .search-input {
-      flex: 1 1 280px;
-      max-width: 460px;
-      min-height: 44px;
-      padding: 0.45rem 0.9rem;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--rounded);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.94rem;
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
     }
-    .search-input::placeholder { color: #64748B; }
-    .search-input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+    @media (max-width: 780px) {
+      .table-wrap { border: none; overflow-x: visible; }
+      .table-wrap table, .table-wrap tbody { display: block; width: 100%; }
+      .table-wrap thead { display: none; }
+      .table-wrap tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+        align-items: baseline;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--red);
+        background: var(--bg);
+        padding: 0.85rem 0.9rem;
+        margin-bottom: 0.7rem;
+      }
+      .table-wrap tbody tr.amber { border-left-color: var(--amber); }
+      .table-wrap tbody tr.blue { border-left-color: var(--blue); }
+      .table-wrap tbody tr:last-child { margin-bottom: 0; }
+      .table-wrap tbody td { display: inline-block; padding: 0; border: none; }
+      .table-wrap tbody td.td-priority { flex: 1 1 calc(100% - 2.5rem); }
+      .table-wrap tbody td.td-priority .t-title { margin-bottom: 0; }
+      .table-wrap tbody td.td-action {
+        flex: 1 0 100%;
+        margin-top: 0.25rem;
+        padding-top: 0.45rem;
+        border-top: 1px dashed var(--line);
+        color: var(--ink-soft);
+        font-size: 0.86rem;
+      }
+      .table-wrap tbody td.mono-sm { white-space: normal; overflow-wrap: anywhere; }
     }
-
-    .limit-btn {
-      min-height: 38px;
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--rounded);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-    .limit-btn.active {
-      background: var(--amber);
-      color: var(--bg);
-      font-weight: 700;
-      border-color: var(--amber);
-    }
-
-    .archive-list {
-      display: grid;
-      gap: 0.55rem;
-    }
-
-    .archive-row {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr) auto;
-      gap: 1rem;
-      align-items: center;
-      padding: 0.9rem 1.05rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      text-decoration: none;
-      transition: background-color 140ms ease, border-color 140ms ease;
-    }
-    .archive-row:hover {
-      background: var(--card-alt);
-      border-color: var(--border-strong);
-    }
-
-    .archive-date {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--amber-text);
-    }
-
-    .archive-topics {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .archive-cves {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-    }
-
-    .archive-link-label {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--cyan-text);
-      white-space: nowrap;
-    }
-
-    .mission-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.15rem 1.35rem;
-      display: grid;
-      gap: 0.5rem;
-    }
-    .mission-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .mission-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--amber-text);
-    }
-    .mission-body {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-soft);
-      line-height: 1.55;
-      max-width: 82ch;
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 1.1rem 0 0.4rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-    .tagline-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.22rem 0.7rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
-      white-space: nowrap;
-    }
-    .tagline-link-ai {
-      color: var(--cyan-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(125, 211, 252, 0.45);
-    }
-    .tagline-link-ai:hover {
-      color: #BAE6FD;
-      text-decoration-color: #BAE6FD;
-    }
-    .tagline-link-human {
-      color: var(--amber-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(253, 230, 138, 0.45);
-    }
-    .tagline-link-human:hover {
-      color: #FEF3C7;
-      text-decoration-color: #FEF3C7;
-    }
-
-    @media (max-width: 680px) {
-      .top-nav-inner { padding: 0.65rem 1rem; }
-      .page-grid { padding: 1rem; }
-      .masthead { grid-template-columns: 1fr; padding: 1.35rem; }
-      .umbrella-emblem { width: 84px; height: 84px; }
-      .archive-row { grid-template-columns: 1fr; gap: 0.45rem; }
+    @media (max-width: 600px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .search-box { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="broadcast-rail"></div>
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="top-nav-inner">
-      <a class="nav-brand" href="index.html">
-        <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
-          <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
-          <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
-          <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
-          <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
-        </svg>
-        <span>InfoSec SitRep</span>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
       </a>
       <div class="nav-links">
-        <a class="nav-link" href="#latest-section">Latest</a>
-        <a class="nav-link" href="#archive-section">Archive</a>
-        <a class="nav-link" href="about.html">About</a>
-        <a class="nav-link" href="feed.xml">RSS</a>
-        <a class="nav-link yt" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube (@InfoSecSitRep) ↗</a>
+        <a href="episodes/2026-12-21.html">Latest</a>
+        <a href="#archive-section">Archive</a>
+        <a href="about.html">About</a>
+        <a href="feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a class="nav-cta" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       </div>
     </div>
   </nav>
 
-  <main class="page-grid">
-    <!-- Umbrella Channel Masthead -->
-    <header class="masthead">
+  <main class="wrap">
+    <section class="hero">
       <div>
-        <div class="masthead-meta">
-          <span class="brand-tag">InfoSec SitRep · Daily</span>
-          <span class="domain-anchor">infosecsitrep.com</span>
-        </div>
-        <h1 class="masthead-title">InfoSec SitRep — Briefing Hub &amp; Show Notes</h1>
-        <p class="masthead-lede">
-          Your daily <strong>Information Security Situation Report</strong> — actionable cybersecurity briefings for defenders and security teams. Browse today's top priorities, immediate remediation checklists, and verified vendor &amp; CISA advisory links.
+        <div class="eyebrow">Information Security Situation Report · Verified Primary Sources</div>
+        <h1>Fast, actionable briefings for defenders.</h1>
+        <p class="lede">
+          Four ranked priority actions and concise radar updates each day—built to scan in seconds
+          and link directly to vendor advisories, CISA KEV entries, and canonical CVE records.
         </p>
-        <div class="cta-row" id="hero-ctas"><a class="btn btn-primary" href="episodes/2026-12-18.html">Read Latest Show Notes (Dec 18, 2026) →</a><a class="btn btn-amber" href="#archive-section">Browse All Show Notes</a><a class="btn" href="https://youtube.com/shorts/8taNgYNYiaI" target="_blank" rel="noopener noreferrer">Watch Latest Short ↗</a></div>
       </div>
-      <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar) -->
-      <svg class="umbrella-emblem" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
-        <defs>
-          <radialGradient id="embBgLanding" cx="50%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="#1E3054"/>
-            <stop offset="55%" stop-color="#0E182D"/>
-            <stop offset="100%" stop-color="#070C17"/>
-          </radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="url(#embBgLanding)" stroke="#CBD5E1" stroke-width="10"/>
-        <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
-        <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-        <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-        <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-        <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-        <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
-        <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
-        <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
-        <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
-        <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
-        <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
-        <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
-      </svg>
-    </header>
-
-    <!-- Latest Episode Spotlight -->
-    <section id="latest-section" aria-label="Latest Briefing">
-      <div class="section-head">
-        <h2 class="section-title">Latest Briefing</h2>
-        <span class="section-sub" id="latest-sub">Most Recent Daily Briefing</span>
+      <div class="hero-stats" aria-label="Latest edition metrics">
+        <div class="stat"><div class="stat-v red">1 KEV</div><div class="stat-k">In Top 4</div></div><div class="stat"><div class="stat-v red">3 Active/Susp</div><div class="stat-k">Urgent In Top 4</div></div><div class="stat"><div class="stat-v">5 Radar</div><div class="stat-k">Secondary Items</div></div><div class="stat"><div class="stat-v">10 Editions</div><div class="stat-k">Since Dec 10</div></div>
       </div>
-      <div id="latest-spotlight"><article class="spotlight-card"><div class="spotlight-top"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 18, 2026</span></div><h3 class="card-title">Active Threats &amp; Immediate Orders — <span class="nowrap-date">Dec 18, 2026</span></h3></div><a class="btn btn-primary" href="episodes/2026-12-18.html">Full Show Notes &amp; QR Links →</a></div><div class="priority-mini-grid"><div class="priority-mini p-crit"><div class="inset-bar"></div><div class="mini-head"><span class="mini-rank">PRIORITY 01</span><span class="mini-status ">NEW</span><span class="mini-cve">CVE-2026-133146</span></div><div class="mini-name">PingAM Privilege Escalation</div><p class="mini-order">Retrieve Ping Identity&#x27;s portal-gated SECADV202609 patch for self-hosted PingAM (7.0.0–8.1.1) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all); audit exposed top-level realm self-service registration journeys.</p></div><div class="priority-mini p-crit"><div class="inset-bar"></div><div class="mini-head"><span class="mini-rank">PRIORITY 02</span><span class="mini-status ">NEW</span><span class="mini-cve">CVE-2026-152654</span></div><div class="mini-name">SonicWall SMA1000 Auth Bypass</div><p class="mini-order">Upgrade SMA1000 12.4.3-03670 and older 12.4.* models (6210, 7210, 8200v) immediately to 12.4.3-04052 (platform-hotfix)+, block TCP 8443 and TCP 22 at an upstream firewall (do not rely on appliance SSH settings), and hunt management API, SSH, and cron logs.</p></div><div class="priority-mini p-crit"><div class="inset-bar"></div><div class="mini-head"><span class="mini-rank">PRIORITY 03</span><span class="mini-status ">NEW</span><span class="mini-cve">CVE-2026-154269</span></div><div class="mini-name">Drupal Core JSON:API Auth</div><p class="mini-order">Upgrade Drupal sites running JSON:API to 12.0.1, 11.5.1, 11.4.15, or EOL backport 10.6.24 (or uninstall JSON:API) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all)—Drupal Steward does not block all vectors.</p></div><div class="priority-mini p-high"><div class="inset-bar"></div><div class="mini-head"><span class="mini-rank">PRIORITY 04</span><span class="mini-status ">NEW</span><span class="mini-cve">CVE-2026-143945</span></div><div class="mini-name">Node.js 26 JSON.parse() RCE</div><p class="mini-order">Upgrade all Node.js 26.x deployments to 26.15.1+ (and 27 alphas to 27.0.0-alpha.0.4.0+), restart every running Node.js process, and rebuild container images—Node.js 24 and 22 are unaffected, and try/catch does not stop heap corruption.</p></div></div></article></div>
     </section>
 
-    <!-- Recent Episodes Summary Cards -->
-    <section id="recent-section" aria-label="Recent Briefings" style="display: block;">
-      <div class="section-head">
-        <h2 class="section-title">Recent Briefings</h2>
-        <div class="pill-row" id="recent-limit-pills">
-          <button type="button" class="limit-btn active" data-limit="6">Latest 6</button>
-          <button type="button" class="limit-btn" data-limit="12">Latest 12</button>
-          <button type="button" class="limit-btn" data-limit="0">All</button>
+    <section class="matrix-section" aria-label="Latest Edition Matrix">
+      <div class="section-bar"><h2><span class="amber-dot" aria-hidden="true"></span>Latest Edition · <span class="nowrap-date">Dec 21, 2026</span></h2><div class="btn-row"><a class="btn solid" href="episodes/2026-12-21.html">Open Full Briefing →</a><a class="btn" href="https://youtube.com/shorts/8XV96qk-RMU" target="_blank" rel="noopener noreferrer">Watch 2-Min Video ↗</a></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Priority</th><th>CVE / ID</th><th>Scale &amp; Status</th><th>Target</th><th>First Action</th></tr></thead><tbody><tr class="m-row blue"><td class="rank-num" data-label="#">01</td><td class="td-priority"><a class="t-title" href="episodes/2026-12-21.html#p1">Keycloak Identity-Broker Bypass</a></td><td class="mono-sm td-cve" data-label="ID">CVE-2026-127227</td><td class="td-scale"><span class="pill blue">CVSS 3.1 9.6 · PoC</span></td><td class="mono-sm td-target" data-label="Target">PATCH IMMEDIATELY</td><td class="td-action">Upgrade upstream Keycloak to 26.8.3, Red Hat Build of Keycloak 26.4/26.6, and Red Hat SSO 7.6.15 immediately; hunt downstream apps and IdP logs for unexpected admin logins since Dec 15.</td></tr><tr class="m-row blue"><td class="rank-num" data-label="#">02</td><td class="td-priority"><a class="t-title" href="episodes/2026-12-21.html#p2">Quantum CatDV Server Zero-Days</a></td><td class="mono-sm td-cve" data-label="ID">CVE-2026-156441</td><td class="td-scale"><span class="pill blue">CVSS 3.1 9.1</span></td><td class="mono-sm td-target" data-label="Target">UPGRADE &amp; AUDIT</td><td class="td-action">Upgrade all Quantum CatDV Server (formerly Square Box / Squarebox CatDV) instances to 10.8.1 immediately, verifying official MD5 checksums—then audit all user rosters for rogue admin accounts created pre-patch.</td></tr><tr class="m-row red"><td class="rank-num" data-label="#">03</td><td class="td-priority"><a class="t-title" href="episodes/2026-12-21.html#p3">Mitel MiCollab &amp; MiVB SVI KEVs</a></td><td class="mono-sm td-cve" data-label="ID">MISA-2026-0015</td><td class="td-scale"><span class="pill red">ACTIVE • CISA KEV</span></td><td class="mono-sm td-target" data-label="Target">REMEDIATE TODAY</td><td class="td-action">Verify patching or discontinuation for all 8 Mitel MiCollab / MiVB SVI vulnerabilities (MISA-2026-0015) added to CISA KEV Dec 18—FCEB remediation deadline is today, Dec 21, with BOD 26-04 triage on exposed assets.</td></tr><tr class="m-row blue"><td class="rank-num" data-label="#">04</td><td class="td-priority"><a class="t-title" href="episodes/2026-12-21.html#p4">DPRK TraderTraitor: CITA Lab</a></td><td class="mono-sm td-cve" data-label="ID">FBI PSA261217</td><td class="td-scale"><span class="pill blue">HIGH • DPRK CAMPAIGN</span></td><td class="mono-sm td-target" data-label="Target">BLOCK &amp; ALERT</td><td class="td-action">Block the four FBI-published CITA Lab domains (citalab[.]com/.net and git.citalab[.]com/.net), warn DevOps teams against cloning unverified interview repos on work devices, and verify EDR coverage.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="archive-section" id="archive-section" aria-label="Edition Archive">
+      <div class="section-bar">
+        <h2>Edition Archive · 10 Editions</h2>
+        <div class="search-wrap">
+          <input id="archiveSearch" class="search-box" type="search" placeholder="Search CVEs, vendors, dates..." aria-label="Search edition archive">
+          <span id="searchStatus" class="search-status"></span>
         </div>
       </div>
-      <div class="recent-grid" id="recent-grid"><article class="episode-card"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 17, 2026</span></div><ul class="episode-summary-list"><li><span class="li-num">01</span><span><span class="li-name">Cisco ASA/FTD Root RCE</span> · CVE-2026-131524</span></li><li><span class="li-num">02</span><span><span class="li-name">Fortinet FortiWeb Auth Bypass</span> · CVE-2026-142383</span></li><li><span class="li-num">03</span><span><span class="li-name">Barracuda ESG Command Injection</span> · CVE-2026-151754</span></li><li><span class="li-num">04</span><span><span class="li-name">Microsoft Windows IIS2Bleed</span> · CVE-2026-145705</span></li></ul></div><div><a class="btn" href="episodes/2026-12-17.html">Open Show Notes →</a></div></article>
-<article class="episode-card"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 16, 2026</span></div><ul class="episode-summary-list"><li><span class="li-num">01</span><span><span class="li-name">VMware vCenter Auth Bypass</span> · CVE-2026-123903</span></li><li><span class="li-num">02</span><span><span class="li-name">ONLYOFFICE Zero-Day RCE</span> · CVE-2026-142119</span></li><li><span class="li-num">03</span><span><span class="li-name">VMware Tools Ransomware</span> · CVE-2023-20867</span></li><li><span class="li-num">04</span><span><span class="li-name">Chrome 159 &amp; Firefox Patch</span> · 236 FIXES • 22 CRIT</span></li></ul></div><div><a class="btn" href="episodes/2026-12-16.html">Open Show Notes →</a></div></article>
-<article class="episode-card"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 15, 2026</span></div><ul class="episode-summary-list"><li><span class="li-num">01</span><span><span class="li-name">DEUTZ SerDia Supply Chain</span> · DEUTZ SERDIA</span></li><li><span class="li-num">02</span><span><span class="li-name">HCP Terraform Restored</span> · HCSEC-2026-64</span></li><li><span class="li-num">03</span><span><span class="li-name">Mailbird Windows Malware</span> · MAILBIRD 4.38.2 (x64)</span></li><li><span class="li-num">04</span><span><span class="li-name">Apple 27.3 Fleet Patches</span> · iOS &amp; macOS 27.3</span></li></ul></div><div><a class="btn" href="episodes/2026-12-15.html">Open Show Notes →</a></div></article>
-<article class="episode-card"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 14, 2026</span></div><ul class="episode-summary-list"><li><span class="li-num">01</span><span><span class="li-name">Popup Maker Supply Chain</span> · NOTICE 491648 • WP</span></li><li><span class="li-num">02</span><span><span class="li-name">NemesIIS KEV Ransomware</span> · CVE-2026-142748</span></li><li><span class="li-num">03</span><span><span class="li-name">Vite RCE KEV Due Today</span> · CVE-2026-140097</span></li><li><span class="li-num">04</span><span><span class="li-name">zotero-mcp Supply Chain</span> · 0.18.1 (PyPI) • GHCR</span></li></ul></div><div><a class="btn" href="episodes/2026-12-14.html">Open Show Notes →</a></div></article>
-<article class="episode-card"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 13, 2026</span></div><ul class="episode-summary-list"><li><span class="li-num">01</span><span><span class="li-name">NemesIIS Ransomware</span> · CVE-2026-142748</span></li><li><span class="li-num">02</span><span><span class="li-name">IIS2Bleed Active Probing</span> · CVE-2026-145705</span></li><li><span class="li-num">03</span><span><span class="li-name">Apache h2oodwink RCE</span> · CVE-2026-137827</span></li><li><span class="li-num">04</span><span><span class="li-name">PostHog AI Key Breach</span> · 329 AI API KEYS</span></li></ul></div><div><a class="btn" href="episodes/2026-12-13.html">Open Show Notes →</a></div></article>
-<article class="episode-card"><div><div class="badge-row"><span class="series-badge">Daily Briefing</span><span class="date-chip">Dec 12, 2026</span></div><ul class="episode-summary-list"><li><span class="li-num">01</span><span><span class="li-name">Vite Dev Server RCE</span> · CVE-2026-140097</span></li><li><span class="li-num">02</span><span><span class="li-name">NemesIIS Residual Shells</span> · CVE-2026-142748</span></li><li><span class="li-num">03</span><span><span class="li-name">HCP Terraform Breach</span> · HCSEC-2026-64</span></li><li><span class="li-num">04</span><span><span class="li-name">AI Agent Power BI 0-Day</span> · UNPATCHED 0-DAY</span></li></ul></div><div><a class="btn" href="episodes/2026-12-12.html">Open Show Notes →</a></div></article></div>
-    </section>
-
-    <!-- Complete Searchable Episode Archive -->
-    <section id="archive-section" aria-label="Complete Show Notes Archive">
-      <div class="section-head">
-        <h2 class="section-title">Show Notes Archive</h2>
-        <span class="section-sub" id="archive-count">9 Episodes Published</span>
-      </div>
-      <div class="archive-panel">
-        <div class="archive-controls">
-          <input
-            id="archive-search"
-            class="search-input"
-            type="search"
-            placeholder="Search episodes by date, CVE, KB, vendor, or topic…"
-          >
-        </div>
-        <div class="archive-list" id="archive-list"><a class="archive-row" href="episodes/2026-12-18.html"><span class="archive-date">Dec 18, 2026</span><div><div class="archive-topics">PingAM Privilege Escalation · SonicWall SMA1000 Auth Bypass · Drupal Core JSON:API Auth · Node.js 26 JSON.parse() RCE</div><div class="archive-cves">CVE-2026-133146  |  CVE-2026-152654  |  CVE-2026-154269  |  CVE-2026-143945</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-17.html"><span class="archive-date">Dec 17, 2026</span><div><div class="archive-topics">Cisco ASA/FTD Root RCE · Fortinet FortiWeb Auth Bypass · Barracuda ESG Command Injection · Microsoft Windows IIS2Bleed</div><div class="archive-cves">CVE-2026-131524  |  CVE-2026-142383  |  CVE-2026-151754  |  CVE-2026-145705</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-16.html"><span class="archive-date">Dec 16, 2026</span><div><div class="archive-topics">VMware vCenter Auth Bypass · ONLYOFFICE Zero-Day RCE · VMware Tools Ransomware · Chrome 159 &amp; Firefox Patch</div><div class="archive-cves">CVE-2026-123903  |  CVE-2026-142119  |  CVE-2023-20867  |  236 FIXES • 22 CRIT</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-15.html"><span class="archive-date">Dec 15, 2026</span><div><div class="archive-topics">DEUTZ SerDia Supply Chain · HCP Terraform Restored · Mailbird Windows Malware · Apple 27.3 Fleet Patches</div><div class="archive-cves">DEUTZ SERDIA  |  HCSEC-2026-64  |  MAILBIRD 4.38.2 (x64)  |  iOS &amp; macOS 27.3</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-14.html"><span class="archive-date">Dec 14, 2026</span><div><div class="archive-topics">Popup Maker Supply Chain · NemesIIS KEV Ransomware · Vite RCE KEV Due Today · zotero-mcp Supply Chain</div><div class="archive-cves">NOTICE 491648 • WP  |  CVE-2026-142748  |  CVE-2026-140097  |  0.18.1 (PyPI) • GHCR</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-13.html"><span class="archive-date">Dec 13, 2026</span><div><div class="archive-topics">NemesIIS Ransomware · IIS2Bleed Active Probing · Apache h2oodwink RCE · PostHog AI Key Breach</div><div class="archive-cves">CVE-2026-142748  |  CVE-2026-145705  |  CVE-2026-137827  |  329 AI API KEYS</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-12.html"><span class="archive-date">Dec 12, 2026</span><div><div class="archive-topics">Vite Dev Server RCE · NemesIIS Residual Shells · HCP Terraform Breach · AI Agent Power BI 0-Day</div><div class="archive-cves">CVE-2026-140097  |  CVE-2026-142748  |  HCSEC-2026-64  |  UNPATCHED 0-DAY</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-11.html"><span class="archive-date">Dec 11, 2026</span><div><div class="archive-topics">Microsoft IIS OOB 0-Day · JetBrains TeamCity KEV · Palo Alto PAN-OS SAML · Google Chrome 159 Fleet</div><div class="archive-cves">CVE-2026-105519  |  CVE-2026-136858  |  CVE-2026-0342  |  273 FLAWS • 6 CRIT</div></div><span class="archive-link-label">Show Notes →</span></a>
-<a class="archive-row" href="episodes/2026-12-10.html"><span class="archive-date">Dec 10, 2026</span><div><div class="archive-topics">Microsoft NemesIIS · HCP Terraform Breach · Edge Patch Wave · Exchange Zero-Day</div><div class="archive-cves">CVE-2026-142748  |  HCSEC-2026-64  |  4 ACTIVE FLAWS  |  CVE-2026-145693</div></div><span class="archive-link-label">Show Notes →</span></a></div>
+      <div id="archiveGrid" class="arch-grid">
+        <a class="arch-card" href="episodes/2026-12-21.html"><div class="arch-date"><span class="amber-dot" aria-hidden="true"></span>2026-12-21 · LATEST</div><div class="arch-topics">Keycloak Identity-Broker Bypass, Quantum CatDV Server Zero-Days, Mitel MiCollab &amp; MiVB SVI KEVs, DPRK TraderTraitor: CITA Lab</div><div class="arch-meta">CVE-2026-127227 · CVE-2026-156441 · MISA-2026-0015 · FBI PSA261217</div></a>
+<a class="arch-card" href="episodes/2026-12-18.html"><div class="arch-date">2026-12-18</div><div class="arch-topics">PingAM Privilege Escalation, SonicWall SMA1000 Auth Bypass, Drupal Core JSON:API Auth, Node.js 26 JSON.parse() RCE</div><div class="arch-meta">CVE-2026-133146 · CVE-2026-152654 · CVE-2026-154269 · CVE-2026-143945</div></a>
+<a class="arch-card" href="episodes/2026-12-17.html"><div class="arch-date">2026-12-17</div><div class="arch-topics">Cisco ASA/FTD Root RCE, Fortinet FortiWeb Auth Bypass, Barracuda ESG Command Injection, Microsoft Windows IIS2Bleed</div><div class="arch-meta">CVE-2026-131524 · CVE-2026-142383 · CVE-2026-151754 · CVE-2026-145705</div></a>
+<a class="arch-card" href="episodes/2026-12-16.html"><div class="arch-date">2026-12-16</div><div class="arch-topics">VMware vCenter Auth Bypass, ONLYOFFICE Zero-Day RCE, VMware Tools Ransomware, Chrome 159 &amp; Firefox Patch</div><div class="arch-meta">CVE-2026-123903 · CVE-2026-142119 · CVE-2023-20867 · 236 FIXES • 22 CRIT</div></a>
+<a class="arch-card" href="episodes/2026-12-15.html"><div class="arch-date">2026-12-15</div><div class="arch-topics">DEUTZ SerDia Supply Chain, HCP Terraform Restored, Mailbird Windows Malware, Apple 27.3 Fleet Patches</div><div class="arch-meta">DEUTZ SERDIA · HCSEC-2026-64 · MAILBIRD 4.38.2 (x64) · iOS &amp; macOS 27.3</div></a>
+<a class="arch-card" href="episodes/2026-12-14.html"><div class="arch-date">2026-12-14</div><div class="arch-topics">Popup Maker Supply Chain, NemesIIS KEV Ransomware, Vite RCE KEV Due Today, zotero-mcp Supply Chain</div><div class="arch-meta">NOTICE 491648 • WP · CVE-2026-142748 · CVE-2026-140097 · 0.18.1 (PyPI) • GHCR</div></a>
+<a class="arch-card" href="episodes/2026-12-13.html"><div class="arch-date">2026-12-13</div><div class="arch-topics">NemesIIS Ransomware, IIS2Bleed Active Probing, Apache h2oodwink RCE, PostHog AI Key Breach</div><div class="arch-meta">CVE-2026-142748 · CVE-2026-145705 · CVE-2026-137827 · 329 AI API KEYS</div></a>
+<a class="arch-card" href="episodes/2026-12-12.html"><div class="arch-date">2026-12-12</div><div class="arch-topics">Vite Dev Server RCE, NemesIIS Residual Shells, HCP Terraform Breach, AI Agent Power BI 0-Day</div><div class="arch-meta">CVE-2026-140097 · CVE-2026-142748 · HCSEC-2026-64 · UNPATCHED 0-DAY</div></a>
+<a class="arch-card" href="episodes/2026-12-11.html"><div class="arch-date">2026-12-11</div><div class="arch-topics">Microsoft IIS OOB 0-Day, JetBrains TeamCity KEV, Palo Alto PAN-OS SAML, Google Chrome 159 Fleet</div><div class="arch-meta">CVE-2026-105519 · CVE-2026-136858 · CVE-2026-0342 · 273 FLAWS • 6 CRIT</div></a>
+<a class="arch-card" href="episodes/2026-12-10.html"><div class="arch-date">2026-12-10</div><div class="arch-topics">Microsoft NemesIIS, HCP Terraform Breach, Edge Patch Wave, Exchange Zero-Day</div><div class="arch-meta">CVE-2026-142748 · HCSEC-2026-64 · 4 ACTIVE FLAWS · CVE-2026-145693</div></a>
       </div>
     </section>
 
-    <!-- Mission -->
-    <section class="mission-card" aria-label="Mission">
-      <div class="mission-head">
-        <span class="mission-kicker">Mission</span>
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
       </div>
-      <p class="mission-body">
-        Built for information security defenders worldwide—from the wiring closet to the C-suite. We don't provide all the answers, but we deliver current, actionable intelligence from verified primary sources. Get what you need on demand via YouTube, the web, or RSS.
-      </p>
-    </section>
-
-    <footer class="site-footer">
-      <span>InfoSec SitRep — Information Security Situation Report  |  infosecsitrep.com</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="about.html#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <div><a href="about.html">About &amp; Corrections</a> · <a href="feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a></div>
     </footer>
   </main>
 
-  <script>
-    let EPISODES = null;
-    let loadingPromise = null;
-    let recentLimit = 6;
-
-    function esc(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function safeUrl(raw, allowRelative) {
-      const s = String(raw || '').trim();
-      if (!s) return '#';
-      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
-        return s;
-      }
-      try {
-        const u = new URL(s);
-        if (u.protocol === 'https:') return u.href;
-      } catch (e) {}
-      return '#';
-    }
-
-    async function ensureEpisodes() {
-      if (EPISODES) return EPISODES;
-      if (!loadingPromise) {
-        loadingPromise = fetch('editions.json')
-          .then(function(resp) {
-            if (!resp.ok) throw new Error('HTTP ' + resp.status);
-            return resp.json();
-          })
-          .then(function(data) {
-            EPISODES = Array.isArray(data) ? data : [];
-            return EPISODES;
-          })
-          .catch(function() {
-            loadingPromise = null;
-            return null;
-          });
-      }
-      return loadingPromise;
-    }
-
-    async function setRecentLimit(n) {
-      recentLimit = n;
-      document.querySelectorAll('#recent-limit-pills .limit-btn').forEach(function(btn) {
-        btn.classList.toggle('active', Number(btn.dataset.limit) === n);
-      });
-      const data = await ensureEpisodes();
-      if (data) renderRecent(data);
-    }
-
-    function renderRecent(data) {
-      const sec = document.getElementById('recent-section');
-      const grid = document.getElementById('recent-grid');
-      const older = data.slice(1);
-      if (!older.length) {
-        sec.style.display = 'none';
-        return;
-      }
-      sec.style.display = 'block';
-      const subset = recentLimit > 0 ? older.slice(0, recentLimit) : older;
-      grid.innerHTML = subset.map(function(ep) {
-        const items = ep.priorities.map(function(p) {
-          return `<li><span class="li-num">0${p.rank}</span><span><span class="li-name">${esc(p.short_name)}</span> · ${esc(p.cve)}</span></li>`;
-        }).join('');
-        return `
-          <article class="episode-card">
-            <div>
-              <div class="badge-row">
-                <span class="series-badge">${esc(ep.series)}</span>
-                <span class="date-chip">${esc(ep.date)}</span>
-              </div>
-              <ul class="episode-summary-list">${items}</ul>
-            </div>
-            <div>
-              <a class="btn" href="${esc(safeUrl(ep.url, true))}">Open Show Notes →</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function filterStaticArchiveRows(query) {
-      const list = document.getElementById('archive-list');
-      const countEl = document.getElementById('archive-count');
-      const rows = Array.from(list.querySelectorAll('a.archive-row'));
-      const q = (query || '').trim().toLowerCase();
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-      let shown = 0;
-      rows.forEach(function(row) {
-        const hay = (row.textContent || '').toLowerCase();
-        const ok = !terms.length || terms.every(function(t) { return hay.indexOf(t) !== -1; });
-        row.style.display = ok ? '' : 'none';
-        if (ok) shown++;
-      });
-      countEl.textContent = terms.length
-        ? `${shown} of ${rows.length} ${rows.length === 1 ? 'Episode' : 'Episodes'} Matching`
-        : `${rows.length} ${rows.length === 1 ? 'Episode' : 'Episodes'} Published`;
-    }
-
-    async function renderArchive(query) {
-      const data = await ensureEpisodes();
-      if (!data) {
-        filterStaticArchiveRows(query);
-        return;
-      }
-      const list = document.getElementById('archive-list');
-      const countEl = document.getElementById('archive-count');
-      const q = (query || '').trim().toLowerCase();
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-
-      const matches = data.filter(function(ep) {
-        if (!terms.length) return true;
-        const hay = [
-          ep.date,
-          ep.episode_date,
-          ep.title,
-          ep.search_text || '',
-          ep.priorities.map(function(p) {
-            return [p.short_name, p.cve, p.summary_order, p.advisory_domain, (p.tokens || []).join(' ')].join(' ');
-          }).join(' ')
-        ].join(' ').toLowerCase();
-        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
-      });
-
-      if (terms.length) {
-        countEl.textContent = `${matches.length} of ${data.length} ${data.length === 1 ? 'Episode' : 'Episodes'} Matching`;
-      } else {
-        countEl.textContent = data.length === 1
-          ? '1 Episode Published'
-          : `${data.length} Episodes Published`;
-      }
-
-      if (!matches.length) {
-        list.innerHTML = `<div class="archive-row"><span class="archive-date">—</span><div class="archive-topics">No show notes match “${esc(query)}”.</div><span></span></div>`;
-        return;
-      }
-
-      list.innerHTML = matches.map(function(ep) {
-        const names = ep.priorities.map(function(p) { return p.short_name; }).join(' · ');
-        const cves = ep.priorities.map(function(p) { return p.cve; }).join('  |  ');
-        return `
-          <a class="archive-row" href="${esc(safeUrl(ep.url, true))}">
-            <span class="archive-date">${esc(ep.date)}</span>
-            <div>
-              <div class="archive-topics">${esc(names)}</div>
-              <div class="archive-cves">${esc(cves)}</div>
-            </div>
-            <span class="archive-link-label">Show Notes →</span>
-          </a>
-        `;
-      }).join('');
-    }
-
-    document.getElementById('recent-limit-pills').addEventListener('click', function(e) {
-      const btn = e.target.closest('button[data-limit]');
-      if (btn) setRecentLimit(Number(btn.dataset.limit));
-    });
-    const archiveSearchEl = document.getElementById('archive-search');
-    archiveSearchEl.addEventListener('focus', function() { ensureEpisodes(); }, { once: true });
-    archiveSearchEl.addEventListener('input', function(e) {
-      renderArchive(e.target.value);
-    });
-
-    // Initial DOM is statically pre-rendered at build time; editions.json loads lazily on first search/toggle.
-  </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

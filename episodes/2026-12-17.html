@@ -4,998 +4,794 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfoSec SitRep — Dec 17, 2026 | Show Notes | infosecsitrep.com</title>
-  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 17, 2026: Cisco ASA/FTD Root RCE (CVE-2026-131524), Fortinet FortiWeb Auth Bypass (CVE-2026-142383), Barracuda ESG Command Injection (CVE-2026-151754), Microsoft…">
+  <meta name="description" content="InfoSec SitRep (Dec 17, 2026): Cisco ASA/FTD Root RCE, Fortinet, Barracuda &amp; Microsoft — verified vendor &amp; CISA advisories.">
   <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-17.html">
   <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InfoSec SitRep">
   <meta property="og:title" content="InfoSec SitRep — Dec 17, 2026 | Show Notes | infosecsitrep.com">
-  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 17, 2026: Cisco ASA/FTD Root RCE (CVE-2026-131524), Fortinet FortiWeb Auth Bypass (CVE-2026-142383), Barracuda ESG Command Injection (CVE-2026-151754), Microsoft…">
+  <meta property="og:description" content="InfoSec SitRep (Dec 17, 2026): Cisco ASA/FTD Root RCE, Fortinet, Barracuda &amp; Microsoft — verified vendor &amp; CISA advisories.">
   <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-17.html">
   <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="InfoSec SitRep — Dec 17, 2026 | Show Notes | infosecsitrep.com">
-  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 17, 2026: Cisco ASA/FTD Root RCE (CVE-2026-131524), Fortinet FortiWeb Auth Bypass (CVE-2026-142383), Barracuda ESG Command Injection (CVE-2026-151754), Microsoft…">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 17, 2026): Cisco ASA/FTD Root RCE, Fortinet, Barracuda &amp; Microsoft — verified vendor &amp; CISA advisories.">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 17, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 17, 2026: Cisco ASA/FTD Root RCE (CVE-2026-131524), Fortinet FortiWeb Auth Bypass (CVE-2026-142383), Barracuda ESG Command Injection (CVE-2026-151754), Microsoft…", "datePublished": "2026-12-17T12:00:00Z", "dateModified": "2026-12-17T14:55:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-17.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Cisco ASA/FTD Root RCE, CVE-2026-131524, CVSS 10.0 Root RCE, Fortinet FortiWeb Auth Bypass, CVE-2026-142383, 8.0.6+ / 7.6.10+, Barracuda ESG Command Injection, CVE-2026-151754, Patch BNSF-40690, Microsoft Windows IIS2Bleed, CVE-2026-145705, Reset-ExchangeAspNetKeys"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 17, 2026)", "description": "InfoSec SitRep (Dec 17, 2026): Cisco ASA/FTD Root RCE, Fortinet, Barracuda \u0026 Microsoft — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-17T12:00:00Z", "dateModified": "2026-12-17T14:55:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-17.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Cisco ASA/FTD Root RCE, CVE-2026-131524, CVSS 10.0 Root RCE, Fortinet FortiWeb Auth Bypass, CVE-2026-142383, 8.0.6+ / 7.6.10+, Barracuda ESG Command Injection, CVE-2026-151754, Patch BNSF-40690, Microsoft Windows IIS2Bleed, CVE-2026-145705, Reset-ExchangeAspNetKeys"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      /* Option A — Broadcast Command Desk Tokens */
-      --bg: #08101F;
-      --bg-alt: #0D172B;
-      --card: #111E36;
-      --card-alt: #172744;
-      --border: #243758;
-      --border-strong: #36507A;
-      --text: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --crimson: #EF4444;
-      --crimson-bg: #B91C1C;
-      --crimson-text: #FCA5A5;
-      --crimson-tint: rgba(239, 68, 68, 0.14);
-      --crimson-border: rgba(239, 68, 68, 0.42);
-      --amber: #F59E0B;
-      --amber-text: #FDE68A;
-      --amber-tint: rgba(245, 158, 11, 0.13);
-      --amber-border: rgba(245, 158, 11, 0.40);
-      --cyan: #38BDF8;
-      --cyan-text: #7DD3FC;
-      --cyan-tint: rgba(56, 189, 248, 0.12);
-      --cyan-border: rgba(56, 189, 248, 0.36);
-      --positive: #34D399;
-      --positive-tint: rgba(52, 211, 153, 0.14);
-      --positive-border: rgba(52, 211, 153, 0.38);
-      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
-      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Geist Mono', Menlo, monospace;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
-    a { color: inherit; }
-    button, input { font-family: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-
-    /* Top Crimson-to-Amber Split Broadcast Rail */
-    .broadcast-rail {
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
     }
 
-    /* Unified Top Navigation */
-    .top-nav {
-      background: rgba(8, 16, 31, 0.92);
-      border-bottom: 1px solid var(--border);
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
     }
-    .top-nav-inner {
-      max-width: 1200px;
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.7rem 1.5rem;
+      padding: 0.8rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 1rem;
     }
-    .nav-brand {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      text-decoration: none;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      text-decoration: none;
-      padding: 0.35rem 0.7rem;
-      border-radius: var(--rounded);
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
-    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
-    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
-
-    .page-grid {
-      display: grid;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Episode Broadcast Masthead */
-    .masthead {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.65rem;
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-    }
-    .masthead::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
-    }
-    .masthead-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-    .series-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.24rem 0.65rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
-    }
-    .date-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--amber-text);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-    }
-    .domain-anchor {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--cyan-text);
-    }
-    .masthead-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin: 0 0 0.55rem 0;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
       text-wrap: balance;
     }
     .nowrap-date { white-space: nowrap; }
-    .masthead-lede {
-      margin: 0;
-      color: var(--text-soft);
-      max-width: 68ch;
-    }
-    .corner-bug-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .corner-bug-svg { width: 92px; height: 92px; flex-shrink: 0; }
-    .runtime-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.22rem 0.55rem;
-      white-space: nowrap;
-    }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
 
-    /* KPI Strip (Matching Slide 2) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
     }
-    .kpi-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1rem 1.2rem 1.2rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
     }
-    .inset-bar {
-      height: 4px;
-      border-radius: 99px;
-      margin-bottom: 0.4rem;
-      background: var(--crimson);
-    }
-    .kpi-card.amber .inset-bar { background: var(--amber); }
-    .kpi-signal {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .kpi-value {
-      font-family: var(--font-head);
-      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
-      line-height: 1.1;
-      color: var(--crimson-text);
-    }
-    .kpi-card.amber .kpi-value { color: var(--amber-text); }
-    .kpi-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .kpi-note {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      padding-top: 0.4rem;
-      margin-top: 0.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Streamlined Action & Filter Toolbar */
-    .ops-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) auto;
-      gap: 1rem;
-      align-items: center;
-      padding: 1rem 1.25rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
-    .control-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
     }
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 99px;
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
-      background: var(--positive);
-      border-radius: 99px;
-      transition: width 200ms ease;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
     }
-    .search-input {
-      width: 100%;
-      min-height: 42px;
-      padding: 0.4rem 0.85rem;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--rounded);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-    .search-input::placeholder { color: #64748B; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
-    .btn-action {
-      min-height: 40px;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--rounded);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text-soft);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      text-decoration: none;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .btn-action:hover { background: var(--card-alt); color: var(--text); }
-    .btn-action.active {
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border-color: var(--cyan-border);
-    }
-    .btn-action.primary {
-      background: var(--crimson-bg);
-      border-color: var(--crimson);
-      color: var(--text);
-    }
-    .btn-action.primary:hover { background: #DC2626; }
-    .btn-action.copied {
-      background: var(--positive-tint);
-      color: var(--positive);
-      border-color: var(--positive-border);
-    }
-
-    /* Section Headings */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .section-sub {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    /* Priority Cards */
-    .priorities-list { display: grid; gap: 1.25rem; margin-top: 1rem; }
-    .priority-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.35rem;
-      display: grid;
-      gap: 1rem;
-      min-width: 0;
-    }
-    .priority-top-bar {
-      height: 4px;
-      border-radius: 99px;
-      background: var(--crimson);
-    }
-    .priority-card.severity-high .priority-top-bar { background: var(--amber); }
-    .priority-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-    .priority-id-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    .rank-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border: 1px solid var(--crimson-border);
-    }
-    .priority-card.severity-high .rank-badge {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .cve-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-    }
-    .deadline-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
-    }
-    .deadline-chip.amber {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-    .status-chip {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: var(--rounded);
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border: 1px solid var(--cyan-border);
-    }
-    .status-chip.escalated {
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border-color: var(--crimson-border);
-    }
-    .status-chip.updated {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .verified-chip {
-      font-family: var(--font-mono);
+    .progress-pct {
+      font-family: var(--mono);
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--positive);
-      background: var(--positive-tint);
-      border: 1px solid var(--positive-border);
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-    }
-    .correction-banner {
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid var(--amber);
-      border-radius: var(--rounded-lg);
-      padding: 0.9rem 1.15rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-    .correction-head {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--amber-text);
+      color: var(--green);
     }
-    .correction-body {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-soft);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .fact-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.65rem 0.9rem;
-    }
-    .fact-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
-    .fact-label {
-      font-family: var(--font-mono);
+    .btn-reset {
+      font-family: var(--mono);
       font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .fact-val {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .sitrep-note {
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--rounded);
-      padding: 0.75rem 1rem;
-      display: grid;
-      gap: 0.25rem;
-      min-width: 0;
-    }
-    .advisory-links-stack {
-      display: grid;
-      gap: 0.3rem;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .priority-title {
-      font-family: var(--font-head);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 0.45rem 0 0 0;
-    }
-    .code-tokens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .mono-token {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--cyan-text);
-      padding: 0.18rem 0.5rem;
-      border-radius: var(--rounded);
-    }
-
-    .beats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-    .beat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.95rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      min-width: 0;
-    }
-    .beat-bar { height: 3px; border-radius: 99px; }
-    .beat-box.beat-threat .beat-bar { background: var(--amber); }
-    .beat-box.beat-order .beat-bar { background: var(--crimson); }
-    .beat-box.beat-verify .beat-bar { background: var(--positive); }
-    .beat-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .beat-box.beat-threat .beat-label { color: var(--amber-text); }
-    .beat-box.beat-order .beat-label { color: var(--crimson-text); }
-    .beat-box.beat-verify .beat-label { color: var(--positive); }
-    .beat-text {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .chevron-flow {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.45rem;
-    }
-    .chevron-step {
-      background: var(--card);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--rounded);
-      padding: 0.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
-    .chevron-step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber-text); }
-    .chevron-step-desc {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .check-row {
-      margin-top: auto;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 38px;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
       cursor: pointer;
     }
-    .check-row input[type="checkbox"] {
-      width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; flex-shrink: 0;
-    }
-    .check-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
-    .check-row.done span { color: var(--positive); }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
 
-    .context-panel {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--cyan);
-      border-radius: var(--rounded);
-      padding: 0.85rem 1rem;
-      display: grid;
-      gap: 0.3rem;
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
     }
-    .context-panel.hidden { display: none; }
 
-    .priority-footer-bar {
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* 1-to-1 Advisory Links & QR Resources (Matching Slide 6) */
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .qr-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      flex-wrap: wrap;
       gap: 0.6rem;
     }
-    .qr-card .inset-bar { align-self: stretch; margin-bottom: 0.15rem; }
-    .qr-card.p-high .inset-bar { background: var(--amber); }
-    .qr-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
-    .qr-sub { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--amber-text); }
-    .qr-frame {
-      background: #FFFFFF;
-      padding: 8px;
-      border-radius: var(--rounded);
-      width: 152px;
-      height: 152px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
     }
-    .qr-frame img { width: 100%; height: 100%; display: block; }
-    .qr-domain {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--cyan-text);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    .qr-domain:hover { text-decoration: underline; }
-
-    /* Tier 2 — Also on Our Radar (Situational Awareness) */
-    .radar-section { display: grid; gap: 0.9rem; }
-    .radar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
-    .radar-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--rounded-lg);
-      padding: 1rem 1.15rem;
-      display: grid;
-      gap: 0.5rem;
-      align-content: start;
-      min-width: 0;
-    }
-    .radar-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.45rem;
-    }
-    .radar-title {
-      margin: 0;
-      font-family: var(--font-head);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .radar-source {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.16rem 0.5rem;
-      border-radius: var(--rounded);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-text);
+      color: var(--muted);
     }
-    .radar-summary {
-      margin: 0;
-      font-size: 0.89rem;
-      color: var(--text-soft);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
     }
-    .radar-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--cyan-text);
-      text-decoration: none;
-      width: fit-content;
-    }
-    .radar-link:hover { text-decoration: underline; }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
 
-    /* Prev / Next Episode Bar */
-    .pager-bar {
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: var(--card-alt);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--rounded-lg);
+      font-size: 0.8rem;
     }
-    .pager-cta { font-family: var(--font-head); font-weight: 700; color: var(--amber-text); font-size: 0.95rem; }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 1rem 0 0.4rem 0;
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
     }
-    .tagline-pill {
-      display: inline-flex;
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 0.22rem 0.7rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tagline-link-ai {
-      color: var(--cyan-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(125, 211, 252, 0.45);
-    }
-    .tagline-link-ai:hover {
-      color: #BAE6FD;
-      text-decoration-color: #BAE6FD;
-    }
-    .tagline-link-human {
-      color: var(--amber-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(253, 230, 138, 0.45);
-    }
-    .tagline-link-human:hover {
-      color: #FEF3C7;
-      text-decoration-color: #FEF3C7;
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ops-toolbar { grid-template-columns: 1fr; }
-      .beats-grid { grid-template-columns: 1fr; }
-      .chevron-flow { grid-template-columns: 1fr; }
-      .fact-strip { grid-template-columns: 1fr; }
-      .radar-grid { grid-template-columns: 1fr; }
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
     }
     @media (max-width: 640px) {
-      .top-nav-inner { padding: 0.65rem 1rem; }
-      .page-grid { padding: 1rem; }
-      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
-      .corner-bug-slot { flex-direction: row; justify-content: flex-start; }
-      .corner-bug-svg { width: 68px; height: 68px; }
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="broadcast-rail"></div>
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="top-nav-inner">
-      <div class="nav-left">
-        <a href="../index.html" class="nav-link back">← All Briefings</a>
-        <span class="nav-brand">
-          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
-            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
-            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
-            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
-            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
           </svg>
-          <span>InfoSec SitRep</span>
         </span>
-      </div>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
       <div class="nav-links">
-        <a class="nav-link" href="#priorities-section">Priorities</a>
-        <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
-        <a class="nav-link" href="../about.html">About</a>
-        <a class="nav-link" href="../feed.xml">RSS</a>
-        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/FlXSOMvROaA" target="_blank" rel="noopener noreferrer">Video ↗</a>
       </div>
     </div>
   </nav>
 
-  <main class="page-grid" id="app-root">
-    <!-- Episode Masthead -->
-    <header class="masthead">
-      <div>
-        <div class="masthead-meta">
-          <span class="series-badge" id="series-badge">Daily Briefing</span>
-          <span class="date-chip" id="date-chip">Dec 17, 2026</span>
-          <span class="verified-chip">Verified: Dec 17, 2026 · 08:55 CST</span>
-          <span class="domain-anchor">infosecsitrep.com</span>
-        </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders <span class="nowrap-date">(Dec 17, 2026)</span></h1>
-        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 17, 2026</div>
+        <span class="verified-chip">Verified: Dec 17, 2026 · 08:55 CST</span>
       </div>
-      <div class="corner-bug-slot">
-        <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
-        <svg class="corner-bug-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
-          <defs>
-            <radialGradient id="embBgHub" cx="50%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#1E3054"/>
-              <stop offset="55%" stop-color="#0E182D"/>
-              <stop offset="100%" stop-color="#070C17"/>
-            </radialGradient>
-          </defs>
-          <circle cx="200" cy="200" r="190" fill="url(#embBgHub)" stroke="#CBD5E1" stroke-width="10"/>
-          <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
-          <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-          <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-          <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-          <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-          <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
-          <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
-          <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
-          <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
-          <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
-          <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
-          <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
-        </svg>
-        <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 17, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
       </div>
     </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-131524</span></div><div class="tc-name">Cisco ASA/FTD Root RCE</div><div class="tc-meta"><span class="tc-scale">CRITICAL • CISA KEV</span><span class="tc-dl">PATCH BY DEC 19</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-142383</span></div><div class="tc-name">Fortinet FortiWeb Auth Bypass</div><div class="tc-meta"><span class="tc-scale">CRITICAL • CISA KEV</span><span class="tc-dl">PATCH &amp; EVICT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-151754</span></div><div class="tc-name">Barracuda ESG Command Injection</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.2</span><span class="tc-dl">PATCH ESG NOW</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-145705</span></div><div class="tc-name">Microsoft Windows IIS2Bleed</div><div class="tc-meta"><span class="tc-scale">HIGH • CISA KEV</span><span class="tc-dl">PATCH &amp; ROTATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
     
 
-    <!-- Threat Landscape KPI Strip -->
-    <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">10.0</div><div class="kpi-label">CISCO ASA/FTD</div><span class="kpi-note">CVE-2026-131524 • KEV Dec 19</span></div>
-<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">9.8</div><div class="kpi-label">FORTIWEB KEV</div><span class="kpi-note">CVE-2026-142383 • Rogue Admins</span></div>
-<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">9.2</div><div class="kpi-label">BARRACUDA ESG</div><span class="kpi-note">CVE-2026-151754 • BNSF-40690</span></div>
-<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">KEV</div><div class="kpi-label">IIS2BLEED</div><span class="kpi-note">CVE-2026-145705 • Rotate Keys</span></div></div>
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Cisco ASA/FTD Root RCE</h2></div><div class="p-sub">Cisco Secure Firewall ASA &amp; FTD Software (VPN Web Server / SSL VPN)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CRITICAL • CISA KEV</span><span class="pill">CVE-2026-131524</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 19</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Cisco Secure Firewall ASA and FTD Software with SSL VPN (webvpn + enable &lt;interface&gt;) or IKEv2 Remote Access VPN with client services (crypto ikev2 enable &lt;interface&gt; client-services port &lt;port_<wbr>numbers&gt;) enabled. Secure FMC, CDFW, and cdFMC are not affected. Separate Dec 16 sibling SSL VPN flaws (CVE-2026-131525 CVSS 7.4, CVE-2026-131527 CVSS 6.8, CVE-2026-131526 CVSS 5.3, CVE-2026-131529 CVSS 5.3) affect ASA/<wbr>FTD SSL VPN with interactive auth tunnel groups (LDAP/<wbr>RADIUS/<wbr>LOCAL); Cisco Secure Access cloud was already patched by Cisco</p><p class="meta-line"><strong>Status:</strong> CVE-2026-131524 (CVSS 10.0, CWE-122, CSCwu17860) is actively exploited in the wild — Cisco PSIRT learned of active exploitation in November 2026 (the flaw itself was discovered during a Cisco TAC support case) and published its advisory Dec 16. CISA added CVE-2026-131524 to KEV Dec 16, 2026 with a Dec 19 FCEB remediation deadline and mandatory BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17). Cisco PSIRT is not aware of public announcements or malicious use of the four sibling SSL VPN flaws (not in KEV)</p><p>On December 16, Cisco disclosed and CISA added Secure Firewall ASA/<wbr>FTD CVE-2026-131524 (CVSS 10.0, CWE-122) to the KEV Catalog with a December 19, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). Unauthenticated crafted HTTP requests to the VPN web server trigger a heap-based buffer overflow resulting in a crash (DoS) or arbitrary code execution as root. Cisco PSIRT learned of active exploitation in November 2026 (the vulnerability itself was found during a Cisco TAC support case). Separately, Cisco published sibling advisory cisco-sa-asaftd-authbypass-h79qD82x covering four SSL VPN auth-bypass/<wbr>hijack/<wbr>DoS flaws (CVE-2026-131525, CVE-2026-131526, CVE-2026-131527, CVE-2026-131529; no known public announcements or malicious use per Cisco PSIRT as of Dec 16).</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>No workarounds exist. Upgrade directly to Cisco&#x27;s December 16 combined fixed software covering both CVE-2026-131524 and all four sibling SSL VPN flaws: ASA 9.20.4.54, 9.22.3.50, or 9.24.10.3 (migrate 9.18 and earlier and 9.23; per Rapid7, Cisco lists no fixed release for ASA 9.19 — check Cisco Software Checker); and FTD hot fixes 7.4.12-HZ-3 (7.4.13 planned Jan 2027), 7.6.10-ES-1 (7.6.11 planned Jan 2027), or on 10.1, hot fixes 10.1.1-F-2 (Secure Firewall 200 Series) /<wbr> 10.1.1-E-1 (all other platforms; migrate 7.2 and earlier, 7.7, and 10.0; per Rapid7, check Software Checker for FTD 7.3). Note the patch trap: Cisco&#x27;s September 2026 hardening releases fixed CVE-2026-131524 only and leave the four Dec 16 sibling SSL VPN flaws exposed. Customers without a Cisco service contract can contact Cisco TAC with their serial number and advisory URL for a free upgrade.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit exposure via show running-config for webvpn (enable &lt;interface&gt;) or crypto ikev2 enable &lt;interface&gt; client-services, and confirm combined fixed builds using the Cisco Software Checker. Perform BOD 26-04 pre-patch compromise triage on any appliance running pre-September 2026 builds back to at least November 2026 for unexpected crashes, unauthorized configuration changes, or signs of persistence.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat any internet-exposed ASA/<wbr>FTD running pre-September 2026 software with SSL VPN or IKEv2 client-services enabled as potentially compromised at the root level: SitRep recommends capturing forensic/<wbr>volatile diagnostics prior to rebooting, escalating unexpected modifications to Cisco TAC, and rotating local admin and VPN/<wbr>AAA shared secrets after upgrading.</div><details class="why-details"><summary>Why it matters</summary><p>With CVSS 10.0 unauthenticated root RCE actively exploited since November 2026 and no workarounds, moving straight to Cisco&#x27;s December 16 combined releases closes both the KEV RCE and four newly disclosed SSL VPN flaws in one pass.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524" target="_blank" rel="noopener noreferrer">CVE-2026-131524 (cisa.gov) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" target="_blank" rel="noopener noreferrer">Cisco Security Advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-131524] Cisco ASA/FTD Root RCE — CRITICAL • CISA KEV (PATCH BY DEC 19)
+Action: Upgrade directly to Cisco&#x27;s Dec 16 combined releases (ASA 9.20.4.54, 9.22.3.50, 9.24.10.3; FTD 7.4.12-HZ-3, 7.6.10-ES-1, or 10.1.1-F-2/10.1.1-E-1 — September builds miss four Dec 16 sibling SSL VPN flaws) and complete BOD 26-04 triage by Dec 19 (FCEB agencies; urgent benchmark for all).
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Fortinet FortiWeb Auth Bypass</h2></div><div class="p-sub">Fortinet FortiWeb Web Application Firewall (Management GUI)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CRITICAL • CISA KEV</span><span class="pill">CVE-2026-142383</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH &amp; EVICT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Fortinet FortiWeb 8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13, and 7.2.12 (management GUI; Fortinet lists Virtual Patch: No)</p><p class="meta-line"><strong>Status:</strong> Actively exploited in the wild (corroborated by CISA KEV addition Dec 16 and Lava Security honeypot telemetry). Internally discovered by Fortinet using Claude Mythos and patched Dec 9 (affected versions updated Dec 14; FortiGuard page still lists Known Exploited: No). Following a ~Dec 13 public PoC, Lava Security observed attempts from eight sources against a FortiWeb honeypot starting Dec 15 within 2 hours of deployment, including a &gt;2.5-hour SSH intrusion Dec 16. CISA KEV FCEB remediation due Dec 19, 2026 with BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17)</p><p>On December 16, CISA added Fortinet FortiWeb CVE-2026-142383 (FG-IR-26-280, CVSS 9.8, CWE-22) to the KEV Catalog with a December 19, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (urgent benchmark for all organizations). The unauthenticated path traversal flaw in the FortiWeb management GUI lets remote attackers bypass authentication and execute arbitrary administrative requests. Following a public PoC around December 13, Lava Security observed eight sources targeting a FortiWeb honeypot starting December 15: attackers created rogue admin accounts, logged in over SSH on December 16, dumped full configuration backups containing password hashes, service credentials, and TLS private keys, modified WAF rules to expose internal apps, and authenticated to an internal app using stolen credentials.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE FIRMWARE IMMEDIATELY</strong>Patch FortiWeb to 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (Virtual Patch: No; FCEB remediation &amp; BOD 26-04 triage due Dec 19).</div><div class="flow-item"><strong>2. EVICT ROGUE ADMINS &amp; AUDIT WAF</strong>Patching does not delete planted backdoor admins — audit local admin lists, SSH logs, config exports, and WAF rules back to Dec 13–15.</div><div class="flow-item"><strong>3. ISOLATE GUI &amp; ROTATE SECRETS</strong>SitRep recommends removing the GUI from the internet and, if exposed past Dec 13, rotating all stored credentials and reissuing TLS certificates.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Confirm running FortiWeb firmware meets 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+. Audit local administrator lists, SSH logins, full configuration backup exports, and WAF forwarding or publishing rule changes back to at least December 13–15, 2026 to satisfy BOD 26-04 triage.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>SitRep recommends removing FortiWeb management GUI exposure from the public internet immediately (limit access to internal VPN or allowlisted subnets). On any exposed appliance patched after December 13 or showing rogue accounts or rule edits, assume full configuration theft: evict rogue admins, revert unauthorized WAF rules, rotate all stored credentials (local, LDAP/<wbr>RADIUS/<wbr>SNMP, service secrets), and reissue TLS certificates whose private keys resided on the device.</div><details class="why-details"><summary>Why it matters</summary><p>Because attackers use CVE-2026-142383 to plant persistent admin accounts and steal full configs and TLS private keys, firmware patching must be paired with account eviction, GUI isolation, and credential/<wbr>cert rotation.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383" target="_blank" rel="noopener noreferrer">CVE-2026-142383 (cisa.gov) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.fortiguard.com/psirt/FG-IR-26-280" target="_blank" rel="noopener noreferrer">FortiGuard PSIRT Advisory FG-IR-26-280 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-142383] Fortinet FortiWeb Auth Bypass — CRITICAL • CISA KEV (PATCH &amp; EVICT)
+Action: Upgrade FortiWeb immediately to 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (FCEB remediation &amp; BOD 26-04 triage due Dec 19; benchmark for all), audit and evict rogue admin accounts that survive patching, and restrict management GUI access off the public internet.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Barracuda ESG Command Injection</h2></div><div class="p-sub">Barracuda Email Security Gateway (ESG) Appliance</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 4.0 9.2</span><span class="pill">CVE-2026-151754</span><span class="pill ">PATCH ESG NOW</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Barracuda Email Security Gateway (ESG) builds prior to 9.4.0.033 (9.4.x, 9.3.x, 9.2.x, and 9.1.x and earlier) where the web interface is reachable. No other Barracuda products are known to be affected (separate from CVE-2026-116606 and CVE-2026-111560 patched Nov 2, 2026)</p><p class="meta-line"><strong>Status:</strong> Actively exploited in the wild pre-patch against a limited number of ESG appliances. Confirmed by Barracuda Dec 11 and patched Dec 16 via BNSF-40690 /<wbr> firmware 9.4.0.033 alongside Mandiant MNDT-2026-0059. Not in CISA KEV as of Dec 17, 2026; SecurityOnline reports no public PoC yet</p><p>On December 16, Barracuda Networks disclosed active exploitation of CVE-2026-151754 (CVSS 4.0 9.2, CWE-78 /<wbr> CWE-306) affecting a limited number of Email Security Gateway (ESG) appliances, alongside Mandiant technical advisory MNDT-2026-0059. An unauthenticated mail-log web endpoint fails to neutralize special elements when interpreting logged mail metadata, allowing unauthenticated remote attackers who can reach the web interface to run OS commands as the web worker (which Mandiant notes may permit escalation to root). Per Barracuda&#x27;s official advisory, attackers in investigated incidents used the flaw to obtain root access, install persistent malicious files, and remove log entries.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>For ESG 9.2.x, 9.3.x, and 9.4.x, confirm patch BNSF-40690 is installed (deployed automatically if auto-patching is enabled; manually apply and re-enable auto-patching if disabled) and upgrade to the latest firmware (9.4.0.033; multi-version-outdated units may require sequential updates). ESG 9.1.x and earlier receive no standalone patch and must upgrade directly to firmware 9.4.0.033. Restrict ESG web interface access to trusted networks with network access controls. Barracuda explicitly warns that applying BNSF-40690 stops further exploitation but does not remove files or configuration changes an attacker may have already planted.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Confirm both firmware build 9.4.0.033 (or latest) and installed patch BNSF-40690 on every ESG unit. Because Barracuda has not published an earliest exploitation start date (confirmed Dec 11, patched Dec 16), inspect reachable appliances for unexpected files, unexpected scheduled tasks, or unexplained log gaps, and contact Barracuda Support immediately if anomalies appear (Barracuda is directly contacting customers whose appliances show signs of compromise).</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Because Barracuda observed both root access and log removal, SitRep recommends verifying log continuity against external SIEM or syslog forwarding rather than relying on local appliance logs alone, permanently blocking internet exposure of the ESG web interface, and engaging Barracuda Support for forensic review and replacement/<wbr>rebuild evaluation if any unexpected files, tasks, or log gaps appear.</div><details class="why-details"><summary>Why it matters</summary><p>With confirmed pre-patch exploitation yielding root access, persistent files, and erased logs, verifying BNSF-40690, locking down the ESG web UI, and checking external syslog continuity are critical.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://trust.barracuda.com/security/cve-2026-151754" target="_blank" rel="noopener noreferrer">CVE-2026-151754 (trust.barracuda.com) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md" target="_blank" rel="noopener noreferrer">Mandiant Disclosure MNDT-2026-0059 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-151754] Barracuda ESG Command Injection — CVSS 4.0 9.2 (PATCH ESG NOW)
+Action: Verify Barracuda ESG patch BNSF-40690 is applied on 9.2.x–9.4.x (migrate 9.1.x and earlier directly to firmware 9.4.0.033), restrict web interface access to trusted networks, and inspect for persistent files, rogue tasks, or erased log gaps.
+Ref: https://trust.barracuda.com/security/cve-2026-151754">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://trust.barracuda.com/security/cve-2026-151754">Copy URL</button></div></div></article>
+<article class="p-card " id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Microsoft Windows IIS2Bleed</h2></div><div class="p-sub">Microsoft Windows HTTP.sys Kernel Driver (IIS, SharePoint &amp; Exchange OWA)</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">HIGH • CISA KEV</span><span class="pill">CVE-2026-145705</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH &amp; ROTATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Windows 10 (1809, 21H2, 22H2), Windows 11 (24H2, 25H2, 26H1, 26H2), and Windows Server 2019 (incl. Server Core), 2022, and 2025 (incl. Server Core) serving HTTP/<wbr>2 or HTTP/<wbr>3 traffic with range processing via HTTP.sys</p><p class="meta-line"><strong>Status:</strong> Confirmed actively exploited in the wild. Patched Dec 8 (with public technical details/<wbr>PoC by HWG Sababa and Equixly the same day). Etherscan disclosed a Dec 9 breach chaining IIS2Bleed + NemesIIS, Lupovis tracked exploit testing starting Dec 9 and subsequent financial-sector breaches, and Health-ISAC/<wbr>ConnectWise flagged activity Dec 11. On Dec 16, Microsoft updated MSRC Revision 1.1 stating reliable evidence of exploitation (note MSRC top-level API boolean lags at exploited: No), and CISA added CVE-2026-145705 to KEV with a Dec 19 FCEB remediation deadline and BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17)</p><p>On December 16, Microsoft updated MSRC Revision 1.1 for IIS2Bleed (CVE-2026-145705, CVSS 7.5, CWE-125) to confirm reliable evidence of in-the-wild exploitation, and CISA added it to the KEV Catalog with a December 19, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (urgent benchmark for all organizations). The out-of-bounds read in Windows HTTP.sys (stale range count on HTTP/<wbr>2 and HTTP/<wbr>3 traffic) lets unauthenticated attackers view privileged server heap memory—leaking ASP.NET machineKey secrets, database connection strings, passwords, and cached data—or trigger a kernel crash (DoS). Per researchers, stolen machineKeys can be chained to forge ASP.NET ViewState deserialization for RCE; Etherscan and Lupovis documented live attacks starting December 9.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Verify December 8, 2026 Windows cumulative updates are installed across all IIS and HTTP.sys servers by December 19 (binding for FCEB agencies under BOD 26-04; urgent benchmark for all). Because patching does not invalidate already-leaked keys, rotate potentially exposed ASP.NET machineKeys—Exchange Server Subscription Edition (SE) RTM and CU1 admins can automate rotation with the Microsoft Exchange Team&#x27;s Reset-ExchangeAspNetKeys.ps1 script released Dec 15 (untested on out-of-support Exchange 2016/<wbr>2019, where it displays a warning). Interim workaround if patching is delayed (per BleepingComputer/<wbr>SecurityWeek): temporarily disable HTTP/<wbr>2 and HTTP/<wbr>3 in HTTP.sys (may break dependent apps) and restrict IIS access to trusted networks.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Confirm December 2026 cumulative KBs are installed across all affected Windows Server and client HTTP.sys hosts. Hunt IIS/<wbr>HTTP logs and anomalous ViewState deserialization activity back to December 8, 2026 (patch and public PoC date; earliest observed exploitation Dec 9).</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>SitRep recommends confirming a full OS reboot has completed so the patched HTTP.sys kernel driver is loaded in memory, and treating any internet-facing IIS, SharePoint, or Exchange host unpatched past December 8–9 as having had its heap secrets exposed—rotate machineKey values, database connection strings, and service credentials after patching (even if NemesIIS was already patched, leaked machineKeys remain a ViewState RCE risk).</div><details class="why-details"><summary>Why it matters</summary><p>With Microsoft confirming active exploitation, CISA setting a Dec 19 FCEB deadline, and real breaches dating to Dec 9, confirming December patches and rotating exposed ASP.NET machineKeys closes the ViewState RCE chain.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705" target="_blank" rel="noopener noreferrer">CVE-2026-145705 (cisa.gov) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer">Microsoft MSRC Advisory CVE-2026-145705 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-145705] Microsoft Windows IIS2Bleed — HIGH • CISA KEV (PATCH &amp; ROTATE)
+Action: Verify December 8 Windows cumulative updates are installed across IIS/HTTP.sys hosts by Dec 19 (FCEB deadline; benchmark for all), rotate ASP.NET machineKeys (using Exchange&#x27;s Reset-ExchangeAspNetKeys.ps1 where applicable), and hunt back to Dec 8–9.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705">Copy URL</button></div></div></article>
     </section>
 
-    <!-- Streamlined Checklist Progress + Filter Bar -->
-    <section class="ops-toolbar" aria-label="Execution Checklist and Filters">
-      <div>
-        <div class="progress-header">
-          <span class="control-label" id="progress-label">Checklist Progress: 0 / 8 Checks</span>
-          <span class="control-label" id="progress-pct" style="color: var(--positive);">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
-        </div>
-      </div>
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>PHP Releases December 17 Security Updates Across Supported 8.2–8.6 Branches</strong> — The PHP development team released security updates 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 on Dec 17; per Aikido Security, PHP rated the highest-severity fixes Critical while noting they require non-default configurations or uncommon setups, and PHP 8.2 reaches end of life on Dec 31.</td><td class="r-src"><a href="https://www.php.net/" target="_blank" rel="noopener noreferrer">Vendor Advisory ↗</a></td></tr><tr><td><strong>Redis Confirms GitHub Actions CI Compromise &amp; Rotates packages.redis.io Signing Keys</strong> — Redis disclosed a Dec 13–14 intrusion in which compromised engineer tokens pushed 27 commits (a probe plus 26 secret-dumping workflows) across nine public repos and exposed 8.4 MB of backup data from 26 entry-level third-party-tier customer databases; Redis reported no confirmed package or Docker Hub tampering and moved Open Source APT/<wbr>RPM signing keys to AWS KMS on Dec 16.</td><td class="r-src"><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Vendor Blog ↗</a></td></tr><tr><td><strong>Oracle24Shell (CVE-2026-127507) Sees Public Exploit Code and Initial Scanner Probing</strong> — Following Oracle&#x27;s Dec 15 patch for a 24-year-old CVSS 9.8 XML DB pre-auth RCE affecting Oracle Database 19c, 21c, and 23ai/<wbr>26ai Free, public GitHub PoC code targeting 23.26.3 triggered initial listener and HTTP scanning on Dec 16–17 (including infrastructure previously observed in NemesIIS activity, though shared infrastructure does not prove a single operator), with no confirmed successful compromises reported as of Dec 17.</td><td class="r-src"><a href="https://www.oracle.com/security-alerts/cspudec2026.html" target="_blank" rel="noopener noreferrer">Vendor Advisory ↗</a></td></tr><tr><td><strong>CISA&#x27;s 22-CVE December 16 KEV Wave Also Flags SAP NetWeaver, Veeam SPC &amp; F5 BIG-IP</strong> — Beyond Cisco ASA/<wbr>FTD, Fortinet FortiWeb, and Microsoft IIS2Bleed, CISA&#x27;s Dec 16 KEV expansion added 19 additional actively exploited vulnerabilities—including SAP NetWeaver AS ABAP (CVE-2026-120017), Veeam Service Provider Console (CVE-2026-58072, CVE-2026-58073), F5 BIG-IP (CVE-2026-41225), Claris FileMaker Server (CVE-2026-86934), and 14 older 2022–2025 flaws spanning Apple, Zyxel, Chromium, Apache, Next.js, Argo CD, Grafana, Adobe, ADOdb, and Liferay (18 total FCEB due Dec 19, 4 due Dec 30).</td><td class="r-src"><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Alert ↗</a></td></tr><tr><td><strong>US Department of Justice Confirms Legacy Emergency Comms Incident Amid AI Hacking Wave</strong> — The DOJ confirmed to Reuters on Dec 16 that an incident affected a legacy emergency communications system already slated for decommissioning, which was taken offline with no significant service disruptions; Forbes and BleepingComputer reported that Gambit Security uncovered the breach via exposed ARTEX operator logs linked to NemesIIS (CVE-2026-142748).</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
 
-      <input
-        id="search-input"
-        class="search-input"
-        type="search"
-        placeholder="Filter by CVE, KB, or vendor…"
-      >
-
-      <div class="pill-row">
-        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
-        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
-        <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Cisco ASA/FTD Root RCE">P1 · Cisco ASA/FTD Root RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Cisco ASA/FTD Root RCE — CVE-2026-131524" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Fortinet FortiWeb Auth Bypass">P2 · Fortinet FortiWeb Auth Bypass</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Fortinet FortiWeb Auth Bypass — CVE-2026-142383" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Barracuda ESG Command Injection">P3 · Barracuda ESG Command Injection</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Barracuda ESG Command Injection — CVE-2026-151754" /></div><a class="qr-domain" href="https://trust.barracuda.com/security/cve-2026-151754" target="_blank" rel="noopener noreferrer">trust.barracuda.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Microsoft Windows IIS2Bleed">P4 · Microsoft Windows IIS2Bleed</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHM0lEQVR4nO3dPY6juxGGUY9xE4fegfe/Ku/AoUM5NVoD6DPvUyS7fU4834+kfkFMoVj89Xq9/gL8OX89/QLwEwgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEFAkCAgSBAQJAj8sXbZ3/7+j/pN/gf//tc///xNnnyE9wetffAnL/x+57mr1gz96NWXXFn7Aq1IEBAkCAgSBAQJAoIEgcWq3btvVyxas1ZJe/Jv5r7ANXP1yXtuG/51WZEgIEgQECQICBIEBAkCWdXu3c6yz5dnrbVvVVc9UZWh5j7p2p0XfvTkFx991hNWJAgIEgQECQKCBAFBgsBg1e4HeFK5WisfVfth383VHm/rBryKFQkCggQBQYKAIEFAkCDw/1u1q6pkT1SdbNWku7P9eB9v8h1ZkSAgSBAQJAgIEgQECQKDVbvLqzFPalBrlasnz3pX7Uide+ed38ZHt/11WZEgIEgQECQICBIEBAkCWdXuqjMjnqhqUO/m6l1zqnce+lz3/3VZkSAgSBAQJAgIEgQECQK/Xq/X6XcIDG3MvO3Ig6p4lexsnTs65DuyIkFAkCAgSBAQJAgIEgQWq3ZDI84e+ljnuW0f69p9dk6xe/KGa0//eNVVfznLrEgQECQICBIEBAkCW4foz/3/9eMlcxvpzm4QXLvqquM6z/Y9VT+WFQkCggQBQYKAIEFAkCCQtQg9MXea4perzh7/OGeuHrhm6OnbupPCn8+KBAFBgoAgQUCQICBIEBgcx7Vz5voPKAR9x91s74aOtbz/XAIrEgQECQKCBAFBgoAgQeC6IfpJC9xtdbN3O8dxPbnqiW1zs3b+fHrt4CKCBAFBgoAgQUCQILA4127nFsukrrJzP+zaVdUe3up93q/aVhbbOenOXDu4iCBBQJAgIEgQECQIZL12Z89XXHj6XEPXtzt8Mmw5S36suXNK51iRICBIEBAkCAgSBAQJAoOnUeysmXwxd47qu7kjNtae/q4aCrdtcNz9jZHvrEgQECQICBIEBAkCggSBrb12cz1U23rt3u2chvfEXKffUKl2rqj4hLl2cBFBgoAgQUCQICBIEMh67XZusfx41dn+tyfOdrvt7DPcc5Pj+2qtSBAQJAgIEgQECQKCBIHF0yh2Fp0WajhzRcW5euDBDcUPrb3htsrekx9i7ku2IkFAkCAgSBAQJAgIEgQWq3bvqhpd0jw2VAzc3O22cyzbXFnsth3EQ6xIEBAkCAgSBAQJAoIEga07ZK868PQ79r/N9fWdHUu4cNu5D26HLBwjSBAQJAgIEgQECQJbT6N4YltFbu3RZ49OWHPVyME1txUn31mRICBIEBAkCAgSBAQJAoNVu53Foo/VmJ+xj7W68+VHsn7HNkgrEgQECQKCBAFBgoAgQeBwr93QjsWDXWG/dX/NcGeNbuHA3+pl9NrB1QQJAoIEAUGCgCBB4Lqq3ZM7H2zo+o4nxs5tXp7rIVxw9mu3IkFAkCAgSBAQJAgIEgSy0ygqQ21pc91uT5xtJ5vbjftuobJ39m/JaRRwEUGCgCBBQJAgIEgQGDxD9uCe2bm2q50lpp1f4M5GtY87ZD9e8ltnS5pWJAgIEgQECQKCBAFBgsAfZx9fbbpcGJV2W7fb3Om0a4WpoZ9mzdoP+n6VHbJwNUGCgCBBQJAgIEgQyObaPTG34XTBzg6023bazj0r2SG78/AOO2ThIoIEAUGCgCBBQJAgMDjX7uyOxeRBc71tO6964uAO2ScPqipyT6jawTGCBAFBgoAgQUCQIDA41666z0LtZW5U2tka3W2Sz362R65iRYKAIEFAkCAgSBAQJAhsnWu3VmnZtulybo7c3FVPzBVU1wxVI8/W8axIEBAkCAgSBAQJAoIEgcGq3VyD2cdy1lq967Y61dwXWNXNDm5wXrvKXDu4miBBQJAgIEgQ2DpEf04y4Wnb2PjR8Vdn77zg7Mj86n2sSBAQJAgIEgQECQKCBIHFFqGzk6Ke7IH7omoROnvU5M6pVNXTF76xal/mE9XXZUWCgCBBQJAgIEgQECQIZBv75kYfbduptnNsVfV17dx6uK3yufOHsLEPLiJIEBAkCAgSBAQJAlvHcT2RlKGqHrn7B3S9qwb2P3l68m1U7YvbWgF/y4oEAUGCgCBBQJAgIEgQ2Hr05eV2np04N3LtbMvZUNPj3GZhO2ThIoIEAUGCgCBBQJAg8DOrdnNtfnMnTcwd17nWazc31+7Lv3n/BztP76xYkSAgSBAQJAgIEgQECQKDVbu5RrWPzzq7k/SJqpL25M7V+xzsx6teZq6d0ooEAUGCgCBBQJAgIEgQ+PV6vRYuu+0M2S/vc7Zrbs1cGWquhrltdOHc7LuKFQkCggQBQYKAIEFAkCCwWLUD/psVCQKCBAFBgoAgQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkC/wF1wdrdrICI0wAAAABJRU5ErkJggg==" alt="QR code for Microsoft Windows IIS2Bleed — CVE-2026-145705" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
       </div>
     </section>
 
-    <!-- Top Ranked Priorities -->
-    <section id="priorities-section" aria-label="Top Ranked Priorities">
-      <div class="section-head">
-        <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-16.html">← Older: Dec 16, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="2026-12-18.html">Newer: Dec 18, 2026 →</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
       </div>
-      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-131524</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH BY DEC 19</span></div><h3 class="priority-title">Cisco Secure Firewall ASA &amp; FTD Software (VPN Web Server / SSL VPN)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-131524</span><span class="mono-token">CVSS 10.0 Root RCE</span><span class="mono-token">4 Sibling SSL Flaws</span><span class="mono-token">FCEB Due Dec 19</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Cisco Secure Firewall ASA and FTD Software with SSL VPN (webvpn + enable &lt;interface&gt;) or IKEv2 Remote Access VPN with client services (crypto ikev2 enable &lt;interface&gt; client-services port &lt;port_<wbr>numbers&gt;) enabled. Secure FMC, CDFW, and cdFMC are not affected. Separate Dec 16 sibling SSL VPN flaws (CVE-2026-131525 CVSS 7.4, CVE-2026-131527 CVSS 6.8, CVE-2026-131526 CVSS 5.3, CVE-2026-131529 CVSS 5.3) affect ASA/<wbr>FTD SSL VPN with interactive auth tunnel groups (LDAP/<wbr>RADIUS/<wbr>LOCAL); Cisco Secure Access cloud was already patched by Cisco</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">CVE-2026-131524 (CVSS 10.0, CWE-122, CSCwu17860) is actively exploited in the wild — Cisco PSIRT learned of active exploitation in November 2026 (the flaw itself was discovered during a Cisco TAC support case) and published its advisory Dec 16. CISA added CVE-2026-131524 to KEV Dec 16, 2026 with a Dec 19 FCEB remediation deadline and mandatory BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17). Cisco PSIRT is not aware of public announcements or malicious use of the four sibling SSL VPN flaws (not in KEV)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 16, Cisco disclosed and CISA added Secure Firewall ASA/<wbr>FTD CVE-2026-131524 (CVSS 10.0, CWE-122) to the KEV Catalog with a December 19, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). Unauthenticated crafted HTTP requests to the VPN web server trigger a heap-based buffer overflow resulting in a crash (DoS) or arbitrary code execution as root. Cisco PSIRT learned of active exploitation in November 2026 (the vulnerability itself was found during a Cisco TAC support case). Separately, Cisco published sibling advisory cisco-sa-asaftd-authbypass-h79qD82x covering four SSL VPN auth-bypass/<wbr>hijack/<wbr>DoS flaws (CVE-2026-131525, CVE-2026-131526, CVE-2026-131527, CVE-2026-131529; no known public announcements or malicious use per Cisco PSIRT as of Dec 16).</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">No workarounds exist. Upgrade directly to Cisco&#x27;s December 16 combined fixed software covering both CVE-2026-131524 and all four sibling SSL VPN flaws: ASA 9.20.4.54, 9.22.3.50, or 9.24.10.3 (migrate 9.18 and earlier and 9.23; per Rapid7, Cisco lists no fixed release for ASA 9.19 — check Cisco Software Checker); and FTD hot fixes 7.4.12-HZ-3 (7.4.13 planned Jan 2027), 7.6.10-ES-1 (7.6.11 planned Jan 2027), or on 10.1, hot fixes 10.1.1-F-2 (Secure Firewall 200 Series) /<wbr> 10.1.1-E-1 (all other platforms; migrate 7.2 and earlier, 7.7, and 10.0; per Rapid7, check Software Checker for FTD 7.3). Note the patch trap: Cisco&#x27;s September 2026 hardening releases fixed CVE-2026-131524 only and leave the four Dec 16 sibling SSL VPN flaws exposed. Customers without a Cisco service contract can contact Cisco TAC with their serial number and advisory URL for a free upgrade.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit exposure via show running-config for webvpn (enable &lt;interface&gt;) or crypto ikev2 enable &lt;interface&gt; client-services, and confirm combined fixed builds using the Cisco Software Checker. Perform BOD 26-04 pre-patch compromise triage on any appliance running pre-September 2026 builds back to at least November 2026 for unexpected crashes, unauthorized configuration changes, or signs of persistence.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Treat any internet-exposed ASA/<wbr>FTD running pre-September 2026 software with SSL VPN or IKEv2 client-services enabled as potentially compromised at the root level: SitRep recommends capturing forensic/<wbr>volatile diagnostics prior to rebooting, escalating unexpected modifications to Cisco TAC, and rotating local admin and VPN/<wbr>AAA shared secrets after upgrading.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With CVSS 10.0 unauthenticated root RCE actively exploited since November 2026 and no workarounds, moving straight to Cisco&#x27;s December 16 combined releases closes both the KEV RCE and four newly disclosed SSL VPN flaws in one pass.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Cisco Security Advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV (sec.cloudapps.cisco.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-142383</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CISA KEV</span><span class="deadline-chip ">PATCH &amp; EVICT</span></div><h3 class="priority-title">Fortinet FortiWeb Web Application Firewall (Management GUI)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142383</span><span class="mono-token">8.0.6+ / 7.6.10+</span><span class="mono-token">Evict Rogue Admins</span><span class="mono-token">FCEB Due Dec 19</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Fortinet FortiWeb 8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13, and 7.2.12 (management GUI; Fortinet lists Virtual Patch: No)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild (corroborated by CISA KEV addition Dec 16 and Lava Security honeypot telemetry). Internally discovered by Fortinet using Claude Mythos and patched Dec 9 (affected versions updated Dec 14; FortiGuard page still lists Known Exploited: No). Following a ~Dec 13 public PoC, Lava Security observed attempts from eight sources against a FortiWeb honeypot starting Dec 15 within 2 hours of deployment, including a &gt;2.5-hour SSH intrusion Dec 16. CISA KEV FCEB remediation due Dec 19, 2026 with BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 16, CISA added Fortinet FortiWeb CVE-2026-142383 (FG-IR-26-280, CVSS 9.8, CWE-22) to the KEV Catalog with a December 19, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (urgent benchmark for all organizations). The unauthenticated path traversal flaw in the FortiWeb management GUI lets remote attackers bypass authentication and execute arbitrary administrative requests. Following a public PoC around December 13, Lava Security observed eight sources targeting a FortiWeb honeypot starting December 15: attackers created rogue admin accounts, logged in over SSH on December 16, dumped full configuration backups containing password hashes, service credentials, and TLS private keys, modified WAF rules to expose internal apps, and authenticated to an internal app using stolen credentials.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade immediately to FortiWeb 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (Fortinet&#x27;s sole vendor fix; Virtual Patch: No). Per Lava Security (via BleepingComputer), installing firmware updates does not remove rogue administrator accounts planted prior to patching — after updating, restrict access to FortiWeb management interfaces and audit appliances for unauthorized administrator accounts.</p><div class="chevron-flow"><div class="chevron-step"><span class="chevron-step-num">1. UPGRADE FIRMWARE IMMEDIATELY</span><span class="chevron-step-desc">Patch FortiWeb to 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (Virtual Patch: No; FCEB remediation &amp; BOD 26-04 triage due Dec 19).</span></div><div class="chevron-step"><span class="chevron-step-num">2. EVICT ROGUE ADMINS &amp; AUDIT WAF</span><span class="chevron-step-desc">Patching does not delete planted backdoor admins — audit local admin lists, SSH logs, config exports, and WAF rules back to Dec 13–15.</span></div><div class="chevron-step"><span class="chevron-step-num">3. ISOLATE GUI &amp; ROTATE SECRETS</span><span class="chevron-step-desc">SitRep recommends removing the GUI from the internet and, if exposed past Dec 13, rotating all stored credentials and reissuing TLS certificates.</span></div></div><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Confirm running FortiWeb firmware meets 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+. Audit local administrator lists, SSH logins, full configuration backup exports, and WAF forwarding or publishing rule changes back to at least December 13–15, 2026 to satisfy BOD 26-04 triage.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">SitRep recommends removing FortiWeb management GUI exposure from the public internet immediately (limit access to internal VPN or allowlisted subnets). On any exposed appliance patched after December 13 or showing rogue accounts or rule edits, assume full configuration theft: evict rogue admins, revert unauthorized WAF rules, rotate all stored credentials (local, LDAP/<wbr>RADIUS/<wbr>SNMP, service secrets), and reissue TLS certificates whose private keys resided on the device.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Because attackers use CVE-2026-142383 to plant persistent admin accounts and steal full configs and TLS private keys, firmware patching must be paired with account eviction, GUI isolation, and credential/<wbr>cert rotation.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.fortiguard.com/psirt/FG-IR-26-280" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">FortiGuard PSIRT Advisory FG-IR-26-280 (fortiguard.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-151754</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • EXPLOITED</span><span class="deadline-chip ">PATCH ESG NOW</span></div><h3 class="priority-title">Barracuda Email Security Gateway (ESG) Appliance</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-151754</span><span class="mono-token">Patch BNSF-40690</span><span class="mono-token">9.1.x -&gt; 9.4.0.033</span><span class="mono-token">Check Log Gaps</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Barracuda Email Security Gateway (ESG) builds prior to 9.4.0.033 (9.4.x, 9.3.x, 9.2.x, and 9.1.x and earlier) where the web interface is reachable. No other Barracuda products are known to be affected (separate from CVE-2026-116606 and CVE-2026-111560 patched Nov 2, 2026)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Actively exploited in the wild pre-patch against a limited number of ESG appliances. Confirmed by Barracuda Dec 11 and patched Dec 16 via BNSF-40690 /<wbr> firmware 9.4.0.033 alongside Mandiant MNDT-2026-0059. Not in CISA KEV as of Dec 17, 2026; SecurityOnline reports no public PoC yet</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 16, Barracuda Networks disclosed active exploitation of CVE-2026-151754 (CVSS 4.0 9.2, CWE-78 /<wbr> CWE-306) affecting a limited number of Email Security Gateway (ESG) appliances, alongside Mandiant technical advisory MNDT-2026-0059. An unauthenticated mail-log web endpoint fails to neutralize special elements when interpreting logged mail metadata, allowing unauthenticated remote attackers who can reach the web interface to run OS commands as the web worker (which Mandiant notes may permit escalation to root). Per Barracuda&#x27;s official advisory, attackers in investigated incidents used the flaw to obtain root access, install persistent malicious files, and remove log entries.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">For ESG 9.2.x, 9.3.x, and 9.4.x, confirm patch BNSF-40690 is installed (deployed automatically if auto-patching is enabled; manually apply and re-enable auto-patching if disabled) and upgrade to the latest firmware (9.4.0.033; multi-version-outdated units may require sequential updates). ESG 9.1.x and earlier receive no standalone patch and must upgrade directly to firmware 9.4.0.033. Restrict ESG web interface access to trusted networks with network access controls. Barracuda explicitly warns that applying BNSF-40690 stops further exploitation but does not remove files or configuration changes an attacker may have already planted.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Confirm both firmware build 9.4.0.033 (or latest) and installed patch BNSF-40690 on every ESG unit. Because Barracuda has not published an earliest exploitation start date (confirmed Dec 11, patched Dec 16), inspect reachable appliances for unexpected files, unexpected scheduled tasks, or unexplained log gaps, and contact Barracuda Support immediately if anomalies appear (Barracuda is directly contacting customers whose appliances show signs of compromise).</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Because Barracuda observed both root access and log removal, SitRep recommends verifying log continuity against external SIEM or syslog forwarding rather than relying on local appliance logs alone, permanently blocking internet exposure of the ESG web interface, and engaging Barracuda Support for forensic review and replacement/<wbr>rebuild evaluation if any unexpected files, tasks, or log gaps appear.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With confirmed pre-patch exploitation yielding root access, persistent files, and erased logs, verifying BNSF-40690, locking down the ESG web UI, and checking external syslog continuity are critical.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://trust.barracuda.com/security/cve-2026-151754" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">trust.barracuda.com/security/cve-2026-151754 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Mandiant Disclosure MNDT-2026-0059 (github.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://trust.barracuda.com/security/cve-2026-151754">Copy URL</button></div></article>
-<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip escalated">ESCALATED</span><span class="cve-chip">CVE-2026-145705</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • CISA KEV</span><span class="deadline-chip amber">PATCH &amp; ROTATE</span></div><h3 class="priority-title">Microsoft Windows HTTP.sys Kernel Driver (IIS, SharePoint &amp; Exchange OWA)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-145705</span><span class="mono-token">Reset-ExchangeAspNetKeys</span><span class="mono-token">Hunt Since Dec 8</span><span class="mono-token">FCEB Due Dec 19</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Windows 10 (1809, 21H2, 22H2), Windows 11 (24H2, 25H2, 26H1, 26H2), and Windows Server 2019 (incl. Server Core), 2022, and 2025 (incl. Server Core) serving HTTP/<wbr>2 or HTTP/<wbr>3 traffic with range processing via HTTP.sys</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Confirmed actively exploited in the wild. Patched Dec 8 (with public technical details/<wbr>PoC by HWG Sababa and Equixly the same day). Etherscan disclosed a Dec 9 breach chaining IIS2Bleed + NemesIIS, Lupovis tracked exploit testing starting Dec 9 and subsequent financial-sector breaches, and Health-ISAC/<wbr>ConnectWise flagged activity Dec 11. On Dec 16, Microsoft updated MSRC Revision 1.1 stating reliable evidence of exploitation (note MSRC top-level API boolean lags at exploited: No), and CISA added CVE-2026-145705 to KEV with a Dec 19 FCEB remediation deadline and BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">On December 16, Microsoft updated MSRC Revision 1.1 for IIS2Bleed (CVE-2026-145705, CVSS 7.5, CWE-125) to confirm reliable evidence of in-the-wild exploitation, and CISA added it to the KEV Catalog with a December 19, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (urgent benchmark for all organizations). The out-of-bounds read in Windows HTTP.sys (stale range count on HTTP/<wbr>2 and HTTP/<wbr>3 traffic) lets unauthenticated attackers view privileged server heap memory—leaking ASP.NET machineKey secrets, database connection strings, passwords, and cached data—or trigger a kernel crash (DoS). Per researchers, stolen machineKeys can be chained to forge ASP.NET ViewState deserialization for RCE; Etherscan and Lupovis documented live attacks starting December 9.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify December 8, 2026 Windows cumulative updates are installed across all IIS and HTTP.sys servers by December 19 (binding for FCEB agencies under BOD 26-04; urgent benchmark for all). Because patching does not invalidate already-leaked keys, rotate potentially exposed ASP.NET machineKeys—Exchange Server Subscription Edition (SE) RTM and CU1 admins can automate rotation with the Microsoft Exchange Team&#x27;s Reset-ExchangeAspNetKeys.ps1 script released Dec 15 (untested on out-of-support Exchange 2016/<wbr>2019, where it displays a warning). Interim workaround if patching is delayed (per BleepingComputer/<wbr>SecurityWeek): temporarily disable HTTP/<wbr>2 and HTTP/<wbr>3 in HTTP.sys (may break dependent apps) and restrict IIS access to trusted networks.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Confirm December 2026 cumulative KBs are installed across all affected Windows Server and client HTTP.sys hosts. Hunt IIS/<wbr>HTTP logs and anomalous ViewState deserialization activity back to December 8, 2026 (patch and public PoC date; earliest observed exploitation Dec 9).</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-17::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">SitRep recommends confirming a full OS reboot has completed so the patched HTTP.sys kernel driver is loaded in memory, and treating any internet-facing IIS, SharePoint, or Exchange host unpatched past December 8–9 as having had its heap secrets exposed—rotate machineKey values, database connection strings, and service credentials after patching (even if NemesIIS was already patched, leaked machineKeys remain a ViewState RCE risk).</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With Microsoft confirming active exploitation, CISA setting a Dec 19 FCEB deadline, and real breaches dating to Dec 9, confirming December patches and rotating exposed ASP.NET machineKeys closes the ViewState RCE chain.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Microsoft MSRC Advisory CVE-2026-145705 (msrc.microsoft.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705">Copy URL</button></div></article></div>
-    </section>
-
-    <section id="radar-section" class="radar-section" aria-label="Also on Our Radar"><div class="section-head"><h2 class="section-title">Also on Our Radar — Situational Awareness</h2><span class="section-sub">Notable developments with verified links · Operational orders stay capped at Top 4</span></div><div class="radar-grid"><article class="radar-card"><div class="radar-top"><h3 class="radar-title">PHP Releases December 17 Security Updates Across Supported 8.2–8.6 Branches</h3><span class="radar-source">PHP.net</span></div><p class="radar-summary">The PHP development team released security updates 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 on Dec 17; per Aikido Security, PHP rated the highest-severity fixes Critical while noting they require non-default configurations or uncommon setups, and PHP 8.2 reaches end of life on Dec 31.</p><a class="radar-link" href="https://www.php.net/" target="_blank" rel="noopener noreferrer">Read primary source (php.net) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Redis Confirms GitHub Actions CI Compromise &amp; Rotates packages.redis.io Signing Keys</h3><span class="radar-source">Redis Official Blog</span></div><p class="radar-summary">Redis disclosed a Dec 13–14 intrusion in which compromised engineer tokens pushed 27 commits (a probe plus 26 secret-dumping workflows) across nine public repos and exposed 8.4 MB of backup data from 26 entry-level third-party-tier customer databases; Redis reported no confirmed package or Docker Hub tampering and moved Open Source APT/<wbr>RPM signing keys to AWS KMS on Dec 16.</p><a class="radar-link" href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Read primary source (redis.io) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">Oracle24Shell (CVE-2026-127507) Sees Public Exploit Code and Initial Scanner Probing</h3><span class="radar-source">Oracle Security Alerts</span></div><p class="radar-summary">Following Oracle&#x27;s Dec 15 patch for a 24-year-old CVSS 9.8 XML DB pre-auth RCE affecting Oracle Database 19c, 21c, and 23ai/<wbr>26ai Free, public GitHub PoC code targeting 23.26.3 triggered initial listener and HTTP scanning on Dec 16–17 (including infrastructure previously observed in NemesIIS activity, though shared infrastructure does not prove a single operator), with no confirmed successful compromises reported as of Dec 17.</p><a class="radar-link" href="https://www.oracle.com/security-alerts/cspudec2026.html" target="_blank" rel="noopener noreferrer">Read primary source (oracle.com) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">CISA&#x27;s 22-CVE December 16 KEV Wave Also Flags SAP NetWeaver, Veeam SPC &amp; F5 BIG-IP</h3><span class="radar-source">CISA Alert</span></div><p class="radar-summary">Beyond Cisco ASA/<wbr>FTD, Fortinet FortiWeb, and Microsoft IIS2Bleed, CISA&#x27;s Dec 16 KEV expansion added 19 additional actively exploited vulnerabilities—including SAP NetWeaver AS ABAP (CVE-2026-120017), Veeam Service Provider Console (CVE-2026-58072, CVE-2026-58073), F5 BIG-IP (CVE-2026-41225), Claris FileMaker Server (CVE-2026-86934), and 14 older 2022–2025 flaws spanning Apple, Zyxel, Chromium, Apache, Next.js, Argo CD, Grafana, Adobe, ADOdb, and Liferay (18 total FCEB due Dec 19, 4 due Dec 30).</p><a class="radar-link" href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">Read primary source (cisa.gov) ↗</a></article><article class="radar-card"><div class="radar-top"><h3 class="radar-title">US Department of Justice Confirms Legacy Emergency Comms Incident Amid AI Hacking Wave</h3><span class="radar-source">BleepingComputer</span></div><p class="radar-summary">The DOJ confirmed to Reuters on Dec 16 that an incident affected a legacy emergency communications system already slated for decommissioning, which was taken offline with no significant service disruptions; Forbes and BleepingComputer reported that Gambit Security uncovered the breach via exposed ARTEX operator logs linked to NemesIIS (CVE-2026-142748).</p><a class="radar-link" href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/" target="_blank" rel="noopener noreferrer">Read primary source (bleepingcomputer.com) ↗</a></article></div></section>
-
-    <!-- Direct Technical Advisories & Scannable QR Codes -->
-    <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
-      <div class="section-head">
-        <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">Verified Advisories &amp; Disclosures</span>
-      </div>
-      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. Cisco ASA/FTD Root RCE</div><div class="qr-sub">CVE-2026-131524 • CISA KEV &amp; Cisco Advisory</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Cisco ASA/FTD Root RCE — CVE-2026-131524" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
-<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. Fortinet FortiWeb Auth Bypass</div><div class="qr-sub">CVE-2026-142383 • CISA KEV &amp; FG-IR-26-280</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHHElEQVR4nO3dQXIstxFFUX3Fn3ioHWj/q/IOPPSwPVWoFe4yfBMAqXPG7KrqIl8gmJEJ/Hi9Xr8A/59fTz8AfAeCBAFBgoAgQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCP9c+9o/ffq+f5H/w73/987//wPvjvX/kyVdY+9ST67x78szVp9YM/dKrl1xZe4FWJAgIEgQECQKCBAFBgsBi1e7dVcWiqhBUVdKqK+80V5+857JhhdCKBAFBgoAgQUCQICBIEMiqdu92ln0+3utJHW9nb1tVhprrIVy7clJifeKqoqIVCRqCBAFBgoAgQUCQIDBYtbvKXK/dbV18VR1v7Wf+tqxIEBAkCAgSBAQJAoIEge9Ztas6696drf5V3YBn+/E+XuQrsiJBQJAgIEgQECQICBIEBqt2l1djntSg5uZq31UTqTtngefexke3/XVZkSAgSBAQJAgIEgQECQJZ1e7suZ8Ldvbjzd2rUj3z0Pe6/6/LigQBQYKAIEFAkCAgSBD48Xq9Tj9DYGgw87YjD6riVbU7X1LVvK1rbo0VCQKCBAFBgoAgQUCQILBYtZs7puGJj3We2+ZY166zcxe7J0+4dvePn7rqL2eZFQkCggQBQYKAIEFg6yb6czvHL9yo+r/z7IDg2qeuOq7zbN9T9cuyIkFAkCAgSBAQJAgIEgSu244rqeydPf5xrewz15Kz5qohwp2/vjVWJAgIEgQECQKCBAFBgsDgdlxzrWJPPnXw1lVnXWXnfldDx1refy6BFQkCggQBQYKAIEFAkCAwOCFbtZwtVGOqck1VSVsrKB0scj58nm0nUs4VQvXawUUECQKCBAFBgoAgQeDwJvpD5bWzW9TvrBneVtl7t/A2rpq2fsiKBAFBgoAgQUCQICBIEMgmZM+erzg0mPnkYebcP9W7duWhcea161SsSBAQJAgIEgQECQKCBIGs1+7dzprJn5zda+62TraqY3DbxnE7T5pwhixcRJAgIEgQECQICBIEtvbazfVQJceSVnb2472rGhG3jZfOFRWfsK8dXESQICBIEBAkCAgSBAb3tVuTdEztLPusOdvtdnbjuImLHJ+rtSJBQJAgIEgQECQICBIEFs+Q3Vl0Otu6tuDswRxz5g4FTi7y5K9r7iVbkSAgSBAQJAgIEgQECQKLVbt3VY0uaR57Uhc6O1B59nzYJ/eqymJfrui6xooEAUGCgCBBQJAgIEgQ2Dohu+1TO+dhd/bIVd9rrhvwqr3vntzaaRRwEUGCgCBBQJAgIEgQ2HoaxRNJEezsiaj376G35uCA823FyXdWJAgIEgQECQKCBAFBgsBg1W7nvnZ/us7OUxt2zrFWV778SNavuA2gFQkCggQBQYKAIEFAkCCQ7Wv3xM4p2gVrF5krMe2sGe6s0X088PfJjbZVgB+yIkFAkCAgSBAQJAgIEgQOT8gebFSb2wbttlaxueHluR7CBWdfuxUJAoIEAUGCgCBBQJAgkJ1GURlqS5vrdntiZ2/bzmncdwuVvbN/S06jgIsIEgQECQKCBAFBgsDhqt1Qo9rZqdU1c5W92/oDF0qs928waEWCgCBBQJAgIEgQECQIXNdr926hGjN3ZuvOrfmq+tvOuz+5cnKj28aQrUgQECQICBIEBAkCggSBward5dWY26Zfv8e9kgnZnYd3mJCFiwgSBAQJAoIEAUGCwNaq3dx1Fm502x5xtz3Puy83IbvzYFwrEgQECQKCBAFBgoAgQSCr2lX9UUnt5ewc69ynbpN897M9chUrEgQECQKCBAFBgoAgQeDnzputVVqGhi7v36HubPPY2b6+5LL2tYMvRpAgIEgQECQICBIEBqt2cw1mH8tZ95/j8MTcC6zqZtsKZXMv0L52cBFBgoAgQUCQILA42HebofMVn9zotrMCzl55wdkt86vnsSJBQJAgIEgQECQICBIEFluEzu4U9XEGruoo2WlnW9MTO+uTC5d9t/bFq9dlRYKAIEFAkCAgSBAQJAhkg31zWx8tTKrtLODsLDHNXacaB0zqeDt/EQb74CKCBAFBgoAgQUCQILB1O64nkjLUzpM5d06bzp0SubPA9fGya7a1Av4lKxIEBAkCggQBQYKAIEFg69GX28zV6KrK1dyWa2dbzpIiWPXadzY9WpEgIEgQECQICBIEBAkC37Nqd7DNb7n+tlbHqyqNc7vqffyZ9x/Y+cUrViQICBIEBAkCggQBQYLAYNVurkLy8V5nJ0mfqCppT65cPc/BfryqNXGujmdFgoAgQUCQICBIEBAkCPx4vV4LH7v8uNVqJrSaWn1ibrJ1rsC1radxbu+7ihUJAoIEAUGCgCBBQJAgsFi1A/7IigQBQYKAIEFAkCAgSBAQJAgIEgQECQKCBAFBgoAgQUCQICBIEBAkCAgSBAQJAoIEgf8Arczoh7T222kAAAAASUVORK5CYII=" alt="QR code for Fortinet FortiWeb Auth Bypass — CVE-2026-142383" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
-<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Barracuda ESG Command Injection</div><div class="qr-sub">CVE-2026-151754 • Barracuda BNSF-40690 &amp; Mandiant</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Barracuda ESG Command Injection — CVE-2026-151754" /></div><a class="qr-domain" href="https://trust.barracuda.com/security/cve-2026-151754" target="_blank" rel="noopener noreferrer">trust.barracuda.com ↗</a></div>
-<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. Microsoft Windows IIS2Bleed</div><div class="qr-sub">CVE-2026-145705 • CISA KEV &amp; MSRC Advisory</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Microsoft Windows IIS2Bleed — CVE-2026-145705" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div></div>
-    </section>
-
-    <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-16.html">← Older: Dec 16, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action" href="2026-12-18.html">Newer: Dec 18, 2026 →</a></section>
-
-    <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 17, 2026</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="../about.html#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 17, 2026</div>
     </footer>
   </main>
 
-  <script>
-    const EDITION = {
+  <script id="sitrep-edition-data" type="application/json">{
   "id": "sitrep120-2026-12-17",
   "type": "daily",
   "seriesName": "Daily Briefing",
@@ -1006,8 +802,9 @@
   "verifiedAt": "2026-12-17T14:55:00Z",
   "verifiedDisplay": "Dec 17, 2026 · 08:55 CST",
   "corrections": [],
-  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 17, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 17, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
   "kpis": [
     {
       "label": "CISCO ASA/FTD",
@@ -1045,8 +842,10 @@
       "affected": "Cisco Secure Firewall ASA and FTD Software with SSL VPN (webvpn + enable \u003cinterface\u003e) or IKEv2 Remote Access VPN with client services (crypto ikev2 enable \u003cinterface\u003e client-services port \u003cport_numbers\u003e) enabled. Secure FMC, CDFW, and cdFMC are not affected. Separate Dec 16 sibling SSL VPN flaws (CVE-2026-131525 CVSS 7.4, CVE-2026-131527 CVSS 6.8, CVE-2026-131526 CVSS 5.3, CVE-2026-131529 CVSS 5.3) affect ASA/FTD SSL VPN with interactive auth tunnel groups (LDAP/RADIUS/LOCAL); Cisco Secure Access cloud was already patched by Cisco",
       "exploitationStatus": "CVE-2026-131524 (CVSS 10.0, CWE-122, CSCwu17860) is actively exploited in the wild — Cisco PSIRT learned of active exploitation in November 2026 (the flaw itself was discovered during a Cisco TAC support case) and published its advisory Dec 16. CISA added CVE-2026-131524 to KEV Dec 16, 2026 with a Dec 19 FCEB remediation deadline and mandatory BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17). Cisco PSIRT is not aware of public announcements or malicious use of the four sibling SSL VPN flaws (not in KEV)",
       "sitrepNote": "Treat any internet-exposed ASA/FTD running pre-September 2026 software with SSL VPN or IKEv2 client-services enabled as potentially compromised at the root level: SitRep recommends capturing forensic/volatile diagnostics prior to rebooting, escalating unexpected modifications to Cisco TAC, and rotating local admin and VPN/AAA shared secrets after upgrading.",
+      "summaryOrder": "Upgrade directly to Cisco's Dec 16 combined releases (ASA 9.20.4.54, 9.22.3.50, 9.24.10.3; FTD 7.4.12-HZ-3, 7.6.10-ES-1, or 10.1.1-F-2/10.1.1-E-1 — September builds miss four Dec 16 sibling SSL VPN flaws) and complete BOD 26-04 triage by Dec 19 (FCEB agencies; urgent benchmark for all).",
       "severity": "critical",
       "cvss": "CRITICAL • CISA KEV",
+      "cvss_display": "",
       "deadline": "PATCH BY DEC 19",
       "beat1": "On December 16, Cisco disclosed and CISA added Secure Firewall ASA/FTD CVE-2026-131524 (CVSS 10.0, CWE-122) to the KEV Catalog with a December 19, 2026 remediation deadline and mandatory Forensics Triage Requirements for FCEB federal agencies under BOD 26-04 (an urgent benchmark for all organizations). Unauthenticated crafted HTTP requests to the VPN web server trigger a heap-based buffer overflow resulting in a crash (DoS) or arbitrary code execution as root. Cisco PSIRT learned of active exploitation in November 2026 (the vulnerability itself was found during a Cisco TAC support case). Separately, Cisco published sibling advisory cisco-sa-asaftd-authbypass-h79qD82x covering four SSL VPN auth-bypass/hijack/DoS flaws (CVE-2026-131525, CVE-2026-131526, CVE-2026-131527, CVE-2026-131529; no known public announcements or malicious use per Cisco PSIRT as of Dec 16).",
       "beat2": "No workarounds exist. Upgrade directly to Cisco's December 16 combined fixed software covering both CVE-2026-131524 and all four sibling SSL VPN flaws: ASA 9.20.4.54, 9.22.3.50, or 9.24.10.3 (migrate 9.18 and earlier and 9.23; per Rapid7, Cisco lists no fixed release for ASA 9.19 — check Cisco Software Checker); and FTD hot fixes 7.4.12-HZ-3 (7.4.13 planned Jan 2027), 7.6.10-ES-1 (7.6.11 planned Jan 2027), or on 10.1, hot fixes 10.1.1-F-2 (Secure Firewall 200 Series) / 10.1.1-E-1 (all other platforms; migrate 7.2 and earlier, 7.7, and 10.0; per Rapid7, check Software Checker for FTD 7.3). Note the patch trap: Cisco's September 2026 hardening releases fixed CVE-2026-131524 only and leave the four Dec 16 sibling SSL VPN flaws exposed. Customers without a Cisco service contract can contact Cisco TAC with their serial number and advisory URL for a free upgrade.",
@@ -1061,8 +860,10 @@
       "domain": "cisa.gov",
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524",
+      "advisoryType": "CISA KEV",
       "advisoryLabel": "Cisco ASA/FTD Root RCE — CVE-2026-131524",
       "secondaryAdvisoryUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+      "secondaryAdvisoryType": "Vendor Advisory",
       "secondaryAdvisoryLabel": "Cisco Security Advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
       "secondaryDomain": "sec.cloudapps.cisco.com"
     },
@@ -1076,8 +877,10 @@
       "affected": "Fortinet FortiWeb 8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13, and 7.2.12 (management GUI; Fortinet lists Virtual Patch: No)",
       "exploitationStatus": "Actively exploited in the wild (corroborated by CISA KEV addition Dec 16 and Lava Security honeypot telemetry). Internally discovered by Fortinet using Claude Mythos and patched Dec 9 (affected versions updated Dec 14; FortiGuard page still lists Known Exploited: No). Following a ~Dec 13 public PoC, Lava Security observed attempts from eight sources against a FortiWeb honeypot starting Dec 15 within 2 hours of deployment, including a \u003e2.5-hour SSH intrusion Dec 16. CISA KEV FCEB remediation due Dec 19, 2026 with BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17)",
       "sitrepNote": "SitRep recommends removing FortiWeb management GUI exposure from the public internet immediately (limit access to internal VPN or allowlisted subnets). On any exposed appliance patched after December 13 or showing rogue accounts or rule edits, assume full configuration theft: evict rogue admins, revert unauthorized WAF rules, rotate all stored credentials (local, LDAP/RADIUS/SNMP, service secrets), and reissue TLS certificates whose private keys resided on the device.",
+      "summaryOrder": "Upgrade FortiWeb immediately to 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (FCEB remediation \u0026 BOD 26-04 triage due Dec 19; benchmark for all), audit and evict rogue admin accounts that survive patching, and restrict management GUI access off the public internet.",
       "severity": "critical",
       "cvss": "CRITICAL • CISA KEV",
+      "cvss_display": "",
       "deadline": "PATCH \u0026 EVICT",
       "beat1": "On December 16, CISA added Fortinet FortiWeb CVE-2026-142383 (FG-IR-26-280, CVSS 9.8, CWE-22) to the KEV Catalog with a December 19, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (urgent benchmark for all organizations). The unauthenticated path traversal flaw in the FortiWeb management GUI lets remote attackers bypass authentication and execute arbitrary administrative requests. Following a public PoC around December 13, Lava Security observed eight sources targeting a FortiWeb honeypot starting December 15: attackers created rogue admin accounts, logged in over SSH on December 16, dumped full configuration backups containing password hashes, service credentials, and TLS private keys, modified WAF rules to expose internal apps, and authenticated to an internal app using stolen credentials.",
       "beat2": "Upgrade immediately to FortiWeb 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (Fortinet's sole vendor fix; Virtual Patch: No). Per Lava Security (via BleepingComputer), installing firmware updates does not remove rogue administrator accounts planted prior to patching — after updating, restrict access to FortiWeb management interfaces and audit appliances for unauthorized administrator accounts.",
@@ -1092,8 +895,10 @@
       "domain": "cisa.gov",
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383",
+      "advisoryType": "CISA KEV",
       "advisoryLabel": "Fortinet FortiWeb Auth Bypass — CVE-2026-142383",
       "secondaryAdvisoryUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+      "secondaryAdvisoryType": "Vendor Advisory",
       "secondaryAdvisoryLabel": "FortiGuard PSIRT Advisory FG-IR-26-280",
       "secondaryDomain": "fortiguard.com",
       "flowSteps": [
@@ -1121,8 +926,10 @@
       "affected": "Barracuda Email Security Gateway (ESG) builds prior to 9.4.0.033 (9.4.x, 9.3.x, 9.2.x, and 9.1.x and earlier) where the web interface is reachable. No other Barracuda products are known to be affected (separate from CVE-2026-116606 and CVE-2026-111560 patched Nov 2, 2026)",
       "exploitationStatus": "Actively exploited in the wild pre-patch against a limited number of ESG appliances. Confirmed by Barracuda Dec 11 and patched Dec 16 via BNSF-40690 / firmware 9.4.0.033 alongside Mandiant MNDT-2026-0059. Not in CISA KEV as of Dec 17, 2026; SecurityOnline reports no public PoC yet",
       "sitrepNote": "Because Barracuda observed both root access and log removal, SitRep recommends verifying log continuity against external SIEM or syslog forwarding rather than relying on local appliance logs alone, permanently blocking internet exposure of the ESG web interface, and engaging Barracuda Support for forensic review and replacement/rebuild evaluation if any unexpected files, tasks, or log gaps appear.",
+      "summaryOrder": "Verify Barracuda ESG patch BNSF-40690 is applied on 9.2.x–9.4.x (migrate 9.1.x and earlier directly to firmware 9.4.0.033), restrict web interface access to trusted networks, and inspect for persistent files, rogue tasks, or erased log gaps.",
       "severity": "critical",
       "cvss": "CRITICAL • EXPLOITED",
+      "cvss_display": "",
       "deadline": "PATCH ESG NOW",
       "beat1": "On December 16, Barracuda Networks disclosed active exploitation of CVE-2026-151754 (CVSS 4.0 9.2, CWE-78 / CWE-306) affecting a limited number of Email Security Gateway (ESG) appliances, alongside Mandiant technical advisory MNDT-2026-0059. An unauthenticated mail-log web endpoint fails to neutralize special elements when interpreting logged mail metadata, allowing unauthenticated remote attackers who can reach the web interface to run OS commands as the web worker (which Mandiant notes may permit escalation to root). Per Barracuda's official advisory, attackers in investigated incidents used the flaw to obtain root access, install persistent malicious files, and remove log entries.",
       "beat2": "For ESG 9.2.x, 9.3.x, and 9.4.x, confirm patch BNSF-40690 is installed (deployed automatically if auto-patching is enabled; manually apply and re-enable auto-patching if disabled) and upgrade to the latest firmware (9.4.0.033; multi-version-outdated units may require sequential updates). ESG 9.1.x and earlier receive no standalone patch and must upgrade directly to firmware 9.4.0.033. Restrict ESG web interface access to trusted networks with network access controls. Barracuda explicitly warns that applying BNSF-40690 stops further exploitation but does not remove files or configuration changes an attacker may have already planted.",
@@ -1137,8 +944,10 @@
       "domain": "trust.barracuda.com",
       "advisoryPath": "trust.barracuda.com/security/cve-2026-151754",
       "advisoryUrl": "https://trust.barracuda.com/security/cve-2026-151754",
+      "advisoryType": "Vendor Advisory",
       "advisoryLabel": "Barracuda ESG Command Injection — CVE-2026-151754",
       "secondaryAdvisoryUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md",
+      "secondaryAdvisoryType": "Vendor Advisory",
       "secondaryAdvisoryLabel": "Mandiant Disclosure MNDT-2026-0059",
       "secondaryDomain": "github.com"
     },
@@ -1152,8 +961,10 @@
       "affected": "Windows 10 (1809, 21H2, 22H2), Windows 11 (24H2, 25H2, 26H1, 26H2), and Windows Server 2019 (incl. Server Core), 2022, and 2025 (incl. Server Core) serving HTTP/2 or HTTP/3 traffic with range processing via HTTP.sys",
       "exploitationStatus": "Confirmed actively exploited in the wild. Patched Dec 8 (with public technical details/PoC by HWG Sababa and Equixly the same day). Etherscan disclosed a Dec 9 breach chaining IIS2Bleed + NemesIIS, Lupovis tracked exploit testing starting Dec 9 and subsequent financial-sector breaches, and Health-ISAC/ConnectWise flagged activity Dec 11. On Dec 16, Microsoft updated MSRC Revision 1.1 stating reliable evidence of exploitation (note MSRC top-level API boolean lags at exploited: No), and CISA added CVE-2026-145705 to KEV with a Dec 19 FCEB remediation deadline and BOD 26-04 triage (ransomware use: Unknown per CISA as of Dec 17)",
       "sitrepNote": "SitRep recommends confirming a full OS reboot has completed so the patched HTTP.sys kernel driver is loaded in memory, and treating any internet-facing IIS, SharePoint, or Exchange host unpatched past December 8–9 as having had its heap secrets exposed—rotate machineKey values, database connection strings, and service credentials after patching (even if NemesIIS was already patched, leaked machineKeys remain a ViewState RCE risk).",
+      "summaryOrder": "Verify December 8 Windows cumulative updates are installed across IIS/HTTP.sys hosts by Dec 19 (FCEB deadline; benchmark for all), rotate ASP.NET machineKeys (using Exchange's Reset-ExchangeAspNetKeys.ps1 where applicable), and hunt back to Dec 8–9.",
       "severity": "high",
       "cvss": "HIGH • CISA KEV",
+      "cvss_display": "",
       "deadline": "PATCH \u0026 ROTATE",
       "beat1": "On December 16, Microsoft updated MSRC Revision 1.1 for IIS2Bleed (CVE-2026-145705, CVSS 7.5, CWE-125) to confirm reliable evidence of in-the-wild exploitation, and CISA added it to the KEV Catalog with a December 19, 2026 FCEB remediation deadline and mandatory BOD 26-04 Forensics Triage Requirements (urgent benchmark for all organizations). The out-of-bounds read in Windows HTTP.sys (stale range count on HTTP/2 and HTTP/3 traffic) lets unauthenticated attackers view privileged server heap memory—leaking ASP.NET machineKey secrets, database connection strings, passwords, and cached data—or trigger a kernel crash (DoS). Per researchers, stolen machineKeys can be chained to forge ASP.NET ViewState deserialization for RCE; Etherscan and Lupovis documented live attacks starting December 9.",
       "beat2": "Verify December 8, 2026 Windows cumulative updates are installed across all IIS and HTTP.sys servers by December 19 (binding for FCEB agencies under BOD 26-04; urgent benchmark for all). Because patching does not invalidate already-leaked keys, rotate potentially exposed ASP.NET machineKeys—Exchange Server Subscription Edition (SE) RTM and CU1 admins can automate rotation with the Microsoft Exchange Team's Reset-ExchangeAspNetKeys.ps1 script released Dec 15 (untested on out-of-support Exchange 2016/2019, where it displays a warning). Interim workaround if patching is delayed (per BleepingComputer/SecurityWeek): temporarily disable HTTP/2 and HTTP/3 in HTTP.sys (may break dependent apps) and restrict IIS access to trusted networks.",
@@ -1168,8 +979,10 @@
       "domain": "cisa.gov",
       "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705",
       "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705",
+      "advisoryType": "CISA KEV",
       "advisoryLabel": "Microsoft Windows IIS2Bleed — CVE-2026-145705",
       "secondaryAdvisoryUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "secondaryAdvisoryType": "Vendor Advisory",
       "secondaryAdvisoryLabel": "Microsoft MSRC Advisory CVE-2026-145705",
       "secondaryDomain": "msrc.microsoft.com"
     }
@@ -1180,285 +993,44 @@
       "summary": "The PHP development team released security updates 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1 on Dec 17; per Aikido Security, PHP rated the highest-severity fixes Critical while noting they require non-default configurations or uncommon setups, and PHP 8.2 reaches end of life on Dec 31.",
       "url": "https://www.php.net/",
       "domain": "php.net",
-      "source": "PHP.net"
+      "source": "PHP.net",
+      "sourceType": "Vendor Advisory"
     },
     {
       "title": "Redis Confirms GitHub Actions CI Compromise \u0026 Rotates packages.redis.io Signing Keys",
       "summary": "Redis disclosed a Dec 13–14 intrusion in which compromised engineer tokens pushed 27 commits (a probe plus 26 secret-dumping workflows) across nine public repos and exposed 8.4 MB of backup data from 26 entry-level third-party-tier customer databases; Redis reported no confirmed package or Docker Hub tampering and moved Open Source APT/RPM signing keys to AWS KMS on Dec 16.",
       "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
       "domain": "redis.io",
-      "source": "Redis Official Blog"
+      "source": "Redis Official Blog",
+      "sourceType": "Vendor Blog"
     },
     {
       "title": "Oracle24Shell (CVE-2026-127507) Sees Public Exploit Code and Initial Scanner Probing",
       "summary": "Following Oracle's Dec 15 patch for a 24-year-old CVSS 9.8 XML DB pre-auth RCE affecting Oracle Database 19c, 21c, and 23ai/26ai Free, public GitHub PoC code targeting 23.26.3 triggered initial listener and HTTP scanning on Dec 16–17 (including infrastructure previously observed in NemesIIS activity, though shared infrastructure does not prove a single operator), with no confirmed successful compromises reported as of Dec 17.",
       "url": "https://www.oracle.com/security-alerts/cspudec2026.html",
       "domain": "oracle.com",
-      "source": "Oracle Security Alerts"
+      "source": "Oracle Security Alerts",
+      "sourceType": "Vendor Advisory"
     },
     {
       "title": "CISA's 22-CVE December 16 KEV Wave Also Flags SAP NetWeaver, Veeam SPC \u0026 F5 BIG-IP",
       "summary": "Beyond Cisco ASA/FTD, Fortinet FortiWeb, and Microsoft IIS2Bleed, CISA's Dec 16 KEV expansion added 19 additional actively exploited vulnerabilities—including SAP NetWeaver AS ABAP (CVE-2026-120017), Veeam Service Provider Console (CVE-2026-58072, CVE-2026-58073), F5 BIG-IP (CVE-2026-41225), Claris FileMaker Server (CVE-2026-86934), and 14 older 2022–2025 flaws spanning Apple, Zyxel, Chromium, Apache, Next.js, Argo CD, Grafana, Adobe, ADOdb, and Liferay (18 total FCEB due Dec 19, 4 due Dec 30).",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
       "domain": "cisa.gov",
-      "source": "CISA Alert"
+      "source": "CISA Alert",
+      "sourceType": "CISA Alert"
     },
     {
       "title": "US Department of Justice Confirms Legacy Emergency Comms Incident Amid AI Hacking Wave",
       "summary": "The DOJ confirmed to Reuters on Dec 16 that an incident affected a legacy emergency communications system already slated for decommissioning, which was taken offline with no significant service disruptions; Forbes and BleepingComputer reported that Gambit Security uncovered the breach via exposed ARTEX operator logs linked to NemesIIS (CVE-2026-142748).",
       "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
       "domain": "bleepingcomputer.com",
-      "source": "BleepingComputer"
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
     }
   ],
   "youtubeUrl": "https://youtube.com/shorts/FlXSOMvROaA"
-};
-
-    let state = {
-      showContext: false,
-      searchQuery: '',
-      completedChecks: {}
-    };
-
-    try {
-      const saved = JSON.parse(window.localStorage.getItem('infosecsitrep_checks_v2') || '{}');
-      if (saved && typeof saved === 'object') state.completedChecks = saved;
-    } catch (e) {}
-
-    function persistChecks() {
-      try {
-        window.localStorage.setItem('infosecsitrep_checks_v2', JSON.stringify(state.completedChecks));
-      } catch (e) {}
-    }
-
-    function esc(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function safeUrl(raw, allowRelative) {
-      const s = String(raw || '').trim();
-      if (!s) return '#';
-      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
-        return s;
-      }
-      try {
-        const u = new URL(s);
-        if (u.protocol === 'https:') return u.href;
-      } catch (e) {}
-      return '#';
-    }
-
-    function updateProgress() {
-      const total = EDITION.priorities.length * 2;
-      let done = 0;
-      EDITION.priorities.forEach(function(p) {
-        if (state.completedChecks[`${EDITION.id}::p${p.rank}::order`]) done++;
-        if (state.completedChecks[`${EDITION.id}::p${p.rank}::verify`]) done++;
-      });
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('progress-label').textContent = `Checklist Progress: ${done} / ${total} Checks`;
-      document.getElementById('progress-pct').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-    }
-
-    function escWrap(str) {
-      return esc(str).replace(/([\\/_])/g, '$1<wbr>');
-    }
-
-    function statusClass(status) {
-      const s = String(status || '').toUpperCase();
-      if (s === 'ESCALATED') return 'escalated';
-      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
-      return '';
-    }
-
-    function renderPriorities() {
-      const listEl = document.getElementById('priorities-list');
-      const q = state.searchQuery.trim().toLowerCase();
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-      const items = EDITION.priorities.filter(function(p) {
-        if (!terms.length) return true;
-        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [
-          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
-          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
-          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
-          (p.tokens || []).join(' ')
-        ].join(' ').toLowerCase();
-        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
-      });
-
-      if (!items.length) {
-        listEl.innerHTML = `<div class="priority-card"><p class="beat-text">No priorities match “${esc(state.searchQuery)}”.</p></div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map(function(p) {
-        const orderKey = `${EDITION.id}::p${p.rank}::order`;
-        const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
-        const orderDone = Boolean(state.completedChecks[orderKey]);
-        const verifyDone = Boolean(state.completedChecks[verifyKey]);
-
-        const statusHtml = p.status
-          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
-          : '';
-
-        const factStripHtml = (p.affected || p.exploitationStatus) ? `
-            <div class="fact-strip">
-              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${escWrap(p.affected)}</span></div>` : ''}
-              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${escWrap(p.exploitationStatus)}</span></div>` : ''}
-            </div>` : '';
-
-        const sitrepNoteHtml = p.sitrepNote ? `
-            <div class="sitrep-note">
-              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
-              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.sitrepNote)}</p>
-            </div>` : '';
-
-        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
-                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
-
-        const flowHtml = p.flowSteps ? `
-          <div class="chevron-flow">
-            ${p.flowSteps.map(function(fs) {
-              return `<div class="chevron-step"><span class="chevron-step-num">${esc(fs.step)}</span><span class="chevron-step-desc">${escWrap(fs.detail)}</span></div>`;
-            }).join('')}
-          </div>` : '';
-
-        const tokensHtml = (p.tokens || []).map(function(t) {
-          return `<span class="mono-token">${esc(t)}</span>`;
-        }).join('');
-
-        return `
-          <article class="priority-card ${p.severity === 'high' ? 'severity-high' : ''}">
-            <div class="priority-top-bar"></div>
-            <div class="priority-top">
-              <div>
-                <div class="priority-id-group">
-                  <span class="rank-badge">PRIORITY 0${p.rank}</span>
-                  ${statusHtml}
-                  <span class="cve-chip">${esc(p.cve)}</span>
-                  <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
-                  <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
-                </div>
-                <h3 class="priority-title">${esc(p.system)}</h3>
-              </div>
-              <div class="code-tokens">${tokensHtml}</div>
-            </div>
-            ${factStripHtml}
-            <div class="beats-grid">
-              <div class="beat-box beat-threat">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Threat &amp; Exposure</span>
-                <p class="beat-text">${escWrap(p.beat1)}</p>
-              </div>
-
-              <div class="beat-box beat-order">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Immediate Action</span>
-                <p class="beat-text">${escWrap(p.beat2)}</p>
-                ${flowHtml}
-                <label class="check-row ${orderDone ? 'done' : ''}">
-                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
-                  <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
-                </label>
-              </div>
-
-              <div class="beat-box beat-verify">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Verify &amp; Hunt</span>
-                <p class="beat-text">${escWrap(p.beat3)}</p>
-                <label class="check-row ${verifyDone ? 'done' : ''}">
-                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
-                  <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
-                </label>
-              </div>
-            </div>
-            ${sitrepNoteHtml}
-            <div class="context-panel ${state.showContext ? '' : 'hidden'}">
-              <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
-              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.context)}</p>
-            </div>
-
-            <div class="priority-footer-bar">
-              <div class="advisory-links-stack">
-                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
-                ${secondaryLinkHtml}
-              </div>
-              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function toggleCheck(key, checked) {
-      if (checked) state.completedChecks[key] = true;
-      else delete state.completedChecks[key];
-      persistChecks();
-      renderPriorities();
-      updateProgress();
-    }
-
-    function resetEditionChecks() {
-      EDITION.priorities.forEach(function(p) {
-        delete state.completedChecks[`${EDITION.id}::p${p.rank}::order`];
-        delete state.completedChecks[`${EDITION.id}::p${p.rank}::verify`];
-      });
-      persistChecks();
-      renderPriorities();
-      updateProgress();
-    }
-
-    function toggleContextMode() {
-      state.showContext = !state.showContext;
-      const btn = document.getElementById('btn-toggle-context');
-      btn.classList.toggle('active', state.showContext);
-      renderPriorities();
-    }
-
-    function handleSearch(val) {
-      state.searchQuery = val || '';
-      renderPriorities();
-    }
-
-    async function copyText(text, btn) {
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.classList.add('copied');
-        setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
-      } catch (e) {}
-    }
-
-    document.getElementById('search-input').addEventListener('input', function(e) {
-      handleSearch(e.target.value);
-    });
-    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
-    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
-
-    const prioritiesEl = document.getElementById('priorities-list');
-    prioritiesEl.addEventListener('change', function(e) {
-      if (e.target.matches('input[data-check-key]')) {
-        toggleCheck(e.target.dataset.checkKey, e.target.checked);
-      }
-    });
-    prioritiesEl.addEventListener('click', function(e) {
-      const btn = e.target.closest('button[data-copy-text]');
-      if (btn) copyText(btn.dataset.copyText, btn);
-    });
-
-    // Hydrate saved checklist state on top of statically pre-rendered HTML
-    if (Object.keys(state.completedChecks).length > 0) {
-      renderPriorities();
-    }
-    updateProgress();
-  </script>
+}</script>
+  <script src="../assets/site.js"></script>
 </body>
 </html>

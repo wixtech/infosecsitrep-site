@@ -4,998 +4,794 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InfoSec SitRep — Dec 13, 2026 | Show Notes | infosecsitrep.com</title>
-  <meta name="description" content="InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…">
+  <meta name="description" content="InfoSec SitRep (Dec 13, 2026): NemesIIS Ransomware, IIS2Bleed Active Probing, Apache h2oodwink RCE &amp; PostHog AI Key Breach — verified primary advisories and priority actions.">
   <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-13.html">
   <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InfoSec SitRep">
   <meta property="og:title" content="InfoSec SitRep — Dec 13, 2026 | Show Notes | infosecsitrep.com">
-  <meta property="og:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…">
+  <meta property="og:description" content="InfoSec SitRep (Dec 13, 2026): NemesIIS Ransomware, IIS2Bleed Active Probing, Apache h2oodwink RCE &amp; PostHog AI Key Breach — verified primary advisories and priority actions.">
   <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-13.html">
   <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="InfoSec SitRep — Dec 13, 2026 | Show Notes | infosecsitrep.com">
-  <meta name="twitter:description" content="InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 13, 2026): NemesIIS Ransomware, IIS2Bleed Active Probing, Apache h2oodwink RCE &amp; PostHog AI Key Breach — verified primary advisories and priority actions.">
   <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 13, 2026)", "description": "InfoSec SitRep daily cybersecurity briefing for Dec 13, 2026: NemesIIS Ransomware (CVE-2026-142748), IIS2Bleed Active Probing (CVE-2026-145705), Apache h2oodwink RCE (CVE-2026-137827), PostHog AI Key Breach (329 AI…", "datePublished": "2026-12-13T12:00:00Z", "dateModified": "2026-12-13T16:40:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-13.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "NemesIIS Ransomware, CVE-2026-142748, 3,395+ Servers, IIS2Bleed Active Probing, CVE-2026-145705, HTTP.sys, Apache h2oodwink RCE, CVE-2026-137827, Apache 2.4.72 / Distro Backport, PostHog AI Key Breach, 329 AI API KEYS, PostHog Breach, 329 AI Keys"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 13, 2026)", "description": "InfoSec SitRep (Dec 13, 2026): NemesIIS Ransomware, IIS2Bleed Active Probing, Apache h2oodwink RCE \u0026 PostHog AI Key Breach — verified primary advisories and priority actions.", "datePublished": "2026-12-13T12:00:00Z", "dateModified": "2026-12-13T16:40:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-13.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "NemesIIS Ransomware, CVE-2026-142748, 3,395+ Servers, IIS2Bleed Active Probing, CVE-2026-145705, HTTP.sys, Apache h2oodwink RCE, CVE-2026-137827, Apache 2.4.72 / Distro Backport, PostHog AI Key Breach, 329 AI API KEYS, PostHog Breach, 329 AI Keys"}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      /* Option A — Broadcast Command Desk Tokens */
-      --bg: #08101F;
-      --bg-alt: #0D172B;
-      --card: #111E36;
-      --card-alt: #172744;
-      --border: #243758;
-      --border-strong: #36507A;
-      --text: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --crimson: #EF4444;
-      --crimson-bg: #B91C1C;
-      --crimson-text: #FCA5A5;
-      --crimson-tint: rgba(239, 68, 68, 0.14);
-      --crimson-border: rgba(239, 68, 68, 0.42);
-      --amber: #F59E0B;
-      --amber-text: #FDE68A;
-      --amber-tint: rgba(245, 158, 11, 0.13);
-      --amber-border: rgba(245, 158, 11, 0.40);
-      --cyan: #38BDF8;
-      --cyan-text: #7DD3FC;
-      --cyan-tint: rgba(56, 189, 248, 0.12);
-      --cyan-border: rgba(56, 189, 248, 0.36);
-      --positive: #34D399;
-      --positive-tint: rgba(52, 211, 153, 0.14);
-      --positive-border: rgba(52, 211, 153, 0.38);
-      --panel-gradient: linear-gradient(180deg, #14233F 0%, #0E192E 100%);
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
-      --font-head: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Geist Mono', Menlo, monospace;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 1000px 480px at 82% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-
-    a { color: inherit; }
-    button, input { font-family: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-
-    /* Top Crimson-to-Amber Split Broadcast Rail */
-    .broadcast-rail {
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
     }
 
-    /* Unified Top Navigation */
-    .top-nav {
-      background: rgba(8, 16, 31, 0.92);
-      border-bottom: 1px solid var(--border);
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
     }
-    .top-nav-inner {
-      max-width: 1200px;
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.7rem 1.5rem;
+      padding: 0.8rem 1.5rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 1rem;
     }
-    .nav-brand {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      text-decoration: none;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-    .nav-brand-dot { width: 24px; height: 24px; flex-shrink: 0; }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      text-decoration: none;
-      padding: 0.35rem 0.7rem;
-      border-radius: var(--rounded);
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-link:hover { background: var(--card-alt); color: var(--text); border-color: var(--border); }
-    .nav-link.back { color: var(--cyan-text); border-color: var(--cyan-border); background: var(--cyan-tint); }
-    .nav-link.back:hover { background: rgba(56, 189, 248, 0.22); }
-
-    .page-grid {
-      display: grid;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Episode Broadcast Masthead */
-    .masthead {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.65rem;
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      overflow: hidden;
-    }
-    .masthead::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 68%, var(--amber) 100%);
-    }
-    .masthead-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-    .series-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.24rem 0.65rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
-    }
-    .date-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--amber-text);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-    }
-    .domain-anchor {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--cyan-text);
-    }
-    .masthead-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin: 0 0 0.55rem 0;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
       text-wrap: balance;
     }
     .nowrap-date { white-space: nowrap; }
-    .masthead-lede {
-      margin: 0;
-      color: var(--text-soft);
-      max-width: 68ch;
-    }
-    .corner-bug-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .corner-bug-svg { width: 92px; height: 92px; flex-shrink: 0; }
-    .runtime-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.22rem 0.55rem;
-      white-space: nowrap;
-    }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
 
-    /* KPI Strip (Matching Slide 2) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
     }
-    .kpi-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1rem 1.2rem 1.2rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
     }
-    .inset-bar {
-      height: 4px;
-      border-radius: 99px;
-      margin-bottom: 0.4rem;
-      background: var(--crimson);
-    }
-    .kpi-card.amber .inset-bar { background: var(--amber); }
-    .kpi-signal {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .kpi-value {
-      font-family: var(--font-head);
-      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
-      line-height: 1.1;
-      color: var(--crimson-text);
-    }
-    .kpi-card.amber .kpi-value { color: var(--amber-text); }
-    .kpi-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .kpi-note {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      padding-top: 0.4rem;
-      margin-top: 0.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Streamlined Action & Filter Toolbar */
-    .ops-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) auto;
-      gap: 1rem;
-      align-items: center;
-      padding: 1rem 1.25rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
-    .control-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
     }
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 99px;
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
-      background: var(--positive);
-      border-radius: 99px;
-      transition: width 200ms ease;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
     }
-    .search-input {
-      width: 100%;
-      min-height: 42px;
-      padding: 0.4rem 0.85rem;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--rounded);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-    .search-input::placeholder { color: #64748B; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
-    .btn-action {
-      min-height: 40px;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--rounded);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text-soft);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      text-decoration: none;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .btn-action:hover { background: var(--card-alt); color: var(--text); }
-    .btn-action.active {
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border-color: var(--cyan-border);
-    }
-    .btn-action.primary {
-      background: var(--crimson-bg);
-      border-color: var(--crimson);
-      color: var(--text);
-    }
-    .btn-action.primary:hover { background: #DC2626; }
-    .btn-action.copied {
-      background: var(--positive-tint);
-      color: var(--positive);
-      border-color: var(--positive-border);
-    }
-
-    /* Section Headings */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title {
-      font-family: var(--font-head);
-      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .section-sub {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    /* Priority Cards */
-    .priorities-list { display: grid; gap: 1.25rem; margin-top: 1rem; }
-    .priority-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1.35rem;
-      display: grid;
-      gap: 1rem;
-      min-width: 0;
-    }
-    .priority-top-bar {
-      height: 4px;
-      border-radius: 99px;
-      background: var(--crimson);
-    }
-    .priority-card.severity-high .priority-top-bar { background: var(--amber); }
-    .priority-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-    .priority-id-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    .rank-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border: 1px solid var(--crimson-border);
-    }
-    .priority-card.severity-high .rank-badge {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .cve-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-    }
-    .deadline-chip {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: var(--rounded);
-      background: var(--crimson-bg);
-      color: var(--text);
-    }
-    .deadline-chip.amber {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-    .status-chip {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: var(--rounded);
-      background: var(--cyan-tint);
-      color: var(--cyan-text);
-      border: 1px solid var(--cyan-border);
-    }
-    .status-chip.escalated {
-      background: var(--crimson-tint);
-      color: var(--crimson-text);
-      border-color: var(--crimson-border);
-    }
-    .status-chip.updated {
-      background: var(--amber-tint);
-      color: var(--amber-text);
-      border-color: var(--amber-border);
-    }
-    .verified-chip {
-      font-family: var(--font-mono);
+    .progress-pct {
+      font-family: var(--mono);
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--positive);
-      background: var(--positive-tint);
-      border: 1px solid var(--positive-border);
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--rounded);
-    }
-    .correction-banner {
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid var(--amber);
-      border-radius: var(--rounded-lg);
-      padding: 0.9rem 1.15rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-    .correction-head {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--amber-text);
+      color: var(--green);
     }
-    .correction-body {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-soft);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .fact-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.65rem 0.9rem;
-    }
-    .fact-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
-    .fact-label {
-      font-family: var(--font-mono);
+    .btn-reset {
+      font-family: var(--mono);
       font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .fact-val {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .sitrep-note {
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--rounded);
-      padding: 0.75rem 1rem;
-      display: grid;
-      gap: 0.25rem;
-      min-width: 0;
-    }
-    .advisory-links-stack {
-      display: grid;
-      gap: 0.3rem;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .priority-title {
-      font-family: var(--font-head);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 0.45rem 0 0 0;
-    }
-    .code-tokens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .mono-token {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--cyan-text);
-      padding: 0.18rem 0.5rem;
-      border-radius: var(--rounded);
-    }
-
-    .beats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-    .beat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded);
-      padding: 0.95rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      min-width: 0;
-    }
-    .beat-bar { height: 3px; border-radius: 99px; }
-    .beat-box.beat-threat .beat-bar { background: var(--amber); }
-    .beat-box.beat-order .beat-bar { background: var(--crimson); }
-    .beat-box.beat-verify .beat-bar { background: var(--positive); }
-    .beat-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .beat-box.beat-threat .beat-label { color: var(--amber-text); }
-    .beat-box.beat-order .beat-label { color: var(--crimson-text); }
-    .beat-box.beat-verify .beat-label { color: var(--positive); }
-    .beat-text {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .chevron-flow {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.45rem;
-    }
-    .chevron-step {
-      background: var(--card);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--rounded);
-      padding: 0.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      min-width: 0;
-    }
-    .chevron-step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--amber-text); }
-    .chevron-step-desc {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .check-row {
-      margin-top: auto;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 38px;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
       cursor: pointer;
     }
-    .check-row input[type="checkbox"] {
-      width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; flex-shrink: 0;
-    }
-    .check-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
-    .check-row.done span { color: var(--positive); }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
 
-    .context-panel {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--cyan);
-      border-radius: var(--rounded);
-      padding: 0.85rem 1rem;
-      display: grid;
-      gap: 0.3rem;
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
     }
-    .context-panel.hidden { display: none; }
 
-    .priority-footer-bar {
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* 1-to-1 Advisory Links & QR Resources (Matching Slide 6) */
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .qr-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-radius: var(--rounded-lg);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      flex-wrap: wrap;
       gap: 0.6rem;
     }
-    .qr-card .inset-bar { align-self: stretch; margin-bottom: 0.15rem; }
-    .qr-card.p-high .inset-bar { background: var(--amber); }
-    .qr-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: var(--text); }
-    .qr-sub { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--amber-text); }
-    .qr-frame {
-      background: #FFFFFF;
-      padding: 8px;
-      border-radius: var(--rounded);
-      width: 152px;
-      height: 152px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
     }
-    .qr-frame img { width: 100%; height: 100%; display: block; }
-    .qr-domain {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--cyan-text);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    .qr-domain:hover { text-decoration: underline; }
-
-    /* Tier 2 — Also on Our Radar (Situational Awareness) */
-    .radar-section { display: grid; gap: 0.9rem; }
-    .radar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
-    .radar-card {
-      background: var(--panel-gradient);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--rounded-lg);
-      padding: 1rem 1.15rem;
-      display: grid;
-      gap: 0.5rem;
-      align-content: start;
-      min-width: 0;
-    }
-    .radar-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.45rem;
-    }
-    .radar-title {
-      margin: 0;
-      font-family: var(--font-head);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .radar-source {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.16rem 0.5rem;
-      border-radius: var(--rounded);
-      background: var(--amber-tint);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-text);
+      color: var(--muted);
     }
-    .radar-summary {
-      margin: 0;
-      font-size: 0.89rem;
-      color: var(--text-soft);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
     }
-    .radar-link {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--cyan-text);
-      text-decoration: none;
-      width: fit-content;
-    }
-    .radar-link:hover { text-decoration: underline; }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
 
-    /* Prev / Next Episode Bar */
-    .pager-bar {
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: var(--card-alt);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--rounded-lg);
+      font-size: 0.8rem;
     }
-    .pager-cta { font-family: var(--font-head); font-weight: 700; color: var(--amber-text); font-size: 0.95rem; }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 1rem 0 0.4rem 0;
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
     }
-    .tagline-pill {
-      display: inline-flex;
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 0.22rem 0.7rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tagline-link-ai {
-      color: var(--cyan-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(125, 211, 252, 0.45);
-    }
-    .tagline-link-ai:hover {
-      color: #BAE6FD;
-      text-decoration-color: #BAE6FD;
-    }
-    .tagline-link-human {
-      color: var(--amber-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(253, 230, 138, 0.45);
-    }
-    .tagline-link-human:hover {
-      color: #FEF3C7;
-      text-decoration-color: #FEF3C7;
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ops-toolbar { grid-template-columns: 1fr; }
-      .beats-grid { grid-template-columns: 1fr; }
-      .chevron-flow { grid-template-columns: 1fr; }
-      .fact-strip { grid-template-columns: 1fr; }
-      .radar-grid { grid-template-columns: 1fr; }
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
     }
     @media (max-width: 640px) {
-      .top-nav-inner { padding: 0.65rem 1rem; }
-      .page-grid { padding: 1rem; }
-      .masthead { grid-template-columns: 1fr; padding: 1.25rem; }
-      .corner-bug-slot { flex-direction: row; justify-content: flex-start; }
-      .corner-bug-svg { width: 68px; height: 68px; }
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="broadcast-rail"></div>
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="top-nav-inner">
-      <div class="nav-left">
-        <a href="../index.html" class="nav-link back">← All Briefings</a>
-        <span class="nav-brand">
-          <svg class="nav-brand-dot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#08101F" stroke="#CBD5E1" stroke-width="2.5"/>
-            <text x="32" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">IS</text>
-            <polygon points="12,30.5 41,30.5 39.2,34.5 10.2,34.5" fill="#EF4444"/>
-            <polygon points="43,30.5 52.8,30.5 51,34.5 41.2,34.5" fill="#F59E0B"/>
-            <text x="32" y="51.5" text-anchor="middle" fill="#F59E0B" font-family="Instrument Sans, Arial, sans-serif" font-size="18" font-weight="800">SR</text>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
           </svg>
-          <span>InfoSec SitRep</span>
         </span>
-      </div>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
       <div class="nav-links">
-        <a class="nav-link" href="#priorities-section">Priorities</a>
-        <a class="nav-link" href="#advisory-section">Advisories &amp; QR</a>
-        <a class="nav-link" href="../about.html">About</a>
-        <a class="nav-link" href="../feed.xml">RSS</a>
-        <a class="nav-link" href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text);">YouTube ↗</a>
+        <a href="../index.html">← All Editions</a>
+        
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/P8bKJCe4MPM" target="_blank" rel="noopener noreferrer">Video ↗</a>
       </div>
     </div>
   </nav>
 
-  <main class="page-grid" id="app-root">
-    <!-- Episode Masthead -->
-    <header class="masthead">
-      <div>
-        <div class="masthead-meta">
-          <span class="series-badge" id="series-badge">Daily Briefing</span>
-          <span class="date-chip" id="date-chip">Dec 13, 2026</span>
-          <span class="verified-chip">Verified: Dec 13, 2026 · 10:40 CST</span>
-          <span class="domain-anchor">infosecsitrep.com</span>
-        </div>
-        <h1 class="masthead-title" id="edition-title">InfoSec SitRep — Active Threats &amp; Immediate Orders <span class="nowrap-date">(Dec 13, 2026)</span></h1>
-        <p class="masthead-lede" id="edition-lede">Daily operational security briefing covering today&#x27;s top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.</p>
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 13, 2026</div>
+        <span class="verified-chip">Verified: Dec 13, 2026 · 10:40 CST</span>
       </div>
-      <div class="corner-bug-slot">
-        <!-- Unified InfoSec SitRep Emblem (exact match to channel avatar, NO '120') -->
-        <svg class="corner-bug-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InfoSec SitRep Emblem">
-          <defs>
-            <radialGradient id="embBgHub" cx="50%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#1E3054"/>
-              <stop offset="55%" stop-color="#0E182D"/>
-              <stop offset="100%" stop-color="#070C17"/>
-            </radialGradient>
-          </defs>
-          <circle cx="200" cy="200" r="190" fill="url(#embBgHub)" stroke="#CBD5E1" stroke-width="10"/>
-          <circle cx="200" cy="200" r="176" fill="none" stroke="#334155" stroke-width="2.5"/>
-          <line x1="36" y1="195" x2="64" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-          <line x1="44" y1="205" x2="62" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-          <line x1="336" y1="195" x2="364" y2="195" stroke="#63C7D6" stroke-width="2.5" opacity="0.65"/>
-          <line x1="338" y1="205" x2="356" y2="205" stroke="#F59E0B" stroke-width="2" opacity="0.55"/>
-          <text x="200" y="168" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="2">INFOSEC</text>
-          <polygon points="74,191 254,191 246,209 66,209" fill="#DC2626"/>
-          <polygon points="74,191 254,191 252,195 72,195" fill="#EF4444"/>
-          <polygon points="262,191 284,191 276,209 254,209" fill="#D97706"/>
-          <polygon points="292,191 320,191 312,209 284,209" fill="#F59E0B"/>
-          <polygon points="326,191 334,191 326,209 318,209" fill="#FDE68A"/>
-          <text x="200" y="276" text-anchor="middle" fill="#F59E0B" font-family="Helvetica Neue, Instrument Sans, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="4">SITREP</text>
-        </svg>
-        <div class="runtime-pill" id="runtime-pill">Daily Show Notes</div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 13, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      <section class="correction-banner" aria-label="Corrections and Updates"><span class="correction-head">Correction &amp; Update Log</span><p class="correction-body"><strong>Dec 13, 2026 · 10:40 CST:</strong> Clarified that Microsoft&#x27;s Dec 10 OOB Windows update supersedes the Dec 8 Windows OS cumulative update (covering IIS2Bleed), noted that Microsoft&#x27;s CVE-2026-142748_GenerateKeys.ps1 is a PowerShell function copied from the post that generates XML keys rather than modifying IIS, clarified that Microsoft ties machineKey replacement to suspected or confirmed compromise, added Linux distro backport guidance for Apache 2.4.72, and updated primary links to MSRC and Apache advisories.</p></section>
+      
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
       </div>
     </header>
-    <section class="correction-banner" aria-label="Corrections and Updates"><span class="correction-head">Correction &amp; Update Log</span><p class="correction-body"><strong>Dec 13, 2026 · 10:40 CST:</strong> Clarified that Microsoft&#x27;s Dec 10 OOB Windows update supersedes the Dec 8 Windows OS cumulative update (covering IIS2Bleed), noted that Microsoft&#x27;s CVE-2026-142748_GenerateKeys.ps1 is a PowerShell function copied from the post that generates XML keys rather than modifying IIS, clarified that Microsoft ties machineKey replacement to suspected or confirmed compromise, added Linux distro backport guidance for Apache 2.4.72, and updated primary links to MSRC and Apache advisories.</p></section>
 
-    <!-- Threat Landscape KPI Strip -->
-    <section aria-label="Threat Landscape Snapshot">
-      <div class="kpi-grid" id="kpi-grid"><div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 01</span><div class="kpi-value">3,395+</div><div class="kpi-label">IIS SERVERS HIT</div><span class="kpi-note">NemesIIS ransomware confirmed</span></div>
-<div class="kpi-card urgent"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 02</span><div class="kpi-value">1 SEC</div><div class="kpi-label">IIS2BLEED RCE</div><span class="kpi-note">CVE-2026-145705 • Active probes</span></div>
-<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 03</span><div class="kpi-value">2.4.72</div><div class="kpi-label">APACHE PATCH</div><span class="kpi-note">h2oodwink • CVE-2026-137827</span></div>
-<div class="kpi-card amber"><div class="inset-bar"></div><span class="kpi-signal">SIGNAL 04</span><div class="kpi-value">329</div><div class="kpi-label">AI KEYS STOLEN</div><span class="kpi-note">PostHog MCP-to-SQLi breach</span></div></div>
-    </section>
-
-    <!-- Streamlined Checklist Progress + Filter Bar -->
-    <section class="ops-toolbar" aria-label="Execution Checklist and Filters">
-      <div>
-        <div class="progress-header">
-          <span class="control-label" id="progress-label">Checklist Progress: 0 / 8 Checks</span>
-          <span class="control-label" id="progress-pct" style="color: var(--positive);">0%</span>
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-142748</span></div><div class="tc-name">NemesIIS Ransomware</div><div class="tc-meta"><span class="tc-scale">CRITICAL • CVSS 9.8 • RANSOMWARE</span><span class="tc-dl">REBOOT &amp; ROTATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell amber" href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-145705</span></div><div class="tc-name">IIS2Bleed Active Probing</div><div class="tc-meta"><span class="tc-scale">HIGH • CVSS 7.5 • ACTIVE PROBES</span><span class="tc-dl">PATCH OS + REBOOT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell amber" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-137827</span></div><div class="tc-name">Apache h2oodwink RCE</div><div class="tc-meta"><span class="tc-scale">CRITICAL • CVSS 9.8 • MOD_HTTP2</span><span class="tc-dl">PATCH APACHE 2.4.72</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>329 AI API KEYS</span></div><div class="tc-name">PostHog AI Key Breach</div><div class="tc-meta"><span class="tc-scale">HIGH • CONFIRMED BREACH</span><span class="tc-dl">ROTATE &amp; REDACT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
-        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
       </div>
+    </div>
 
-      <input
-        id="search-input"
-        class="search-input"
-        type="search"
-        placeholder="Filter by CVE, KB, or vendor…"
-      >
+    
 
-      <div class="pill-row">
-        <button type="button" class="btn-action" id="btn-toggle-context">+ Why It Matters</button>
-        <button type="button" class="btn-action" id="btn-reset-checks">Reset Checks</button>
-        <a class="btn-action primary" href="#advisory-section">Advisories &amp; QR ↓</a>
-      </div>
-    </section>
-
-    <!-- Top Ranked Priorities -->
-    <section id="priorities-section" aria-label="Top Ranked Priorities">
-      <div class="section-head">
-        <h2 class="section-title">Top Priorities — Immediate Actions &amp; Verification</h2>
-        <span class="section-sub">Ranked: Active Exploitation → Probing → Pre-Exploit Blast Radius</span>
-      </div>
-      <div class="priorities-list" id="priorities-list"><article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 01</span><span class="status-chip escalated">ESCALATED</span><span class="cve-chip">CVE-2026-142748</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.8 • RANSOMWARE</span><span class="deadline-chip ">REBOOT &amp; ROTATE</span></div><h3 class="priority-title">Microsoft IIS / ASP.NET &amp; Exchange Server (NemesIIS)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-142748</span><span class="mono-token">3,395+ Servers</span><span class="mono-token">Full OS Reboot</span><span class="mono-token">Exchange Auth Cert</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Microsoft IIS /<wbr> classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) &amp; on-premises Exchange Server</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Active ransomware exploitation; 3,395+ hosts hit (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Huntress confirmed on Dec 12 that threat actors exploiting NemesIIS (CVE-2026-142748) have escalated to deploying ransomware as compromised IIS servers climbed to at least 3,395 across ~3,066 organizations. Microsoft also disclosed an Exchange Server artifact (POST /<wbr>EWS/<wbr>(X(A))/<wbr>) exporting the Exchange Server Auth Certificate in HTTP responses.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify both the Dec 8 .NET Framework patch (CVE-2026-142748) and the Dec 10 out-of-band Windows IIS update (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. On hosts with suspected or confirmed compromise, copy Microsoft&#x27;s CVE-2026-142748_<wbr>GenerateKeys.ps1 PowerShell function from the Dec 11 post to generate new &lt;machineKey&gt; XML values, then manually update web.config and recycle/<wbr>restart IIS.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p1::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit patch telemetry for pending-reboot flags across IIS fleets; hunt for hidden local admin accounts, unexpected WinRM/<wbr>RDP enablement, Cloudflare tunnel payloads, GodPotato privilege escalation, AD domain-admin enumeration, and /<wbr>EWS/<wbr>(X(A))/<wbr> requests.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p1::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Microsoft ties machineKey replacement to suspected or confirmed compromise and does not issue a blanket Exchange certificate rotation instruction in the Dec 11 post. Given active ransomware escalation and observed /<wbr>EWS/<wbr>(X(A))/<wbr> certificate theft, SitRep recommends proactively rotating ASP.NET machine keys—and Exchange Server Auth Certificates on exposed Exchange hosts—even after restoring from backup, because backups reintroduce previously exposed keys.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Moving from automated cryptomining to hands-on-keyboard ransomware and Exchange Auth-Cert theft sharply increases blast radius. Restoring compromised IIS hosts from backup reintroduces stolen keys unless machineKey and Exchange certificates are rotated.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #1: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Huntress Ransomware &amp; IOC Telemetry (huntress.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 02</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-145705</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • CVSS 7.5 • ACTIVE PROBES</span><span class="deadline-chip ">PATCH OS + REBOOT</span></div><h3 class="priority-title">Microsoft Windows HTTP.sys / IIS (IIS2Bleed)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-145705</span><span class="mono-token">HTTP.sys</span><span class="mono-token">Dec 10 OOB Supersedes Dec 8 OS</span><span class="mono-token">Akamai Rule 3000994</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Windows HTTP.sys (Windows Server 2019/<wbr>2022/<wbr>2025, Windows 11) serving HTTP/<wbr>2 or HTTP/<wbr>3</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Active probing observed; 1-sec RCE PoC chain published (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Real-world probing has begun targeting a third IIS flaw, IIS2Bleed (CVE-2026-145705, Microsoft CVSS 7.5; researcher chain CVSS 9.8), an out-of-bounds read in Windows kernel driver HTTP.sys. Researchers demonstrated chaining 39 crafted HTTP/<wbr>2 or HTTP/<wbr>3 multi-byte-range requests to leak web.config and ASP.NET machineKey values for ~1-second unauthenticated RCE.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Confirm Windows OS cumulative updates are installed and rebooted: Microsoft&#x27;s December 10 out-of-band Windows update (CVE-2026-105519) supersedes the December 8 Windows OS cumulative update (e.g., KB5134635 /<wbr> Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11) and already includes the HTTP.sys IIS2Bleed fix—only the Dec 8 .NET Framework patch is a separate track. If unpatched, disable HTTP/<wbr>2 and HTTP/<wbr>3 in HTTP.sys and reboot (HTTP/<wbr>1.1 is unaffected) or activate Akamai Rapid Rule 3000994.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p2::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit internet-facing IIS and HTTP.sys services for HTTP/<wbr>2 and HTTP/<wbr>3 exposure, verify compliance against either the Dec 10 OOB KB or Dec 8 OS KB plus reboot, and monitor edge/<wbr>WAF telemetry for anomalous multipart byte-range probes.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p2::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Verify two—not three—Windows/<wbr>IIS patch tracks: the cumulative Windows OS track (Dec 10 OOB supersedes Dec 8 OS) plus the separate Dec 8 .NET Framework update. SitRep also recommends rotating ASP.NET machine keys on any internet-facing IIS host that remained unpatched during active probing.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">With active probing underway and a published 1-second RCE chain, IIS2Bleed is a prime candidate for imminent weaponization. Teams verifying compliance must accept the superseding Dec 10 OOB Windows KB rather than flagging hosts that skipped the Dec 8 OS package.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #2: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705 ↗</a></span><span class="control-label">Technical Analysis: <a href="https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">Akamai Research &amp; WAF Rule 3000994 (akamai.com) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">Copy URL</button></div></article>
-<article class="priority-card "><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 03</span><span class="status-chip ">NEW</span><span class="cve-chip">CVE-2026-137827</span><span class="cve-chip" style="color: var(--text-muted);">CRITICAL • CVSS 9.8 • MOD_HTTP2</span><span class="deadline-chip ">PATCH APACHE 2.4.72</span></div><h3 class="priority-title">Apache HTTP Server (mod_http2 &amp; mod_ssl)</h3></div><div class="code-tokens"><span class="mono-token">CVE-2026-137827</span><span class="mono-token">Apache 2.4.72 / Distro Backport</span><span class="mono-token">mod_http2</span><span class="mono-token">Require host</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">Apache HTTP Server 2.4.17–2.4.71 (and standalone mod_<wbr>http2) with HTTP/<wbr>2 + reverse DNS lookups</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">No known active exploitation; pre-exploit patch window (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">Apache HTTP Server 2.4.72 patches 14 vulnerabilities led by critical mod_<wbr>http2 race-condition RCE h2oodwink (CVE-2026-137827, affecting 2.4.17–2.4.71). Concurrent HTTP/<wbr>2 requests on servers performing client reverse DNS lookups (Require host or HostnameLookups On) corrupt heap memory, enabling unauthenticated RCE. Release 2.4.72 also closes Important mod_<wbr>ssl UAFs CVE-2026-130807 and CVE-2026-121991.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72—or install your Linux distribution&#x27;s backported patched httpd package (for example, RHEL 10 httpd-2.4.63-13.el10_<wbr>3.9)—during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_<wbr>http2 on exposed virtual hosts.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p3::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit Apache and .htaccess configurations for Require host alongside HTTP/<wbr>2—Require host triggers reverse DNS lookups even when HostnameLookups is set to Off.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p3::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Because h2oodwink is a variant of CVE-2026-119618 (fixed in 2.4.71 last month), attackers diffing the 2.4.72 patch can rapidly construct working exploits. Patching before public PoCs emerge closes the window cleanly.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #3: <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">httpd.apache.org/security/vulnerabilities_24.html ↗</a></span><span class="control-label">Technical Analysis: <a href="https://nvd.nist.gov/vuln/detail/cve-2026-137827" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">NVD Record (CVE-2026-137827) (nvd.nist.gov) ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://httpd.apache.org/security/vulnerabilities_24.html">Copy URL</button></div></article>
-<article class="priority-card severity-high"><div class="priority-top-bar"></div><div class="priority-top"><div><div class="priority-id-group"><span class="rank-badge">PRIORITY 04</span><span class="status-chip ">NEW</span><span class="cve-chip">329 AI API KEYS</span><span class="cve-chip" style="color: var(--text-muted);">HIGH • CONFIRMED BREACH</span><span class="deadline-chip amber">ROTATE &amp; REDACT</span></div><h3 class="priority-title">PostHog Analytics &amp; Enterprise LLM Observability Pipelines</h3></div><div class="code-tokens"><span class="mono-token">PostHog Breach</span><span class="mono-token">329 AI Keys</span><span class="mono-token">MCP → SQLi</span><span class="mono-token">Log Redaction</span></div></div><div class="fact-strip"><div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">PostHog Cloud (US/<wbr>EU) organizations using AI Observability /<wbr> LLM tracing (321 orgs impacted)</span></div><div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">Confirmed SaaS intrusion Dec 6–8; disclosed Dec 11, 2026 (as of Dec 13, 2026)</span></div></div><div class="beats-grid"><div class="beat-box beat-threat"><div class="beat-bar"></div><span class="beat-label">Threat &amp; Exposure</span><p class="beat-text">PostHog disclosed a December 6–8 intrusion in which an attacker chained a Model Context Protocol (MCP) server bug, internal SQL injection, and privilege escalation to search 14 days of warehouse query logs and steal 329 third-party AI inference keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) sent in plaintext inside LLM traces and SQL queries, plus 321 customer names and emails.</p></div><div class="beat-box beat-order"><div class="beat-bar"></div><span class="beat-label">Immediate Action</span><p class="beat-text">Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/<wbr>EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p4::order"><span>Mark Action Completed</span></label></div><div class="beat-box beat-verify"><div class="beat-bar"></div><span class="beat-label">Verify &amp; Hunt</span><p class="beat-text">Audit all external LLM observability, prompt-tracing, and analytics tools for plaintext API keys in traces, prompts, or warehouse SQL logs.</p><label class="check-row"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p4::verify"><span>Mark Verified &amp; Audited</span></label></div></div><div class="sitrep-note"><span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span><p class="beat-text" style="color: var(--text-soft);">Beyond PostHog&#x27;s incident steps, SitRep recommends deploying automated secret-scrubbing middleware before prompts, traces, or SQL queries leave your environment to any third-party LLM analytics platform.</p></div><div class="context-panel hidden"><span class="control-label" style="color: var(--cyan-text);">Why It Matters</span><p class="beat-text" style="color: var(--text-soft);">Adversaries increasingly target SaaS observability and analytics platforms as high-yield aggregators of plaintext LLM API keys for compute theft and unauthorized model access. Secret redaction must happen before telemetry leaves your boundary.</p></div><div class="priority-footer-bar"><div class="advisory-links-stack"><span class="control-label">Primary Advisory #4: <a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">posthog.com/blog/posthog-attack-dec-2026 ↗</a></span></div><button type="button" class="btn-action" data-copy-text="https://posthog.com/blog/posthog-attack-dec-2026">Copy URL</button></div></article></div>
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">NemesIIS Ransomware</h2></div><div class="p-sub">Microsoft IIS / ASP.NET &amp; Exchange Server (NemesIIS)</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">CRITICAL • CVSS 9.8 • RANSOMWARE</span><span class="pill">CVE-2026-142748</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>REBOOT &amp; ROTATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Microsoft IIS /<wbr> classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) &amp; on-premises Exchange Server</p><p class="meta-line"><strong>Status:</strong> Active ransomware exploitation; 3,395+ hosts hit (as of Dec 13, 2026)</p><p>Huntress confirmed on Dec 12 that threat actors exploiting NemesIIS (CVE-2026-142748) have escalated to deploying ransomware as compromised IIS servers climbed to at least 3,395 across ~3,066 organizations. Microsoft also disclosed an Exchange Server artifact (POST /<wbr>EWS/<wbr>(X(A))/<wbr>) exporting the Exchange Server Auth Certificate in HTTP responses.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Verify both the Dec 8 .NET Framework patch (CVE-2026-142748) and the Dec 10 out-of-band Windows IIS update (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. On hosts with suspected or confirmed compromise, copy Microsoft&#x27;s CVE-2026-142748_<wbr>GenerateKeys.ps1 PowerShell function from the Dec 11 post to generate new &lt;machineKey&gt; XML values, then manually update web.config and recycle/<wbr>restart IIS.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit patch telemetry for pending-reboot flags across IIS fleets; hunt for hidden local admin accounts, unexpected WinRM/<wbr>RDP enablement, Cloudflare tunnel payloads, GodPotato privilege escalation, AD domain-admin enumeration, and /<wbr>EWS/<wbr>(X(A))/<wbr> requests.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Microsoft ties machineKey replacement to suspected or confirmed compromise and does not issue a blanket Exchange certificate rotation instruction in the Dec 11 post. Given active ransomware escalation and observed /<wbr>EWS/<wbr>(X(A))/<wbr> certificate theft, SitRep recommends proactively rotating ASP.NET machine keys—and Exchange Server Auth Certificates on exposed Exchange hosts—even after restoring from backup, because backups reintroduce previously exposed keys.</div><details class="why-details"><summary>Why it matters</summary><p>Moving from automated cryptomining to hands-on-keyboard ransomware and Exchange Auth-Cert theft sharply increases blast radius. Restoring compromised IIS hosts from backup reintroduces stolen keys unless machineKey and Exchange certificates are rotated.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Blog</span><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer">CVE-2026-142748 (microsoft.com) ↗</a></span><span><span class="src-tag">Security Analysis</span><a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer">Huntress Ransomware &amp; IOC Telemetry ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-142748] NemesIIS Ransomware — CRITICAL • CVSS 9.8 • RANSOMWARE (REBOOT &amp; ROTATE)
+Action: Confirm Dec 8 .NET and Dec 10 OOB Windows IIS patches (CVE-2026-105519 remediation due Dec 13) with a full OS reboot; hunt ransomware staging and rotate compromised machine keys.
+Ref: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Copy URL</button></div></div></article>
+<article class="p-card amber" id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">IIS2Bleed Active Probing</h2></div><div class="p-sub">Microsoft Windows HTTP.sys / IIS (IIS2Bleed)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill amber">HIGH • CVSS 7.5 • ACTIVE PROBES</span><span class="pill">CVE-2026-145705</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH OS + REBOOT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Windows HTTP.sys (Windows Server 2019/<wbr>2022/<wbr>2025, Windows 11) serving HTTP/<wbr>2 or HTTP/<wbr>3</p><p class="meta-line"><strong>Status:</strong> Active probing observed; 1-sec RCE PoC chain published (as of Dec 13, 2026)</p><p>Real-world probing has begun targeting a third IIS flaw, IIS2Bleed (CVE-2026-145705, Microsoft CVSS 7.5; researcher chain CVSS 9.8), an out-of-bounds read in Windows kernel driver HTTP.sys. Researchers demonstrated chaining 39 crafted HTTP/<wbr>2 or HTTP/<wbr>3 multi-byte-range requests to leak web.config and ASP.NET machineKey values for ~1-second unauthenticated RCE.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Confirm Windows OS cumulative updates are installed and rebooted: Microsoft&#x27;s December 10 out-of-band Windows update (CVE-2026-105519) supersedes the December 8 Windows OS cumulative update (e.g., KB5134635 /<wbr> Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11) and already includes the HTTP.sys IIS2Bleed fix—only the Dec 8 .NET Framework patch is a separate track. If unpatched, disable HTTP/<wbr>2 and HTTP/<wbr>3 in HTTP.sys and reboot (HTTP/<wbr>1.1 is unaffected) or activate Akamai Rapid Rule 3000994.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit internet-facing IIS and HTTP.sys services for HTTP/<wbr>2 and HTTP/<wbr>3 exposure, verify compliance against either the Dec 10 OOB KB or Dec 8 OS KB plus reboot, and monitor edge/<wbr>WAF telemetry for anomalous multipart byte-range probes.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Verify two—not three—Windows/<wbr>IIS patch tracks: the cumulative Windows OS track (Dec 10 OOB supersedes Dec 8 OS) plus the separate Dec 8 .NET Framework update. SitRep also recommends rotating ASP.NET machine keys on any internet-facing IIS host that remained unpatched during active probing.</div><details class="why-details"><summary>Why it matters</summary><p>With active probing underway and a published 1-second RCE chain, IIS2Bleed is a prime candidate for imminent weaponization. Teams verifying compliance must accept the superseding Dec 10 OOB Windows KB rather than flagging hosts that skipped the Dec 8 OS package.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer">CVE-2026-145705 (msrc.microsoft.com) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read" target="_blank" rel="noopener noreferrer">Akamai Research &amp; WAF Rule 3000994 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-145705] IIS2Bleed Active Probing — HIGH • CVSS 7.5 • ACTIVE PROBES (PATCH OS + REBOOT)
+Action: Confirm Dec 10 OOB Windows updates (superseding Dec 8 OS KBs and including the HTTP.sys fix) or Dec 8 OS KBs + full reboot alongside the separate Dec 8 .NET patch, or disable HTTP/2 &amp; HTTP/3 in HTTP.sys.
+Ref: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">Copy URL</button></div></div></article>
+<article class="p-card amber" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Apache h2oodwink RCE</h2></div><div class="p-sub">Apache HTTP Server (mod_http2 &amp; mod_ssl)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill amber">CRITICAL • CVSS 9.8 • MOD_HTTP2</span><span class="pill">CVE-2026-137827</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH APACHE 2.4.72</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Apache HTTP Server 2.4.17–2.4.71 (and standalone mod_<wbr>http2) with HTTP/<wbr>2 + reverse DNS lookups</p><p class="meta-line"><strong>Status:</strong> No known active exploitation; pre-exploit patch window (as of Dec 13, 2026)</p><p>Apache HTTP Server 2.4.72 patches 14 vulnerabilities led by critical mod_<wbr>http2 race-condition RCE h2oodwink (CVE-2026-137827, affecting 2.4.17–2.4.71). Concurrent HTTP/<wbr>2 requests on servers performing client reverse DNS lookups (Require host or HostnameLookups On) corrupt heap memory, enabling unauthenticated RCE. Release 2.4.72 also closes Important mod_<wbr>ssl UAFs CVE-2026-130807 and CVE-2026-121991.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72—or install your Linux distribution&#x27;s backported patched httpd package (for example, RHEL 10 httpd-2.4.63-13.el10_<wbr>3.9)—during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_<wbr>http2 on exposed virtual hosts.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit Apache and .htaccess configurations for Require host alongside HTTP/<wbr>2—Require host triggers reverse DNS lookups even when HostnameLookups is set to Off.</p><details class="why-details"><summary>Why it matters</summary><p>Because h2oodwink is a variant of CVE-2026-119618 (fixed in 2.4.71 last month), attackers diffing the 2.4.72 patch can rapidly construct working exploits. Patching before public PoCs emerge closes the window cleanly.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">CVE-2026-137827 (httpd.apache.org) ↗</a></span><span><span class="src-tag">CVE Record</span><a href="https://nvd.nist.gov/vuln/detail/cve-2026-137827" target="_blank" rel="noopener noreferrer">NVD Record (CVE-2026-137827) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-137827] Apache h2oodwink RCE — CRITICAL • CVSS 9.8 • MOD_HTTP2 (PATCH APACHE 2.4.72)
+Action: Upgrade exposed Apache HTTP Server 2.4.17–2.4.71 proxies and container images to 2.4.72 or your distro&#x27;s patched httpd package, and audit HTTP/2 configs for Require host or HostnameLookups On.
+Ref: https://httpd.apache.org/security/vulnerabilities_24.html">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://httpd.apache.org/security/vulnerabilities_24.html">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">PostHog AI Key Breach</h2></div><div class="p-sub">PostHog Analytics &amp; Enterprise LLM Observability Pipelines</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">HIGH • CONFIRMED BREACH</span><span class="pill">329 AI API KEYS</span><span class="pill ">ROTATE &amp; REDACT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> PostHog Cloud (US/<wbr>EU) organizations using AI Observability /<wbr> LLM tracing (321 orgs impacted)</p><p class="meta-line"><strong>Status:</strong> Confirmed SaaS intrusion Dec 6–8; disclosed Dec 11, 2026 (as of Dec 13, 2026)</p><p>PostHog disclosed a December 6–8 intrusion in which an attacker chained a Model Context Protocol (MCP) server bug, internal SQL injection, and privilege escalation to search 14 days of warehouse query logs and steal 329 third-party AI inference keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) sent in plaintext inside LLM traces and SQL queries, plus 321 customer names and emails.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. IMMEDIATE ACTION</strong>Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/<wbr>EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit all external LLM observability, prompt-tracing, and analytics tools for plaintext API keys in traces, prompts, or warehouse SQL logs.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Beyond PostHog&#x27;s incident steps, SitRep recommends deploying automated secret-scrubbing middleware before prompts, traces, or SQL queries leave your environment to any third-party LLM analytics platform.</div><details class="why-details"><summary>Why it matters</summary><p>Adversaries increasingly target SaaS observability and analytics platforms as high-yield aggregators of plaintext LLM API keys for compute theft and unauthorized model access. Secret redaction must happen before telemetry leaves your boundary.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-13::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Blog</span><a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener noreferrer">329 AI API KEYS (posthog.com) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | 329 AI API KEYS] PostHog AI Key Breach — HIGH • CONFIRMED BREACH (ROTATE &amp; REDACT)
+Action: Check Dec 11–12 PostHog breach notices, rotate exposed AI inference keys in AI Observability settings, and deploy ingestion redaction across all LLM observability pipelines.
+Ref: https://posthog.com/blog/posthog-attack-dec-2026">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://posthog.com/blog/posthog-attack-dec-2026">Copy URL</button></div></div></article>
     </section>
 
     
 
-    <!-- Direct Technical Advisories & Scannable QR Codes -->
-    <section id="advisory-section" aria-label="Direct Technical Advisories and Scannable QR Codes">
-      <div class="section-head">
-        <h2 class="section-title">Direct Technical Advisories &amp; QR Codes</h2>
-        <span class="section-sub">Verified Advisories &amp; Disclosures</span>
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · NemesIIS Ransomware">P1 · NemesIIS Ransomware</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for NemesIIS Ransomware — CVE-2026-142748" /></div><a class="qr-domain" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer">microsoft.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · IIS2Bleed Active Probing">P2 · IIS2Bleed Active Probing</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for IIS2Bleed Active Probing — CVE-2026-145705" /></div><a class="qr-domain" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer">msrc.microsoft.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Apache h2oodwink RCE">P3 · Apache h2oodwink RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Apache h2oodwink RCE — CVE-2026-137827" /></div><a class="qr-domain" href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">httpd.apache.org ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · PostHog AI Key Breach">P4 · PostHog AI Key Breach</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAGaElEQVR4nO3dQY7jNhBA0XSQTZa5Qe5/qtwgyyydA0QNyOAvUu68txzM2HRPfwgo0dTX6/X6BVjz6+kFwE8gJAgICQJCgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAg8Nv6S/z+x5/FSmL//P3Xf/9wfamLL3v5zy8d/6l+t9TLhX3Q57p0f/3fcUWCgJAgICQICAkCQoKAkCAQjL8vrc8T71ucqL611PvD3x+5qiEf9NvyHVckCAgJAkKCgJAgICQICAkCU+PvSzsnwvdfYXE7c/IK295rfZv2B42qdy7VFQkCQoKAkCAgJAgICQJCgsDW8fdxx3dJD52+sriAy9ccOvzkp3JFgoCQICAkCAgJAkKCgJAg8P8afw9NabcdCD7kraH88dU+kysSBIQEASFBQEgQEBIEhASBrePvZ05Odx6HvfNElEVPOP7lmb8wl1yRICAkCAgJAkKCgJAgICQICAkCU/eRnvms0vVThBaP4R9awP2/uXMB9z3zt+UtrkgQEBIEhAQBIUFASBAQEgSC8fcH7XW/9NZXALYdIX98Ad/5oOe67uSKBAEhQUBIEBASBIQEASFBIBh/TzyYdei5rvdnrzv3Pq+b+MEOzd/Xx/fbft/e4ooEASFBQEgQEBIEhAQBIUHgJ+z+fube58tVDc3f76/qmceMrN9smJiJv8UVCQJCgoCQICAkCAgJAkKCwNTu74nXfGs/8qWhvc/37dz7/ExvjaSPf13gPlckCAgJAkKCgJAgICQICAkCQoLA1+v1WnyJiWNlLq3fLdl5E2boJsYzH2I79C2G9ft+27giQUBIEBASBIQEASFBQEgQOD/+vv+abxk6VX3bh13/bsWlnbP+iVsg33GIPvwEQoKAkCAgJAgICQJCgsDWQ/TvD0nX9yMv2nms+9CHHboDsfhwgLdMnA00tFRXJAgICQJCgoCQICAkCAgJAsH4+9IzjxkZOmp95wNMjz+yYPEVdh5sv/NEFFckCAgJAkKCgJAgICQICAkCD32G7KWdZ3+vP9X0vqHd3xOPu938CovvZfwNH0ZIEBASBIQEASFBQEgQOH/4yZDFY0beOvt7cVXPHDQP/QTW3+v4pvJLrkgQEBIEhAQBIUFASBAQEgSEBIGpU4Qurd/G2eat+xITn2vnQ2zvv9FbPujMJs+QhUcQEgSEBAEhQUBIEBASBKZOEdq5131xAeunxW872H7oZYceC3v/Ixy/2bDOFQkCQoKAkCAgJAgICQJCgsDW3d+X1gflO6eci+81tKV62z8fsn5i0fGZuCsSBIQEASFBQEgQEBIEhASBr9frdXoNdw3NxI+P2of2pA9twD8+QN95pMl9rkgQEBIEhAQBIUFASBAQEgTOH36yc9/u0Jj4+PEv963fFVj8rzl+SsnQAlyRICAkCAgJAkKCgJAgICQIBOPvbeeBPGHn8tADLW++0WOfcjkxE1//we682eCKBAEhQUBIEBASBIQEASFBQEgQmDpEf+KbBTufajq0sX/nlwgWHxf71r2d+4/WXT8daZFD9OG5hAQBIUFASBAQEgSEBIGtpwgNmfhqw86vbLy1/uMT/EU7v9rgEH34MEKCgJAgICQICAkCQoLAJz1Ddt3x2evQAnY+iODSzoceXDo+63dFgoCQICAkCAgJAkKCgJAgMLX7+7iJg+2/M3H0x9Ah+usD5cX/7vVB+fFJ9yVXJAgICQJCgoCQICAkCAgJAlNnfx8//GToNbedqfLMIe+6nVvC71tflSsSBIQEASFBQEgQEBIEhAQBIUFg6j7SpcU7AOvD/qHTdhYXtv5Y1Z0LuO/4kUn3//k6VyQICAkCQoKAkCAgJAgICQJbx9/HrQ9kj49ZL+38Isl9Q0cmTRzP5GsU8AhCgoCQICAkCAgJAkKCwP9r/L3umVuPJ8bEbx2ivz7pvm/xw9r9Dc8lJAgICQJCgoCQICAkCGwdfx8/GH5xeP2E4e+2l13/sQytYXGobfc3PJeQICAkCAgJAkKCgJAgMDX+HpqHLjq+9XjxjYZ2mr+1/vt/ef3Hcv/D2v0NP4GQICAkCAgJAkKCgJAg8PV6vU6vAT6eKxIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBP4F0JHoZwMhPtIAAAAASUVORK5CYII=" alt="QR code for PostHog AI Key Breach — 329 AI API KEYS" /></div><a class="qr-domain" href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener noreferrer">posthog.com ↗</a></div>
       </div>
-      <div class="qr-grid" id="qr-grid"><div class="qr-card "><div class="inset-bar"></div><div class="qr-title">1. NemesIIS Ransomware</div><div class="qr-sub">NemesIIS • Reboot &amp; Rotate</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for NemesIIS Ransomware — CVE-2026-142748" /></div><a class="qr-domain" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer">microsoft.com ↗</a></div>
-<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">2. IIS2Bleed Active Probing</div><div class="qr-sub">CVE-2026-145705 • IIS2Bleed</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for IIS2Bleed Active Probing — CVE-2026-145705" /></div><a class="qr-domain" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" target="_blank" rel="noopener noreferrer">msrc.microsoft.com ↗</a></div>
-<div class="qr-card "><div class="inset-bar"></div><div class="qr-title">3. Apache h2oodwink RCE</div><div class="qr-sub">CVE-2026-137827 • Apache 2.4.72</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Apache h2oodwink RCE — CVE-2026-137827" /></div><a class="qr-domain" href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener noreferrer">httpd.apache.org ↗</a></div>
-<div class="qr-card p-high"><div class="inset-bar"></div><div class="qr-title">4. PostHog AI Key Breach</div><div class="qr-sub">PostHog Breach • 329 AI Keys</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for PostHog AI Key Breach — 329 AI API KEYS" /></div><a class="qr-domain" href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener noreferrer">posthog.com ↗</a></div></div>
     </section>
 
-    <!-- Episode Navigation & Brand CTA -->
-    <section class="pager-bar" id="pager-bar" aria-label="Episode Navigation"><a class="btn-action" href="2026-12-12.html">← Older: Dec 12, 2026</a><span class="pager-cta">Execute and stay sharp. This is your InfoSec SitRep.</span><a class="btn-action" href="2026-12-14.html">Newer: Dec 14, 2026 →</a></section>
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-12.html">← Older: Dec 12, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="2026-12-14.html">Newer: Dec 14, 2026 →</a>
+    </nav>
 
-    <footer class="site-footer">
-      <span id="footer-line">InfoSec SitRep  |  infosecsitrep.com  |  Dec 13, 2026</span>
-      <span class="tagline-pill"><a class="tagline-link-ai" href="../about.html#methodology">AI</a>-generated,&nbsp;<a class="tagline-link-human" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified</span>
-      <span><a href="../about.html" style="color: var(--text-soft); text-decoration: none;">About &amp; Corrections</a>  ·  <a href="../feed.xml" style="color: var(--amber-text); text-decoration: none;">RSS Feed</a>  ·  <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">YouTube (@InfoSecSitRep) ↗</a></span>
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 13, 2026</div>
     </footer>
   </main>
 
-  <script>
-    const EDITION = {
+  <script id="sitrep-edition-data" type="application/json">{
   "id": "sitrep120-2026-12-13",
   "type": "daily",
   "seriesName": "Daily Briefing",
@@ -1011,8 +807,9 @@
       "summary": "Clarified that Microsoft's Dec 10 OOB Windows update supersedes the Dec 8 Windows OS cumulative update (covering IIS2Bleed), noted that Microsoft's CVE-2026-142748_GenerateKeys.ps1 is a PowerShell function copied from the post that generates XML keys rather than modifying IIS, clarified that Microsoft ties machineKey replacement to suspected or confirmed compromise, added Linux distro backport guidance for Apache 2.4.72, and updated primary links to MSRC and Apache advisories."
     }
   ],
-  "title": "InfoSec SitRep — Active Threats \u0026 Immediate Orders (Dec 13, 2026)",
-  "lede": "Daily operational security briefing covering today's top priorities ranked by active exploitation, probing risk, and blast radius. Execute immediate patch and containment orders, then complete verification checks.",
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 13, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
   "kpis": [
     {
       "label": "IIS SERVERS HIT",
@@ -1050,8 +847,10 @@
       "affected": "Microsoft IIS / classic ASP.NET (.NET Framework 3.5, 4.6.2–4.8.1) \u0026 on-premises Exchange Server",
       "exploitationStatus": "Active ransomware exploitation; 3,395+ hosts hit (as of Dec 13, 2026)",
       "sitrepNote": "Microsoft ties machineKey replacement to suspected or confirmed compromise and does not issue a blanket Exchange certificate rotation instruction in the Dec 11 post. Given active ransomware escalation and observed /EWS/(X(A))/ certificate theft, SitRep recommends proactively rotating ASP.NET machine keys—and Exchange Server Auth Certificates on exposed Exchange hosts—even after restoring from backup, because backups reintroduce previously exposed keys.",
+      "summaryOrder": "Confirm Dec 8 .NET and Dec 10 OOB Windows IIS patches (CVE-2026-105519 remediation due Dec 13) with a full OS reboot; hunt ransomware staging and rotate compromised machine keys.",
       "severity": "critical",
       "cvss": "CRITICAL • CVSS 9.8 • RANSOMWARE",
+      "cvss_display": "",
       "deadline": "REBOOT \u0026 ROTATE",
       "beat1": "Huntress confirmed on Dec 12 that threat actors exploiting NemesIIS (CVE-2026-142748) have escalated to deploying ransomware as compromised IIS servers climbed to at least 3,395 across ~3,066 organizations. Microsoft also disclosed an Exchange Server artifact (POST /EWS/(X(A))/) exporting the Exchange Server Auth Certificate in HTTP responses.",
       "beat2": "Verify both the Dec 8 .NET Framework patch (CVE-2026-142748) and the Dec 10 out-of-band Windows IIS update (CVE-2026-105519 remediation due Dec 13) are installed, followed by a full OS reboot—restarting IIS or app pools alone leaves files locked and hosts exploitable. On hosts with suspected or confirmed compromise, copy Microsoft's CVE-2026-142748_GenerateKeys.ps1 PowerShell function from the Dec 11 post to generate new \u003cmachineKey\u003e XML values, then manually update web.config and recycle/restart IIS.",
@@ -1066,8 +865,10 @@
       "domain": "microsoft.com",
       "advisoryPath": "microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
       "advisoryUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "advisoryType": "Vendor Blog",
       "advisoryLabel": "NemesIIS Ransomware — CVE-2026-142748",
       "secondaryAdvisoryUrl": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "secondaryAdvisoryType": "Security Analysis",
       "secondaryAdvisoryLabel": "Huntress Ransomware \u0026 IOC Telemetry",
       "secondaryDomain": "huntress.com"
     },
@@ -1081,8 +882,10 @@
       "affected": "Windows HTTP.sys (Windows Server 2019/2022/2025, Windows 11) serving HTTP/2 or HTTP/3",
       "exploitationStatus": "Active probing observed; 1-sec RCE PoC chain published (as of Dec 13, 2026)",
       "sitrepNote": "Verify two—not three—Windows/IIS patch tracks: the cumulative Windows OS track (Dec 10 OOB supersedes Dec 8 OS) plus the separate Dec 8 .NET Framework update. SitRep also recommends rotating ASP.NET machine keys on any internet-facing IIS host that remained unpatched during active probing.",
+      "summaryOrder": "Confirm Dec 10 OOB Windows updates (superseding Dec 8 OS KBs and including the HTTP.sys fix) or Dec 8 OS KBs + full reboot alongside the separate Dec 8 .NET patch, or disable HTTP/2 \u0026 HTTP/3 in HTTP.sys.",
       "severity": "critical",
       "cvss": "HIGH • CVSS 7.5 • ACTIVE PROBES",
+      "cvss_display": "",
       "deadline": "PATCH OS + REBOOT",
       "beat1": "Real-world probing has begun targeting a third IIS flaw, IIS2Bleed (CVE-2026-145705, Microsoft CVSS 7.5; researcher chain CVSS 9.8), an out-of-bounds read in Windows kernel driver HTTP.sys. Researchers demonstrated chaining 39 crafted HTTP/2 or HTTP/3 multi-byte-range requests to leak web.config and ASP.NET machineKey values for ~1-second unauthenticated RCE.",
       "beat2": "Confirm Windows OS cumulative updates are installed and rebooted: Microsoft's December 10 out-of-band Windows update (CVE-2026-105519) supersedes the December 8 Windows OS cumulative update (e.g., KB5134635 / Hotpatch KB5134633 on Server 2025, KB5133464 on Server 2022, KB5134640 on Server 2019, KB5135566 on Windows 11) and already includes the HTTP.sys IIS2Bleed fix—only the Dec 8 .NET Framework patch is a separate track. If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (HTTP/1.1 is unaffected) or activate Akamai Rapid Rule 3000994.",
@@ -1097,8 +900,10 @@
       "domain": "msrc.microsoft.com",
       "advisoryPath": "msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
       "advisoryUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "advisoryType": "Vendor Advisory",
       "advisoryLabel": "IIS2Bleed Active Probing — CVE-2026-145705",
       "secondaryAdvisoryUrl": "https://www.akamai.com/blog/security-research/cve-2026-145705-iis2bleed-http-sys-out-of-bounds-read",
+      "secondaryAdvisoryType": "Vendor Advisory",
       "secondaryAdvisoryLabel": "Akamai Research \u0026 WAF Rule 3000994",
       "secondaryDomain": "akamai.com"
     },
@@ -1112,8 +917,10 @@
       "affected": "Apache HTTP Server 2.4.17–2.4.71 (and standalone mod_http2) with HTTP/2 + reverse DNS lookups",
       "exploitationStatus": "No known active exploitation; pre-exploit patch window (as of Dec 13, 2026)",
       "sitrepNote": "",
+      "summaryOrder": "Upgrade exposed Apache HTTP Server 2.4.17–2.4.71 proxies and container images to 2.4.72 or your distro's patched httpd package, and audit HTTP/2 configs for Require host or HostnameLookups On.",
       "severity": "critical",
       "cvss": "CRITICAL • CVSS 9.8 • MOD_HTTP2",
+      "cvss_display": "",
       "deadline": "PATCH APACHE 2.4.72",
       "beat1": "Apache HTTP Server 2.4.72 patches 14 vulnerabilities led by critical mod_http2 race-condition RCE h2oodwink (CVE-2026-137827, affecting 2.4.17–2.4.71). Concurrent HTTP/2 requests on servers performing client reverse DNS lookups (Require host or HostnameLookups On) corrupt heap memory, enabling unauthenticated RCE. Release 2.4.72 also closes Important mod_ssl UAFs CVE-2026-130807 and CVE-2026-121991.",
       "beat2": "Upgrade internet-facing Apache proxies and rebuild httpd container base images to 2.4.72—or install your Linux distribution's backported patched httpd package (for example, RHEL 10 httpd-2.4.63-13.el10_3.9)—during the current pre-exploitation window. If upgrades are delayed, remove reverse-DNS directives or disable mod_http2 on exposed virtual hosts.",
@@ -1128,8 +935,10 @@
       "domain": "httpd.apache.org",
       "advisoryPath": "httpd.apache.org/security/vulnerabilities_24.html",
       "advisoryUrl": "https://httpd.apache.org/security/vulnerabilities_24.html",
+      "advisoryType": "Vendor Advisory",
       "advisoryLabel": "Apache h2oodwink RCE — CVE-2026-137827",
       "secondaryAdvisoryUrl": "https://nvd.nist.gov/vuln/detail/cve-2026-137827",
+      "secondaryAdvisoryType": "CVE Record",
       "secondaryAdvisoryLabel": "NVD Record (CVE-2026-137827)",
       "secondaryDomain": "nvd.nist.gov"
     },
@@ -1143,8 +952,10 @@
       "affected": "PostHog Cloud (US/EU) organizations using AI Observability / LLM tracing (321 orgs impacted)",
       "exploitationStatus": "Confirmed SaaS intrusion Dec 6–8; disclosed Dec 11, 2026 (as of Dec 13, 2026)",
       "sitrepNote": "Beyond PostHog's incident steps, SitRep recommends deploying automated secret-scrubbing middleware before prompts, traces, or SQL queries leave your environment to any third-party LLM analytics platform.",
+      "summaryOrder": "Check Dec 11–12 PostHog breach notices, rotate exposed AI inference keys in AI Observability settings, and deploy ingestion redaction across all LLM observability pipelines.",
       "severity": "high",
       "cvss": "HIGH • CONFIRMED BREACH",
+      "cvss_display": "",
       "deadline": "ROTATE \u0026 REDACT",
       "beat1": "PostHog disclosed a December 6–8 intrusion in which an attacker chained a Model Context Protocol (MCP) server bug, internal SQL injection, and privilege escalation to search 14 days of warehouse query logs and steal 329 third-party AI inference keys (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) sent in plaintext inside LLM traces and SQL queries, plus 321 customer names and emails.",
       "beat2": "Verify whether your organization received direct December 11–12 PostHog notifications, re-authenticate signed-out US/EU sessions and app tokens, and manually rotate any AI provider keys stored in PostHog AI Observability settings or logged in traces.",
@@ -1159,258 +970,13 @@
       "domain": "posthog.com",
       "advisoryPath": "posthog.com/blog/posthog-attack-dec-2026",
       "advisoryUrl": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "advisoryType": "Vendor Blog",
       "advisoryLabel": "PostHog AI Key Breach — 329 AI API KEYS"
     }
   ],
   "radarItems": [],
   "youtubeUrl": "https://youtube.com/shorts/P8bKJCe4MPM"
-};
-
-    let state = {
-      showContext: false,
-      searchQuery: '',
-      completedChecks: {}
-    };
-
-    try {
-      const saved = JSON.parse(window.localStorage.getItem('infosecsitrep_checks_v2') || '{}');
-      if (saved && typeof saved === 'object') state.completedChecks = saved;
-    } catch (e) {}
-
-    function persistChecks() {
-      try {
-        window.localStorage.setItem('infosecsitrep_checks_v2', JSON.stringify(state.completedChecks));
-      } catch (e) {}
-    }
-
-    function esc(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function safeUrl(raw, allowRelative) {
-      const s = String(raw || '').trim();
-      if (!s) return '#';
-      if (allowRelative && /^(?:episodes\/\d{4}-\d{2}-\d{2}\.html|\d{4}-\d{2}-\d{2}\.html|\.\.\/index\.html|#[A-Za-z0-9_-]+)$/.test(s)) {
-        return s;
-      }
-      try {
-        const u = new URL(s);
-        if (u.protocol === 'https:') return u.href;
-      } catch (e) {}
-      return '#';
-    }
-
-    function updateProgress() {
-      const total = EDITION.priorities.length * 2;
-      let done = 0;
-      EDITION.priorities.forEach(function(p) {
-        if (state.completedChecks[`${EDITION.id}::p${p.rank}::order`]) done++;
-        if (state.completedChecks[`${EDITION.id}::p${p.rank}::verify`]) done++;
-      });
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('progress-label').textContent = `Checklist Progress: ${done} / ${total} Checks`;
-      document.getElementById('progress-pct').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-    }
-
-    function escWrap(str) {
-      return esc(str).replace(/([\\/_])/g, '$1<wbr>');
-    }
-
-    function statusClass(status) {
-      const s = String(status || '').toUpperCase();
-      if (s === 'ESCALATED') return 'escalated';
-      if (s === 'UPDATED' || s === 'STILL OPEN') return 'updated';
-      return '';
-    }
-
-    function renderPriorities() {
-      const listEl = document.getElementById('priorities-list');
-      const q = state.searchQuery.trim().toLowerCase();
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-      const items = EDITION.priorities.filter(function(p) {
-        if (!terms.length) return true;
-        const flowText = (p.flowSteps || []).map(function(s) { return s.step + ' ' + s.detail; }).join(' ');
-        const hay = [
-          p.system, p.cve, p.status || '', p.affected || '', p.exploitationStatus || '',
-          p.beat1, p.beat2, p.beat3, p.sitrepNote || '', p.context || '', flowText,
-          p.domain, p.advisoryPath, p.secondaryAdvisoryLabel || '', p.secondaryDomain || '',
-          (p.tokens || []).join(' ')
-        ].join(' ').toLowerCase();
-        return terms.every(function(t) { return hay.indexOf(t) !== -1; });
-      });
-
-      if (!items.length) {
-        listEl.innerHTML = `<div class="priority-card"><p class="beat-text">No priorities match “${esc(state.searchQuery)}”.</p></div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map(function(p) {
-        const orderKey = `${EDITION.id}::p${p.rank}::order`;
-        const verifyKey = `${EDITION.id}::p${p.rank}::verify`;
-        const orderDone = Boolean(state.completedChecks[orderKey]);
-        const verifyDone = Boolean(state.completedChecks[verifyKey]);
-
-        const statusHtml = p.status
-          ? `<span class="status-chip ${statusClass(p.status)}">${esc(p.status)}</span>`
-          : '';
-
-        const factStripHtml = (p.affected || p.exploitationStatus) ? `
-            <div class="fact-strip">
-              ${p.affected ? `<div class="fact-item"><span class="fact-label">Affected</span><span class="fact-val">${escWrap(p.affected)}</span></div>` : ''}
-              ${p.exploitationStatus ? `<div class="fact-item"><span class="fact-label">Exploitation Status</span><span class="fact-val">${escWrap(p.exploitationStatus)}</span></div>` : ''}
-            </div>` : '';
-
-        const sitrepNoteHtml = p.sitrepNote ? `
-            <div class="sitrep-note">
-              <span class="control-label" style="color: var(--amber-text);">SitRep Recommendation</span>
-              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.sitrepNote)}</p>
-            </div>` : '';
-
-        const secondaryLinkHtml = p.secondaryAdvisoryUrl ? `
-                <span class="control-label">Technical Analysis: <a href="${esc(safeUrl(p.secondaryAdvisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-text); text-decoration: none;">${esc(p.secondaryAdvisoryLabel || p.secondaryDomain || 'Research')} (${esc(p.secondaryDomain || '')}) ↗</a></span>` : '';
-
-        const flowHtml = p.flowSteps ? `
-          <div class="chevron-flow">
-            ${p.flowSteps.map(function(fs) {
-              return `<div class="chevron-step"><span class="chevron-step-num">${esc(fs.step)}</span><span class="chevron-step-desc">${escWrap(fs.detail)}</span></div>`;
-            }).join('')}
-          </div>` : '';
-
-        const tokensHtml = (p.tokens || []).map(function(t) {
-          return `<span class="mono-token">${esc(t)}</span>`;
-        }).join('');
-
-        return `
-          <article class="priority-card ${p.severity === 'high' ? 'severity-high' : ''}">
-            <div class="priority-top-bar"></div>
-            <div class="priority-top">
-              <div>
-                <div class="priority-id-group">
-                  <span class="rank-badge">PRIORITY 0${p.rank}</span>
-                  ${statusHtml}
-                  <span class="cve-chip">${esc(p.cve)}</span>
-                  <span class="cve-chip" style="color: var(--text-muted);">${esc(p.cvss)}</span>
-                  <span class="deadline-chip ${p.severity === 'high' ? 'amber' : ''}">${esc(p.deadline)}</span>
-                </div>
-                <h3 class="priority-title">${esc(p.system)}</h3>
-              </div>
-              <div class="code-tokens">${tokensHtml}</div>
-            </div>
-            ${factStripHtml}
-            <div class="beats-grid">
-              <div class="beat-box beat-threat">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Threat &amp; Exposure</span>
-                <p class="beat-text">${escWrap(p.beat1)}</p>
-              </div>
-
-              <div class="beat-box beat-order">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Immediate Action</span>
-                <p class="beat-text">${escWrap(p.beat2)}</p>
-                ${flowHtml}
-                <label class="check-row ${orderDone ? 'done' : ''}">
-                  <input type="checkbox" ${orderDone ? 'checked' : ''} data-check-key="${esc(orderKey)}">
-                  <span>${orderDone ? 'Action Completed' : 'Mark Action Completed'}</span>
-                </label>
-              </div>
-
-              <div class="beat-box beat-verify">
-                <div class="beat-bar"></div>
-                <span class="beat-label">Verify &amp; Hunt</span>
-                <p class="beat-text">${escWrap(p.beat3)}</p>
-                <label class="check-row ${verifyDone ? 'done' : ''}">
-                  <input type="checkbox" ${verifyDone ? 'checked' : ''} data-check-key="${esc(verifyKey)}">
-                  <span>${verifyDone ? 'Verified &amp; Audited' : 'Mark Verified &amp; Audited'}</span>
-                </label>
-              </div>
-            </div>
-            ${sitrepNoteHtml}
-            <div class="context-panel ${state.showContext ? '' : 'hidden'}">
-              <span class="control-label" style="color: var(--cyan-text);">Why It Matters</span>
-              <p class="beat-text" style="color: var(--text-soft);">${escWrap(p.context)}</p>
-            </div>
-
-            <div class="priority-footer-bar">
-              <div class="advisory-links-stack">
-                <span class="control-label">Primary Advisory #${p.rank}: <a href="${esc(safeUrl(p.advisoryUrl, false))}" target="_blank" rel="noopener noreferrer" style="color: var(--amber-text); text-decoration: none;">${esc(p.advisoryPath)} ↗</a></span>
-                ${secondaryLinkHtml}
-              </div>
-              <button type="button" class="btn-action" data-copy-text="${esc(safeUrl(p.advisoryUrl, false))}">Copy URL</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function toggleCheck(key, checked) {
-      if (checked) state.completedChecks[key] = true;
-      else delete state.completedChecks[key];
-      persistChecks();
-      renderPriorities();
-      updateProgress();
-    }
-
-    function resetEditionChecks() {
-      EDITION.priorities.forEach(function(p) {
-        delete state.completedChecks[`${EDITION.id}::p${p.rank}::order`];
-        delete state.completedChecks[`${EDITION.id}::p${p.rank}::verify`];
-      });
-      persistChecks();
-      renderPriorities();
-      updateProgress();
-    }
-
-    function toggleContextMode() {
-      state.showContext = !state.showContext;
-      const btn = document.getElementById('btn-toggle-context');
-      btn.classList.toggle('active', state.showContext);
-      renderPriorities();
-    }
-
-    function handleSearch(val) {
-      state.searchQuery = val || '';
-      renderPriorities();
-    }
-
-    async function copyText(text, btn) {
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.classList.add('copied');
-        setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
-      } catch (e) {}
-    }
-
-    document.getElementById('search-input').addEventListener('input', function(e) {
-      handleSearch(e.target.value);
-    });
-    document.getElementById('btn-toggle-context').addEventListener('click', toggleContextMode);
-    document.getElementById('btn-reset-checks').addEventListener('click', resetEditionChecks);
-
-    const prioritiesEl = document.getElementById('priorities-list');
-    prioritiesEl.addEventListener('change', function(e) {
-      if (e.target.matches('input[data-check-key]')) {
-        toggleCheck(e.target.dataset.checkKey, e.target.checked);
-      }
-    });
-    prioritiesEl.addEventListener('click', function(e) {
-      const btn = e.target.closest('button[data-copy-text]');
-      if (btn) copyText(btn.dataset.copyText, btn);
-    });
-
-    // Hydrate saved checklist state on top of statically pre-rendered HTML
-    if (Object.keys(state.completedChecks).length > 0) {
-      renderPriorities();
-    }
-    updateProgress();
-  </script>
+}</script>
+  <script src="../assets/site.js"></script>
 </body>
 </html>
