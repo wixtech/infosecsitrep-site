@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 22, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 22, 2026): Ivanti, Apple, pymilvus &amp; Apple — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-22.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 22, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 22, 2026): Ivanti, Apple, pymilvus &amp; Apple — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-22.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 22, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 22, 2026): Ivanti, Apple, pymilvus &amp; Apple — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 22, 2026)", "description": "InfoSec SitRep (Dec 22, 2026): Ivanti, Apple, pymilvus \u0026 Apple — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-22T12:00:00Z", "dateModified": "2026-12-22T13:39:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-22.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Ivanti ITSM Cloud \u0026 Storm-3429, STORM-3429 • ITSM, Storm-3429, 13 Published IOC IPs, Apple iOS 27.3.1 MobileBackup 0-Day, CVE-2026-145459, iOS / iPadOS 27.3.1, pymilvus 3.0.6 PyPI Supply-Chain Attack, PYMILVUS 3.0.6, pymilvus 3.0.6, Pin 3.0.5, Apple boringssl MitM \u0026 Safari 27.3.1, CVE-2026-114015, CVE-2026-145443"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/nRLxzzt4Kh8" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 22, 2026</div>
+        <span class="verified-chip">Verified: Dec 22, 2026 · 07:39 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 22, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>STORM-3429 • ITSM</span></div><div class="tc-name">Ivanti ITSM Cloud &amp; Storm-3429</div><div class="tc-meta"><span class="tc-scale">ACTIVE CLOUD INCIDENT</span><span class="tc-dl">ROTATE &amp; HUNT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-145459</span></div><div class="tc-name">Apple iOS 27.3.1 MobileBackup 0-Day</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 7.0 · Exploited</span><span class="tc-dl">UPDATE &amp; RESTART</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell amber" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>PYMILVUS 3.0.6</span></div><div class="tc-name">pymilvus 3.0.6 PyPI Supply-Chain Attack</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.3</span><span class="tc-dl">PURGE &amp; ROTATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-114015</span></div><div class="tc-name">Apple boringssl MitM &amp; Safari 27.3.1</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 8.1</span><span class="tc-dl">UPDATE &amp; RELAUNCH</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (4) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Ivanti ITSM Cloud &amp; Storm-3429</h2></div><div class="p-sub">Ivanti IT Service Management (ITSM) Cloud &amp; Connected Microsoft Entra ID / M365 Tenants</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">ACTIVE CLOUD INCIDENT</span><span class="pill">STORM-3429 • ITSM</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>ROTATE &amp; HUNT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> All Ivanti ITSM cloud environments (suspended globally Dec 21 with no restoration ETA; isolated to ITSM cloud codebase and CI/<wbr>CD per Ivanti) and connected downstream tenants (Microsoft Entra ID, Exchange Online, Microsoft Graph, Intune, Azure, and third-party SaaS integrations whose credentials were stored in Ivanti ITSM).</p><p class="meta-line"><strong>Status:</strong> Confirmed actively exploited as of Dec 22, 2026. Suspicious activity began Dec 17 in Ivanti&#x27;s Washington (WAZ) region and spread to additional environments Dec 20. Ivanti attributes the attack to automated AI tooling including ARTEX abusing legitimate functionality (currently does not believe a zero-day was exploited). Microsoft tracks downstream Entra ID and Graph exploitation since Dec 19 as Storm-3429 and assesses use of an agentic offensive framework (AOF). Nomios UK CDOC confirmed successful non-interactive service-principal sign-ins and Graph queries starting around 01:38 UTC Dec 20; SecurityWeek reports at least one customer environment confirmed compromised.</p><p>Ivanti suspended all ITSM cloud environments globally on Dec 21 after attackers accessed a database holding customer-shared integration credentials. Because SaaS integrations authenticate via application client secrets rather than interactive user logins, Storm-3429 used stolen Ivanti service-principal credentials to authenticate directly to customer Microsoft Entra ID tenants without MFA prompts, query Microsoft Graph, search mailboxes, and establish persistence.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ROTATE STORED SECRETS</strong>Revoke and reissue Entra ID client secrets, Graph/<wbr>Exchange credentials, API keys, and service accounts shared with Ivanti ITSM Cloud.</div><div class="flow-item"><strong>2. BLOCK IOCS &amp; TRIM SCOPE</strong>Block the 13 published IPv4 addresses, evaluate Tencent/<wbr>geo blocks, and remove unnecessary Graph mail/<wbr>directory permissions.</div><div class="flow-item"><strong>3. HUNT ENTRA &amp; GRAPH LOGS</strong>Audit service-principal sign-ins, Graph queries, and Exchange MailItemsAccessed from at least Dec 17 against a 30-day baseline.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Hunt from at least Dec 17, 2026 (Nomios guidance; Ivanti notes logs may show activity Dec 20 or earlier) against a 30-day baseline across Entra ID service-principal sign-in logs (AADServicePrincipalSignInLogs), Microsoft Graph activity logs (MicrosoftGraphActivityLogs for /<wbr>organization, /<wbr>users, /<wbr>directoryRoles, /<wbr>messages, /<wbr>mailFolders), Entra AuditLogs (new secrets, certificates, permission grants, or ownership changes), and Exchange Online MailItemsAccessed records. Correlate Graph and Exchange audit logs by timestamp, mailbox identity, application ID, and message ID—do not filter Exchange logs solely by external attacker IP, because Graph access can log Microsoft infrastructure IP addresses. Note: SecurityWeek reports Ivanti observed roughly two dozen suspicious IP addresses total (13 published), and Nomios observed additional unpublished infrastructure.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat every credential stored inside Ivanti ITSM Cloud as exposed and rotate downstream Entra ID and M365 secrets out-of-band before Ivanti restores service; rely on behavioral Graph and service-principal hunting rather than the 13 published IP addresses alone.</div><details class="why-details"><summary>Why it matters</summary><p>Stolen SaaS integration secrets bypass MFA entirely—combining ITSM credential theft with automated agentic reconnaissance puts connected Microsoft 365 tenants at immediate risk even while Ivanti ITSM remains offline.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (13)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="43.135.41[.]35
+43.135.19[.]148
+43.129.162[.]44
+43.135.87[.]132
+43.135.15[.]21
+43.132.198[.]185
+43.132.192[.]10
+101.32.202[.]214
+124.156.107[.]54
+43.159.193[.]195
+129.226.67[.]248
+150.109.104[.]46
+101.32.207[.]229">Copy IOCs</button></div><div class="ioc-list"><code>43.135.41[.]35</code><code>43.135.19[.]148</code><code>43.129.162[.]44</code><code>43.135.87[.]132</code><code>43.135.15[.]21</code><code>43.132.198[.]185</code><code>43.132.192[.]10</code><code>101.32.202[.]214</code><code>124.156.107[.]54</code><code>43.159.193[.]195</code><code>129.226.67[.]248</code><code>150.109.104[.]46</code><code>101.32.207[.]229</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/" target="_blank" rel="noopener noreferrer">STORM-3429 • ITSM (nomios.co.uk) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/" target="_blank" rel="noopener noreferrer">BleepingComputer Coverage of Ivanti ITSM Cloud Shutdown ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | STORM-3429 • ITSM] Ivanti ITSM Cloud &amp; Storm-3429 — ACTIVE CLOUD INCIDENT (ROTATE &amp; HUNT)
+Action: Rotate all integration secrets stored in Ivanti ITSM Cloud immediately—prioritizing Entra ID, Exchange Online, and Microsoft Graph—block the 13 published IPv4 indicators, and hunt service-principal and Graph logs from at least Dec 17.
+Ref: https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Apple iOS 27.3.1 MobileBackup 0-Day</h2></div><div class="p-sub">Apple iOS &amp; iPadOS (MobileBackup Framework)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 3.1 7.0 · Exploited</span><span class="pill">CVE-2026-145459</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>UPDATE &amp; RESTART</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> iOS and iPadOS versions prior to 27.3.1 on iPhone 11 and later, iPad Pro 12.9-inch (4th gen+), iPad Pro 11-inch (2nd gen+), iPad Air (4th gen+), iPad (9th gen+), and iPad mini (6th gen+). Fixed exclusively in iOS 27.3.1 and iPadOS 27.3.1 (which also bundle CVE-2026-114015 and CVE-2026-145443).</p><p class="meta-line"><strong>Status:</strong> Confirmed actively exploited zero-day as of Dec 22, 2026. Apple states it is aware of a report that CVE-2026-145459 may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3. Not listed in CISA KEV as of Dec 22 (catalog remains 2026.12.18); CISA ADP Vulnrichment (Dec 21 SSVC, updated Dec 22 04:56Z) still lists Exploitation: none.</p><p>CVE-2026-145459 (CISA ADP CVSS 3.1 7.0 High, CWE-89 SQL injection) is an actively exploited vulnerability in Apple&#x27;s MobileBackup framework disclosed Dec 21 and credited to Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. Processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Apple resolved the flaw by restricting the folders where SQLite databases are processed during backup.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. PUSH IOS / IPADOS 27.3.1</strong>Enforce immediate MDM installation of iOS 27.3.1 and iPadOS 27.3.1 across all supported corporate and BYOD fleets.</div><div class="flow-item"><strong>2. VERIFY COMPLIANCE</strong>Confirm MDM inventory reports OS version 27.3.1+ and follow up on stalled or offline devices.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit MDM compliance dashboards to confirm all eligible iPhone 11+ and supported iPad models report OS version 27.3.1 or later, flagging any unmanaged or stalled devices for follow-up.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Do not wait for formal CISA KEV listing—enforce a 24 to 48 hour MDM deadline with completed device restarts, prioritizing executives, legal, security, and traveling personnel who face elevated targeted spyware risk.</div><details class="why-details"><summary>Why it matters</summary><p>Apple&#x27;s third actively exploited zero-day patched in 2026 targets a core backup framework—rapid MDM enforcement closes exposure before targeted spyware chains commoditize.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener noreferrer">CVE-2026-145459 (support.apple.com) ↗</a></span><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-145459" target="_blank" rel="noopener noreferrer">CVE.org Record — CVE-2026-145459 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-145459] Apple iOS 27.3.1 MobileBackup 0-Day — CVSS 3.1 7.0 · Exploited (UPDATE &amp; RESTART)
+Action: Enforce MDM installation of iOS 27.3.1 and iPadOS 27.3.1 across all eligible iPhones and iPads immediately to close the actively exploited MobileBackup SQLite zero-day.
+Ref: https://support.apple.com/en-us/150281">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://support.apple.com/en-us/150281">Copy URL</button></div></div></article>
+<article class="p-card amber" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">pymilvus 3.0.6 PyPI Supply-Chain Attack</h2></div><div class="p-sub">pymilvus (Official Python SDK for Milvus Vector Database)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill amber">CVSS 4.0 9.3</span><span class="pill">PYMILVUS 3.0.6</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PURGE &amp; ROTATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Python workstations, CI/<wbr>CD runners, internal mirrors, and container images that downloaded, cached, or installed pymilvus 3.0.6 (published via GitHub Actions PyPI Trusted Publishing at 07:24:24 UTC Dec 22 per Socket/<wbr>CSN; Snyk lists Introduced/<wbr>Disclosed Dec 21, 2026). Version 3.0.6 has been removed from PyPI; version 3.0.5 is verified clean and remains the latest PyPI release.</p><p class="meta-line"><strong>Status:</strong> Malicious package published to PyPI; no confirmed credential exfiltration as of Dec 22, 2026. Socket flagged 3.0.6 three minutes and 30 seconds after upload and reported a programming error raised an exception before the HTTP upload; Snyk (SNYK-PYTHON-PYMILVUS-24652750, Snyk-assigned CVSS 4.0 9.3 Critical, CWE-506) specifies a ValueError raised while collecting ~/<wbr>.kube was swallowed before the request was built.</p><p>A malicious GitHub commit (89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be) associated with the project&#x27;s sre-ci-robot automation account (access vector unconfirmed) injected 163 lines into pymilvus/<wbr>_<wbr>_<wbr>init_<wbr>_<wbr>.py and triggered the official PyPI Trusted Publishing workflow. Executing automatically upon import pymilvus in a background thread using only Python&#x27;s standard library, the stealer harvests environment variables, /<wbr>proc/<wbr>1/<wbr>environ, AWS, cloud, Kubernetes, Git/<wbr>Git Credential Manager, GitLab, and HashiCorp Vault tokens, shell history, and auth/<wbr>config files for Claude Code, OpenAI Codex, Gemini CLI, OpenCode, and OpenClaw—intending plain-HTTP upload to 131.162.125.176:8080/<wbr>collect.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. BLOCK 3.0.6 &amp; C2 IP</strong>Deny pymilvus==3.0.6 in internal artifact proxies and block outbound traffic to 131.162.125.176.</div><div class="flow-item"><strong>2. PURGE &amp; PIN 3.0.5</strong>Scan lockfiles, caches, and images since Dec 21; remove 3.0.6 and rebuild pinned to clean 3.0.5.</div><div class="flow-item"><strong>3. ROTATE SECRETS</strong>From a clean host, revoke and rotate AWS, Kubernetes, Git, Vault, and AI CLI keys on any host that imported 3.0.6.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Scan dependency manifests, lockfiles, SBOMs, CI caches, and container images built since Dec 21, 2026 (widened to cover Snyk&#x27;s Dec 21 disclosure timestamp) for pymilvus 3.0.6 and modified pymilvus/<wbr>_<wbr>_<wbr>init_<wbr>_<wbr>.py SHA-256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef. Check proxy and firewall logs for 131.162.125.176 and audit cloud, source-control, and AI API logs for anomalous calls.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Do not skip credential rotation solely because of the payload&#x27;s ~/<wbr>.kube bug—treat any environment that imported 3.0.6 as potentially exposed, and require signed commits plus human-approval release environments on your own PyPI Trusted Publishing pipelines.</div><details class="why-details"><summary>Why it matters</summary><p>Only an attacker coding bug prevented mass exfiltration across AI/<wbr>RAG stacks where cloud IAM keys sit right next to Claude Code, Codex, and Gemini CLI credentials.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (5)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="pymilvus==3.0.6
+4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef (pymilvus/__init__.py SHA-256)
+89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be (malicious commit)
+131.162.125[.]176
+hxxp://131.162.125[.]176:8080/collect">Copy IOCs</button></div><div class="ioc-list"><code>pymilvus==3.0.6</code><code>4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef (pymilvus/__init__.py SHA-256)</code><code>89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be (malicious commit)</code><code>131.162.125[.]176</code><code>hxxp://131.162.125[.]176:8080/collect</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750" target="_blank" rel="noopener noreferrer">PYMILVUS 3.0.6 (security.snyk.io) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://cybersecuritynews.com/pymilvus-3-0-6-supply-chain-attack/" target="_blank" rel="noopener noreferrer">Cyber Security News Report on Socket.dev PyMilvus Findings ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | PYMILVUS 3.0.6] pymilvus 3.0.6 PyPI Supply-Chain Attack — CVSS 4.0 9.3 (PURGE &amp; ROTATE)
+Action: Block pymilvus 3.0.6 in package proxies and egress to 131.162.125.176, purge cached copies or images built since Dec 21, pin 3.0.5, and rotate AWS, Kubernetes, Git, Vault, and AI CLI secrets on any host that imported 3.0.6.
+Ref: https://security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750">Copy URL</button></div></div></article>
+<article class="p-card " id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Apple boringssl MitM &amp; Safari 27.3.1</h2></div><div class="p-sub">Apple macOS, Standalone Safari, Legacy iOS/iPadOS, watchOS, tvOS, visionOS, HomeView &amp; HomePod</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 3.1 8.1</span><span class="pill">CVE-2026-114015</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>UPDATE &amp; RELAUNCH</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> All 15 Dec 21 Apple software channels prior to fixed builds: macOS Golden Gate &lt;27.3.1, Tahoe &lt;26.7.5, Sequoia &lt;15.8.5, Sonoma &lt;14.8.10; standalone Safari &lt;27.3.1 (Sequoia &amp; Tahoe); iOS/<wbr>iPadOS &lt;27.3.1 (same update as P2), legacy iOS/<wbr>iPadOS &lt;18.7.13, iPadOS &lt;26.7.5, iPadOS &lt;17.7.12; watchOS &lt;27.3.1 and &lt;26.6.2; tvOS &lt;27.3.1; visionOS &lt;27.3.1; HomeView &lt;27.3.1; and HomePod &lt;27.3.1. Sibling CVE-2026-145443 affects Safari, macOS Golden Gate, iOS/<wbr>iPadOS, visionOS, and HomeView &lt;27.3.1.</p><p class="meta-line"><strong>Status:</strong> No reported active exploitation as of Dec 22, 2026; neither CVE-2026-114015 nor CVE-2026-145443 is listed in CISA KEV (CISA ADP SSVC Dec 21 lists Exploitation: none for both).</p><p>CVE-2026-114015 (CISA ADP CVSS 3.1 8.1 High, CWE-295 improper certificate validation) in Apple&#x27;s boringssl component allows an attacker in a privileged network position to intercept network traffic without user interaction. Sibling WebKit flaw CVE-2026-145443 (CISA ADP CVSS 3.1 6.5 Medium, CWE-693, WebKit Bugzilla 336615) allows a website to determine a user&#x27;s IP address even with iCloud Private Relay turned on.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. PATCH MACOS &amp; LEGACY FLEETS</strong>Deploy macOS 27.3.1/<wbr>26.7.5/<wbr>15.8.5/<wbr>14.8.10, legacy iOS/<wbr>iPadOS 18.7.13, iPadOS 26.7.5/<wbr>17.7.12, and watchOS/<wbr>tvOS/<wbr>visionOS updates.</div><div class="flow-item"><strong>2. PUSH STANDALONE SAFARI 27.3.1</strong>Explicitly verify Safari 27.3.1 installs and relaunches on macOS Sequoia and Tahoe endpoints.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit MDM software-update inventories separately for standalone Safari 27.3.1 on macOS Sequoia and Tahoe endpoints—OS-only patch policies frequently miss standalone Safari releases—and confirm legacy iPhone XS/<wbr>XR and older iPad fleets receive 18.7.13, 26.7.5, or 17.7.12 and complete browser relaunches.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Prioritize traveling macOS and iOS users ahead of holiday travel on untrusted hotel and airport Wi-Fi networks, where privileged-network certificate-validation flaws pose the highest interception risk.</div><details class="why-details"><summary>Why it matters</summary><p>A network-level certificate-validation flaw spanning 15 Apple release channels—paired with easily overlooked standalone Safari updates on Sequoia and Tahoe—warrants prompt fleet-wide MDM verification.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-22::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-114015" target="_blank" rel="noopener noreferrer">CVE-2026-114015 (cve.org) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener noreferrer">Apple Security Releases — December 21, 2026 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-114015] Apple boringssl MitM &amp; Safari 27.3.1 — CVSS 3.1 8.1 (UPDATE &amp; RELAUNCH)
+Action: Deploy Apple&#x27;s Dec 21 updates across macOS (27.3.1, 26.7.5, 15.8.5, 14.8.10), standalone Safari 27.3.1, legacy iOS/iPadOS (18.7.13, iPadOS 26.7.5/17.7.12), and watchOS/tvOS/visionOS/HomePod to close CVE-2026-114015 and sibling WebKit CVE-2026-145443.
+Ref: https://www.cve.org/CVERecord?id=CVE-2026-114015">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cve.org/CVERecord?id=CVE-2026-114015">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (4)</h2><table class="radar-table"><tbody><tr><td><strong>OpenAI Launches GPT-6.2 Cyber (Daybreak) &amp; Anthropic Ships Claude Opus 5.6 / Sonnet 5.6</strong> — OpenAI reported GPT-6.2 Cyber reached 82.7% Chrome renderer ACE on ExploitBench Plus, 100% on RemoteExploitBench, and 75.4% on hardened ExploitGym—demonstrating minimal-guidance binary exploit chaining and firmware patching without source code—while Anthropic released Opus 5.6 (91.2% internal CVE Rediscovery with safeguards off) and Sonnet 5.6 with tightened cyber, bio, and crypto safeguards.</td><td class="r-src"><a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Portugal&#x27;s Largest Bank (Caixa Geral de Depósitos) Recovers from Cyberattack as ECB Incidents Double</strong> — CGD restored its public website Dec 21 after a Dec 20 cyberattack suspended online and Caixadirecta mobile banking (progressive restoration expected through Dec 23 via CNCS/<wbr>CERT.PT; cards, Multibanco ATMs, and MB WAY remained live with no evidence of customer data compromise), as the ECB confirmed European banks reported 90 cyber incidents in 2026—double 2025&#x27;s 45.</td><td class="r-src"><a href="https://insight.tmcnet.com/insight/cyberattack-disrupts-online-banking-at-portugals-largest-bank-2eebb7" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>ShinyHunters &amp; BreachForums Founders Indicted by U.S. DOJ (PR 26-1522)</strong> — Unsealed Dec 21 in W.D. Wash., charging Adel Zohair El Mainy and Rafael Lenoir (arrested in France in 2025) over 60+ company breaches (2020–2021) and operating BreachForums (292,000+ members by March 2025), and charging El Mainy with demanding over $30M (collecting over $6.9M) in 2023–2025 extortion schemes—noting stolen data was not always destroyed after payment and shared accounts enabled ongoing activity.</td><td class="r-src"><a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted" target="_blank" rel="noopener noreferrer">Gov Advisory ↗</a></td></tr><tr><td><strong>Yazio Expands Breach Disclosure to 26.5 Million Users</strong> — German nutrition app Yazio disclosed via California and Texas filings (reported Dec 21) that a Nov 15 internal analytics breach exposed names, emails, dates of birth, health-adjacent metrics, invoice details, and Polar integration data for at least 26.5 million users (no passwords or full payment cards; Polar tokens revoked). Yazio warns potentially impacted users to stay vigilant against unsolicited phishing referencing transaction or invoice details.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Ivanti ITSM Cloud &amp; Storm-3429">P1 · Ivanti ITSM Cloud &amp; Storm-3429</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHKUlEQVR4nO3dMY4stxWFYT3BiULvwPtflXfg0GErVwmYMv1fkjP4vlhdVd1vDgo6IHl/fT6f34D/z++nHwB+AkGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEFAkCAgSBAQJAgIEgQECQKCBIF/rH3sj3/+q36S/8F///PvPTd6fs03t37z4zyvs/aTvrnO2n/ztHblpy/v9R3/uryRICBIEBAkCAgSBAQJAout3dNck7atw3lzo7W+6425Hu+NuR/5y+/15oHv/+vyRoKAIEFAkCAgSBAQJAhkrd3TwdJp54q4tRVoVVk0t/5t59q/BTv/ut7wRoKAIEFAkCAgSBAQJAgMtnYHrTVFQ/s9w7JoZ0dXrdnbtp35LG8kCAgSBAQJAoIEAUGCwM9s7arT3t5c+Y1qZd3Zju7Npxae8GfUet5IEBAkCAgSBAQJAoIEgcHW7qo2Zu1hdjZ7959rt9b+Vd/ry8ue5Y0EAUGCgCBBQJAgIEgQyFq7s3M/v3R2isRQc/VSNVV2bjrtly7/6/JGgoYgQUCQICBIEBAkCPz6fD6nnyGwsA3zthPY5nqzp53r+uyQBd4SJAgIEgQECQKCBIHFtXZnl5O92YaZPMxtDVjV4/3I+bBvmCELVxMkCAgSBAQJAls39u08zX3I3LKdtR/wqsU+a3ZOGJg7Tc0bCQKCBAFBgoAgQUCQILC4sW/uZKahaujs4+08sqsqMOcK1b/8NzsnFczxRoKAIEFAkCAgSBAQJAhkx3GdXTX3I6cp7tzfdrCGnTtRbOc/qDcSBAQJAoIEAUGCgCBBINshu2boEK+dx8+/URVK1d3nytKFQ8Xm2rada/a8kSAgSBAQJAgIEgQECQKDO2SrT725TuK2HbJnfbvVd2+u8+ZhnGsHxwgSBAQJAoIEAUGCQLZD9qla6bRwndtGVq45O1/0jaQW29nlGn0JVxMkCAgSBAQJAoIEgcPTKC5fcnbbiNudP+m2Mm3ndmYzZOFqggQBQYKAIEFAkCBweBrFtivv7LJ2LvraudZu2yTcsz2e1g6OESQICBIEBAkCggSBxWkUbxqSasPpQj+zsxMbOtvtb639OFctX3xa69/O7od98kaCgCBBQJAgIEgQECQIZDNkq62jSRuz1ontPA2vuvLBmREvHVx9t3blNd5IEBAkCAgSBAQJAoIEga3n2r0xdHDcXAc1Z+equbPNXnLrs0sKvZEgIEgQECQICBIEBAkC2Vq7p6r2uaoaOjvwdG5b6Ny9huq125o9byQICBIEBAkCggQBQYLAYmu3bTBBNXti7VNnG7m58QpzneHCL79zY7IZsnA1QYKAIEFAkCAgSBDIdsi+MVeCfXmjnQNGbxuUcNsA1r98aq7dtdYOvhlBgoAgQUCQICBIEBhca/fG3DbMhcsObcU9Pv1hbs/sVf80Z0+680aCgCBBQJAgIEgQECQILLZ2OweMJrMnbmuudp4+9+Z5qrtXnWFyEWvt4JsRJAgIEgQECQKCBIHr1toN9SpVv3S2bVu7cvW9hhrLnUscnWsHVxMkCAgSBAQJAoIEgcVz7Z7WDk/btlBt52SHuQVdc6XT5efa7dzrusYbCQKCBAFBgoAgQUCQILB1GsXTUFG27QS2zeN011TV6FXf67aK1RsJAoIEAUGCgCBBQJAgsLhD9mluq2ZSBM01cmufOjjr4bZ+cq5bc64dfDOCBAFBgoAgQUCQIJC1dpVtRVD1qadq4OnOAbs7+8mFj5z9Kd7wRoKAIEFAkCAgSBAQJAhsbe12LidbuNHcdYZG5Y5OcT240m+uLLXWDq4mSBAQJAgIEgQECQKH19oN7YXcuQJtZ4+3Zu7MuuS7V9t1z/JGgoAgQUCQICBIEBAkCAy2dlV1ttDqzB2Mtnav6oi/tSesPnX2LL6FWzvXDr4ZQYKAIEFAkCCwOPryNgv//1ptm0se5m9Vx4PNlQTJUqO5HmiN47jgGEGCgCBBQJAgIEgQWFwiNNeZvFGdOJWY25e28+T4uX/Qgyu8dv5VeCNBQJAgIEgQECQICBIEso19cw3JttJprQxcWxFXHQa281CxbeNDz/4tWWsHxwgSBAQJAoIEAUGCwOBxXN/ucPRqB+jOr7DWks19r4XfcOeG4mrT8ZM3EgQECQKCBAFBgoAgQeDw6MsfYOdm4ap0mjvXbqE6OzuFoKpYvZEgIEgQECQICBIEBAkCP7O1q5ZdDc1fGJ1qsXOoZtXjJbd+w+hLuJogQUCQICBIEBAkCAy2dgc3is4tzdrZ4+1cWTd34NvCZeceuJpz8eSNBAFBgoAgQUCQICBIEMhau7NTZZO7zxVBc+vW3lxn7b95Y9uCt9s6uidvJAgIEgQECQKCBAFBgsCvz+dz+hng2/NGgoAgQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYLAn85k5E05kIGuAAAAAElFTkSuQmCC" alt="QR code for Ivanti ITSM Cloud &amp; Storm-3429 — STORM-3429 • ITSM" /></div><a class="qr-domain" href="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/" target="_blank" rel="noopener noreferrer">nomios.co.uk ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Apple iOS 27.3.1 MobileBackup 0-Day">P2 · Apple iOS 27.3.1 MobileBackup 0-Day</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAFbElEQVR4nO3dMY4kRRBAUQbhYHID7n8qboCJ2Ri4lFYpfiiyhvfM1aqmpre/UtpQZn59Pp+fgP/m5+0XgO9ASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEfqke9Otvv1ePGvXXn3/8659Pv//Tzz319J6nz6+ec/r821S/rxUJAkKCgJAgICQICAkCQoKAkCCQzZGeVP9Pf+p0jjE9P6nmKtW8qPr7p+/zlu/DKSsSBIQEASFBQEgQEBIEhAQBIUFgfI70ZGuuMu27zkmmvf37YEWCgJAgICQICAkCQoKAkCAgJAiszZFuc3rO29Y5eNPn2p2+D/+wIkFASBAQEgSEBAEhQUBIEBASBMyRvrlqXjR9n9LbWZEgICQICAkCQoKAkCAgJAgICQJrc6S3zB+mz1s7vU+p+txumxe95fvwxIoEASFBQEgQEBIEhAQBIUFASBAYnyO9/d6eat4yfW7e1vtMn6f3FlYkCAgJAkKCgJAgICQICAkCQoJANkd6+36SU1v3JlXzpWn/t++DFQkCQoKAkCAgJAgICQJCgoCQIPD1+XySB02fhza9n6cy/T7V82/73E5V+6Cq76cVCQJCgoCQICAkCAgJAkKCgJAgsDZHquYelen5yfT5b7d9zt91HvXEigQBIUFASBAQEgSEBAEhQUBIEFg71276XqDTnzt9L9CTt8xbTm19nk+mP2crEgSEBAEhQUBIEBASBIQEASFBIJsjVfuRpucP0/tzbju/rnLb/Oe2z8eKBAEhQUBIEBASBIQEASFBQEgQyOZIla25wfQ85LveazQ9X7rtOU+sSBAQEgSEBAEhQUBIEBASBIQEgevmSJXpucHpz906r29rf9T073tqet5lRYKAkCAgJAgICQJCgoCQICAkCFw3R5q+Z2lrP8/WfUq37V968vb9WlYkCAgJAkKCgJAgICQICAkCQoJANkfamv9U73P6nOn9Lbft5zk1PRd64n4keDEhQUBIEBASBIQEASFBQEgQGN+PdDpvmZ4bnP7cap5z236brfnYFvcjwQsICQJCgoCQICAkCAgJAkKCwNfn80keVM0fpverTNvab3Pbc6Zt7Xd6YkWCgJAgICQICAkCQoKAkCAgJAisnWtXuW0fzm1zmK17n7bO/XM/EryYkCAgJAgICQJCgoCQICAkCIyfa/ekmgO8ZW6zdb/TtLfvR6pYkSAgJAgICQJCgoCQICAkCAgJAtkcaWtf0PTP3bq/6Mn0nOot+6Om77k6ZUWCgJAgICQICAkCQoKAkCAgJAhk9yO93W3nv209/y3n1N32fCsSBIQEASFBQEgQEBIEhAQBIUFgbT/SlmpusPWc2/ZfPdk6h3DrPEArEgSEBAEhQUBIEBASBIQEASFBYPx+pK3/15+eP2ztI9rad3Tqtjnb9PfQigQBIUFASBAQEgSEBAEhQUBIEBifIz25bV6xNX/Y2sc1ve+osvXvcsqKBAEhQUBIEBASBIQEASFBQEgQWJsj3WZrX1D1PpXp+5Gm50Jb9ztZkSAgJAgICQJCgoCQICAkCAgJAuZIP3A6Z6jmP285p+50PrN1fuA0KxIEhAQBIUFASBAQEgSEBAEhQWBtjnTbuWRPtvYj3WZ6P89tc7NTViQICAkCQoKAkCAgJAgICQJCgsD4HOktc5Wt99w6T2/r3qdqf9ep6d/XigQBIUFASBAQEgSEBAEhQUBIEPj6fD7b7wCvZ0WCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCPwNVY4U9dOgmqsAAAAASUVORK5CYII=" alt="QR code for Apple iOS 27.3.1 MobileBackup 0-Day — CVE-2026-145459" /></div><a class="qr-domain" href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener noreferrer">support.apple.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · pymilvus 3.0.6 PyPI Supply-Chain Attack">P3 · pymilvus 3.0.6 PyPI Supply-Chain Attack</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for pymilvus 3.0.6 PyPI Supply-Chain Attack — PYMILVUS 3.0.6" /></div><a class="qr-domain" href="https://security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750" target="_blank" rel="noopener noreferrer">security.snyk.io ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Apple boringssl MitM &amp; Safari 27.3.1">P4 · Apple boringssl MitM &amp; Safari 27.3.1</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Apple boringssl MitM &amp; Safari 27.3.1 — CVE-2026-114015" /></div><a class="qr-domain" href="https://www.cve.org/CVERecord?id=CVE-2026-114015" target="_blank" rel="noopener noreferrer">cve.org ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-21.html">← Older: Dec 21, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/nRLxzzt4Kh8" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 22, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-22",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 22, 2026",
+  "episodeDate": "2026-12-22",
+  "editionCode": "Daily · 2026-12-22",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-22T13:39:00Z",
+  "verifiedDisplay": "Dec 22, 2026 · 07:39 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 22, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "IVANTI IOC IPS",
+      "value": "13",
+      "note": "Storm-3429 • ITSM Cloud Halted",
+      "tone": "urgent"
+    },
+    {
+      "label": "APPLE MOBILEBACKUP",
+      "value": "0-DAY",
+      "note": "CVE-2026-145459 • iOS 27.3.1",
+      "tone": "urgent"
+    },
+    {
+      "label": "PYMILVUS 3.0.6",
+      "value": "9.3",
+      "note": "PyPI Supply Chain • Pin 3.0.5",
+      "tone": "urgent"
+    },
+    {
+      "label": "APPLE RELEASES",
+      "value": "15",
+      "note": "CVE-2026-114015 • Safari 27.3.1",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Ivanti ITSM Cloud \u0026 Storm-3429",
+      "qrSubtitle": "Storm-3429 • Ivanti ITSM Cloud \u0026 Entra ID Hunt",
+      "system": "Ivanti IT Service Management (ITSM) Cloud \u0026 Connected Microsoft Entra ID / M365 Tenants",
+      "cve": "STORM-3429 • ITSM",
+      "status": "NEW",
+      "affected": "All Ivanti ITSM cloud environments (suspended globally Dec 21 with no restoration ETA; isolated to ITSM cloud codebase and CI/CD per Ivanti) and connected downstream tenants (Microsoft Entra ID, Exchange Online, Microsoft Graph, Intune, Azure, and third-party SaaS integrations whose credentials were stored in Ivanti ITSM).",
+      "exploitationStatus": "Confirmed actively exploited as of Dec 22, 2026. Suspicious activity began Dec 17 in Ivanti's Washington (WAZ) region and spread to additional environments Dec 20. Ivanti attributes the attack to automated AI tooling including ARTEX abusing legitimate functionality (currently does not believe a zero-day was exploited). Microsoft tracks downstream Entra ID and Graph exploitation since Dec 19 as Storm-3429 and assesses use of an agentic offensive framework (AOF). Nomios UK CDOC confirmed successful non-interactive service-principal sign-ins and Graph queries starting around 01:38 UTC Dec 20; SecurityWeek reports at least one customer environment confirmed compromised.",
+      "sitrepNote": "Treat every credential stored inside Ivanti ITSM Cloud as exposed and rotate downstream Entra ID and M365 secrets out-of-band before Ivanti restores service; rely on behavioral Graph and service-principal hunting rather than the 13 published IP addresses alone.",
+      "summaryOrder": "Rotate all integration secrets stored in Ivanti ITSM Cloud immediately—prioritizing Entra ID, Exchange Online, and Microsoft Graph—block the 13 published IPv4 indicators, and hunt service-principal and Graph logs from at least Dec 17.",
+      "severity": "critical",
+      "cvss": "ACTIVE CLOUD INCIDENT",
+      "cvss_display": "",
+      "deadline": "ROTATE \u0026 HUNT",
+      "beat1": "Ivanti suspended all ITSM cloud environments globally on Dec 21 after attackers accessed a database holding customer-shared integration credentials. Because SaaS integrations authenticate via application client secrets rather than interactive user logins, Storm-3429 used stolen Ivanti service-principal credentials to authenticate directly to customer Microsoft Entra ID tenants without MFA prompts, query Microsoft Graph, search mailboxes, and establish persistence.",
+      "beat2": "Immediately rotate every application secret, API key, and service-account credential stored in Ivanti ITSM Cloud—prioritizing Email/Collaboration (Exchange Online, Microsoft Graph) and Identity/Access Management (Entra ID client secrets, SSO/service principals)—without waiting for ITSM cloud restoration. Block Ivanti's 13 published IPv4 addresses, evaluate blocking Tencent-hosted infrastructure and regional geo-restrictions (initial logins came from Hong Kong, China, and Singapore, though Ivanti expects regional pivoting), and trim over-privileged Entra ID permissions such as Mail.ReadWrite, Mail.Send, User.Read.All, and Directory.Read.All.",
+      "beat3": "Hunt from at least Dec 17, 2026 (Nomios guidance; Ivanti notes logs may show activity Dec 20 or earlier) against a 30-day baseline across Entra ID service-principal sign-in logs (AADServicePrincipalSignInLogs), Microsoft Graph activity logs (MicrosoftGraphActivityLogs for /organization, /users, /directoryRoles, /messages, /mailFolders), Entra AuditLogs (new secrets, certificates, permission grants, or ownership changes), and Exchange Online MailItemsAccessed records. Correlate Graph and Exchange audit logs by timestamp, mailbox identity, application ID, and message ID—do not filter Exchange logs solely by external attacker IP, because Graph access can log Microsoft infrastructure IP addresses. Note: SecurityWeek reports Ivanti observed roughly two dozen suspicious IP addresses total (13 published), and Nomios observed additional unpublished infrastructure.",
+      "tokens": [
+        "Storm-3429",
+        "13 Published IOC IPs",
+        "Rotate Entra Secrets",
+        "Hunt from Dec 17"
+      ],
+      "context": "Stolen SaaS integration secrets bypass MFA entirely—combining ITSM credential theft with automated agentic reconnaissance puts connected Microsoft 365 tenants at immediate risk even while Ivanti ITSM remains offline.",
+      "domain": "nomios.co.uk",
+      "advisoryPath": "nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance",
+      "advisoryUrl": "https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Ivanti ITSM Cloud \u0026 Storm-3429 — STORM-3429 • ITSM",
+      "iocs": [
+        "43.135.41[.]35",
+        "43.135.19[.]148",
+        "43.129.162[.]44",
+        "43.135.87[.]132",
+        "43.135.15[.]21",
+        "43.132.198[.]185",
+        "43.132.192[.]10",
+        "101.32.202[.]214",
+        "124.156.107[.]54",
+        "43.159.193[.]195",
+        "129.226.67[.]248",
+        "150.109.104[.]46",
+        "101.32.207[.]229"
+      ],
+      "secondaryAdvisoryUrl": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+      "secondaryAdvisoryType": "News Report",
+      "secondaryAdvisoryLabel": "BleepingComputer Coverage of Ivanti ITSM Cloud Shutdown",
+      "secondaryDomain": "bleepingcomputer.com",
+      "flowSteps": [
+        {
+          "step": "1. ROTATE STORED SECRETS",
+          "detail": "Revoke and reissue Entra ID client secrets, Graph/Exchange credentials, API keys, and service accounts shared with Ivanti ITSM Cloud."
+        },
+        {
+          "step": "2. BLOCK IOCS \u0026 TRIM SCOPE",
+          "detail": "Block the 13 published IPv4 addresses, evaluate Tencent/geo blocks, and remove unnecessary Graph mail/directory permissions."
+        },
+        {
+          "step": "3. HUNT ENTRA \u0026 GRAPH LOGS",
+          "detail": "Audit service-principal sign-ins, Graph queries, and Exchange MailItemsAccessed from at least Dec 17 against a 30-day baseline."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "Apple iOS 27.3.1 MobileBackup 0-Day",
+      "qrSubtitle": "CVE-2026-145459 • iOS \u0026 iPadOS 27.3.1",
+      "system": "Apple iOS \u0026 iPadOS (MobileBackup Framework)",
+      "cve": "CVE-2026-145459",
+      "status": "NEW",
+      "affected": "iOS and iPadOS versions prior to 27.3.1 on iPhone 11 and later, iPad Pro 12.9-inch (4th gen+), iPad Pro 11-inch (2nd gen+), iPad Air (4th gen+), iPad (9th gen+), and iPad mini (6th gen+). Fixed exclusively in iOS 27.3.1 and iPadOS 27.3.1 (which also bundle CVE-2026-114015 and CVE-2026-145443).",
+      "exploitationStatus": "Confirmed actively exploited zero-day as of Dec 22, 2026. Apple states it is aware of a report that CVE-2026-145459 may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3. Not listed in CISA KEV as of Dec 22 (catalog remains 2026.12.18); CISA ADP Vulnrichment (Dec 21 SSVC, updated Dec 22 04:56Z) still lists Exploitation: none.",
+      "sitrepNote": "Do not wait for formal CISA KEV listing—enforce a 24 to 48 hour MDM deadline with completed device restarts, prioritizing executives, legal, security, and traveling personnel who face elevated targeted spyware risk.",
+      "summaryOrder": "Enforce MDM installation of iOS 27.3.1 and iPadOS 27.3.1 across all eligible iPhones and iPads immediately to close the actively exploited MobileBackup SQLite zero-day.",
+      "severity": "critical",
+      "cvss": "ITW 0-DAY • CVSS 7.0",
+      "cvss_display": "",
+      "deadline": "UPDATE \u0026 RESTART",
+      "beat1": "CVE-2026-145459 (CISA ADP CVSS 3.1 7.0 High, CWE-89 SQL injection) is an actively exploited vulnerability in Apple's MobileBackup framework disclosed Dec 21 and credited to Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. Processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Apple resolved the flaw by restricting the folders where SQLite databases are processed during backup.",
+      "beat2": "Deploy iOS 27.3.1 and iPadOS 27.3.1 via MDM across all eligible corporate and BYOD iPhones and iPads. Note Apple's standard caveat that iOS and iPadOS cannot be downgraded after installing 27.3.1.",
+      "beat3": "Audit MDM compliance dashboards to confirm all eligible iPhone 11+ and supported iPad models report OS version 27.3.1 or later, flagging any unmanaged or stalled devices for follow-up.",
+      "tokens": [
+        "CVE-2026-145459",
+        "iOS / iPadOS 27.3.1",
+        "MobileBackup 0-Day",
+        "Not Yet in KEV"
+      ],
+      "context": "Apple's third actively exploited zero-day patched in 2026 targets a core backup framework—rapid MDM enforcement closes exposure before targeted spyware chains commoditize.",
+      "domain": "support.apple.com",
+      "advisoryPath": "support.apple.com/en-us/150281",
+      "advisoryUrl": "https://support.apple.com/en-us/150281",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Apple iOS 27.3.1 MobileBackup 0-Day — CVE-2026-145459",
+      "secondaryAdvisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-145459",
+      "secondaryAdvisoryType": "CVE Record",
+      "secondaryAdvisoryLabel": "CVE.org Record — CVE-2026-145459",
+      "secondaryDomain": "cve.org",
+      "flowSteps": [
+        {
+          "step": "1. PUSH IOS / IPADOS 27.3.1",
+          "detail": "Enforce immediate MDM installation of iOS 27.3.1 and iPadOS 27.3.1 across all supported corporate and BYOD fleets."
+        },
+        {
+          "step": "2. VERIFY COMPLIANCE",
+          "detail": "Confirm MDM inventory reports OS version 27.3.1+ and follow up on stalled or offline devices."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "pymilvus 3.0.6 PyPI Supply-Chain Attack",
+      "qrSubtitle": "SNYK-PYTHON-PYMILVUS-24652750 • Purge 3.0.6",
+      "system": "pymilvus (Official Python SDK for Milvus Vector Database)",
+      "cve": "PYMILVUS 3.0.6",
+      "status": "NEW",
+      "affected": "Python workstations, CI/CD runners, internal mirrors, and container images that downloaded, cached, or installed pymilvus 3.0.6 (published via GitHub Actions PyPI Trusted Publishing at 07:24:24 UTC Dec 22 per Socket/CSN; Snyk lists Introduced/Disclosed Dec 21, 2026). Version 3.0.6 has been removed from PyPI; version 3.0.5 is verified clean and remains the latest PyPI release.",
+      "exploitationStatus": "Malicious package published to PyPI; no confirmed credential exfiltration as of Dec 22, 2026. Socket flagged 3.0.6 three minutes and 30 seconds after upload and reported a programming error raised an exception before the HTTP upload; Snyk (SNYK-PYTHON-PYMILVUS-24652750, Snyk-assigned CVSS 4.0 9.3 Critical, CWE-506) specifies a ValueError raised while collecting ~/.kube was swallowed before the request was built.",
+      "sitrepNote": "Do not skip credential rotation solely because of the payload's ~/.kube bug—treat any environment that imported 3.0.6 as potentially exposed, and require signed commits plus human-approval release environments on your own PyPI Trusted Publishing pipelines.",
+      "summaryOrder": "Block pymilvus 3.0.6 in package proxies and egress to 131.162.125.176, purge cached copies or images built since Dec 21, pin 3.0.5, and rotate AWS, Kubernetes, Git, Vault, and AI CLI secrets on any host that imported 3.0.6.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CVSS 9.3",
+      "cvss_display": "",
+      "deadline": "PURGE \u0026 ROTATE",
+      "beat1": "A malicious GitHub commit (89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be) associated with the project's sre-ci-robot automation account (access vector unconfirmed) injected 163 lines into pymilvus/__init__.py and triggered the official PyPI Trusted Publishing workflow. Executing automatically upon import pymilvus in a background thread using only Python's standard library, the stealer harvests environment variables, /proc/1/environ, AWS, cloud, Kubernetes, Git/Git Credential Manager, GitLab, and HashiCorp Vault tokens, shell history, and auth/config files for Claude Code, OpenAI Codex, Gemini CLI, OpenCode, and OpenClaw—intending plain-HTTP upload to 131.162.125.176:8080/collect.",
+      "beat2": "Block pymilvus 3.0.6 in internal artifact proxies (Artifactory, Nexus) and block egress to 131.162.125.176. Remove 3.0.6 from lockfiles, package caches, internal mirrors, and container images, rebuild affected environments pinned to verified clean 3.0.5 (or a subsequent clean release), and from an unaffected system revoke and reissue AWS, Kubernetes, Git/GitLab, Vault, and AI CLI credentials accessible to any host that imported 3.0.6.",
+      "beat3": "Scan dependency manifests, lockfiles, SBOMs, CI caches, and container images built since Dec 21, 2026 (widened to cover Snyk's Dec 21 disclosure timestamp) for pymilvus 3.0.6 and modified pymilvus/__init__.py SHA-256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef. Check proxy and firewall logs for 131.162.125.176 and audit cloud, source-control, and AI API logs for anomalous calls.",
+      "tokens": [
+        "pymilvus 3.0.6",
+        "Pin 3.0.5",
+        "CWE-506 Malicious Code",
+        "Targets AI CLIs"
+      ],
+      "context": "Only an attacker coding bug prevented mass exfiltration across AI/RAG stacks where cloud IAM keys sit right next to Claude Code, Codex, and Gemini CLI credentials.",
+      "domain": "security.snyk.io",
+      "advisoryPath": "security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750",
+      "advisoryUrl": "https://security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750",
+      "advisoryType": "Reference",
+      "advisoryLabel": "pymilvus 3.0.6 PyPI Supply-Chain Attack — PYMILVUS 3.0.6",
+      "iocs": [
+        "pymilvus==3.0.6",
+        "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef (pymilvus/__init__.py SHA-256)",
+        "89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be (malicious commit)",
+        "131.162.125[.]176",
+        "hxxp://131.162.125[.]176:8080/collect"
+      ],
+      "secondaryAdvisoryUrl": "https://cybersecuritynews.com/pymilvus-3-0-6-supply-chain-attack/",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Cyber Security News Report on Socket.dev PyMilvus Findings",
+      "secondaryDomain": "cybersecuritynews.com",
+      "flowSteps": [
+        {
+          "step": "1. BLOCK 3.0.6 \u0026 C2 IP",
+          "detail": "Deny pymilvus==3.0.6 in internal artifact proxies and block outbound traffic to 131.162.125.176."
+        },
+        {
+          "step": "2. PURGE \u0026 PIN 3.0.5",
+          "detail": "Scan lockfiles, caches, and images since Dec 21; remove 3.0.6 and rebuild pinned to clean 3.0.5."
+        },
+        {
+          "step": "3. ROTATE SECRETS",
+          "detail": "From a clean host, revoke and rotate AWS, Kubernetes, Git, Vault, and AI CLI keys on any host that imported 3.0.6."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "Apple boringssl MitM \u0026 Safari 27.3.1",
+      "qrSubtitle": "CVE-2026-114015 • macOS, Safari 27.3.1 \u0026 Legacy Apple",
+      "system": "Apple macOS, Standalone Safari, Legacy iOS/iPadOS, watchOS, tvOS, visionOS, HomeView \u0026 HomePod",
+      "cve": "CVE-2026-114015",
+      "status": "NEW",
+      "affected": "All 15 Dec 21 Apple software channels prior to fixed builds: macOS Golden Gate \u003c27.3.1, Tahoe \u003c26.7.5, Sequoia \u003c15.8.5, Sonoma \u003c14.8.10; standalone Safari \u003c27.3.1 (Sequoia \u0026 Tahoe); iOS/iPadOS \u003c27.3.1 (same update as P2), legacy iOS/iPadOS \u003c18.7.13, iPadOS \u003c26.7.5, iPadOS \u003c17.7.12; watchOS \u003c27.3.1 and \u003c26.6.2; tvOS \u003c27.3.1; visionOS \u003c27.3.1; HomeView \u003c27.3.1; and HomePod \u003c27.3.1. Sibling CVE-2026-145443 affects Safari, macOS Golden Gate, iOS/iPadOS, visionOS, and HomeView \u003c27.3.1.",
+      "exploitationStatus": "No reported active exploitation as of Dec 22, 2026; neither CVE-2026-114015 nor CVE-2026-145443 is listed in CISA KEV (CISA ADP SSVC Dec 21 lists Exploitation: none for both).",
+      "sitrepNote": "Prioritize traveling macOS and iOS users ahead of holiday travel on untrusted hotel and airport Wi-Fi networks, where privileged-network certificate-validation flaws pose the highest interception risk.",
+      "summaryOrder": "Deploy Apple's Dec 21 updates across macOS (27.3.1, 26.7.5, 15.8.5, 14.8.10), standalone Safari 27.3.1, legacy iOS/iPadOS (18.7.13, iPadOS 26.7.5/17.7.12), and watchOS/tvOS/visionOS/HomePod to close CVE-2026-114015 and sibling WebKit CVE-2026-145443.",
+      "severity": "high",
+      "cvss": "HIGH • CVSS 8.1",
+      "cvss_display": "",
+      "deadline": "UPDATE \u0026 RELAUNCH",
+      "beat1": "CVE-2026-114015 (CISA ADP CVSS 3.1 8.1 High, CWE-295 improper certificate validation) in Apple's boringssl component allows an attacker in a privileged network position to intercept network traffic without user interaction. Sibling WebKit flaw CVE-2026-145443 (CISA ADP CVSS 3.1 6.5 Medium, CWE-693, WebKit Bugzilla 336615) allows a website to determine a user's IP address even with iCloud Private Relay turned on.",
+      "beat2": "Deploy macOS Golden Gate 27.3.1, Tahoe 26.7.5, Sequoia 15.8.5, and Sonoma 14.8.10; explicitly deploy standalone Safari 27.3.1 on macOS Sequoia and Tahoe endpoints; update legacy iOS/iPadOS 18.7.13, iPadOS 26.7.5, and iPadOS 17.7.12; and update watchOS (27.3.1 / 26.6.2), tvOS, visionOS, HomeView, and HomePod to 27.3.1 (iOS/iPadOS 27.3.1 is the same deployment as P2).",
+      "beat3": "Audit MDM software-update inventories separately for standalone Safari 27.3.1 on macOS Sequoia and Tahoe endpoints—OS-only patch policies frequently miss standalone Safari releases—and confirm legacy iPhone XS/XR and older iPad fleets receive 18.7.13, 26.7.5, or 17.7.12 and complete browser relaunches.",
+      "tokens": [
+        "CVE-2026-114015",
+        "CVE-2026-145443",
+        "Safari 27.3.1",
+        "15 Apple Channels"
+      ],
+      "context": "A network-level certificate-validation flaw spanning 15 Apple release channels—paired with easily overlooked standalone Safari updates on Sequoia and Tahoe—warrants prompt fleet-wide MDM verification.",
+      "domain": "cve.org",
+      "advisoryPath": "cve.org/CVERecord?id=CVE-2026-114015",
+      "advisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-114015",
+      "advisoryType": "CVE Record",
+      "advisoryLabel": "Apple boringssl MitM \u0026 Safari 27.3.1 — CVE-2026-114015",
+      "secondaryAdvisoryUrl": "https://support.apple.com/en-us/100100",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Apple Security Releases — December 21, 2026",
+      "secondaryDomain": "support.apple.com",
+      "flowSteps": [
+        {
+          "step": "1. PATCH MACOS \u0026 LEGACY FLEETS",
+          "detail": "Deploy macOS 27.3.1/26.7.5/15.8.5/14.8.10, legacy iOS/iPadOS 18.7.13, iPadOS 26.7.5/17.7.12, and watchOS/tvOS/visionOS updates."
+        },
+        {
+          "step": "2. PUSH STANDALONE SAFARI 27.3.1",
+          "detail": "Explicitly verify Safari 27.3.1 installs and relaunches on macOS Sequoia and Tahoe endpoints."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "OpenAI Launches GPT-6.2 Cyber (Daybreak) \u0026 Anthropic Ships Claude Opus 5.6 / Sonnet 5.6",
+      "summary": "OpenAI reported GPT-6.2 Cyber reached 82.7% Chrome renderer ACE on ExploitBench Plus, 100% on RemoteExploitBench, and 75.4% on hardened ExploitGym—demonstrating minimal-guidance binary exploit chaining and firmware patching without source code—while Anthropic released Opus 5.6 (91.2% internal CVE Rediscovery with safeguards off) and Sonnet 5.6 with tightened cyber, bio, and crypto safeguards.",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "domain": "openai.com",
+      "source": "OpenAI",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Portugal's Largest Bank (Caixa Geral de Depósitos) Recovers from Cyberattack as ECB Incidents Double",
+      "summary": "CGD restored its public website Dec 21 after a Dec 20 cyberattack suspended online and Caixadirecta mobile banking (progressive restoration expected through Dec 23 via CNCS/CERT.PT; cards, Multibanco ATMs, and MB WAY remained live with no evidence of customer data compromise), as the ECB confirmed European banks reported 90 cyber incidents in 2026—double 2025's 45.",
+      "url": "https://insight.tmcnet.com/insight/cyberattack-disrupts-online-banking-at-portugals-largest-bank-2eebb7",
+      "domain": "insight.tmcnet.com",
+      "source": "TMC Insight",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "ShinyHunters \u0026 BreachForums Founders Indicted by U.S. DOJ (PR 26-1522)",
+      "summary": "Unsealed Dec 21 in W.D. Wash., charging Adel Zohair El Mainy and Rafael Lenoir (arrested in France in 2025) over 60+ company breaches (2020–2021) and operating BreachForums (292,000+ members by March 2025), and charging El Mainy with demanding over $30M (collecting over $6.9M) in 2023–2025 extortion schemes—noting stolen data was not always destroyed after payment and shared accounts enabled ongoing activity.",
+      "url": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted",
+      "domain": "justice.gov",
+      "source": "U.S. DOJ",
+      "sourceType": "Gov Advisory"
+    },
+    {
+      "title": "Yazio Expands Breach Disclosure to 26.5 Million Users",
+      "summary": "German nutrition app Yazio disclosed via California and Texas filings (reported Dec 21) that a Nov 15 internal analytics breach exposed names, emails, dates of birth, health-adjacent metrics, invoice details, and Polar integration data for at least 26.5 million users (no passwords or full payment cards; Polar tokens revoked). Yazio warns potentially impacted users to stay vigilant against unsolicited phishing referencing transaction or invoice details.",
+      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/nRLxzzt4Kh8"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
