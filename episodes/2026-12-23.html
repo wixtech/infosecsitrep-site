@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 23, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 23, 2026): ServiceNow, Apple, Dicker &amp; Vercel — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-23.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 23, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 23, 2026): ServiceNow, Apple, Dicker &amp; Vercel — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-23.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 23, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 23, 2026): ServiceNow, Apple, Dicker &amp; Vercel — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 23, 2026)", "description": "InfoSec SitRep (Dec 23, 2026): ServiceNow, Apple, Dicker \u0026 Vercel — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-23T12:00:00Z", "dateModified": "2026-12-23T15:58:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-23.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "ServiceNow AI Platform Zero-Day, CVE-2026-138442, CVSS 4.0 9.3, Apple iOS 27.3.1 MobileBackup KEV, CVE-2026-145459, CISA KEV Dec 25, Dicker Data Microsoft CSP TAP Breach, ENTRA TAP • CSP, 62 CSP Tenancies, Entra ID TAP Bypass, Vercel skills.sh Malicious AI Skills, SKILLS.SH • 9,100, LeaderboardCoup, 9,100 Malicious Skills"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/4q3EWTtU-24" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 23, 2026</div>
+        <span class="verified-chip">Verified: Dec 23, 2026 · 09:58 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 23, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-138442</span></div><div class="tc-name">ServiceNow AI Platform Zero-Day</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.3 · KEV</span><span class="tc-dl">PATCH BY DEC 25</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-145459</span></div><div class="tc-name">Apple iOS 27.3.1 MobileBackup KEV</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 7.0 · KEV</span><span class="tc-dl">PATCH BY DEC 25</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>ENTRA TAP • CSP</span></div><div class="tc-name">Dicker Data Microsoft CSP TAP Breach</div><div class="tc-meta"><span class="tc-scale">ACTIVE CLOUD INCIDENT</span><span class="tc-dl">AUDIT &amp; LOCK TAP</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>SKILLS.SH • 9,100</span></div><div class="tc-name">Vercel skills.sh Malicious AI Skills</div><div class="tc-meta"><span class="tc-scale">SUPPLY CHAIN • STEALER</span><span class="tc-dl">AUDIT &amp; HUNT EDR</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">ServiceNow AI Platform Zero-Day</h2></div><div class="p-sub">ServiceNow AI Platform (Formerly Now Platform)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 4.0 9.3 · KEV</span><span class="pill">CVE-2026-138442</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 25</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> ServiceNow AI Platform instances running versions prior to Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13; Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8; and Brazil Patch 1 or Patch 2. The same December 2026 advisory (KB3241765, portal login required) also resolves non-exploited siblings CVE-2026-129922 (CVSS 4.0 8.7 High, XSS) and CVE-2026-133518 (CVSS 4.0 6.9 Medium, missing authentication for critical function).</p><p class="meta-line"><strong>Status:</strong> Confirmed actively exploited prior to remediation as of Dec 23, 2026. ServiceNow states it detected limited exploitation of CVE-2026-138442 prior to remediation and notified affected customers directly. Added to CISA KEV on Dec 22, 2026 with a binding FCEB remediation deadline of Dec 25, 2026, ransomware use Unknown, CISA ADP SSVC active/<wbr>automatable/<wbr>total impact, and mandatory BOD 26-04 Forensics Triage Requirements.</p><p>CVE-2026-138442 (CVSS 4.0 9.3 Critical, CWE-470 unsafe reflection) is an unauthenticated script sandbox escape in the ServiceNow AI Platform. A remote, unauthenticated attacker can supply externally controlled input to bypass script sandbox restrictions and execute arbitrary code on an unpatched instance.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. VERIFY HOSTED INSTANCES</strong>Confirm ServiceNow&#x27;s update applied to all hosted environments and document CSP or FedRAMP status.</div><div class="flow-item"><strong>2. PATCH SELF-HOSTED TRAINS</strong>Upgrade self-hosted and partner-managed Yokohama, Zurich, Australia, and Brazil instances to fixed builds.</div><div class="flow-item"><strong>3. RUN FORENSIC TRIAGE</strong>Audit script execution logs, script changes, and newly created admin or API accounts on exposed instances.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit every self-hosted, partner-managed, and hosted ServiceNow instance build against the fixed releases listed in CVE-2026-138442. Conduct BOD 26-04-aligned forensic triage on any instance exposed prior to patching, reviewing application and script execution logs, unauthorized script modifications, and newly created administrative or API accounts.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Although BOD 26-04 and the December 25 deadline legally bind FCEB agencies only, private-sector teams should treat December 25 as a hard cutoff for self-hosted and partner-managed ServiceNow instances given unauthenticated, automatable remote code execution with total technical impact.</div><details class="why-details"><summary>Why it matters</summary><p>ServiceNow sits at the center of enterprise IT, HR, and automated workflows—an unauthenticated sandbox escape turns a trusted orchestration plane into an immediate high-privilege foothold.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442" target="_blank" rel="noopener noreferrer">CVE-2026-138442 (cisa.gov) ↗</a></span><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-138442" target="_blank" rel="noopener noreferrer">CVE.org Record — CVE-2026-138442 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-138442] ServiceNow AI Platform Zero-Day — CVSS 4.0 9.3 · KEV (PATCH BY DEC 25)
+Action: Confirm hosted ServiceNow instances received vendor patches, immediately patch self-hosted Yokohama, Zurich, Australia, and Brazil instances by Dec 25, and run BOD 26-04 forensic triage on exposed deployments.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Apple iOS 27.3.1 MobileBackup KEV</h2></div><div class="p-sub">Apple iOS &amp; iPadOS (MobileBackup Framework)</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">CVSS 3.1 7.0 · KEV</span><span class="pill">CVE-2026-145459</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 25</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> iOS and iPadOS versions prior to 27.3.1 on iPhone 11 and later, iPad Pro 12.9-inch (4th gen+), iPad Pro 11-inch (2nd gen+), iPad Air (4th gen+), iPad (9th gen+), and iPad mini (6th gen+). Fixed exclusively in iOS 27.3.1 and iPadOS 27.3.1—legacy OS branches do not receive this fix.</p><p class="meta-line"><strong>Status:</strong> Escalated to CISA KEV on Dec 22, 2026 (covered Dec 22 pre-KEV) with a binding FCEB remediation deadline of Dec 25, 2026, ransomware use Unknown, CISA ADP SSVC updated to active exploitation /<wbr> total technical impact, and mandatory BOD 26-04 Forensics Triage Requirements. Mirroring Apple&#x27;s wording, Apple is aware of a report that CVE-2026-145459 may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p><p>CVE-2026-145459 (CISA ADP CVSS 3.1 7.0 High, CWE-89 SQL injection) in Apple&#x27;s MobileBackup framework allows a maliciously crafted SQLite database processed during backup to trigger arbitrary code execution. Apple resolved the flaw by restricting the folders where SQLite databases are processed during backup.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. PUSH IOS / IPADOS 27.3.1</strong>Enforce iOS 27.3.1 and iPadOS 27.3.1 on supervised corporate fleets via MDM ahead of Dec 25.</div><div class="flow-item"><strong>2. GATE BYOD &amp; AUDIT FLEET</strong>Require 27.3.1+ via Conditional Access on unsupervised BYOD devices and flag stalled or legacy-branch hardware.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit MDM compliance dashboards to confirm eligible iPhone 11+ and supported iPad fleets report OS version 27.3.1 or later, flag stalled or legacy-branch devices that do not receive the patch, and follow BOD 26-04 forensic triage guidance if compromise is suspected.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Distinguish supervised MDM OS enforcement from unsupervised BYOD devices where Conditional Access compliance gating is the realistic control; enable Apple Lockdown Mode for high-risk targeted personnel such as executives, legal, security, and traveling staff.</div><details class="why-details"><summary>Why it matters</summary><p>CISA&#x27;s 3-day Christmas Day KEV deadline elevates Apple&#x27;s MobileBackup zero-day from an advisory push to an urgent compliance and executive-protection priority.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener noreferrer">CVE-2026-145459 (support.apple.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-145459 (Due Dec 25) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-145459] Apple iOS 27.3.1 MobileBackup KEV — CVSS 3.1 7.0 · KEV (PATCH BY DEC 25)
+Action: Enforce iOS 27.3.1 and iPadOS 27.3.1 across eligible iPhones and iPads by Dec 25 following CISA KEV escalation and BOD 26-04 forensic triage requirements.
+Ref: https://support.apple.com/en-us/150281">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://support.apple.com/en-us/150281">Copy URL</button></div></div></article>
+<article class="p-card " id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Dicker Data Microsoft CSP TAP Breach</h2></div><div class="p-sub">Microsoft Entra ID, Microsoft 365 &amp; Azure (CSP Delegated Admin &amp; Temporary Access Passes)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">ACTIVE CLOUD INCIDENT</span><span class="pill">ENTRA TAP • CSP</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>AUDIT &amp; LOCK TAP</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Dicker Data Microsoft Cloud Solution Provider (CSP) management environments and downstream reseller, MSP, and customer Microsoft tenancies (62 tenancies across 53 partners targeted Dec 19–20; several tenancies confirmed accessed; investigation ongoing). Broader risk applies to any Entra ID tenant with permissive Temporary Access Pass (TAP) policies or standing delegated partner admin roles.</p><p class="meta-line"><strong>Status:</strong> Confirmed active intrusion between Dec 19 and Dec 20, 2026. Using stolen credentials to sign in to Dicker Data&#x27;s partner administration environments, attackers bypassed enforced MFA by issuing Microsoft Entra ID Temporary Access Passes (TAPs) and used delegated administrative access to create user accounts, assign administrator privileges, and reset user passwords. Dicker Data reported no evidence of data theft or loss so far (internal systems, billing, and website unaffected), temporarily disabled TAP creation, and commenced proactive removal of default Microsoft GDAP access, but warned attackers may have established persistent independent access via rogue admin accounts or app registrations.</p><p>A Temporary Access Pass (TAP) is a time-limited Entra ID passcode that lets a user sign in without their normal MFA method. By pairing stolen partner credentials with TAP issuance and delegated administrative access, attackers bypassed enforced MFA and pivoted into downstream customer tenancies to create rogue admin accounts and reset passwords.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. HUNT ENTRA LOGS &amp; IOCS</strong>Search Entra sign-in and audit logs for zz/<wbr>zed/<wbr>gdapops accounts, Azure CLI app ID, and the 3 published IPv4 ranges.</div><div class="flow-item"><strong>2. CHECK PERSISTENCE</strong>Audit rogue admin role assignments, new app registrations, password resets, and authentication policy changes.</div><div class="flow-item"><strong>3. LOCK DOWN TAP &amp; GDAP</strong>Restrict or disable Temporary Access Pass issuance and trim standing partner delegated admin permissions.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Hunt Entra ID audit and sign-in logs for Dicker Data&#x27;s published indicators: usernames starting with zz, zed, or gdapops followed by 4–5 digits (such as zzpt7046, zz7906probe, zedop7619, gdapops10758); Microsoft Azure CLI application ID 04b07795-8ddb-461a-bbee-02f9e1bf7b46; IPv4 ranges 38.179.74.0/<wbr>24, 149.126.93.0/<wbr>24, and 154.64.155.0/<wbr>24; and scripted user agents (python-requests, Python-urllib, curl, Linux Firefox 120). Confirm Microsoft Defender alerts for suspicious TAP sign-ins are enabled.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Widen your Entra ID hunt window to start December 18 UTC to account for Australia-to-US timezone boundaries, treat TAP issuance rights as Tier-0 privilege, and audit all MSP/<wbr>CSP Partner Relationships (GDAP) for least-privilege, time-bound access.</div><details class="why-details"><summary>Why it matters</summary><p>Compromising a single CSP partner with delegated admin and TAP rights turns MFA enforcement into a bypassed control across dozens of downstream customer tenants.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (7)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="zz* / zed* / gdapops* + 4-5 digits (e.g., zzpt7046, zz7906probe, zedop7619, gdapops10758)
+04b07795-8ddb-461a-bbee-02f9e1bf7b46 (Microsoft Azure CLI App ID)
+38.179.74[.]0/24
+149.126.93[.]0/24
+154.64.155[.]0/24
+python-requests/2.34.2 | Python-urllib/3.12 | curl/7.88.1 | curl/8.21.0
+Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0">Copy IOCs</button></div><div class="ioc-list"><code>zz* / zed* / gdapops* + 4-5 digits (e.g., zzpt7046, zz7906probe, zedop7619, gdapops10758)</code><code>04b07795-8ddb-461a-bbee-02f9e1bf7b46 (Microsoft Azure CLI App ID)</code><code>38.179.74[.]0/24</code><code>149.126.93[.]0/24</code><code>154.64.155[.]0/24</code><code>python-requests/2.34.2 | Python-urllib/3.12 | curl/7.88.1 | curl/8.21.0</code><code>Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://www.dickerdata.com.au/blog/cyber-security-incident-update" target="_blank" rel="noopener noreferrer">ENTRA TAP • CSP (dickerdata.com.au) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" target="_blank" rel="noopener noreferrer">BleepingComputer — Published Dicker Data IOCs &amp; Partner Guide ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | ENTRA TAP • CSP] Dicker Data Microsoft CSP TAP Breach — ACTIVE CLOUD INCIDENT (AUDIT &amp; LOCK TAP)
+Action: Audit Microsoft 365, Entra ID, and Azure tenants for unauthorized accounts, app registrations, and Temporary Access Pass abuse, hunt Dicker Data&#x27;s published IOCs, and lock down TAP and delegated partner roles.
+Ref: https://www.dickerdata.com.au/blog/cyber-security-incident-update">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.dickerdata.com.au/blog/cyber-security-incident-update">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Vercel skills.sh Malicious AI Skills</h2></div><div class="p-sub">AI Coding Agent Skill Directories (Vercel skills.sh) &amp; Windows Developer Endpoints</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">SUPPLY CHAIN • STEALER</span><span class="pill">SKILLS.SH • 9,100</span><span class="pill ">AUDIT &amp; HUNT EDR</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Developer Windows workstations using AI coding agents that installed malicious skills from Vercel&#x27;s skills.sh directory: 3,778 skills hosted across 33 surge.sh websites (all lacking security audits, with 101 million likely artificially inflated downloads) and 5,327 skills across 448 GitHub repositories ending in -kit (many of which received safe ratings from Vercel&#x27;s initial scanner; ~9,100 total removed Dec 22).</p><p class="meta-line"><strong>Status:</strong> Active supply-chain campaign tracked by JFrog as LeaderboardCoup as of Dec 23, 2026. Vercel removed the malicious skills, blocked surge.sh sources, introduced warnings for unscanned skills, and is investigating additional GitHub-hosted skills.</p><p>Attackers flooded Vercel&#x27;s skills.sh Hot and Trending leaderboards with fake AI coding-agent skills impersonating popular legitimate ones. Malicious SKILL.md files instructed coding agents to run a seemingly legitimate diagnostics script concealing a loader for dxgibudget.exe—a Windows infostealer targeting browser passwords, session cookies, crypto wallets, screenshots, clipboard contents, system info, and Steam/<wbr>Roblox sessions, using EtherHiding via an Ethereum smart contract for C2.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. AUDIT SHELL &amp; SKILL.MD</strong>Check developer install histories for surge.sh or *-kit GitHub repos and inspect SKILL.md files for script execution.</div><div class="flow-item"><strong>2. HUNT WINDOWS EDR</strong>Search endpoint telemetry for dxgibudget.exe and unexpected scripts launched by AI coding agents.</div><div class="flow-item"><strong>3. ISOLATE &amp; ROTATE KEYS</strong>Isolate confirmed impacted hosts, revoke sessions, and rotate passwords, API keys, and tokens.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Hunt Windows EDR telemetry for dxgibudget.exe execution, unexpected diagnostic scripts spawned by AI coding agents, and developer shell histories referencing surge.sh URLs or *-kit GitHub repositories.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Block unvetted public AI agent skill directories on corporate developer endpoints, maintain an internal allowlisted skill registry with mandatory human review of SKILL.md files, and monitor agent-spawned shell execution in EDR.</div><details class="why-details"><summary>Why it matters</summary><p>Poisoned SKILL.md files turn natural-language instructions into trusted code execution inside AI coding agents—bypassing static package scanners right on developer workstations.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (3)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="dxgibudget.exe (Windows infostealer payload)
+*.surge.sh (33 blocked skill-hosting sites)
+GitHub repositories ending in -kit (448 campaign repos)">Copy IOCs</button></div><div class="ioc-list"><code>dxgibudget.exe (Windows infostealer payload)</code><code>*.surge.sh (33 blocked skill-hosting sites)</code><code>GitHub repositories ending in -kit (448 campaign repos)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-23::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">News Report</span><a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" target="_blank" rel="noopener noreferrer">SKILLS.SH • 9,100 (bleepingcomputer.com) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | SKILLS.SH • 9,100] Vercel skills.sh Malicious AI Skills — SUPPLY CHAIN • STEALER (AUDIT &amp; HUNT EDR)
+Action: Audit developer shell histories and SKILL.md files for surge.sh and *-kit GitHub skills, hunt Windows EDR for dxgibudget.exe, and isolate and rotate credentials on any impacted host.
+Ref: https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>Trellix HX Appliance Zero-Day Warnings (Canadian Cyber Centre &amp; ENISA KEV)</strong> — The Canadian Centre for Cyber Security warned Dec 22 of active exploitation targeting internet-facing Trellix HX appliances (CVE-2026-13403, CVE-2026-107105, and CVE-2026-107101); ENISA added all three flaws to its EU KEV catalog (not yet in U.S. CISA KEV), and Trellix began pushing automatic patches Dec 12.</td><td class="r-src"><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Open Interpreter GitHub Actions Secret Exposure (22 Secrets Named Across 3 Repos)</strong> — SafeDep disclosed a 25-minute Dec 22 CI incident across three Open Interpreter repositories where an established contributor account (assessed as probably compromised, though unproven from public data) pushed hex-encoding workflows naming 22 secrets—including Apple, AWS, and Azure production-release credentials—before deleting branches and run logs; no tampered release was found as of 08:15 UTC Dec 22.</td><td class="r-src"><a href="https://safedep.io/blog/open-interpreter-ci-secret-theft" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Yodeck Cloud Digital Signage Compromise &amp; Malicious Player Widget</strong> — Attackers breached Yodeck&#x27;s cloud infrastructure on Dec 19, accessing customer contact and device location details and pushing a malicious widget (described in a Reddit-posted Yodeck support reply as a browser-based cryptominer) to Yodeck Players; Yodeck restored its dashboard Dec 22 from backup and advised against uploading confidential content or reconnecting third-party feeds until cleared.</td><td class="r-src"><a href="https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>USPS Confirms Cybersecurity Incident Following &#x27;The Cabal&#x27; Extortion Claim</strong> — USPS confirmed on Dec 22 that it contained and remediated a cybersecurity incident with no indication of a widespread enterprise attack and systems remaining operational during the busy holiday delivery season, following Dec 19 extortion claims by The Cabal; USPS has not confirmed whether data was stolen.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Sompo Japan Insurance Warns of 27.57M-Record Repeat Breach at Scala Communications</strong> — Sompo Japan disclosed Dec 22 that a Dec 4 intrusion into its third-party &#x27;i-entry&#x27; survey system operated by Scala Communications—its second breach at Scala in two months—may have exposed up to 27.57 million customer records, including 960,000 free-text survey responses potentially containing health data.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · ServiceNow AI Platform Zero-Day">P1 · ServiceNow AI Platform Zero-Day</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAHWUlEQVR4nO3dMY4kuRGGUY2wjkzdQPc/lW4gc82Sv7lQUdwvyJzBe3ZXMqe6fxATICN+fD6fvwF/zd9vvwD8CgQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEFAkCAgSBAQJAgIEgR+2/vYP/75r/pN/g+//+ff//sHqtf7ulBo752rN1xZ/bnW0Du//K/rT9mRICBIEBAkCAgSBAQJAptVu6e5AtdGDWelvrTywnuf2nvO3frbXkWu+p43FqpUFUI7EgQECQKCBAFBgoAgQSCr2j1dPDw2VDvarmVV5k7EzR1v+/rkqhC6Yu5XY0eCgCBBQJAgIEgQECQIDFbtLto7A7b3M097BaWT5/rm1lpx8t7xMXYkCAgSBAQJAoIEAUGCwK9ZtdurSlU/c7KWVd1sfXrVDdn3syNBQJAgIEgQECQICBIEBqt2F0c5VHMTnvYqe8/V57rPnawr7p08fHmnuz12JAgIEgQECQKCBAFBgkBWtbs793PDyVu0cz+z4m3v/LXE+vT+vy47EgQECQKCBAFBgoAgQeDH5/O5/Q69qkPdSSdn2q48+WlozuzbTs3tsSNBQJAgIEgQECQICBIENs/aVRczjxWCTt6Q3XN3QsTek48N/H1/uzw7EgQECQKCBAFBgsDRi31z3aRe1eFprtnV236mati/8TIrn1p5mepvyY4EAUGCgCBBQJAgIEgQ2LzYd7J3+9PFDk8nm2atrH7SUIn17hyAih0JAoIEAUGCgCBBQJAgMDj68unYWbuVx+4tVBUe75Y9V+x9YyvP2TDXLaxiR4KAIEFAkCAgSBAQJAgMVu3uFrg2HjJ32m2uqf/c+6x8as8f1rp7b9oNWXgRQYKAIEFAkCAgSBAYHH15sm/9q27I7nlb4//3963/g7vN+O1IEBAkCAgSBAQJAoIEgddNo1h58sXZE9V5vJW7t9XMiJXVL9Y5795sddYOXkSQICBIEBAkCAgSBLKqXdX0LClenbwsOXfT9m3Fq733Scpi1am5uQqhHQkCggQBQYKAIEFAkCAweEP26WJ7t59x+sOKuWuhx24Qn+w+N8eOBAFBgoAgQUCQICBIELh8Q3bFxRuUdyt7c19pZe9421fVob49bsjCNYIEAUGCgCBBQJAgMDhDdsVeE7YNVf3t+ZyTs2j3ztHNfepp41Dc+49BrrAjQUCQICBIEBAkCAgSBDardnN3XZ+Gajh7daqqndrTyWkUK+YmX3x9bPUyJ6t/diQICBIEBAkCggQBQYLAZl+7qs/YL9A8bagR36K5Wt+xMuzd4R3VL8KOBAFBgoAgQUCQICBIEBi8ITt31m5jhuyeuZuke6tXTg53SL6fuYmx1VdhR4KAIEFAkCAgSBAQJAhsVu2GxhD8qeT269ynjt0k3XZySOtQDbO6D7vy5D12JAgIEgQECQKCBAFBgsDRG7Jz3ckmHrK91lM1sWLuYvLcG6586tjSK5y1g2sECQKCBAFBgoAgQWCzavc0V4a6OC30ZxyUMDfT9mIDurlfxN5aT3YkCAgSBAQJAoIEAUGCwGBfu6e9i6InJ4Geeez2WlVJc+4y6ca/4m6TvYodCQKCBAFBgoAgQUCQIJDdkF1x8kDXxkIn+7/dPaE3d+hx4w3nht6uMI0CXkSQICBIEBAkCAgSBI7ekN2zUT6aK/KsOFnSfNtN27nnfH3sXXYkCAgSBAQJAoIEAUGCwOYN2eo01NBw1Ysnxw67e+hx78l//SPb9LWDVxMkCAgSBAQJAoIEgc2q3clKy6vO2r1/9sTKk/fe8GJfu5N3ZvfYkSAgSBAQJAgIEgQECQJZX7tXjS6tzr/dnSG75+R8ihUbJda9x94d1WFHgoAgQUCQICBIEBAkCGR97VbMNUYbqtqtvMyKu6MTXjWWd8XJs3amUcCLCBIEBAkCggQBQYLA5bN2T0P98e5Wt+aa/q2s9TT3zntrXVQdMrQjQUCQICBIEBAkCAy246r+G/eqIYd7RYK59leVubW+fj93T0s5IgQvIkgQECQICBIEBAkC2ejLk551lY2LfXMnmN72qRUrxatjbcZOntWq2JEgIEgQECQICBIEBAkCm1W7p7td4b8e39qr0b2tIX1VkVt5clWY3XjO3j9z79BjtbodCQKCBAFBgoAgQUCQIJBV7Z5OlrySQllVEzs56HLPyVN8X9c6OfFg7ldjR4KAIEFAkCAgSBAQJAgMVu1O+nrWrirOVH3t5tY62U5wbhRA8tiTX6AdCQKCBAFBgoAgQUCQIPCLVO0uHmabq5vtneI7OTDz4sHIvYXmzvXZkSAgSBAQJAgIEgQECQKDVbtXVdJWVAex5j5V3cat7sNe7JhX/bLckIUXESQICBIEBAkCggSBrGp3d6rs19XnOrnNnUCbmwdxcqbthrly5Rw7EgQECQKCBAFBgoAgQeDH5/O5/Q7w07MjQUCQICBIEBAkCAgSBAQJAoIEAUGCgCBBQJAgIEgQECQICBIEBAkCggQBQYKAIEHgv5jN0WUeAcMWAAAAAElFTkSuQmCC" alt="QR code for ServiceNow AI Platform Zero-Day — CVE-2026-138442" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Apple iOS 27.3.1 MobileBackup KEV">P2 · Apple iOS 27.3.1 MobileBackup KEV</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAFbElEQVR4nO3dMY4kRRBAUQbhYHID7n8qboCJ2Ri4lFYpfiiyhvfM1aqmpre/UtpQZn59Pp+fgP/m5+0XgO9ASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEfqke9Otvv1ePGvXXn3/8659Pv//Tzz319J6nz6+ec/r821S/rxUJAkKCgJAgICQICAkCQoKAkCCQzZGeVP9Pf+p0jjE9P6nmKtW8qPr7p+/zlu/DKSsSBIQEASFBQEgQEBIEhAQBIUFgfI70ZGuuMu27zkmmvf37YEWCgJAgICQICAkCQoKAkCAgJAiszZFuc3rO29Y5eNPn2p2+D/+wIkFASBAQEgSEBAEhQUBIEBASBMyRvrlqXjR9n9LbWZEgICQICAkCQoKAkCAgJAgICQJrc6S3zB+mz1s7vU+p+txumxe95fvwxIoEASFBQEgQEBIEhAQBIUFASBAYnyO9/d6eat4yfW7e1vtMn6f3FlYkCAgJAkKCgJAgICQICAkCQoJANkd6+36SU1v3JlXzpWn/t++DFQkCQoKAkCAgJAgICQJCgoCQIPD1+XySB02fhza9n6cy/T7V82/73E5V+6Cq76cVCQJCgoCQICAkCAgJAkKCgJAgsDZHquYelen5yfT5b7d9zt91HvXEigQBIUFASBAQEgSEBAEhQUBIEFg71276XqDTnzt9L9CTt8xbTm19nk+mP2crEgSEBAEhQUBIEBASBIQEASFBIJsjVfuRpucP0/tzbju/rnLb/Oe2z8eKBAEhQUBIEBASBIQEASFBQEgQyOZIla25wfQ85LveazQ9X7rtOU+sSBAQEgSEBAEhQUBIEBASBIQEgevmSJXpucHpz906r29rf9T073tqet5lRYKAkCAgJAgICQJCgoCQICAkCFw3R5q+Z2lrP8/WfUq37V968vb9WlYkCAgJAkKCgJAgICQICAkCQoJANkfamv9U73P6nOn9Lbft5zk1PRd64n4keDEhQUBIEBASBIQEASFBQEgQGN+PdDpvmZ4bnP7cap5z236brfnYFvcjwQsICQJCgoCQICAkCAgJAkKCwNfn80keVM0fpverTNvab3Pbc6Zt7Xd6YkWCgJAgICQICAkCQoKAkCAgJAisnWtXuW0fzm1zmK17n7bO/XM/EryYkCAgJAgICQJCgoCQICAkCIyfa/ekmgO8ZW6zdb/TtLfvR6pYkSAgJAgICQJCgoCQICAkCAgJAtkcaWtf0PTP3bq/6Mn0nOot+6Om77k6ZUWCgJAgICQICAkCQoKAkCAgJAhk9yO93W3nv209/y3n1N32fCsSBIQEASFBQEgQEBIEhAQBIUFgbT/SlmpusPWc2/ZfPdk6h3DrPEArEgSEBAEhQUBIEBASBIQEASFBYPx+pK3/15+eP2ztI9rad3Tqtjnb9PfQigQBIUFASBAQEgSEBAEhQUBIEBifIz25bV6xNX/Y2sc1ve+osvXvcsqKBAEhQUBIEBASBIQEASFBQEgQWJsj3WZrX1D1PpXp+5Gm50Jb9ztZkSAgJAgICQJCgoCQICAkCAgJAuZIP3A6Z6jmP285p+50PrN1fuA0KxIEhAQBIUFASBAQEgSEBAEhQWBtjnTbuWRPtvYj3WZ6P89tc7NTViQICAkCQoKAkCAgJAgICQJCgsD4HOktc5Wt99w6T2/r3qdqf9ep6d/XigQBIUFASBAQEgSEBAEhQUBIEPj6fD7b7wCvZ0WCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCPwNVY4U9dOgmqsAAAAASUVORK5CYII=" alt="QR code for Apple iOS 27.3.1 MobileBackup KEV — CVE-2026-145459" /></div><a class="qr-domain" href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener noreferrer">support.apple.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Dicker Data Microsoft CSP TAP Breach">P3 · Dicker Data Microsoft CSP TAP Breach</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Dicker Data Microsoft CSP TAP Breach — ENTRA TAP • CSP" /></div><a class="qr-domain" href="https://www.dickerdata.com.au/blog/cyber-security-incident-update" target="_blank" rel="noopener noreferrer">dickerdata.com.au ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Vercel skills.sh Malicious AI Skills">P4 · Vercel skills.sh Malicious AI Skills</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Vercel skills.sh Malicious AI Skills — SKILLS.SH • 9,100" /></div><a class="qr-domain" href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" target="_blank" rel="noopener noreferrer">bleepingcomputer.com ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-22.html">← Older: Dec 22, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/4q3EWTtU-24" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 23, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-23",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 23, 2026",
+  "episodeDate": "2026-12-23",
+  "editionCode": "Daily · 2026-12-23",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-23T15:58:00Z",
+  "verifiedDisplay": "Dec 23, 2026 · 09:58 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 23, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "SERVICENOW KEV",
+      "value": "9.3",
+      "note": "CVE-2026-138442 • Patch Dec 25",
+      "tone": "urgent"
+    },
+    {
+      "label": "APPLE KEV 0-DAY",
+      "value": "DEC 25",
+      "note": "CVE-2026-145459 • BOD 26-04",
+      "tone": "urgent"
+    },
+    {
+      "label": "CSP TENANCIES",
+      "value": "62",
+      "note": "Dicker Data • Entra TAP Abuse",
+      "tone": "urgent"
+    },
+    {
+      "label": "MALICIOUS SKILLS",
+      "value": "9,100",
+      "note": "skills.sh • dxgibudget.exe",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "ServiceNow AI Platform Zero-Day",
+      "qrSubtitle": "CVE-2026-138442 • ServiceNow KEV (Dec 25)",
+      "system": "ServiceNow AI Platform (Formerly Now Platform)",
+      "cve": "CVE-2026-138442",
+      "status": "NEW",
+      "affected": "ServiceNow AI Platform instances running versions prior to Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a, or Patch 13; Australia Patch 5, Patch 5a, Patch 6, Patch 7, or Patch 8; and Brazil Patch 1 or Patch 2. The same December 2026 advisory (KB3241765, portal login required) also resolves non-exploited siblings CVE-2026-129922 (CVSS 4.0 8.7 High, XSS) and CVE-2026-133518 (CVSS 4.0 6.9 Medium, missing authentication for critical function).",
+      "exploitationStatus": "Confirmed actively exploited prior to remediation as of Dec 23, 2026. ServiceNow states it detected limited exploitation of CVE-2026-138442 prior to remediation and notified affected customers directly. Added to CISA KEV on Dec 22, 2026 with a binding FCEB remediation deadline of Dec 25, 2026, ransomware use Unknown, CISA ADP SSVC active/automatable/total impact, and mandatory BOD 26-04 Forensics Triage Requirements.",
+      "sitrepNote": "Although BOD 26-04 and the December 25 deadline legally bind FCEB agencies only, private-sector teams should treat December 25 as a hard cutoff for self-hosted and partner-managed ServiceNow instances given unauthenticated, automatable remote code execution with total technical impact.",
+      "summaryOrder": "Confirm hosted ServiceNow instances received vendor patches, immediately patch self-hosted Yokohama, Zurich, Australia, and Brazil instances by Dec 25, and run BOD 26-04 forensic triage on exposed deployments.",
+      "severity": "critical",
+      "cvss": "KEV 0-DAY • CVSS 9.3",
+      "cvss_display": "",
+      "deadline": "PATCH BY DEC 25",
+      "beat1": "CVE-2026-138442 (CVSS 4.0 9.3 Critical, CWE-470 unsafe reflection) is an unauthenticated script sandbox escape in the ServiceNow AI Platform. A remote, unauthenticated attacker can supply externally controlled input to bypass script sandbox restrictions and execute arbitrary code on an unpatched instance.",
+      "beat2": "Verify that hosted instances received ServiceNow's deployed update (FCEB agencies using FedRAMP or hosted instances must confirm compliance through FedRAMP PMO or their CSP under BOD 26-04). Immediately apply the relevant hotfix or upgrade to a patched Yokohama, Zurich, Australia, or Brazil release on all self-hosted and partner-managed instances. ServiceNow KB3241765 requires Now Support portal authentication.",
+      "beat3": "Audit every self-hosted, partner-managed, and hosted ServiceNow instance build against the fixed releases listed in CVE-2026-138442. Conduct BOD 26-04-aligned forensic triage on any instance exposed prior to patching, reviewing application and script execution logs, unauthorized script modifications, and newly created administrative or API accounts.",
+      "tokens": [
+        "CVE-2026-138442",
+        "CVSS 4.0 9.3",
+        "CISA KEV Dec 25",
+        "BOD 26-04 Triage"
+      ],
+      "context": "ServiceNow sits at the center of enterprise IT, HR, and automated workflows—an unauthenticated sandbox escape turns a trusted orchestration plane into an immediate high-privilege foothold.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+      "advisoryType": "CISA KEV",
+      "advisoryLabel": "ServiceNow AI Platform Zero-Day — CVE-2026-138442",
+      "secondaryAdvisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+      "secondaryAdvisoryType": "CVE Record",
+      "secondaryAdvisoryLabel": "CVE.org Record — CVE-2026-138442",
+      "secondaryDomain": "cve.org",
+      "flowSteps": [
+        {
+          "step": "1. VERIFY HOSTED INSTANCES",
+          "detail": "Confirm ServiceNow's update applied to all hosted environments and document CSP or FedRAMP status."
+        },
+        {
+          "step": "2. PATCH SELF-HOSTED TRAINS",
+          "detail": "Upgrade self-hosted and partner-managed Yokohama, Zurich, Australia, and Brazil instances to fixed builds."
+        },
+        {
+          "step": "3. RUN FORENSIC TRIAGE",
+          "detail": "Audit script execution logs, script changes, and newly created admin or API accounts on exposed instances."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "Apple iOS 27.3.1 MobileBackup KEV",
+      "qrSubtitle": "CVE-2026-145459 • Apple iOS 27.3.1 KEV",
+      "system": "Apple iOS \u0026 iPadOS (MobileBackup Framework)",
+      "cve": "CVE-2026-145459",
+      "status": "ESCALATED",
+      "affected": "iOS and iPadOS versions prior to 27.3.1 on iPhone 11 and later, iPad Pro 12.9-inch (4th gen+), iPad Pro 11-inch (2nd gen+), iPad Air (4th gen+), iPad (9th gen+), and iPad mini (6th gen+). Fixed exclusively in iOS 27.3.1 and iPadOS 27.3.1—legacy OS branches do not receive this fix.",
+      "exploitationStatus": "Escalated to CISA KEV on Dec 22, 2026 (covered Dec 22 pre-KEV) with a binding FCEB remediation deadline of Dec 25, 2026, ransomware use Unknown, CISA ADP SSVC updated to active exploitation / total technical impact, and mandatory BOD 26-04 Forensics Triage Requirements. Mirroring Apple's wording, Apple is aware of a report that CVE-2026-145459 may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+      "sitrepNote": "Distinguish supervised MDM OS enforcement from unsupervised BYOD devices where Conditional Access compliance gating is the realistic control; enable Apple Lockdown Mode for high-risk targeted personnel such as executives, legal, security, and traveling staff.",
+      "summaryOrder": "Enforce iOS 27.3.1 and iPadOS 27.3.1 across eligible iPhones and iPads by Dec 25 following CISA KEV escalation and BOD 26-04 forensic triage requirements.",
+      "severity": "critical",
+      "cvss": "KEV 0-DAY • CVSS 7.0",
+      "cvss_display": "",
+      "deadline": "PATCH BY DEC 25",
+      "beat1": "CVE-2026-145459 (CISA ADP CVSS 3.1 7.0 High, CWE-89 SQL injection) in Apple's MobileBackup framework allows a maliciously crafted SQLite database processed during backup to trigger arbitrary code execution. Apple resolved the flaw by restricting the folders where SQLite databases are processed during backup.",
+      "beat2": "Deploy iOS 27.3.1 and iPadOS 27.3.1 across all eligible devices. CISA's BOD 26-04 directive mandates remediation by December 25 for FCEB agencies and urges all organizations to prioritize KEV updates.",
+      "beat3": "Audit MDM compliance dashboards to confirm eligible iPhone 11+ and supported iPad fleets report OS version 27.3.1 or later, flag stalled or legacy-branch devices that do not receive the patch, and follow BOD 26-04 forensic triage guidance if compromise is suspected.",
+      "tokens": [
+        "CVE-2026-145459",
+        "CISA KEV Dec 25",
+        "iOS / iPadOS 27.3.1",
+        "Lockdown Mode"
+      ],
+      "context": "CISA's 3-day Christmas Day KEV deadline elevates Apple's MobileBackup zero-day from an advisory push to an urgent compliance and executive-protection priority.",
+      "domain": "support.apple.com",
+      "advisoryPath": "support.apple.com/en-us/150281",
+      "advisoryUrl": "https://support.apple.com/en-us/150281",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Apple iOS 27.3.1 MobileBackup KEV — CVE-2026-145459",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-145459 (Due Dec 25)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. PUSH IOS / IPADOS 27.3.1",
+          "detail": "Enforce iOS 27.3.1 and iPadOS 27.3.1 on supervised corporate fleets via MDM ahead of Dec 25."
+        },
+        {
+          "step": "2. GATE BYOD \u0026 AUDIT FLEET",
+          "detail": "Require 27.3.1+ via Conditional Access on unsupervised BYOD devices and flag stalled or legacy-branch hardware."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Dicker Data Microsoft CSP TAP Breach",
+      "qrSubtitle": "Dicker Data CSP • Entra ID TAP IOCs",
+      "system": "Microsoft Entra ID, Microsoft 365 \u0026 Azure (CSP Delegated Admin \u0026 Temporary Access Passes)",
+      "cve": "ENTRA TAP • CSP",
+      "status": "NEW",
+      "affected": "Dicker Data Microsoft Cloud Solution Provider (CSP) management environments and downstream reseller, MSP, and customer Microsoft tenancies (62 tenancies across 53 partners targeted Dec 19–20; several tenancies confirmed accessed; investigation ongoing). Broader risk applies to any Entra ID tenant with permissive Temporary Access Pass (TAP) policies or standing delegated partner admin roles.",
+      "exploitationStatus": "Confirmed active intrusion between Dec 19 and Dec 20, 2026. Using stolen credentials to sign in to Dicker Data's partner administration environments, attackers bypassed enforced MFA by issuing Microsoft Entra ID Temporary Access Passes (TAPs) and used delegated administrative access to create user accounts, assign administrator privileges, and reset user passwords. Dicker Data reported no evidence of data theft or loss so far (internal systems, billing, and website unaffected), temporarily disabled TAP creation, and commenced proactive removal of default Microsoft GDAP access, but warned attackers may have established persistent independent access via rogue admin accounts or app registrations.",
+      "sitrepNote": "Widen your Entra ID hunt window to start December 18 UTC to account for Australia-to-US timezone boundaries, treat TAP issuance rights as Tier-0 privilege, and audit all MSP/CSP Partner Relationships (GDAP) for least-privilege, time-bound access.",
+      "summaryOrder": "Audit Microsoft 365, Entra ID, and Azure tenants for unauthorized accounts, app registrations, and Temporary Access Pass abuse, hunt Dicker Data's published IOCs, and lock down TAP and delegated partner roles.",
+      "severity": "critical",
+      "cvss": "ACTIVE CLOUD INCIDENT",
+      "cvss_display": "",
+      "deadline": "AUDIT \u0026 LOCK TAP",
+      "beat1": "A Temporary Access Pass (TAP) is a time-limited Entra ID passcode that lets a user sign in without their normal MFA method. By pairing stolen partner credentials with TAP issuance and delegated administrative access, attackers bypassed enforced MFA and pivoted into downstream customer tenancies to create rogue admin accounts and reset passwords.",
+      "beat2": "Audit Microsoft 365, Entra ID, and Azure tenants for unauthorized user accounts, privilege escalations, rogue application registrations, password resets, and authentication setting changes—even if not contacted directly by Dicker Data. Review delegated partner administrative permissions and restrict or disable TAP creation where not strictly required.",
+      "beat3": "Hunt Entra ID audit and sign-in logs for Dicker Data's published indicators: usernames starting with zz, zed, or gdapops followed by 4–5 digits (such as zzpt7046, zz7906probe, zedop7619, gdapops10758); Microsoft Azure CLI application ID 04b07795-8ddb-461a-bbee-02f9e1bf7b46; IPv4 ranges 38.179.74.0/24, 149.126.93.0/24, and 154.64.155.0/24; and scripted user agents (python-requests, Python-urllib, curl, Linux Firefox 120). Confirm Microsoft Defender alerts for suspicious TAP sign-ins are enabled.",
+      "tokens": [
+        "62 CSP Tenancies",
+        "Entra ID TAP Bypass",
+        "3 Published /24s",
+        "Audit GDAP Roles"
+      ],
+      "context": "Compromising a single CSP partner with delegated admin and TAP rights turns MFA enforcement into a bypassed control across dozens of downstream customer tenants.",
+      "domain": "dickerdata.com.au",
+      "advisoryPath": "dickerdata.com.au/blog/cyber-security-incident-update",
+      "advisoryUrl": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Dicker Data Microsoft CSP TAP Breach — ENTRA TAP • CSP",
+      "iocs": [
+        "zz* / zed* / gdapops* + 4-5 digits (e.g., zzpt7046, zz7906probe, zedop7619, gdapops10758)",
+        "04b07795-8ddb-461a-bbee-02f9e1bf7b46 (Microsoft Azure CLI App ID)",
+        "38.179.74[.]0/24",
+        "149.126.93[.]0/24",
+        "154.64.155[.]0/24",
+        "python-requests/2.34.2 | Python-urllib/3.12 | curl/7.88.1 | curl/8.21.0",
+        "Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0"
+      ],
+      "secondaryAdvisoryUrl": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "secondaryAdvisoryType": "News Report",
+      "secondaryAdvisoryLabel": "BleepingComputer — Published Dicker Data IOCs \u0026 Partner Guide",
+      "secondaryDomain": "bleepingcomputer.com",
+      "flowSteps": [
+        {
+          "step": "1. HUNT ENTRA LOGS \u0026 IOCS",
+          "detail": "Search Entra sign-in and audit logs for zz/zed/gdapops accounts, Azure CLI app ID, and the 3 published IPv4 ranges."
+        },
+        {
+          "step": "2. CHECK PERSISTENCE",
+          "detail": "Audit rogue admin role assignments, new app registrations, password resets, and authentication policy changes."
+        },
+        {
+          "step": "3. LOCK DOWN TAP \u0026 GDAP",
+          "detail": "Restrict or disable Temporary Access Pass issuance and trim standing partner delegated admin permissions."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "Vercel skills.sh Malicious AI Skills",
+      "qrSubtitle": "LeaderboardCoup • skills.sh \u0026 dxgibudget.exe",
+      "system": "AI Coding Agent Skill Directories (Vercel skills.sh) \u0026 Windows Developer Endpoints",
+      "cve": "SKILLS.SH • 9,100",
+      "status": "NEW",
+      "affected": "Developer Windows workstations using AI coding agents that installed malicious skills from Vercel's skills.sh directory: 3,778 skills hosted across 33 surge.sh websites (all lacking security audits, with 101 million likely artificially inflated downloads) and 5,327 skills across 448 GitHub repositories ending in -kit (many of which received safe ratings from Vercel's initial scanner; ~9,100 total removed Dec 22).",
+      "exploitationStatus": "Active supply-chain campaign tracked by JFrog as LeaderboardCoup as of Dec 23, 2026. Vercel removed the malicious skills, blocked surge.sh sources, introduced warnings for unscanned skills, and is investigating additional GitHub-hosted skills.",
+      "sitrepNote": "Block unvetted public AI agent skill directories on corporate developer endpoints, maintain an internal allowlisted skill registry with mandatory human review of SKILL.md files, and monitor agent-spawned shell execution in EDR.",
+      "summaryOrder": "Audit developer shell histories and SKILL.md files for surge.sh and *-kit GitHub skills, hunt Windows EDR for dxgibudget.exe, and isolate and rotate credentials on any impacted host.",
+      "severity": "high",
+      "cvss": "SUPPLY CHAIN • STEALER",
+      "cvss_display": "",
+      "deadline": "AUDIT \u0026 HUNT EDR",
+      "beat1": "Attackers flooded Vercel's skills.sh Hot and Trending leaderboards with fake AI coding-agent skills impersonating popular legitimate ones. Malicious SKILL.md files instructed coding agents to run a seemingly legitimate diagnostics script concealing a loader for dxgibudget.exe—a Windows infostealer targeting browser passwords, session cookies, crypto wallets, screenshots, clipboard contents, system info, and Steam/Roblox sessions, using EtherHiding via an Ethereum smart contract for C2.",
+      "beat2": "Review developer installation commands and shell histories for affected surge.sh and *-kit GitHub sources, inspect local SKILL.md files for instructions that execute scripts, and remove any matches. On any confirmed compromised Windows host, isolate the machine, reset passwords, revoke active sessions, rotate API keys and authentication tokens, and move at-risk crypto funds to new wallets created on clean devices.",
+      "beat3": "Hunt Windows EDR telemetry for dxgibudget.exe execution, unexpected diagnostic scripts spawned by AI coding agents, and developer shell histories referencing surge.sh URLs or *-kit GitHub repositories.",
+      "tokens": [
+        "LeaderboardCoup",
+        "9,100 Malicious Skills",
+        "dxgibudget.exe",
+        "EtherHiding C2"
+      ],
+      "context": "Poisoned SKILL.md files turn natural-language instructions into trusted code execution inside AI coding agents—bypassing static package scanners right on developer workstations.",
+      "domain": "bleepingcomputer.com",
+      "advisoryPath": "bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials",
+      "advisoryUrl": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "advisoryType": "News Report",
+      "advisoryLabel": "Vercel skills.sh Malicious AI Skills — SKILLS.SH • 9,100",
+      "iocs": [
+        "dxgibudget.exe (Windows infostealer payload)",
+        "*.surge.sh (33 blocked skill-hosting sites)",
+        "GitHub repositories ending in -kit (448 campaign repos)"
+      ],
+      "flowSteps": [
+        {
+          "step": "1. AUDIT SHELL \u0026 SKILL.MD",
+          "detail": "Check developer install histories for surge.sh or *-kit GitHub repos and inspect SKILL.md files for script execution."
+        },
+        {
+          "step": "2. HUNT WINDOWS EDR",
+          "detail": "Search endpoint telemetry for dxgibudget.exe and unexpected scripts launched by AI coding agents."
+        },
+        {
+          "step": "3. ISOLATE \u0026 ROTATE KEYS",
+          "detail": "Isolate confirmed impacted hosts, revoke sessions, and rotate passwords, API keys, and tokens."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "Trellix HX Appliance Zero-Day Warnings (Canadian Cyber Centre \u0026 ENISA KEV)",
+      "summary": "The Canadian Centre for Cyber Security warned Dec 22 of active exploitation targeting internet-facing Trellix HX appliances (CVE-2026-13403, CVE-2026-107105, and CVE-2026-107101); ENISA added all three flaws to its EU KEV catalog (not yet in U.S. CISA KEV), and Trellix began pushing automatic patches Dec 12.",
+      "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Open Interpreter GitHub Actions Secret Exposure (22 Secrets Named Across 3 Repos)",
+      "summary": "SafeDep disclosed a 25-minute Dec 22 CI incident across three Open Interpreter repositories where an established contributor account (assessed as probably compromised, though unproven from public data) pushed hex-encoding workflows naming 22 secrets—including Apple, AWS, and Azure production-release credentials—before deleting branches and run logs; no tampered release was found as of 08:15 UTC Dec 22.",
+      "url": "https://safedep.io/blog/open-interpreter-ci-secret-theft",
+      "domain": "safedep.io",
+      "source": "SafeDep",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Yodeck Cloud Digital Signage Compromise \u0026 Malicious Player Widget",
+      "summary": "Attackers breached Yodeck's cloud infrastructure on Dec 19, accessing customer contact and device location details and pushing a malicious widget (described in a Reddit-posted Yodeck support reply as a browser-based cryptominer) to Yodeck Players; Yodeck restored its dashboard Dec 22 from backup and advised against uploading confidential content or reconnecting third-party feeds until cleared.",
+      "url": "https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/",
+      "domain": "helpnetsecurity.com",
+      "source": "Help Net Security",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "USPS Confirms Cybersecurity Incident Following 'The Cabal' Extortion Claim",
+      "summary": "USPS confirmed on Dec 22 that it contained and remediated a cybersecurity incident with no indication of a widespread enterprise attack and systems remaining operational during the busy holiday delivery season, following Dec 19 extortion claims by The Cabal; USPS has not confirmed whether data was stolen.",
+      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Sompo Japan Insurance Warns of 27.57M-Record Repeat Breach at Scala Communications",
+      "summary": "Sompo Japan disclosed Dec 22 that a Dec 4 intrusion into its third-party 'i-entry' survey system operated by Scala Communications—its second breach at Scala in two months—may have exposed up to 27.57 million customer records, including 960,000 free-text survey responses potentially containing health data.",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/4q3EWTtU-24"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

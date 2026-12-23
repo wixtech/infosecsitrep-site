@@ -6,7 +6,19 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Top 4 Priority Actions — Dec 23, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-23.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-23.html</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] ServiceNow AI Platform Zero-Day (CVE-2026-138442)&lt;/strong&gt; [PATCH BY DEC 25]: Confirm hosted ServiceNow instances received vendor patches, immediately patch self-hosted Yokohama, Zurich, Australia, and Brazil instances by Dec 25, and run BOD 26-04 forensic triage on exposed deployments. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [ESCALATED] Apple iOS 27.3.1 MobileBackup KEV (CVE-2026-145459)&lt;/strong&gt; [PATCH BY DEC 25]: Enforce iOS 27.3.1 and iPadOS 27.3.1 across eligible iPhones and iPads by Dec 25 following CISA KEV escalation and BOD 26-04 forensic triage requirements. (&lt;a href="https://support.apple.com/en-us/150281"&gt;support.apple.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] Dicker Data Microsoft CSP TAP Breach (ENTRA TAP • CSP)&lt;/strong&gt; [AUDIT &amp;amp; LOCK TAP]: Audit Microsoft 365, Entra ID, and Azure tenants for unauthorized accounts, app registrations, and Temporary Access Pass abuse, hunt Dicker Data&amp;#x27;s published IOCs, and lock down TAP and delegated partner roles. (&lt;a href="https://www.dickerdata.com.au/blog/cyber-security-incident-update"&gt;dickerdata.com.au&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] Vercel skills.sh Malicious AI Skills (SKILLS.SH • 9,100)&lt;/strong&gt; [AUDIT &amp;amp; HUNT EDR]: Audit developer shell histories and SKILL.md files for surge.sh and *-kit GitHub skills, hunt Windows EDR for dxgibudget.exe, and isolate and rotate credentials on any impacted host. (&lt;a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/"&gt;bleepingcomputer.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"&gt;Trellix HX Appliance Zero-Day Warnings (Canadian Cyber Centre &amp;amp; ENISA KEV)&lt;/a&gt; · &lt;a href="https://safedep.io/blog/open-interpreter-ci-secret-theft"&gt;Open Interpreter GitHub Actions Secret Exposure (22 Secrets Named Across 3 Repos)&lt;/a&gt; · &lt;a href="https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/"&gt;Yodeck Cloud Digital Signage Compromise &amp;amp; Malicious Player Widget&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"&gt;USPS Confirms Cybersecurity Incident Following &amp;#x27;The Cabal&amp;#x27; Extortion Claim&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/"&gt;Sompo Japan Insurance Warns of 27.57M-Record Repeat Breach at Scala Communications&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/4q3EWTtU-24"&gt;https://youtube.com/shorts/4q3EWTtU-24&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Top 4 Priority Actions — Dec 22, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-22.html</link>
