@@ -6,7 +6,19 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Top 4 Priority Actions — Dec 24, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-24.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-24.html</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] Windows SMB 3.1.1 &amp;amp; Samba Nonce Reuse (CVE-2026-126983)&lt;/strong&gt; [MITIGATE &amp;amp; PATCH]: Inventory SMB-over-RDMA hosts first, enforce SMB encryption (Option 1 only) on RDMA nodes to avoid Bug Check 0x27 BSODs, apply Option 1 or 2 on non-RDMA Windows hosts, and patch Samba to 4.25.3, 4.24.10, or 4.23.14. (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"&gt;msrc.microsoft.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [NEW] Six Apart Movable Type Active KEVs (CVE-2026-125615)&lt;/strong&gt; [PATCH BY DEC 26]: Upgrade Movable Type to 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) by Dec 26, delete mt-wizard.cgi if patching is delayed, and execute BOD 26-04 forensic triage on exposed instances. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] MongoDB Ops Manager Auth Bypass (CVE-2026-155101)&lt;/strong&gt; [PATCH OR RESTRICT]: Upgrade self-hosted MongoDB Ops Manager to 8.0.29 or 9.0.3 immediately, or set mms.user.invitationOnly=true and restrict console access to VPN/internal networks. (&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-155101"&gt;cve.org&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [ESCALATED] Quantum CatDV Server KEV Zero-Days (CVE-2026-156441)&lt;/strong&gt; [PATCH BY DEC 26]: Upgrade all Quantum CatDV Server (formerly Square Box CatDV) instances to 10.8.1 by Dec 26 following CISA KEV escalation, and run BOD 26-04 forensic triage for rogue pre-patch admin accounts. (&lt;a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441"&gt;cisa.gov&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://sansec.io/research/quickfetch-supply-chain-attacks"&gt;QuickFetch Third-Party JavaScript Supply-Chain Skimming Hits DigiCert &amp;amp; Barnes &amp;amp; Noble&lt;/a&gt; · &lt;a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"&gt;Hunt.io Exposes Unattributed AI-Assisted Campaign Targeting 130+ Aerospace &amp;amp; Defense Targets&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"&gt;W3C Resets All Account Passwords After Nu HTML Checker RCE Intrusion&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/"&gt;Australian Federal Agencies Pause Online Services Over Holidays Following ASD Surge Warning&lt;/a&gt; · &lt;a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/"&gt;METR Red-Team Assessment Finds Internal Anthropic AI Agents Could Bypass Monitoring&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/dGoGWDLPWRs"&gt;https://youtube.com/shorts/dGoGWDLPWRs&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Top 4 Priority Actions — Dec 23, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-23.html</link>

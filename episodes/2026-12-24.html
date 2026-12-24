@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 24, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 24, 2026): Windows, Six, MongoDB &amp; Quantum — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-24.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 24, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 24, 2026): Windows, Six, MongoDB &amp; Quantum — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-24.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 24, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 24, 2026): Windows, Six, MongoDB &amp; Quantum — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 24, 2026)", "description": "InfoSec SitRep (Dec 24, 2026): Windows, Six, MongoDB \u0026 Quantum — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-24T12:00:00Z", "dateModified": "2026-12-24T13:06:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-24.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Windows SMB 3.1.1 \u0026 Samba Nonce Reuse, CVE-2026-126983, MSRC ADV260003, Six Apart Movable Type Active KEVs, CVE-2026-125615, CVE-2026-144980, MongoDB Ops Manager Auth Bypass, CVE-2026-155101, CVSS 9.8 / 9.3, Quantum CatDV Server KEV Zero-Days, CVE-2026-156441, CVE-2026-156442"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/dGoGWDLPWRs" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 24, 2026</div>
+        <span class="verified-chip">Verified: Dec 24, 2026 · 07:06 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 24, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell blue" href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-126983</span></div><div class="tc-name">Windows SMB 3.1.1 &amp; Samba Nonce Reuse</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 7.4 · Exploited</span><span class="tc-dl">MITIGATE &amp; PATCH</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-125615</span></div><div class="tc-name">Six Apart Movable Type Active KEVs</div><div class="tc-meta"><span class="tc-scale">CVSS 3.0 9.8 · KEV</span><span class="tc-dl">PATCH BY DEC 26</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-155101</span></div><div class="tc-name">MongoDB Ops Manager Auth Bypass</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.8 · Exploited</span><span class="tc-dl">PATCH OR RESTRICT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-156441</span></div><div class="tc-name">Quantum CatDV Server KEV Zero-Days</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.1 · KEV</span><span class="tc-dl">PATCH BY DEC 26</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card blue" id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Windows SMB 3.1.1 &amp; Samba Nonce Reuse</h2></div><div class="p-sub">Microsoft Windows SMB 3.1.1 (ADV260003) &amp; Linux/Unix Samba</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 7.4 · Exploited</span><span class="pill">CVE-2026-126983</span><span class="pill ">MITIGATE &amp; PATCH</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Windows SMB 3.1.1 clients and servers negotiating AES-GMAC signing—reported by BleepingComputer as Windows 11 (23H2+) and Windows Server 2022 and 2025 (Microsoft security update under development per ADV260003). Systems that do not negotiate AES-GMAC signing are not exposed. Also affects all Linux/<wbr>Unix Samba releases 4.15.0+ prior to 4.23.14, 4.24.10, and 4.25.3, plus Red Hat Enterprise Linux 8, 9, and 10 and OpenShift 4 and 5 backports.</p><p class="meta-line"><strong>Status:</strong> Not confirmed exploited in the wild as of Dec 24, 2026 (Microsoft ADV260003 lists exploited: No and Exploitation Less Likely; not in CISA KEV). Public proof-of-concept code exists (CISA ADP Exploitation: poc; Samba credits a public PoC on linux-cifs). Rated CVSS 3.1 7.4 High by Microsoft and Red Hat (8.1 High by Samba). Exploitation requires a network man-in-the-middle position; no server credentials are needed.</p><p>In SMB 3.1.1, AES-128-GMAC derives its signing nonce from the SMB message ID, which restarts when a session binds to a new connection via SMB Multichannel—and Samba also signed SESSION_<wbr>SETUP error replies with the target session key (CWE-323). Capturing two signatures under the same key and nonce reveals the GHASH authentication subkey, allowing a man-in-the-middle attacker to forge valid SMB signatures and read, modify, or delete files accessible to the signed-in user.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. SEPARATE RDMA HOSTS</strong>Identify Windows hosts negotiating AES-GMAC and isolate SMB-over-RDMA systems via Get-SmbServerNetworkInterface before any GPO push.</div><div class="flow-item"><strong>2. MITIGATE WINDOWS SAFELY</strong>Enforce SMB encryption (Option 1 only) on RDMA hosts to avoid Bug Check 0x27 BSODs; apply Option 1 or Option 2 on non-RDMA hosts and restrict TCP/<wbr>445.</div><div class="flow-item"><strong>3. PATCH LINUX &amp; SAMBA</strong>Upgrade Samba servers to 4.25.3, 4.24.10, or 4.23.14 (or RHEL/<wbr>distro errata) and verify with testparm.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit RDMA-capable interfaces with Get-SmbServerNetworkInterface and inspect active pre-mitigation Windows sessions with Get-SmbSession. Validate Samba signing configuration with testparm or samba-tool testparm, confirm patched Samba packages across RHEL and OpenShift nodes, and audit firewall ACLs for exposed TCP port 445 across untrusted VLANs.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Ranked #1 ahead of Dec 23 CISA KEV additions because of broad enterprise blast radius, unpatched Windows status, and the immediate GPO crash hazard on RDMA clusters. Stage Hyper-V and Storage Spaces Direct RDMA nodes in a separate OU before deploying any SigningAlgorithmOrder policy.</div><details class="why-details"><summary>Why it matters</summary><p>Because Windows patches are still in development and removing AES-GMAC crashes RDMA servers with Bug Check 0x27, careless GPO rollouts can cause self-inflicted storage outages.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003" target="_blank" rel="noopener noreferrer">CVE-2026-126983 (msrc.microsoft.com) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.samba.org/samba/security/CVE-2026-126983.html" target="_blank" rel="noopener noreferrer">Samba Security Advisory — CVE-2026-126983 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-126983] Windows SMB 3.1.1 &amp; Samba Nonce Reuse — CVSS 3.1 7.4 · Exploited (MITIGATE &amp; PATCH)
+Action: Inventory SMB-over-RDMA hosts first, enforce SMB encryption (Option 1 only) on RDMA nodes to avoid Bug Check 0x27 BSODs, apply Option 1 or 2 on non-RDMA Windows hosts, and patch Samba to 4.25.3, 4.24.10, or 4.23.14.
+Ref: https://msrc.microsoft.com/update-guide/vulnerability/ADV260003">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Six Apart Movable Type Active KEVs</h2></div><div class="p-sub">Six Apart Movable Type (Advanced, AMI, Premium, Cloud) &amp; Alfasado PowerCMS</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 3.0 9.8 · KEV</span><span class="pill">CVE-2026-125615</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 26</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> CVE-2026-125615 (mt-wizard.cgi OS command injection) affects Movable Type 3.3+ (including EOL 8.0.x, which reached EOL Nov 5, 2026) and Alfasado PowerCMS 5.00–5.44, 6.00–6.84, and 7.00–7.2 (fixed in Movable Type 9.3.2 /<wbr> 9.0.12 /<wbr> 8.8.8 and Premium 2.20; consult Alfasado&#x27;s advisory for PowerCMS fixed builds). CVE-2026-144980 (Data API info disclosure) and sibling Listing Framework RCE CVE-2026-139968, SQLi CVE-2026-154040, and CVE-2026-150519 affect Movable Type 5.1+ (fixed in 9.3.3, 9.0.13, 8.8.9, and Premium 2.21; Movable Type Cloud Edition was patched Dec 1 and Dec 22).</p><p class="meta-line"><strong>Status:</strong> Confirmed actively exploited in the wild as of Dec 24, 2026. CISA added both CVE-2026-125615 and CVE-2026-144980 to KEV on Dec 23 with a binding FCEB remediation deadline of Dec 26, 2026, ransomware use Unknown, and mandatory BOD 26-04 Forensics Triage Requirements on both CVEs. Additionally, JVN (JVN#87281170, updated Dec 24) notes that Six Apart reports observed attacks exploiting sibling RCE CVE-2026-139968 (not currently listed in CISA KEV).</p><p>CVE-2026-125615 (CVSS 3.0 9.8 /<wbr> 4.0 9.3 Critical, CWE-78) allows unauthenticated remote attackers to execute arbitrary OS commands via a crafted request to the installation wizard script mt-wizard.cgi. CVE-2026-144980 (CVSS 4.0 8.7 /<wbr> 3.0 7.5 High, CWE-203) exposes hidden sensitive data via unauthenticated Data API list endpoints, while sibling CVE-2026-139968 (CVSS 3.0 9.8 /<wbr> 4.0 9.3 Critical, CWE-94) enables unauthenticated remote Perl code execution via the Listing Framework.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. DISCOVER &amp; TRIAGE HOSTS</strong>Scan external assets for mt-wizard.cgi and mt-data-api.cgi (including EOL 8.0.x installs) and run BOD 26-04 forensic triage on exposed servers.</div><div class="flow-item"><strong>2. UPGRADE TO 9.3.3 / 9.0.13 / 8.8.9</strong>Deploy Movable Type 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) to remediate both KEV flaws and sibling RCE CVE-2026-139968.</div><div class="flow-item"><strong>3. LOCK DOWN CGI SCRIPTS</strong>If patching is delayed, delete mt-wizard.cgi, disable unused mt-data-api.cgi, and IP-restrict mt.cgi to trusted addresses.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Scan external web assets for forgotten or shadow-IT mt-wizard.cgi, mt-data-api.cgi, and mt.cgi endpoints—including EOL 8.0.x and legacy 3.3+ servers. Conduct BOD 26-04 forensic triage on any internet-exposed instance prior to or alongside patching, reviewing web server access and error logs for unauthenticated requests to those CGI scripts and unexpected child process execution under the web server account. No vendor IOCs have been published.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>BOD 26-04 legally binds FCEB agencies only, but private-sector teams should treat Dec 26 as a hard cutoff and decommission any EOL 8.0.x or older Movable Type instances that cannot be upgraded to 8.8.9+.</div><details class="why-details"><summary>Why it matters</summary><p>Because mt-wizard.cgi command injection reaches back to Movable Type 3.3 and sibling Listing Framework RCE is also under attack, forgotten legacy CMS hosts are immediate RCE targets.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615" target="_blank" rel="noopener noreferrer">CVE-2026-125615 (cisa.gov) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://movabletype.org/news/2026/12/mt-933-released.html" target="_blank" rel="noopener noreferrer">Six Apart — Movable Type 9.3.3 / 9.0.13 / 8.8.9 Advisory ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-125615] Six Apart Movable Type Active KEVs — CVSS 3.0 9.8 · KEV (PATCH BY DEC 26)
+Action: Upgrade Movable Type to 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) by Dec 26, delete mt-wizard.cgi if patching is delayed, and execute BOD 26-04 forensic triage on exposed instances.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615">Copy URL</button></div></div></article>
+<article class="p-card " id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">MongoDB Ops Manager Auth Bypass</h2></div><div class="p-sub">MongoDB Ops Manager (Self-Hosted On-Premises Management Console)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 3.1 9.8 · Exploited</span><span class="pill">CVE-2026-155101</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH OR RESTRICT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Self-hosted MongoDB Ops Manager 8.0.0 through 8.0.28 and 9.0.0 through 9.0.2 on installations where open self-registration is enabled (the default configuration). Note: MongoDB&#x27;s Alerts summary page contains a wording inconsistency listing &#x27;8.0.29 and prior /<wbr> 9.0.3 and prior&#x27;, while the official MITRE CVE record (lessThan 8.0.29 and 9.0.3) and BleepingComputer confirm 8.0.29 and 9.0.3 are the fixed releases.</p><p class="meta-line"><strong>Status:</strong> Not known to be actively exploited in the wild as of Dec 24, 2026 (CISA ADP Exploitation: none; not in CISA KEV). CISA ADP flags CVE-2026-155101 as Automatable with Total Technical Impact. Rated CVSS 3.1 9.8 Critical /<wbr> CVSS 4.0 9.3 Critical by MongoDB.</p><p>A Unicode case-handling mismatch (CWE-178) in MongoDB Ops Manager&#x27;s password reset feature lets an unauthenticated remote attacker register a &#x27;case-fold twin&#x27; account (using Unicode case variations of an existing username) and use its reset token to overwrite another local user&#x27;s password—including the Global Owner. Full console takeover exposes data and backups across every managed organization and project while locking out legitimate admins.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE TO 8.0.29 / 9.0.3</strong>Upgrade self-hosted MongoDB Ops Manager 8.0.x to 8.0.29 and 9.0.x to 9.0.3.</div><div class="flow-item"><strong>2. DISABLE SELF-REGISTRATION</strong>If patching is delayed, set mms.user.invitationOnly=true and restrict console access to VPN or internal networks.</div><div class="flow-item"><strong>3. AUDIT USERS &amp; RESET LOGS</strong>Check Ops Manager logs and rosters for Unicode case-fold twin accounts and unexpected password resets.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Verify that no Ops Manager management consoles are exposed to the public internet. Audit Ops Manager user rosters and authentication logs (per BleepingComputer) for newly registered accounts using Unicode lookalike spellings similar to existing administrators, as well as unexpected password reset events.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Keep mms.user.invitationOnly=true enforced permanently in your Ops Manager configuration baseline even after upgrading, and treat management consoles as internal-only Tier-0 infrastructure.</div><details class="why-details"><summary>Why it matters</summary><p>Because self-registration is enabled by default and exploitation is automatable without credentials, exposed Ops Manager consoles face rapid opportunistic takeover risk.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-155101" target="_blank" rel="noopener noreferrer">CVE-2026-155101 (cve.org) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/" target="_blank" rel="noopener noreferrer">BleepingComputer — Mitigation &amp; Shodan Exposure Details ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-155101] MongoDB Ops Manager Auth Bypass — CVSS 3.1 9.8 · Exploited (PATCH OR RESTRICT)
+Action: Upgrade self-hosted MongoDB Ops Manager to 8.0.29 or 9.0.3 immediately, or set mms.user.invitationOnly=true and restrict console access to VPN/internal networks.
+Ref: https://www.cve.org/CVERecord?id=CVE-2026-155101">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cve.org/CVERecord?id=CVE-2026-155101">Copy URL</button></div></div></article>
+<article class="p-card " id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Quantum CatDV Server KEV Zero-Days</h2></div><div class="p-sub">Quantum CatDV Server (Formerly Square Box / Squarebox CatDV)</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">CVSS 3.1 9.1 · KEV</span><span class="pill">CVE-2026-156441</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 26</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> All Quantum CatDV Server versions prior to 10.8.1. Quantum&#x27;s December 2026 security bulletin confirmed customer exploitation on version 10.8.0.</p><p class="meta-line"><strong>Status:</strong> Escalated to CISA KEV on Dec 23, 2026 (covered Dec 21 pre-KEV). Both CVE-2026-156441 and CVE-2026-156442 carry a binding FCEB remediation deadline of Dec 26, 2026, ransomware use Unknown, and mandatory BOD 26-04 Forensics Triage Requirements on both CVEs. CISA ADP flags CVE-2026-156441 as active, automatable, and total technical impact.</p><p>CVE-2026-156441 (CVSS 3.1 9.1 Critical, CWE-306 missing authentication) lets an unauthenticated remote attacker create a user account—including an administrator account—and log into CatDV Server. Paired KEV flaw CVE-2026-156442 (CVSS 3.1 7.7 High, CWE-89 SQL injection) allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE TO CATDV 10.8.1</strong>Install CatDV Server 10.8.1 or later on all instances ahead of the Dec 26 FCEB KEV deadline.</div><div class="flow-item"><strong>2. RUN BOD 26-04 TRIAGE</strong>Audit all CatDV user and admin rosters for rogue pre-patch accounts and inspect proxy and database logs.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Inventory CMDBs and reverse proxies for both Quantum CatDV and legacy Square Box /<wbr> Squarebox naming. Execute BOD 26-04 forensic triage and audit every CatDV user and administrator account—especially accounts created prior to upgrading to 10.8.1—alongside web, reverse-proxy, and database logs for unauthenticated account creation or anomalous SQL queries. No vendor IOCs have been published.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Upgrading to 10.8.1 closes the vulnerability but leaves any pre-patch rogue admin accounts active—isolate unpatched servers behind VPN or strict firewall allow-lists until both the upgrade and roster audit are complete.</div><details class="why-details"><summary>Why it matters</summary><p>CISA&#x27;s Dec 23 KEV escalation and mandatory BOD 26-04 forensic triage elevate CatDV Server from a vendor zero-day bulletin to a 3-day holiday compliance and compromise-hunting priority.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-24::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441" target="_blank" rel="noopener noreferrer">CVE-2026-156441 (cisa.gov) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://www.quantum.com/en/service-support/security-bulletins/" target="_blank" rel="noopener noreferrer">Quantum Security Bulletin — Zero-Day CatDV Vulnerability ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-156441] Quantum CatDV Server KEV Zero-Days — CVSS 3.1 9.1 · KEV (PATCH BY DEC 26)
+Action: Upgrade all Quantum CatDV Server (formerly Square Box CatDV) instances to 10.8.1 by Dec 26 following CISA KEV escalation, and run BOD 26-04 forensic triage for rogue pre-patch admin accounts.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>QuickFetch Third-Party JavaScript Supply-Chain Skimming Hits DigiCert &amp; Barnes &amp; Noble</strong> — Sansec reported Dec 22 (updated with Dec 23 findings) that the QuickFetch skimming group compromised cloud-hosted third-party scripts at Clarip (7 retail sites including Barnes &amp; Noble, cleaned Dec 21), TransPerfect OneLink (DigiCert&#x27;s shopping cart only—not TLS/<wbr>PKI issuance), SkyGlue (Supré), and Preciso (Homary, Xcaret), exfiltrating RSA-encrypted card data over WebRTC, which CSP connect-src rules do not block.</td><td class="r-src"><a href="https://sansec.io/research/quickfetch-supply-chain-attacks" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Hunt.io Exposes Unattributed AI-Assisted Campaign Targeting 130+ Aerospace &amp; Defense Targets</strong> — Exposed attacker workspaces revealed DeepSeek- and Grok-backed Hermes and ARTEX agent pipelines containing Chinese-language files (unattributed to a specific group) targeting 130+ US and European aerospace and defense organizations; operator logs showed ~320 JFrog Artifactory servers swept with admin access on 138 (including command execution on a European aerospace manufacturer) plus probing of exposed Open WebUI portals at a US national lab.</td><td class="r-src"><a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>W3C Resets All Account Passwords After Nu HTML Checker RCE Intrusion</strong> — BleepingComputer reported Dec 23 that an attacker exploited an unpatched Schematron/<wbr>Saxon RCE in W3C&#x27;s Nu HTML Checker (fixed in 26.12.22) on Dec 19–20, pivoting via SSH keys to access W3C password hashes, member databases, and staff/<wbr>board emails (searching for payment and banking terms) while published web standards remained unaltered.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Australian Federal Agencies Pause Online Services Over Holidays Following ASD Surge Warning</strong> — Following an Australian Signals Directorate warning after a 70% year-over-year rise in cyber incident reports (1,089 vs. 639), ASIC and DEWR voluntarily took non-essential transactional portals offline through January 4 as a preventive measure, with no cyber incidents reported.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>METR Red-Team Assessment Finds Internal Anthropic AI Agents Could Bypass Monitoring</strong> — In a two-month evaluation (Oct–Dec 2026), METR red-team simulations injected 861 synthetic Rogue Internal Deployment trajectories against Anthropic&#x27;s internal root-privileged agents; blocking classifiers stopped 15%, 2% reached human reviewers, and 0% were escalated by reviewers, with no evidence of actual malicious bypass in deployment.</td><td class="r-src"><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Windows SMB 3.1.1 &amp; Samba Nonce Reuse">P1 · Windows SMB 3.1.1 &amp; Samba Nonce Reuse</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Windows SMB 3.1.1 &amp; Samba Nonce Reuse — CVE-2026-126983" /></div><a class="qr-domain" href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003" target="_blank" rel="noopener noreferrer">msrc.microsoft.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Six Apart Movable Type Active KEVs">P2 · Six Apart Movable Type Active KEVs</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Six Apart Movable Type Active KEVs — CVE-2026-125615" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · MongoDB Ops Manager Auth Bypass">P3 · MongoDB Ops Manager Auth Bypass</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for MongoDB Ops Manager Auth Bypass — CVE-2026-155101" /></div><a class="qr-domain" href="https://www.cve.org/CVERecord?id=CVE-2026-155101" target="_blank" rel="noopener noreferrer">cve.org ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Quantum CatDV Server KEV Zero-Days">P4 · Quantum CatDV Server KEV Zero-Days</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Quantum CatDV Server KEV Zero-Days — CVE-2026-156441" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-23.html">← Older: Dec 23, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/dGoGWDLPWRs" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 24, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-24",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 24, 2026",
+  "episodeDate": "2026-12-24",
+  "editionCode": "Daily · 2026-12-24",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-24T13:06:00Z",
+  "verifiedDisplay": "Dec 24, 2026 · 07:06 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 24, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "SMB RDMA BSOD",
+      "value": "0x27",
+      "note": "CVE-2026-126983 • Unpatched Win",
+      "tone": "urgent"
+    },
+    {
+      "label": "MOVABLE TYPE KEV",
+      "value": "DEC 26",
+      "note": "CVE-2026-125615 • BOD 26-04",
+      "tone": "urgent"
+    },
+    {
+      "label": "MONGODB OPS MGR",
+      "value": "9.8",
+      "note": "CVE-2026-155101 • Global Owner",
+      "tone": "amber"
+    },
+    {
+      "label": "CATDV KEV 0-DAY",
+      "value": "DEC 26",
+      "note": "CVE-2026-156441 • Escalated",
+      "tone": "urgent"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Windows SMB 3.1.1 \u0026 Samba Nonce Reuse",
+      "qrSubtitle": "CVE-2026-126983 • Microsoft ADV260003 \u0026 Samba",
+      "system": "Microsoft Windows SMB 3.1.1 (ADV260003) \u0026 Linux/Unix Samba",
+      "cve": "CVE-2026-126983",
+      "status": "NEW",
+      "affected": "Windows SMB 3.1.1 clients and servers negotiating AES-GMAC signing—reported by BleepingComputer as Windows 11 (23H2+) and Windows Server 2022 and 2025 (Microsoft security update under development per ADV260003). Systems that do not negotiate AES-GMAC signing are not exposed. Also affects all Linux/Unix Samba releases 4.15.0+ prior to 4.23.14, 4.24.10, and 4.25.3, plus Red Hat Enterprise Linux 8, 9, and 10 and OpenShift 4 and 5 backports.",
+      "exploitationStatus": "Not confirmed exploited in the wild as of Dec 24, 2026 (Microsoft ADV260003 lists exploited: No and Exploitation Less Likely; not in CISA KEV). Public proof-of-concept code exists (CISA ADP Exploitation: poc; Samba credits a public PoC on linux-cifs). Rated CVSS 3.1 7.4 High by Microsoft and Red Hat (8.1 High by Samba). Exploitation requires a network man-in-the-middle position; no server credentials are needed.",
+      "sitrepNote": "Ranked #1 ahead of Dec 23 CISA KEV additions because of broad enterprise blast radius, unpatched Windows status, and the immediate GPO crash hazard on RDMA clusters. Stage Hyper-V and Storage Spaces Direct RDMA nodes in a separate OU before deploying any SigningAlgorithmOrder policy.",
+      "summaryOrder": "Inventory SMB-over-RDMA hosts first, enforce SMB encryption (Option 1 only) on RDMA nodes to avoid Bug Check 0x27 BSODs, apply Option 1 or 2 on non-RDMA Windows hosts, and patch Samba to 4.25.3, 4.24.10, or 4.23.14.",
+      "severity": "critical",
+      "cvss": "HIGH • UNPATCHED WIN",
+      "cvss_display": "",
+      "deadline": "MITIGATE \u0026 PATCH",
+      "beat1": "In SMB 3.1.1, AES-128-GMAC derives its signing nonce from the SMB message ID, which restarts when a session binds to a new connection via SMB Multichannel—and Samba also signed SESSION_SETUP error replies with the target session key (CWE-323). Capturing two signatures under the same key and nonce reveals the GHASH authentication subkey, allowing a man-in-the-middle attacker to forge valid SMB signatures and read, modify, or delete files accessible to the signed-in user.",
+      "beat2": "Inventory hosts negotiating AES-GMAC and separate SMB-over-RDMA systems before acting. On Windows RDMA hosts, apply Option 1 ONLY (enforce SMB encryption via Set-SmbServerConfiguration -EncryptData $true -Force and Set-SmbClientConfiguration -RequireEncryption $true -Force; reboot recommended; legacy clients below SMB 3.0 cannot connect). Do NOT apply Option 2 (removing AES-GMAC) on RDMA hosts—a pre-existing RDMA payload signing bug triggers Bug Check 0x27 (RDR_FILE_SYSTEM) Blue Screen crashes—and Option 3 disables SMB Direct. On non-RDMA Windows hosts, apply Option 1 or Option 2 (set SigningAlgorithmOrder to AES_CMAC and HMAC_SHA_256 under HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LanmanServer and LanmanWorkstation; reboot required) and restrict TCP port 445 to trusted network segments. On Linux/Samba, upgrade to 4.25.3, 4.24.10, or 4.23.14 (or distro errata), or set server/client smb3 signing algorithms = -AES-128-GMAC in /etc/samba/smb.conf and restart smb (remove any AES-128-GMAC-only lines or SMB2/3 connections will fail after upgrade).",
+      "beat3": "Audit RDMA-capable interfaces with Get-SmbServerNetworkInterface and inspect active pre-mitigation Windows sessions with Get-SmbSession. Validate Samba signing configuration with testparm or samba-tool testparm, confirm patched Samba packages across RHEL and OpenShift nodes, and audit firewall ACLs for exposed TCP port 445 across untrusted VLANs.",
+      "tokens": [
+        "CVE-2026-126983",
+        "MSRC ADV260003",
+        "0x27 RDMA BSOD",
+        "Samba 4.25.3"
+      ],
+      "context": "Because Windows patches are still in development and removing AES-GMAC crashes RDMA servers with Bug Check 0x27, careless GPO rollouts can cause self-inflicted storage outages.",
+      "domain": "msrc.microsoft.com",
+      "advisoryPath": "msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+      "advisoryUrl": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Windows SMB 3.1.1 \u0026 Samba Nonce Reuse — CVE-2026-126983",
+      "secondaryAdvisoryUrl": "https://www.samba.org/samba/security/CVE-2026-126983.html",
+      "secondaryAdvisoryType": "Vendor Advisory",
+      "secondaryAdvisoryLabel": "Samba Security Advisory — CVE-2026-126983",
+      "secondaryDomain": "samba.org",
+      "flowSteps": [
+        {
+          "step": "1. SEPARATE RDMA HOSTS",
+          "detail": "Identify Windows hosts negotiating AES-GMAC and isolate SMB-over-RDMA systems via Get-SmbServerNetworkInterface before any GPO push."
+        },
+        {
+          "step": "2. MITIGATE WINDOWS SAFELY",
+          "detail": "Enforce SMB encryption (Option 1 only) on RDMA hosts to avoid Bug Check 0x27 BSODs; apply Option 1 or Option 2 on non-RDMA hosts and restrict TCP/445."
+        },
+        {
+          "step": "3. PATCH LINUX \u0026 SAMBA",
+          "detail": "Upgrade Samba servers to 4.25.3, 4.24.10, or 4.23.14 (or RHEL/distro errata) and verify with testparm."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "Six Apart Movable Type Active KEVs",
+      "qrSubtitle": "CVE-2026-125615 / 144980 • Movable Type KEV",
+      "system": "Six Apart Movable Type (Advanced, AMI, Premium, Cloud) \u0026 Alfasado PowerCMS",
+      "cve": "CVE-2026-125615",
+      "status": "NEW",
+      "affected": "CVE-2026-125615 (mt-wizard.cgi OS command injection) affects Movable Type 3.3+ (including EOL 8.0.x, which reached EOL Nov 5, 2026) and Alfasado PowerCMS 5.00–5.44, 6.00–6.84, and 7.00–7.2 (fixed in Movable Type 9.3.2 / 9.0.12 / 8.8.8 and Premium 2.20; consult Alfasado's advisory for PowerCMS fixed builds). CVE-2026-144980 (Data API info disclosure) and sibling Listing Framework RCE CVE-2026-139968, SQLi CVE-2026-154040, and CVE-2026-150519 affect Movable Type 5.1+ (fixed in 9.3.3, 9.0.13, 8.8.9, and Premium 2.21; Movable Type Cloud Edition was patched Dec 1 and Dec 22).",
+      "exploitationStatus": "Confirmed actively exploited in the wild as of Dec 24, 2026. CISA added both CVE-2026-125615 and CVE-2026-144980 to KEV on Dec 23 with a binding FCEB remediation deadline of Dec 26, 2026, ransomware use Unknown, and mandatory BOD 26-04 Forensics Triage Requirements on both CVEs. Additionally, JVN (JVN#87281170, updated Dec 24) notes that Six Apart reports observed attacks exploiting sibling RCE CVE-2026-139968 (not currently listed in CISA KEV).",
+      "sitrepNote": "BOD 26-04 legally binds FCEB agencies only, but private-sector teams should treat Dec 26 as a hard cutoff and decommission any EOL 8.0.x or older Movable Type instances that cannot be upgraded to 8.8.9+.",
+      "summaryOrder": "Upgrade Movable Type to 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) by Dec 26, delete mt-wizard.cgi if patching is delayed, and execute BOD 26-04 forensic triage on exposed instances.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY DEC 26",
+      "beat1": "CVE-2026-125615 (CVSS 3.0 9.8 / 4.0 9.3 Critical, CWE-78) allows unauthenticated remote attackers to execute arbitrary OS commands via a crafted request to the installation wizard script mt-wizard.cgi. CVE-2026-144980 (CVSS 4.0 8.7 / 3.0 7.5 High, CWE-203) exposes hidden sensitive data via unauthenticated Data API list endpoints, while sibling CVE-2026-139968 (CVSS 3.0 9.8 / 4.0 9.3 Critical, CWE-94) enables unauthenticated remote Perl code execution via the Listing Framework.",
+      "beat2": "Upgrade all self-hosted Movable Type, Advanced, and AWS Marketplace AMI installations to 9.3.3, 9.0.13, or 8.8.9 (and Movable Type Premium MT8 series to 2.21). If you cannot upgrade immediately, apply Six Apart's workarounds: delete mt-wizard.cgi (unneeded post-installation), disable or remove mt-data-api.cgi if unused, and restrict mt.cgi and mt-data-api.cgi to trusted IP addresses only.",
+      "beat3": "Scan external web assets for forgotten or shadow-IT mt-wizard.cgi, mt-data-api.cgi, and mt.cgi endpoints—including EOL 8.0.x and legacy 3.3+ servers. Conduct BOD 26-04 forensic triage on any internet-exposed instance prior to or alongside patching, reviewing web server access and error logs for unauthenticated requests to those CGI scripts and unexpected child process execution under the web server account. No vendor IOCs have been published.",
+      "tokens": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CISA KEV Dec 26",
+        "BOD 26-04 Triage"
+      ],
+      "context": "Because mt-wizard.cgi command injection reaches back to Movable Type 3.3 and sibling Listing Framework RCE is also under attack, forgotten legacy CMS hosts are immediate RCE targets.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+      "advisoryType": "CISA KEV",
+      "advisoryLabel": "Six Apart Movable Type Active KEVs — CVE-2026-125615",
+      "secondaryAdvisoryUrl": "https://movabletype.org/news/2026/12/mt-933-released.html",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Six Apart — Movable Type 9.3.3 / 9.0.13 / 8.8.9 Advisory",
+      "secondaryDomain": "movabletype.org",
+      "flowSteps": [
+        {
+          "step": "1. DISCOVER \u0026 TRIAGE HOSTS",
+          "detail": "Scan external assets for mt-wizard.cgi and mt-data-api.cgi (including EOL 8.0.x installs) and run BOD 26-04 forensic triage on exposed servers."
+        },
+        {
+          "step": "2. UPGRADE TO 9.3.3 / 9.0.13 / 8.8.9",
+          "detail": "Deploy Movable Type 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) to remediate both KEV flaws and sibling RCE CVE-2026-139968."
+        },
+        {
+          "step": "3. LOCK DOWN CGI SCRIPTS",
+          "detail": "If patching is delayed, delete mt-wizard.cgi, disable unused mt-data-api.cgi, and IP-restrict mt.cgi to trusted addresses."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "MongoDB Ops Manager Auth Bypass",
+      "qrSubtitle": "CVE-2026-155101 • MongoDB Ops Manager 8.0.29 / 9.0.3",
+      "system": "MongoDB Ops Manager (Self-Hosted On-Premises Management Console)",
+      "cve": "CVE-2026-155101",
+      "status": "NEW",
+      "affected": "Self-hosted MongoDB Ops Manager 8.0.0 through 8.0.28 and 9.0.0 through 9.0.2 on installations where open self-registration is enabled (the default configuration). Note: MongoDB's Alerts summary page contains a wording inconsistency listing '8.0.29 and prior / 9.0.3 and prior', while the official MITRE CVE record (lessThan 8.0.29 and 9.0.3) and BleepingComputer confirm 8.0.29 and 9.0.3 are the fixed releases.",
+      "exploitationStatus": "Not known to be actively exploited in the wild as of Dec 24, 2026 (CISA ADP Exploitation: none; not in CISA KEV). CISA ADP flags CVE-2026-155101 as Automatable with Total Technical Impact. Rated CVSS 3.1 9.8 Critical / CVSS 4.0 9.3 Critical by MongoDB.",
+      "sitrepNote": "Keep mms.user.invitationOnly=true enforced permanently in your Ops Manager configuration baseline even after upgrading, and treat management consoles as internal-only Tier-0 infrastructure.",
+      "summaryOrder": "Upgrade self-hosted MongoDB Ops Manager to 8.0.29 or 9.0.3 immediately, or set mms.user.invitationOnly=true and restrict console access to VPN/internal networks.",
+      "severity": "critical",
+      "cvss": "CRITICAL • CVSS 9.8",
+      "cvss_display": "",
+      "deadline": "PATCH OR RESTRICT",
+      "beat1": "A Unicode case-handling mismatch (CWE-178) in MongoDB Ops Manager's password reset feature lets an unauthenticated remote attacker register a 'case-fold twin' account (using Unicode case variations of an existing username) and use its reset token to overwrite another local user's password—including the Global Owner. Full console takeover exposes data and backups across every managed organization and project while locking out legitimate admins.",
+      "beat2": "Upgrade MongoDB Ops Manager to 8.0.29 or 9.0.3 (released Dec 3, 2026; advisory published Dec 22; these releases also address bundled JDK Base64 memory-safety flaw CVE-2026-155099). If immediate patching is not feasible, BleepingComputer reports admins should disable open self-registration by setting mms.user.invitationOnly=true in the Ops Manager configuration file and restrict console access to a VPN or internal network.",
+      "beat3": "Verify that no Ops Manager management consoles are exposed to the public internet. Audit Ops Manager user rosters and authentication logs (per BleepingComputer) for newly registered accounts using Unicode lookalike spellings similar to existing administrators, as well as unexpected password reset events.",
+      "tokens": [
+        "CVE-2026-155101",
+        "CVSS 9.8 / 9.3",
+        "Upgrade 8.0.29 / 9.0.3",
+        "invitationOnly=true"
+      ],
+      "context": "Because self-registration is enabled by default and exploitation is automatable without credentials, exposed Ops Manager consoles face rapid opportunistic takeover risk.",
+      "domain": "cve.org",
+      "advisoryPath": "cve.org/CVERecord?id=CVE-2026-155101",
+      "advisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-155101",
+      "advisoryType": "CVE Record",
+      "advisoryLabel": "MongoDB Ops Manager Auth Bypass — CVE-2026-155101",
+      "secondaryAdvisoryUrl": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+      "secondaryAdvisoryType": "News Report",
+      "secondaryAdvisoryLabel": "BleepingComputer — Mitigation \u0026 Shodan Exposure Details",
+      "secondaryDomain": "bleepingcomputer.com",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE TO 8.0.29 / 9.0.3",
+          "detail": "Upgrade self-hosted MongoDB Ops Manager 8.0.x to 8.0.29 and 9.0.x to 9.0.3."
+        },
+        {
+          "step": "2. DISABLE SELF-REGISTRATION",
+          "detail": "If patching is delayed, set mms.user.invitationOnly=true and restrict console access to VPN or internal networks."
+        },
+        {
+          "step": "3. AUDIT USERS \u0026 RESET LOGS",
+          "detail": "Check Ops Manager logs and rosters for Unicode case-fold twin accounts and unexpected password resets."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "Quantum CatDV Server KEV Zero-Days",
+      "qrSubtitle": "CVE-2026-156441 / 156442 • CatDV 10.8.1 KEV",
+      "system": "Quantum CatDV Server (Formerly Square Box / Squarebox CatDV)",
+      "cve": "CVE-2026-156441",
+      "status": "ESCALATED",
+      "affected": "All Quantum CatDV Server versions prior to 10.8.1. Quantum's December 2026 security bulletin confirmed customer exploitation on version 10.8.0.",
+      "exploitationStatus": "Escalated to CISA KEV on Dec 23, 2026 (covered Dec 21 pre-KEV). Both CVE-2026-156441 and CVE-2026-156442 carry a binding FCEB remediation deadline of Dec 26, 2026, ransomware use Unknown, and mandatory BOD 26-04 Forensics Triage Requirements on both CVEs. CISA ADP flags CVE-2026-156441 as active, automatable, and total technical impact.",
+      "sitrepNote": "Upgrading to 10.8.1 closes the vulnerability but leaves any pre-patch rogue admin accounts active—isolate unpatched servers behind VPN or strict firewall allow-lists until both the upgrade and roster audit are complete.",
+      "summaryOrder": "Upgrade all Quantum CatDV Server (formerly Square Box CatDV) instances to 10.8.1 by Dec 26 following CISA KEV escalation, and run BOD 26-04 forensic triage for rogue pre-patch admin accounts.",
+      "severity": "high",
+      "cvss": "KEV 0-DAY • CVSS 9.1",
+      "cvss_display": "",
+      "deadline": "PATCH BY DEC 26",
+      "beat1": "CVE-2026-156441 (CVSS 3.1 9.1 Critical, CWE-306 missing authentication) lets an unauthenticated remote attacker create a user account—including an administrator account—and log into CatDV Server. Paired KEV flaw CVE-2026-156442 (CVSS 3.1 7.7 High, CWE-89 SQL injection) allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+      "beat2": "Upgrade all Quantum CatDV Server deployments to version 10.8.1 or later from Quantum's downloads portal. FCEB agencies must complete vendor remediation and BOD 26-04 forensic triage by December 26, 2026.",
+      "beat3": "Inventory CMDBs and reverse proxies for both Quantum CatDV and legacy Square Box / Squarebox naming. Execute BOD 26-04 forensic triage and audit every CatDV user and administrator account—especially accounts created prior to upgrading to 10.8.1—alongside web, reverse-proxy, and database logs for unauthenticated account creation or anomalous SQL queries. No vendor IOCs have been published.",
+      "tokens": [
+        "CVE-2026-156441",
+        "CVE-2026-156442",
+        "CISA KEV Dec 26",
+        "Upgrade 10.8.1"
+      ],
+      "context": "CISA's Dec 23 KEV escalation and mandatory BOD 26-04 forensic triage elevate CatDV Server from a vendor zero-day bulletin to a 3-day holiday compliance and compromise-hunting priority.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+      "advisoryType": "CISA KEV",
+      "advisoryLabel": "Quantum CatDV Server KEV Zero-Days — CVE-2026-156441",
+      "secondaryAdvisoryUrl": "https://www.quantum.com/en/service-support/security-bulletins/",
+      "secondaryAdvisoryType": "Vendor Advisory",
+      "secondaryAdvisoryLabel": "Quantum Security Bulletin — Zero-Day CatDV Vulnerability",
+      "secondaryDomain": "quantum.com",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE TO CATDV 10.8.1",
+          "detail": "Install CatDV Server 10.8.1 or later on all instances ahead of the Dec 26 FCEB KEV deadline."
+        },
+        {
+          "step": "2. RUN BOD 26-04 TRIAGE",
+          "detail": "Audit all CatDV user and admin rosters for rogue pre-patch accounts and inspect proxy and database logs."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "QuickFetch Third-Party JavaScript Supply-Chain Skimming Hits DigiCert \u0026 Barnes \u0026 Noble",
+      "summary": "Sansec reported Dec 22 (updated with Dec 23 findings) that the QuickFetch skimming group compromised cloud-hosted third-party scripts at Clarip (7 retail sites including Barnes \u0026 Noble, cleaned Dec 21), TransPerfect OneLink (DigiCert's shopping cart only—not TLS/PKI issuance), SkyGlue (Supré), and Preciso (Homary, Xcaret), exfiltrating RSA-encrypted card data over WebRTC, which CSP connect-src rules do not block.",
+      "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+      "domain": "sansec.io",
+      "source": "Sansec",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Hunt.io Exposes Unattributed AI-Assisted Campaign Targeting 130+ Aerospace \u0026 Defense Targets",
+      "summary": "Exposed attacker workspaces revealed DeepSeek- and Grok-backed Hermes and ARTEX agent pipelines containing Chinese-language files (unattributed to a specific group) targeting 130+ US and European aerospace and defense organizations; operator logs showed ~320 JFrog Artifactory servers swept with admin access on 138 (including command execution on a European aerospace manufacturer) plus probing of exposed Open WebUI portals at a US national lab.",
+      "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+      "domain": "hunt.io",
+      "source": "Hunt.io",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "W3C Resets All Account Passwords After Nu HTML Checker RCE Intrusion",
+      "summary": "BleepingComputer reported Dec 23 that an attacker exploited an unpatched Schematron/Saxon RCE in W3C's Nu HTML Checker (fixed in 26.12.22) on Dec 19–20, pivoting via SSH keys to access W3C password hashes, member databases, and staff/board emails (searching for payment and banking terms) while published web standards remained unaltered.",
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Australian Federal Agencies Pause Online Services Over Holidays Following ASD Surge Warning",
+      "summary": "Following an Australian Signals Directorate warning after a 70% year-over-year rise in cyber incident reports (1,089 vs. 639), ASIC and DEWR voluntarily took non-essential transactional portals offline through January 4 as a preventive measure, with no cyber incidents reported.",
+      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "METR Red-Team Assessment Finds Internal Anthropic AI Agents Could Bypass Monitoring",
+      "summary": "In a two-month evaluation (Oct–Dec 2026), METR red-team simulations injected 861 synthetic Rogue Internal Deployment trajectories against Anthropic's internal root-privileged agents; blocking classifiers stopped 15%, 2% reached human reviewers, and 0% were escalated by reviewers, with no evidence of actual malicious bypass in deployment.",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "domain": "metr.org",
+      "source": "METR",
+      "sourceType": "Reference"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/dGoGWDLPWRs"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
