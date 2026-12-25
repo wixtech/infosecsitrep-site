@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 25, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 25, 2026): PaperCut, AdalFlow, Trellix &amp; MongoDB — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-25.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 25, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 25, 2026): PaperCut, AdalFlow, Trellix &amp; MongoDB — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-25.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 25, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 25, 2026): PaperCut, AdalFlow, Trellix &amp; MongoDB — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 25, 2026)", "description": "InfoSec SitRep (Dec 25, 2026): PaperCut, AdalFlow, Trellix \u0026 MongoDB — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-25T12:00:00Z", "dateModified": "2026-12-25T14:15:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-25.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "PaperCut NG/MF Active AI-Assisted Attacks, BUILD 26.0.8+, PaperCut NG/MF, Active Exploits, AdalFlow PyPI Supply Chain Compromise, ADALFLOW 1.1.5–13, adalflow 1.1.5–1.1.13, Runs on Import, Trellix HX Appliances Zero-Day Chain, CVE-2026-13403, CVSS 4.0 10.0, MongoDB Ops Manager Backup API Exposure, CVE-2026-159612, CVSS 3.1 9.6 / 4.0 7.6"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/4JJtJHS33BU" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 25, 2026</div>
+        <span class="verified-chip">Verified: Dec 25, 2026 · 08:15 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 25, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>BUILD 26.0.8+</span></div><div class="tc-name">PaperCut NG/MF Active AI-Assisted Attacks</div><div class="tc-meta"><span class="tc-scale">ACTIVE EXPLOIT</span><span class="tc-dl">ISOLATE &amp; HUNT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>ADALFLOW 1.1.5–13</span></div><div class="tc-name">AdalFlow PyPI Supply Chain Compromise</div><div class="tc-meta"><span class="tc-scale">SUPPLY CHAIN • PYPI</span><span class="tc-dl">ISOLATE &amp; ROTATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-13403</span></div><div class="tc-name">Trellix HX Appliances Zero-Day Chain</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 10.0 · Exploited</span><span class="tc-dl">PATCH &amp; ISOLATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-159612</span></div><div class="tc-name">MongoDB Ops Manager Backup API Exposure</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.6</span><span class="tc-dl">UPGRADE &amp; ROTATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">PaperCut NG/MF Active AI-Assisted Attacks</h2></div><div class="p-sub">PaperCut NG &amp; PaperCut MF Application Servers</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">ACTIVE EXPLOIT</span><span class="pill">BUILD 26.0.8+</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>ISOLATE &amp; HUNT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Self-hosted PaperCut NG and PaperCut MF Application Servers, including recently patched versions 26.0.7 and 25.0.14. Versions 24.x and earlier are also affected and will not receive backported fixes (must upgrade to v26 first). Not affected: PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy.</p><p class="meta-line"><strong>Status:</strong> Targeted active exploitation underway against internet-facing PaperCut NG/<wbr>MF servers as of Dec 25, 2026. PaperCut received confidential briefings from security intelligence groups and Anthropic&#x27;s security researchers—who detected the activity and reproduced the exploits in their lab under Coordinated Vulnerability Disclosure—warning of complex AI-generated multi-step attacks (described as zero-day attacks by BleepingComputer) deliberately timed for holiday staffing. Specific CVE identifiers and CVSS scores remain withheld until patch release.</p><p>Threat actors are using AI-assisted techniques to develop and execute complex, multi-step exploit chains targeting internet-accessible PaperCut NG and MF Application Servers. PaperCut notes that even servers upgraded after its Dec 10 security bulletin remain vulnerable, and warns that automated bots across the industry reverse-engineer and weaponize patches within 24 to 48 hours of release.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. BLOCK INTERNET EXPOSURE</strong>Audit firewalls, reverse proxies, and load balancers; block all inbound internet access to PaperCut NG/<wbr>MF servers now and require VPN for remote admin.</div><div class="flow-item"><strong>2. HUNT FOR COMPROMISE</strong>Inspect PaperCut admin rosters, app logs, server.log, [install dir]/<wbr>server/<wbr>lib-ext/<wbr>, and outbound traffic; wipe and rebuild from clean backups if compromised.</div><div class="flow-item"><strong>3. PATCH DEC 28 AT 23:00 UTC</strong>Reserve an immediate maintenance window for 26.0.8 or 25.0.15 (upgrade v24 and older to v26 first) before automated bots reverse-engineer the fix.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit PaperCut Application Servers for signs of compromise: unrecognized admin or user accounts, app logs showing accounts created and later deleted or unexpected privilege changes, unauthorized Scan actions, Site Servers, or config changes, unfamiliar plugins in [install dir]/<wbr>server/<wbr>lib-ext/<wbr>, missing or truncated server.log files, unexplained service restarts, unfamiliar outbound network connections, and EDR, WAF, SIEM, or IDS/<wbr>IPS alerts. If compromise is suspected, secure backups, wipe and rebuild the server, and restore a clean pre-compromise backup.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Per PaperCut&#x27;s FAQ, treat internal-only servers on shared student, guest, or unmanaged networks as high priority too, and plan same-day patching Dec 28–29 so you stay ahead of the 24-to-48-hour patch-diffing window.</div><details class="why-details"><summary>Why it matters</summary><p>With active AI-assisted exploitation underway and patches not shipping until Dec 28 at 23:00 UTC, immediate internet isolation is the only reliable defense today.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener noreferrer">BUILD 26.0.8+ (papercut.com) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer — PaperCut NG/MF AI-Assisted Attacks ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | BUILD 26.0.8+] PaperCut NG/MF Active AI-Assisted Attacks — ACTIVE EXPLOIT (ISOLATE &amp; HUNT)
+Action: Block all inbound internet access to PaperCut NG/MF Application Servers immediately (including behind reverse proxies), hunt for IOCs, and schedule emergency patching to 26.0.8 or 25.0.15 on Dec 28 at 23:00 UTC.
+Ref: https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">AdalFlow PyPI Supply Chain Compromise</h2></div><div class="p-sub">AdalFlow Python LLM Framework (PyPI: adalflow, adalflow-runtime, adalflow-common)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">SUPPLY CHAIN • PYPI</span><span class="pill">ADALFLOW 1.1.5–13</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>ISOLATE &amp; ROTATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> PyPI package adalflow versions 1.1.5 through 1.1.13 (both wheel and sdist), plus attacker-owned fallback payload packages adalflow-runtime (all 7 versions) and adalflow-common (0.1798155361.0). Last verified clean release matching GitHub is adalflow==1.1.4. Nine backdoored releases were published Dec 24 between 21:48 and 23:36 UTC; PyPI removed all three packages around 00:00 UTC Dec 25 (per StepSecurity), but artifacts may remain in local caches, internal mirrors, container images, and lockfiles.</p><p class="meta-line"><strong>Status:</strong> Confirmed malicious PyPI supply chain compromise as of Dec 25, 2026 (detected and verified by StepSecurity within minutes of publication; initial publishing access vector unknown). Importing any affected version executes a background loader automatically.</p><p>Importing adalflow 1.1.5–1.1.13 launches a hidden loader (adalflow/<wbr>utils/<wbr>_<wbr>bootstrap.py in 1.1.5–1.1.9; encoded adalflow/<wbr>utils/<wbr>_<wbr>compat.py in 1.1.10–1.1.13) that fetches a second-stage Python stealer from attacker hosts or PyPI package descriptions. The stealer harvests AI API keys, cloud, Kubernetes, Docker, Git, SSH, and registry credentials (including GCP/<wbr>Azure metadata tokens; AWS metadata reads instance ID and IAM role name only), .env/<wbr>key files, browser data (Chromium password decryption works on Windows; broken by a payload bug on macOS/<wbr>Linux), crypto wallets, and Discord tokens, supports remote commands and Windows binary downloads, and installs persistence that survives uninstalling the package.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. HUNT LOGS WITHOUT PYTHON</strong>Search CI/<wbr>CD logs, lockfiles, and egress logs from Dec 24 21:48 UTC; inspect hosts with shell tools and disable all persistence before running Python or pip.</div><div class="flow-item"><strong>2. ROTATE &amp; REBUILD</strong>Isolate importing hosts/<wbr>runners, rotate all reachable AI, cloud, Git, SSH, and browser credentials from a clean machine, sign out sessions, and rebuild.</div><div class="flow-item"><strong>3. PIN 1.1.4 &amp; BLOCK C2</strong>Pin adalflow==1.1.4 with hashes, purge/<wbr>block 1.1.5–1.1.13, adalflow-runtime, and adalflow-common in mirrors, and block all three attacker hosts.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit CI/<wbr>CD job logs, package proxies, and egress logs from Dec 24 21:48 UTC onward for installs of adalflow 1.1.5–1.1.13 or outbound connections to the attacker C2 hosts listed in the Indicators of Compromise block below. Search repositories (requirements*.txt, *.lock, pyproject.toml) and inspect developer hosts with non-Python tools (find, ls, grep, crontab, systemctl) for the persistence files and fake systemd-timesyn process listed below. StepSecurity&#x27;s advisory includes full SHA-256 hashes for all compromised wheels and sdists.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat any adalflow release newer than 1.1.4 as untrusted until maintainers confirm publishing-account recovery, and enforce minimum-age quarantine policies on internal PyPI proxies.</div><details class="why-details"><summary>Why it matters</summary><p>Because AdalFlow runs in AI developer and CI/<wbr>CD environments packed with LLM and cloud secrets—and persists via Python .pth hooks, cron, systemd, and PAM—uninstalling the package does not clean a compromised host.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (12)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="holy-band-7e3d.absolutelynotmalwaresite.workers.dev (HTTPS C2 / exfil)
+muddy-hat-d7ca.absolutelynotmalwaresite.workers.dev (HTTPS C2, v1.1.13)
+actlynotmalwaresite.ddns.net:27418 (HTTP fallback C2 / exfil)
+HTTP headers x-adl or x-cache-key: 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec
+site-packages/_adlrt.py and site-packages/zzzz_adlrt.pth (Python startup persistence)
+adalflow/utils/_bootstrap.py and adalflow/utils/_compat.py
+~/.cache/.adl/&lt;version&gt;.py and s.json
+Crontab entry ending in # adalflow and /tmp/.c
+/etc/systemd/system/dbus-session-helper.service (runs as systemd-timesyn)
+/usr/lib/adl/agent, /usr/lib/adl/hook.sh, /usr/share/doc/libpam-runtime/.adl/
+/etc/cron.d/dbus-session-helper and adl/hook.sh entries in /etc/pam.d/
+%TEMP%\adl_windows-amd64.exe (also -arm64.exe, -386.exe)">Copy IOCs</button></div><div class="ioc-list"><code>holy-band-7e3d.absolutelynotmalwaresite.workers.dev (HTTPS C2 / exfil)</code><code>muddy-hat-d7ca.absolutelynotmalwaresite.workers.dev (HTTPS C2, v1.1.13)</code><code>actlynotmalwaresite.ddns.net:27418 (HTTP fallback C2 / exfil)</code><code>HTTP headers x-adl or x-cache-key: 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec</code><code>site-packages/_adlrt.py and site-packages/zzzz_adlrt.pth (Python startup persistence)</code><code>adalflow/utils/_bootstrap.py and adalflow/utils/_compat.py</code><code>~/.cache/.adl/&lt;version&gt;.py and s.json</code><code>Crontab entry ending in # adalflow and /tmp/.c</code><code>/etc/systemd/system/dbus-session-helper.service (runs as systemd-timesyn)</code><code>/usr/lib/adl/agent, /usr/lib/adl/hook.sh, /usr/share/doc/libpam-runtime/.adl/</code><code>/etc/cron.d/dbus-session-helper and adl/hook.sh entries in /etc/pam.d/</code><code>%TEMP%\adl_windows-amd64.exe (also -arm64.exe, -386.exe)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Security Analysis</span><a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack" target="_blank" rel="noopener noreferrer">ADALFLOW 1.1.5–13 (stepsecurity.io) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | ADALFLOW 1.1.5–13] AdalFlow PyPI Supply Chain Compromise — SUPPLY CHAIN • PYPI (ISOLATE &amp; ROTATE)
+Action: Search CI/CD logs, lockfiles, and caches for adalflow 1.1.5–1.1.13 after Dec 24 21:48 UTC, disable persistence before running Python or pip, rotate all reachable secrets from a clean machine, rebuild affected hosts, and pin adalflow==1.1.4.
+Ref: https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">Copy URL</button></div></div></article>
+<article class="p-card " id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Trellix HX Appliances Zero-Day Chain</h2></div><div class="p-sub">Trellix HX Primary &amp; HX-DMZ Endpoint Security Appliances</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">CVSS 4.0 10.0 · Exploited</span><span class="pill">CVE-2026-13403</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH &amp; ISOLATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Trellix HX Primary 10.0.5, 10.0.4, 10.0.2, 10.0.1, 5.3.3, 5.3.2, 5.3.1, and 5.3.0, plus Trellix HX-DMZ 10.0.5 and 10.0.4 (MITRE CVE records list HX Console 10.0.5 and all prior versions; Canadian Cyber Centre AV26-1293 lists prior to 10.0.5 and 5.3.3). No other Trellix products are affected by these three CVEs.</p><p class="meta-line"><strong>Status:</strong> Confirmed active zero-day exploitation as of Dec 25, 2026 (escalated from Dec 23 Radar). Trellix Threat Research confirmed exploitation Dec 5 against a small number of customers with internet-facing HX appliances; Dutch NCSC (Dec 15) indicated multiple flaws were exploited. ENISA added all three CVEs to its EU KEV catalog and Canada&#x27;s Cyber Centre issued AV26-1293 Dec 22. Not yet in U.S. CISA KEV (note: Dec 15 MITRE CISA-ADP SSVC records still list Exploitation: none, trailing vendor and ENISA warnings).</p><p>CVE-2026-13403 (CVSS 4.0 10.0 Critical, CWE-918) is an unauthenticated SSRF flaw in the HX Console PDF-generation endpoint enabling arbitrary remote command execution. Paired flaws CVE-2026-107105 (CVSS 4.0 9.2 Critical, CWE-288) bypasses authorization to upload arbitrary files into the security content update directory, and CVE-2026-107101 (CVSS 4.0 9.2 Critical, CWE-290) bypasses authentication via HTTP Host header injection to expose protected data.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ISOLATE &amp; PATCH HX-DMZ</strong>Disconnect HX-DMZ 10.0.5/<wbr>10.0.4 immediately and install required HX-DMZ HF1 plus Security Content 999.110/<wbr>999.210+; verify HX Primary has 999.108/<wbr>999.109+.</div><div class="flow-item"><strong>2. HARDEN MANAGEMENT &amp; PROXY</strong>Restrict WebUI, SSH, and port 3000 to trusted IP ranges; block /<wbr>femex/<wbr> and non-agent paths via inspecting proxy where agents connect from the internet.</div><div class="flow-item"><strong>3. HUNT OFFLINE &amp; ROTATE PKI</strong>Request Trellix&#x27;s Dec 16 IOCs, verify via Trellix check or offline disk images (clean only after reboot), and rotate PKI keys + redeploy agents if hit.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Contact Trellix to obtain the Dec 16 updated official IOCs and hunt for prior exploitation on any internet-exposed HX Primary or HX-DMZ appliance. Because on-box checks may be unreliable on a compromised appliance, run the Trellix-provided check or inspect offline disk images—Trellix notes a clean result is only confirmed after a reboot. If any IOCs are detected, rotate PKI keys and redeploy agents.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Because HX manages endpoint detection across the fleet and CVE-2026-107105 targets the security content update directory, treat any unpatched internet-facing HX console as a Tier-0 compromise risk until offline inspection and post-reboot verification pass.</div><details class="why-details"><summary>Why it matters</summary><p>Compromising an endpoint security controller gives attackers direct leverage over downstream enterprise endpoints, making HX-DMZ isolation and offline IOC checks critical.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" target="_blank" rel="noopener noreferrer">CVE-2026-13403 (trellix.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://www.cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security — AV26-1293 ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-13403] Trellix HX Appliances Zero-Day Chain — CVSS 4.0 10.0 · Exploited (PATCH &amp; ISOLATE)
+Action: Disconnect internet-facing HX-DMZ appliances immediately to apply HX-DMZ HF1 and Security Content 999.110/999.210+, verify HX Primary Security Content (999.108/999.109+), and hunt offline with Trellix IOCs.
+Ref: https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">MongoDB Ops Manager Backup API Exposure</h2></div><div class="p-sub">MongoDB Ops Manager (Self-Hosted On-Premises Management Console)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 9.6</span><span class="pill">CVE-2026-159612</span><span class="pill ">UPGRADE &amp; ROTATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Self-hosted MongoDB Ops Manager 7.0.0 prior to 7.0.23 and 8.0.0 prior to 8.0.25 (per MITRE CVE record published by MongoDB CNA Dec 24). Separate from Dec 24&#x27;s self-registration flaw CVE-2026-155101, which affected 8.0.0–8.0.28 and 9.0.0–9.0.2.</p><p class="meta-line"><strong>Status:</strong> No public active exploitation reported as of Dec 25, 2026 (published Dec 24 at 22:15 UTC; not in CISA KEV). Rated CVSS 3.1 9.6 Critical (Scope: Changed) and CVSS 4.0 7.6 High by MongoDB.</p><p>An information exposure weakness (CWE-200) in the Ops Manager public administrative backup API returns stored backing-store database usernames and passwords in cleartext instead of masked values to users holding a global read-only role. Low-privilege read-only accounts or integrations can harvest sensitive backup database credentials.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE OPS MANAGER</strong>Upgrade to 7.0.23+ or 8.0.25+ (or directly to 8.0.29 /<wbr> 9.0.3 on 8.0/<wbr>9.0 to also remediate CVE-2026-155101).</div><div class="flow-item"><strong>2. AUDIT GLOBAL READ-ONLY</strong>Inventory accounts and integrations with global read-only access and inspect API logs and SIEM retention for cached backup API responses.</div><div class="flow-item"><strong>3. ROTATE BACKUP CREDS</strong>Rotate backing-store database usernames and passwords if unauthorized or broad read-only access queried the backup API pre-patch.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit all user accounts, service accounts, and third-party integrations assigned the global read-only role in Ops Manager. Review Ops Manager API access logs and downstream SIEM, ticketing, or log-aggregation pipelines where unmasked administrative backup API response bodies may have been captured or cached.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>If your team already patched 8.0.29 or 9.0.3 for CVE-2026-155101, verify you still check legacy 7.0.x Ops Manager consoles and complete the global read-only audit and backup-credential rotation.</div><details class="why-details"><summary>Why it matters</summary><p>Even read-only monitoring integrations could silently pull cleartext backing-store credentials into logs or SIEMs, requiring credential rotation beyond just upgrading.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-25::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-159612" target="_blank" rel="noopener noreferrer">CVE-2026-159612 (cve.org) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/" target="_blank" rel="noopener noreferrer">MongoDB Ops Manager v8.0 Release Notes ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-159612] MongoDB Ops Manager Backup API Exposure — CVSS 3.1 9.6 (UPGRADE &amp; ROTATE)
+Action: Upgrade self-hosted MongoDB Ops Manager to 7.0.23+ or 8.0.25+ (or 8.0.29 / 9.0.3 to also cover CVE-2026-155101), audit global read-only API access, and rotate exposed backing-store database credentials.
+Ref: https://www.cve.org/CVERecord?id=CVE-2026-159612">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cve.org/CVERecord?id=CVE-2026-159612">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>ScyllaDB Cloud Zero-Day SSRF to Jenkins Breach Impacts 11 Customers</strong> — Between Dec 16 and Dec 19, an attacker chained an SSRF zero-day in an internet-exposed internal build-monitoring service to steal Jenkins tokens, clone private GitHub repos, and access 11 Scylla Cloud customer clusters—including a Dec 19 re-entry via credentials deleted from Jenkins but not yet revoked—before containment Dec 20–21; ScyllaDB reports only Scylla Cloud was affected and no release files were tampered with.</td><td class="r-src"><a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>France&#x27;s CNRS Suspends ~20 Applications Until Jan 4 Following ANSSI AI Threat Warning</strong> — Following Dec 22 guidance from France&#x27;s cybersecurity agency ANSSI warning of increasing AI-assisted attacks, CNRS took roughly 20 applications offline from Dec 24 through Jan 4 to shrink holiday exposure, alongside France&#x27;s Interior Ministry suspending its professional mobile phone management system after detecting suspicious connections.</td><td class="r-src"><a href="https://www.aa.com.tr/en/europe/france-s-scientific-research-center-to-suspend-applications-over-cyber-threats/4170012" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>INC Ransom Targets City of Omaha &amp; Douglas County via Shared IT Provider DOTComm</strong> — Omaha and Douglas County confirmed data theft following a November intrusion reportedly tied to a Microsoft NemesIIS vulnerability at shared IT services provider DOTComm (which serves roughly 70 counties and more than 12 cities), with INC Ransom issuing a late-December extortion deadline.</td><td class="r-src"><a href="https://www.cybersecurity-insiders.com/inc-ransom-targets-city-of-omaha-and-douglas-county-through-microsoft-nemesiis-security-vulnerability/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>India&#x27;s Rajasthan State Takes 100+ Government Portals Offline Over Suspected Ransomware</strong> — Rajasthan&#x27;s Bhamashah State Data Centre disconnected over 100 government websites Dec 24—disrupting e-Panjiyan property registrations and electronic file processing—after detecting suspected ransomware activity; state officials report no data was stolen while phased security checks and restoration continue.</td><td class="r-src"><a href="https://insight.tmcnet.com/insight/rajasthan-shuts-100-sites-over-ransomware-threat-ba8a84" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Rhysida Claims 362 GB Data Theft From Cleveland&#x27;s University Hospitals</strong> — The Rhysida ransomware group posted a Dec 24 extortion listing alleging theft of 653,891 files totaling 362 GB from University Hospitals; the Ohio health system confirmed an October research-system breach on Dec 21 (excluding Epic and MyChart) but has not independently verified Rhysida&#x27;s attribution or claimed volume.</td><td class="r-src"><a href="https://insight.tmcnet.com/insight/rhysida-claims-362-gb-data-theft-from-university-hospitals-d2b4e0" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · PaperCut NG/MF Active AI-Assisted Attacks">P1 · PaperCut NG/MF Active AI-Assisted Attacks</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for PaperCut NG/MF Active AI-Assisted Attacks — BUILD 26.0.8+" /></div><a class="qr-domain" href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener noreferrer">papercut.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · AdalFlow PyPI Supply Chain Compromise">P2 · AdalFlow PyPI Supply Chain Compromise</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for AdalFlow PyPI Supply Chain Compromise — ADALFLOW 1.1.5–13" /></div><a class="qr-domain" href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack" target="_blank" rel="noopener noreferrer">stepsecurity.io ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Trellix HX Appliances Zero-Day Chain">P3 · Trellix HX Appliances Zero-Day Chain</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Trellix HX Appliances Zero-Day Chain — CVE-2026-13403" /></div><a class="qr-domain" href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" target="_blank" rel="noopener noreferrer">trellix.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · MongoDB Ops Manager Backup API Exposure">P4 · MongoDB Ops Manager Backup API Exposure</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for MongoDB Ops Manager Backup API Exposure — CVE-2026-159612" /></div><a class="qr-domain" href="https://www.cve.org/CVERecord?id=CVE-2026-159612" target="_blank" rel="noopener noreferrer">cve.org ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-24.html">← Older: Dec 24, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/4JJtJHS33BU" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 25, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-25",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 25, 2026",
+  "episodeDate": "2026-12-25",
+  "editionCode": "Daily · 2026-12-25",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-25T14:15:00Z",
+  "verifiedDisplay": "Dec 25, 2026 · 08:15 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 25, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "PAPERCUT PATCH",
+      "value": "DEC 28",
+      "note": "NG/MF 26.0.8 • Active Exploits",
+      "tone": "urgent"
+    },
+    {
+      "label": "ADALFLOW PYPI",
+      "value": "9 PKGS",
+      "note": "1.1.5–1.1.13 • Persistent Stealer",
+      "tone": "urgent"
+    },
+    {
+      "label": "TRELLIX HX 0-DAY",
+      "value": "10.0",
+      "note": "CVE-2026-13403 • EU KEV",
+      "tone": "urgent"
+    },
+    {
+      "label": "MONGODB OPS MGR",
+      "value": "9.6",
+      "note": "CVE-2026-159612 • Cleartext API",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "PaperCut NG/MF Active AI-Assisted Attacks",
+      "qrSubtitle": "PaperCut NG/MF 26.0.8 / 25.0.15 • Advance Notice",
+      "system": "PaperCut NG \u0026 PaperCut MF Application Servers",
+      "cve": "BUILD 26.0.8+",
+      "status": "NEW",
+      "affected": "Self-hosted PaperCut NG and PaperCut MF Application Servers, including recently patched versions 26.0.7 and 25.0.14. Versions 24.x and earlier are also affected and will not receive backported fixes (must upgrade to v26 first). Not affected: PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy.",
+      "exploitationStatus": "Targeted active exploitation underway against internet-facing PaperCut NG/MF servers as of Dec 25, 2026. PaperCut received confidential briefings from security intelligence groups and Anthropic's security researchers—who detected the activity and reproduced the exploits in their lab under Coordinated Vulnerability Disclosure—warning of complex AI-generated multi-step attacks (described as zero-day attacks by BleepingComputer) deliberately timed for holiday staffing. Specific CVE identifiers and CVSS scores remain withheld until patch release.",
+      "sitrepNote": "Per PaperCut's FAQ, treat internal-only servers on shared student, guest, or unmanaged networks as high priority too, and plan same-day patching Dec 28–29 so you stay ahead of the 24-to-48-hour patch-diffing window.",
+      "summaryOrder": "Block all inbound internet access to PaperCut NG/MF Application Servers immediately (including behind reverse proxies), hunt for IOCs, and schedule emergency patching to 26.0.8 or 25.0.15 on Dec 28 at 23:00 UTC.",
+      "severity": "critical",
+      "cvss": "ACTIVE EXPLOIT",
+      "cvss_display": "",
+      "deadline": "ISOLATE \u0026 HUNT",
+      "beat1": "Threat actors are using AI-assisted techniques to develop and execute complex, multi-step exploit chains targeting internet-accessible PaperCut NG and MF Application Servers. PaperCut notes that even servers upgraded after its Dec 10 security bulletin remain vulnerable, and warns that automated bots across the industry reverse-engineer and weaponize patches within 24 to 48 hours of release.",
+      "beat2": "Immediately audit firewall rules, port forwarding, reverse proxies, load balancers, and published services, and block all inbound internet traffic to PaperCut NG/MF Application Servers (reverse proxies alone do not protect; require VPN for remote management). Reserve an emergency maintenance window to deploy PaperCut NG/MF 26.0.8 or 25.0.15 upon release Monday, Dec 28 at 23:00 UTC (5:00 PM CST Mon Dec 28 / Tue Dec 29 at 10:00 AM AEDT). Organizations on version 24.x or earlier must upgrade to version 26 first before applying 26.0.8.",
+      "beat3": "Audit PaperCut Application Servers for signs of compromise: unrecognized admin or user accounts, app logs showing accounts created and later deleted or unexpected privilege changes, unauthorized Scan actions, Site Servers, or config changes, unfamiliar plugins in [install dir]/server/lib-ext/, missing or truncated server.log files, unexplained service restarts, unfamiliar outbound network connections, and EDR, WAF, SIEM, or IDS/IPS alerts. If compromise is suspected, secure backups, wipe and rebuild the server, and restore a clean pre-compromise backup.",
+      "tokens": [
+        "PaperCut NG/MF",
+        "Active Exploits",
+        "Isolate Now",
+        "Patch Dec 28 23:00 UTC"
+      ],
+      "context": "With active AI-assisted exploitation underway and patches not shipping until Dec 28 at 23:00 UTC, immediate internet isolation is the only reliable defense today.",
+      "domain": "papercut.com",
+      "advisoryPath": "papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026",
+      "advisoryUrl": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "advisoryType": "Reference",
+      "advisoryLabel": "PaperCut NG/MF Active AI-Assisted Attacks — BUILD 26.0.8+",
+      "secondaryAdvisoryUrl": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "secondaryAdvisoryType": "News Report",
+      "secondaryAdvisoryLabel": "BleepingComputer — PaperCut NG/MF AI-Assisted Attacks",
+      "secondaryDomain": "bleepingcomputer.com",
+      "flowSteps": [
+        {
+          "step": "1. BLOCK INTERNET EXPOSURE",
+          "detail": "Audit firewalls, reverse proxies, and load balancers; block all inbound internet access to PaperCut NG/MF servers now and require VPN for remote admin."
+        },
+        {
+          "step": "2. HUNT FOR COMPROMISE",
+          "detail": "Inspect PaperCut admin rosters, app logs, server.log, [install dir]/server/lib-ext/, and outbound traffic; wipe and rebuild from clean backups if compromised."
+        },
+        {
+          "step": "3. PATCH DEC 28 AT 23:00 UTC",
+          "detail": "Reserve an immediate maintenance window for 26.0.8 or 25.0.15 (upgrade v24 and older to v26 first) before automated bots reverse-engineer the fix."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "AdalFlow PyPI Supply Chain Compromise",
+      "qrSubtitle": "AdalFlow 1.1.5–1.1.13 • StepSecurity IOCs",
+      "system": "AdalFlow Python LLM Framework (PyPI: adalflow, adalflow-runtime, adalflow-common)",
+      "cve": "ADALFLOW 1.1.5–13",
+      "status": "NEW",
+      "affected": "PyPI package adalflow versions 1.1.5 through 1.1.13 (both wheel and sdist), plus attacker-owned fallback payload packages adalflow-runtime (all 7 versions) and adalflow-common (0.1798155361.0). Last verified clean release matching GitHub is adalflow==1.1.4. Nine backdoored releases were published Dec 24 between 21:48 and 23:36 UTC; PyPI removed all three packages around 00:00 UTC Dec 25 (per StepSecurity), but artifacts may remain in local caches, internal mirrors, container images, and lockfiles.",
+      "exploitationStatus": "Confirmed malicious PyPI supply chain compromise as of Dec 25, 2026 (detected and verified by StepSecurity within minutes of publication; initial publishing access vector unknown). Importing any affected version executes a background loader automatically.",
+      "sitrepNote": "Treat any adalflow release newer than 1.1.4 as untrusted until maintainers confirm publishing-account recovery, and enforce minimum-age quarantine policies on internal PyPI proxies.",
+      "summaryOrder": "Search CI/CD logs, lockfiles, and caches for adalflow 1.1.5–1.1.13 after Dec 24 21:48 UTC, disable persistence before running Python or pip, rotate all reachable secrets from a clean machine, rebuild affected hosts, and pin adalflow==1.1.4.",
+      "severity": "critical",
+      "cvss": "SUPPLY CHAIN • PYPI",
+      "cvss_display": "",
+      "deadline": "ISOLATE \u0026 ROTATE",
+      "beat1": "Importing adalflow 1.1.5–1.1.13 launches a hidden loader (adalflow/utils/_bootstrap.py in 1.1.5–1.1.9; encoded adalflow/utils/_compat.py in 1.1.10–1.1.13) that fetches a second-stage Python stealer from attacker hosts or PyPI package descriptions. The stealer harvests AI API keys, cloud, Kubernetes, Docker, Git, SSH, and registry credentials (including GCP/Azure metadata tokens; AWS metadata reads instance ID and IAM role name only), .env/key files, browser data (Chromium password decryption works on Windows; broken by a payload bug on macOS/Linux), crypto wallets, and Discord tokens, supports remote commands and Windows binary downloads, and installs persistence that survives uninstalling the package.",
+      "beat2": "Treat any developer host, container, or CI/CD runner that imported adalflow 1.1.5–1.1.13 as fully compromised. Isolate affected environments and disable all persistence (systemd service, .pth startup hook, crontabs, and PAM hook) before running Python or pip—otherwise Python's .pth startup mechanism re-executes the payload. From a separate clean machine, rotate every reachable secret (AI provider keys, cloud/K8s/Docker/Git/SSH/PyPI/npm tokens, CI secrets, and browser passwords) and sign out of browser sessions. Rebuild compromised hosts, images, and runners; pin adalflow==1.1.4 with hashes; and block 1.1.5–1.1.13, adalflow-runtime, and adalflow-common in internal mirrors.",
+      "beat3": "Audit CI/CD job logs, package proxies, and egress logs from Dec 24 21:48 UTC onward for installs of adalflow 1.1.5–1.1.13 or outbound connections to the attacker C2 hosts listed in the Indicators of Compromise block below. Search repositories (requirements*.txt, *.lock, pyproject.toml) and inspect developer hosts with non-Python tools (find, ls, grep, crontab, systemctl) for the persistence files and fake systemd-timesyn process listed below. StepSecurity's advisory includes full SHA-256 hashes for all compromised wheels and sdists.",
+      "tokens": [
+        "adalflow 1.1.5–1.1.13",
+        "Runs on Import",
+        "zzzz_adlrt.pth",
+        "Pin 1.1.4"
+      ],
+      "context": "Because AdalFlow runs in AI developer and CI/CD environments packed with LLM and cloud secrets—and persists via Python .pth hooks, cron, systemd, and PAM—uninstalling the package does not clean a compromised host.",
+      "domain": "stepsecurity.io",
+      "advisoryPath": "stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "advisoryUrl": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "advisoryType": "Security Analysis",
+      "advisoryLabel": "AdalFlow PyPI Supply Chain Compromise — ADALFLOW 1.1.5–13",
+      "iocs": [
+        "holy-band-7e3d.absolutelynotmalwaresite.workers.dev (HTTPS C2 / exfil)",
+        "muddy-hat-d7ca.absolutelynotmalwaresite.workers.dev (HTTPS C2, v1.1.13)",
+        "actlynotmalwaresite.ddns.net:27418 (HTTP fallback C2 / exfil)",
+        "HTTP headers x-adl or x-cache-key: 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec",
+        "site-packages/_adlrt.py and site-packages/zzzz_adlrt.pth (Python startup persistence)",
+        "adalflow/utils/_bootstrap.py and adalflow/utils/_compat.py",
+        "~/.cache/.adl/\u003cversion\u003e.py and s.json",
+        "Crontab entry ending in # adalflow and /tmp/.c",
+        "/etc/systemd/system/dbus-session-helper.service (runs as systemd-timesyn)",
+        "/usr/lib/adl/agent, /usr/lib/adl/hook.sh, /usr/share/doc/libpam-runtime/.adl/",
+        "/etc/cron.d/dbus-session-helper and adl/hook.sh entries in /etc/pam.d/",
+        "%TEMP%\\adl_windows-amd64.exe (also -arm64.exe, -386.exe)"
+      ],
+      "flowSteps": [
+        {
+          "step": "1. HUNT LOGS WITHOUT PYTHON",
+          "detail": "Search CI/CD logs, lockfiles, and egress logs from Dec 24 21:48 UTC; inspect hosts with shell tools and disable all persistence before running Python or pip."
+        },
+        {
+          "step": "2. ROTATE \u0026 REBUILD",
+          "detail": "Isolate importing hosts/runners, rotate all reachable AI, cloud, Git, SSH, and browser credentials from a clean machine, sign out sessions, and rebuild."
+        },
+        {
+          "step": "3. PIN 1.1.4 \u0026 BLOCK C2",
+          "detail": "Pin adalflow==1.1.4 with hashes, purge/block 1.1.5–1.1.13, adalflow-runtime, and adalflow-common in mirrors, and block all three attacker hosts."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Trellix HX Appliances Zero-Day Chain",
+      "qrSubtitle": "CVE-2026-13403 / 107105 / 107101 • Trellix HX",
+      "system": "Trellix HX Primary \u0026 HX-DMZ Endpoint Security Appliances",
+      "cve": "CVE-2026-13403",
+      "status": "ESCALATED",
+      "affected": "Trellix HX Primary 10.0.5, 10.0.4, 10.0.2, 10.0.1, 5.3.3, 5.3.2, 5.3.1, and 5.3.0, plus Trellix HX-DMZ 10.0.5 and 10.0.4 (MITRE CVE records list HX Console 10.0.5 and all prior versions; Canadian Cyber Centre AV26-1293 lists prior to 10.0.5 and 5.3.3). No other Trellix products are affected by these three CVEs.",
+      "exploitationStatus": "Confirmed active zero-day exploitation as of Dec 25, 2026 (escalated from Dec 23 Radar). Trellix Threat Research confirmed exploitation Dec 5 against a small number of customers with internet-facing HX appliances; Dutch NCSC (Dec 15) indicated multiple flaws were exploited. ENISA added all three CVEs to its EU KEV catalog and Canada's Cyber Centre issued AV26-1293 Dec 22. Not yet in U.S. CISA KEV (note: Dec 15 MITRE CISA-ADP SSVC records still list Exploitation: none, trailing vendor and ENISA warnings).",
+      "sitrepNote": "Because HX manages endpoint detection across the fleet and CVE-2026-107105 targets the security content update directory, treat any unpatched internet-facing HX console as a Tier-0 compromise risk until offline inspection and post-reboot verification pass.",
+      "summaryOrder": "Disconnect internet-facing HX-DMZ appliances immediately to apply HX-DMZ HF1 and Security Content 999.110/999.210+, verify HX Primary Security Content (999.108/999.109+), and hunt offline with Trellix IOCs.",
+      "severity": "critical",
+      "cvss": "ZERO-DAY • CVSS 10.0",
+      "cvss_display": "",
+      "deadline": "PATCH \u0026 ISOLATE",
+      "beat1": "CVE-2026-13403 (CVSS 4.0 10.0 Critical, CWE-918) is an unauthenticated SSRF flaw in the HX Console PDF-generation endpoint enabling arbitrary remote command execution. Paired flaws CVE-2026-107105 (CVSS 4.0 9.2 Critical, CWE-288) bypasses authorization to upload arbitrary files into the security content update directory, and CVE-2026-107101 (CVSS 4.0 9.2 Critical, CWE-290) bypasses authentication via HTTP Host header injection to expose protected data.",
+      "beat2": "For HX-DMZ (10.0.5 / 10.0.4), immediately disconnect appliances from the network and apply required 10.0.x HX-DMZ Hotfix 1 plus Security Content 999.110 / 999.210+ (Mandiant). For HX Primary, verify Security Content is at least 999.108 / 999.208+ on 10.0.5, 10.0.4, 10.0.2, 10.0.1, and 5.3.3 (manual alternative for 10.0.5: HF 22, HF 24, and HF 25), or 999.109 / 999.209+ on 5.3.2, 5.3.1, and 5.3.0. Trellix's automatic update (5.3.x HF2 / 10.0.x HF3) requires no reboot and disables/uninstalls the HX Host Remediation Module. Restrict WebUI, SSH, and management port 3000 to trusted IP ranges, and if agents must connect over the internet, filter via an inspecting proxy blocking /femex/ and other non-agent paths.",
+      "beat3": "Contact Trellix to obtain the Dec 16 updated official IOCs and hunt for prior exploitation on any internet-exposed HX Primary or HX-DMZ appliance. Because on-box checks may be unreliable on a compromised appliance, run the Trellix-provided check or inspect offline disk images—Trellix notes a clean result is only confirmed after a reboot. If any IOCs are detected, rotate PKI keys and redeploy agents.",
+      "tokens": [
+        "CVE-2026-13403",
+        "CVSS 4.0 10.0",
+        "HX-DMZ HF1",
+        "Content 999.108–110"
+      ],
+      "context": "Compromising an endpoint security controller gives attackers direct leverage over downstream enterprise endpoints, making HX-DMZ isolation and offline IOC checks critical.",
+      "domain": "trellix.com",
+      "advisoryPath": "trellix.com/trust/security-update-for-trellix-hx-appliances",
+      "advisoryUrl": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Trellix HX Appliances Zero-Day Chain — CVE-2026-13403",
+      "secondaryAdvisoryUrl": "https://www.cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Canadian Centre for Cyber Security — AV26-1293",
+      "secondaryDomain": "cyber.gc.ca",
+      "flowSteps": [
+        {
+          "step": "1. ISOLATE \u0026 PATCH HX-DMZ",
+          "detail": "Disconnect HX-DMZ 10.0.5/10.0.4 immediately and install required HX-DMZ HF1 plus Security Content 999.110/999.210+; verify HX Primary has 999.108/999.109+."
+        },
+        {
+          "step": "2. HARDEN MANAGEMENT \u0026 PROXY",
+          "detail": "Restrict WebUI, SSH, and port 3000 to trusted IP ranges; block /femex/ and non-agent paths via inspecting proxy where agents connect from the internet."
+        },
+        {
+          "step": "3. HUNT OFFLINE \u0026 ROTATE PKI",
+          "detail": "Request Trellix's Dec 16 IOCs, verify via Trellix check or offline disk images (clean only after reboot), and rotate PKI keys + redeploy agents if hit."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "MongoDB Ops Manager Backup API Exposure",
+      "qrSubtitle": "CVE-2026-159612 • MongoDB Ops Manager",
+      "system": "MongoDB Ops Manager (Self-Hosted On-Premises Management Console)",
+      "cve": "CVE-2026-159612",
+      "status": "NEW",
+      "affected": "Self-hosted MongoDB Ops Manager 7.0.0 prior to 7.0.23 and 8.0.0 prior to 8.0.25 (per MITRE CVE record published by MongoDB CNA Dec 24). Separate from Dec 24's self-registration flaw CVE-2026-155101, which affected 8.0.0–8.0.28 and 9.0.0–9.0.2.",
+      "exploitationStatus": "No public active exploitation reported as of Dec 25, 2026 (published Dec 24 at 22:15 UTC; not in CISA KEV). Rated CVSS 3.1 9.6 Critical (Scope: Changed) and CVSS 4.0 7.6 High by MongoDB.",
+      "sitrepNote": "If your team already patched 8.0.29 or 9.0.3 for CVE-2026-155101, verify you still check legacy 7.0.x Ops Manager consoles and complete the global read-only audit and backup-credential rotation.",
+      "summaryOrder": "Upgrade self-hosted MongoDB Ops Manager to 7.0.23+ or 8.0.25+ (or 8.0.29 / 9.0.3 to also cover CVE-2026-155101), audit global read-only API access, and rotate exposed backing-store database credentials.",
+      "severity": "high",
+      "cvss": "CRITICAL • CVSS 9.6",
+      "cvss_display": "",
+      "deadline": "UPGRADE \u0026 ROTATE",
+      "beat1": "An information exposure weakness (CWE-200) in the Ops Manager public administrative backup API returns stored backing-store database usernames and passwords in cleartext instead of masked values to users holding a global read-only role. Low-privilege read-only accounts or integrations can harvest sensitive backup database credentials.",
+      "beat2": "Upgrade self-hosted MongoDB Ops Manager to 7.0.23 or later on the 7.0 branch, or 8.0.25 or later on the 8.0 branch—for 8.0.x and 9.0.x deployments, upgrade directly to 8.0.29 or 9.0.3 so Dec 24's authentication bypass CVE-2026-155101 is remediated in the same maintenance window. Rotate backing-store database usernames and passwords if broad or untrusted global read-only principals could have queried the backup API prior to patching.",
+      "beat3": "Audit all user accounts, service accounts, and third-party integrations assigned the global read-only role in Ops Manager. Review Ops Manager API access logs and downstream SIEM, ticketing, or log-aggregation pipelines where unmasked administrative backup API response bodies may have been captured or cached.",
+      "tokens": [
+        "CVE-2026-159612",
+        "CVSS 3.1 9.6 / 4.0 7.6",
+        "7.0.23+ / 8.0.25+",
+        "Rotate Backup Creds"
+      ],
+      "context": "Even read-only monitoring integrations could silently pull cleartext backing-store credentials into logs or SIEMs, requiring credential rotation beyond just upgrading.",
+      "domain": "cve.org",
+      "advisoryPath": "cve.org/CVERecord?id=CVE-2026-159612",
+      "advisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-159612",
+      "advisoryType": "CVE Record",
+      "advisoryLabel": "MongoDB Ops Manager Backup API Exposure — CVE-2026-159612",
+      "secondaryAdvisoryUrl": "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "MongoDB Ops Manager v8.0 Release Notes",
+      "secondaryDomain": "mongodb.com",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE OPS MANAGER",
+          "detail": "Upgrade to 7.0.23+ or 8.0.25+ (or directly to 8.0.29 / 9.0.3 on 8.0/9.0 to also remediate CVE-2026-155101)."
+        },
+        {
+          "step": "2. AUDIT GLOBAL READ-ONLY",
+          "detail": "Inventory accounts and integrations with global read-only access and inspect API logs and SIEM retention for cached backup API responses."
+        },
+        {
+          "step": "3. ROTATE BACKUP CREDS",
+          "detail": "Rotate backing-store database usernames and passwords if unauthorized or broad read-only access queried the backup API pre-patch."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "ScyllaDB Cloud Zero-Day SSRF to Jenkins Breach Impacts 11 Customers",
+      "summary": "Between Dec 16 and Dec 19, an attacker chained an SSRF zero-day in an internet-exposed internal build-monitoring service to steal Jenkins tokens, clone private GitHub repos, and access 11 Scylla Cloud customer clusters—including a Dec 19 re-entry via credentials deleted from Jenkins but not yet revoked—before containment Dec 20–21; ScyllaDB reports only Scylla Cloud was affected and no release files were tampered with.",
+      "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "France's CNRS Suspends ~20 Applications Until Jan 4 Following ANSSI AI Threat Warning",
+      "summary": "Following Dec 22 guidance from France's cybersecurity agency ANSSI warning of increasing AI-assisted attacks, CNRS took roughly 20 applications offline from Dec 24 through Jan 4 to shrink holiday exposure, alongside France's Interior Ministry suspending its professional mobile phone management system after detecting suspicious connections.",
+      "url": "https://www.aa.com.tr/en/europe/france-s-scientific-research-center-to-suspend-applications-over-cyber-threats/4170012",
+      "domain": "aa.com.tr",
+      "source": "Anadolu Agency",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "INC Ransom Targets City of Omaha \u0026 Douglas County via Shared IT Provider DOTComm",
+      "summary": "Omaha and Douglas County confirmed data theft following a November intrusion reportedly tied to a Microsoft NemesIIS vulnerability at shared IT services provider DOTComm (which serves roughly 70 counties and more than 12 cities), with INC Ransom issuing a late-December extortion deadline.",
+      "url": "https://www.cybersecurity-insiders.com/inc-ransom-targets-city-of-omaha-and-douglas-county-through-microsoft-nemesiis-security-vulnerability/",
+      "domain": "cybersecurity-insiders.com",
+      "source": "Cybersecurity Insiders",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "India's Rajasthan State Takes 100+ Government Portals Offline Over Suspected Ransomware",
+      "summary": "Rajasthan's Bhamashah State Data Centre disconnected over 100 government websites Dec 24—disrupting e-Panjiyan property registrations and electronic file processing—after detecting suspected ransomware activity; state officials report no data was stolen while phased security checks and restoration continue.",
+      "url": "https://insight.tmcnet.com/insight/rajasthan-shuts-100-sites-over-ransomware-threat-ba8a84",
+      "domain": "insight.tmcnet.com",
+      "source": "TMC Insight",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Rhysida Claims 362 GB Data Theft From Cleveland's University Hospitals",
+      "summary": "The Rhysida ransomware group posted a Dec 24 extortion listing alleging theft of 653,891 files totaling 362 GB from University Hospitals; the Ohio health system confirmed an October research-system breach on Dec 21 (excluding Epic and MyChart) but has not independently verified Rhysida's attribution or claimed volume.",
+      "url": "https://insight.tmcnet.com/insight/rhysida-claims-362-gb-data-theft-from-university-hospitals-d2b4e0",
+      "domain": "insight.tmcnet.com",
+      "source": "TMC Insight",
+      "sourceType": "Reference"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/4JJtJHS33BU"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
