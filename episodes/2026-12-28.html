@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 28, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 28, 2026): HaloPSA, Apache, Cacti &amp; 0chain — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-28.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 28, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 28, 2026): HaloPSA, Apache, Cacti &amp; 0chain — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-28.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 28, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 28, 2026): HaloPSA, Apache, Cacti &amp; 0chain — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 28, 2026)", "description": "InfoSec SitRep (Dec 28, 2026): HaloPSA, Apache, Cacti \u0026 0chain — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-28T12:00:00Z", "dateModified": "2026-12-28T13:45:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-28.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "HaloPSA 'Halo2Shell' Unauthenticated SYSTEM RCE, HALO2SHELL, Halo2Shell, CVSS 9.8 PoC, Apache ActiveMQ Classic Pre-Auth WebSockets RCE, CVE-2026-149118, Pre-Auth WS RCE, Cacti Unpatched Nginx/PHP-FPM Admin Bypass, GHSA-qpc4-4j9q-wc9g, Unpatched • PoC, 0chain GitHub Actions Self-Hosted Runner Dump, 0CHAIN • CI RUNNERS, 73 Secrets • 13 Repos, Self-Hosted Runners"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/5wp_U347aeU" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 28, 2026</div>
+        <span class="verified-chip">Verified: Dec 28, 2026 · 07:45 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 28, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>HALO2SHELL</span></div><div class="tc-name">HaloPSA &#x27;Halo2Shell&#x27; Unauthenticated SYSTEM RCE</div><div class="tc-meta"><span class="tc-scale">CVSS 9.8 • PUBLIC POC</span><span class="tc-dl">ISOLATE HALOPSA</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-149118</span></div><div class="tc-name">Apache ActiveMQ Classic Pre-Auth WebSockets RCE</div><div class="tc-meta"><span class="tc-scale">CRITICAL • PRE-AUTH RCE</span><span class="tc-dl">UPGRADE ACTIVEMQ</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>GHSA-qpc4-4j9q-wc9g</span></div><div class="tc-name">Cacti Unpatched Nginx/PHP-FPM Admin Bypass</div><div class="tc-meta"><span class="tc-scale">CVSS 9.8 • UNPATCHED</span><span class="tc-dl">HARDEN NGINX NOW</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>0CHAIN • CI RUNNERS</span></div><div class="tc-name">0chain GitHub Actions Self-Hosted Runner Dump</div><div class="tc-meta"><span class="tc-scale">CI SUPPLY CHAIN</span><span class="tc-dl">AUDIT CI RUNNERS</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">HaloPSA &#x27;Halo2Shell&#x27; Unauthenticated SYSTEM RCE</h2></div><div class="p-sub">HaloPSA Self-Hosted &amp; Hosted PSA Servers</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 9.8 • PUBLIC POC</span><span class="pill">HALO2SHELL</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>ISOLATE HALOPSA</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Self-hosted /<wbr> on-premises HaloPSA deployments (researcher rated CVSS 9.8 against HaloPSA 2.250.112; no CVE assigned yet; fixed on-premises build pending release from Halo). Hosted HaloPSA clients were taken offline by Halo on Dec 27; at 00:03 UTC Dec 28 Halo announced the original vulnerability was patched with a validated fix while keeping hosted clients offline during ongoing impact assessment. Also creates indirect risk for organizations whose MSP uses HaloPSA.</p><p class="meta-line"><strong>Status:</strong> Public working unauthenticated PoC released on GitHub Dec 27 (~20:35 UTC). As of Dec 28, 2026, Huntress has not observed in-the-wild exploitation across monitored partners (~56 likely HaloPSA servers running the Huntress agent notified), and not in CISA KEV (snapshot 2026.12.23). Huntress notes early stages (database access, admin API key creation, optional password reset) do not spawn OS processes, so endpoint telemetry alone cannot rule them out.</p><p>Disclosed by the same independent researcher behind November&#x27;s N-able N-central Able2Shell chain, Halo2Shell chains an anonymous POST to /<wbr>api/<wbr>Tickets (using Slack-import flags and caller-supplied sqllookup) to run attacker SQL as the IIS app pool database login, mint an administrator API application (HALOPSA-OP-*), stage files via email storage, and trigger bundled wkhtmltoimage.exe through POST /<wbr>api/<wbr>EmailTemplate/<wbr>preview to run PowerShell and escalate via SeImpersonatePrivilege to NT AUTHORITY\<wbr>SYSTEM. Halo&#x27;s WAF rules also cover /<wbr>api/<wbr>kbarticle/<wbr>vote as a possible second entry point.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. TAKE SELF-HOSTED OFFLINE</strong>Stop HaloPSA sites/<wbr>services (including test/<wbr>UAT) and block internet and internal access until Halo&#x27;s fixed build ships; use Halo&#x27;s four WAF rules only as a stopgap.</div><div class="flow-item"><strong>2. PRESERVE LOGS &amp; HUNT</strong>Snapshot hosts and copy IIS logs before rebooting; check IIS logs, HaloPSA API applications, admin password changes, and w3wp.exe/<wbr>wkhtmltoimage.exe process trees.</div><div class="flow-item"><strong>3. ROTATE INTEGRATIONS IF HIT</strong>If any compromise signs appear, isolate the host, rotate all stored M365, RMM, and billing secrets from a clean machine, and warn clients of ticketing phishing.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit Windows IIS logs and HaloPSA&#x27;s API application list (early stages spawn no OS processes) for unauthorized API apps, unexpected admin password changes, or anomalous POST /<wbr>api/<wbr>Tickets and POST /<wbr>api/<wbr>EmailTemplate/<wbr>preview sequences, and hunt EDR telemetry for w3wp.exe spawning wkhtmltoimage.exe and PowerShell. See the Indicators of Compromise block below for Huntress&#x27;s static-analysis PoC indicators (none observed in the wild; all easily modified by an attacker).</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Organizations that do not run HaloPSA should still ask their MSP whether they self-host HaloPSA and what isolation/<wbr>audit steps were completed, verify unexpected password-reset or payment tickets by phone out of band, and review MSP-linked Microsoft 365 sign-ins, admin accounts, and app consents.</div><details class="why-details"><summary>Why it matters</summary><p>Because PSA platforms hold Microsoft 365, RMM, and billing credentials and send mail from trusted provider addresses, one compromised self-hosted MSP server puts every downstream client at risk.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (7)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="User-Agent: Halo2Shell/1.0 (PoC default — easily changed)
+Anonymous POST /api/Tickets (with _importtype=slack and sqllookup)
+POST /api/kbarticle/vote (with extra_actions or sqllookup)
+POST /api/EmailTemplate/preview (WebKit payload trigger)
+API app description: HALOPSA operator temporary API key (name pattern HALOPSA-OP-*)
+Process tree: w3wp.exe -&gt; wkhtmltoimage.exe -&gt; cmd.exe -&gt; powershell.exe
+Outbound TCP 4444 (PoC default reverse shell port)">Copy IOCs</button></div><div class="ioc-list"><code>User-Agent: Halo2Shell/1.0 (PoC default — easily changed)</code><code>Anonymous POST /api/Tickets (with _importtype=slack and sqllookup)</code><code>POST /api/kbarticle/vote (with extra_actions or sqllookup)</code><code>POST /api/EmailTemplate/preview (WebKit payload trigger)</code><code>API app description: HALOPSA operator temporary API key (name pattern HALOPSA-OP-*)</code><code>Process tree: w3wp.exe -&gt; wkhtmltoimage.exe -&gt; cmd.exe -&gt; powershell.exe</code><code>Outbound TCP 4444 (PoC default reverse shell port)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Status Page</span><a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" target="_blank" rel="noopener noreferrer">HALO2SHELL (status.haloservicesolutions.com) ↗</a></span><span><span class="src-tag">Security Analysis</span><a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener noreferrer">Huntress — Public &#x27;Halo2Shell&#x27; Exploit Gives Unauthenticated Attackers SYSTEM Access ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | HALO2SHELL] HaloPSA &#x27;Halo2Shell&#x27; Unauthenticated SYSTEM RCE — CVSS 9.8 • PUBLIC POC (ISOLATE HALOPSA)
+Action: Take all self-hosted HaloPSA instances offline immediately (including test and UAT servers) until Halo ships a fixed on-premises build, snapshot servers and preserve IIS logs, and audit IIS logs and HaloPSA API applications.
+Ref: https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Apache ActiveMQ Classic Pre-Auth WebSockets RCE</h2></div><div class="p-sub">Apache ActiveMQ Classic (apache-activemq, activemq-http, activemq-osgi, activemq-all)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CRITICAL • PRE-AUTH RCE</span><span class="pill">CVE-2026-149118</span><span class="pill ">UPGRADE ACTIVEMQ</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Apache ActiveMQ Classic 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. Fixed in 5.19.13 and 6.4.1 (released Dec 25, 2026). Only exploitable when a WebSocket (WS or WSS) connector is enabled and reachable; WebSocket transport is disabled by default in standard configurations. Sibling CVE-2026-149146 (Important, CWE-863) affects activemq-broker, activemq-all, and apache-activemq prior to 5.19.13 and 6.0.0 prior to 6.4.1. Note: ActiveMQ&#x27;s download page lists 6.3.x as Active with 6.3.3 as the latest posted release (6.3.4 ETA Dec 26 not yet posted).</p><p class="meta-line"><strong>Status:</strong> No exploitation reported in the primary Apache advisories reviewed as of Dec 28, 2026; not listed in CISA KEV (snapshot 2026.12.23). Rated Critical by Apache (no numeric CVSS score published in the MITRE/<wbr>Apache record).</p><p>CVE-2026-149118 (CWE-470, unsafe reflection) fails to restrict transport-factory selection during WebSocket subprotocol negotiation. A remote, unauthenticated attacker with access to an enabled WS or WSS connector can send a crafted HTTP upgrade request that loads attacker-controlled broker configuration, enabling arbitrary code execution with broker privileges before authentication or authorization runs. Sibling CVE-2026-149146 lets an authenticated subscriber read unauthorized topics via wildcard durable subscriptions.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE TO 5.19.13 OR 6.4.1</strong>Deploy Apache ActiveMQ Classic 5.19.13 (5.x) or 6.4.1 (6.x) across all affected brokers and Maven client/<wbr>HTTP artifacts.</div><div class="flow-item"><strong>2. DISABLE OR RESTRICT WS/WSS</strong>Inspect active activemq.xml configs for ws:/<wbr>/<wbr> and wss:/<wbr>/<wbr> connectors; disable unused WebSocket listeners and restrict network reachability if upgrades are delayed.</div><div class="flow-item"><strong>3. ENABLE WILDCARD PLUGIN</strong>For sibling CVE-2026-149146, manually enable and configure opt-in WildcardAuthorizationPlugin after upgrading and deny unnecessary wildcard durable subscriptions.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit effective activemq.xml transportConnector blocks across all brokers for enabled ws:/<wbr>/<wbr> or wss:/<wbr>/<wbr> bindings, confirm running broker binaries report 5.19.13 or 6.4.1, and review HTTP upgrade logs on WebSocket ports for anomalous subprotocol headers.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Operators on the still-active 6.3.x line (6.3.3 latest posted) should upgrade to 6.4.1 or disable WS/<wbr>WSS rather than waiting for 6.3.4, and inspect effective activemq.xml files on upgraded brokers rather than assuming default transport settings stayed intact.</div><details class="why-details"><summary>Why it matters</summary><p>Because WebSocket subprotocol parsing runs before broker authentication, any reachable WS or WSS connector exposes the broker process directly to unauthenticated remote code execution.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq" target="_blank" rel="noopener noreferrer">CVE-2026-149118 (lists.apache.org) ↗</a></span><span><span class="src-tag">CVE Record</span><a href="https://www.cve.org/CVERecord?id=CVE-2026-149118" target="_blank" rel="noopener noreferrer">CVE.org — CVE-2026-149118 Official Record ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-149118] Apache ActiveMQ Classic Pre-Auth WebSockets RCE — CRITICAL • PRE-AUTH RCE (UPGRADE ACTIVEMQ)
+Action: Upgrade Apache ActiveMQ Classic to 5.19.13 or 6.4.1 immediately, disable or restrict enabled WS/WSS connectors if patching is delayed, and enable opt-in WildcardAuthorizationPlugin for sibling CVE-2026-149146.
+Ref: https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Cacti Unpatched Nginx/PHP-FPM Admin Bypass</h2></div><div class="p-sub">Cacti Network Monitoring Behind Nginx + PHP-FPM</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 9.8 • UNPATCHED</span><span class="pill">GHSA-qpc4-4j9q-wc9g</span><span class="pill ">HARDEN NGINX NOW</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Advisory declares Cacti 1.2.0 through 1.2.31 and the develop branch affected when running behind Nginx + PHP-FPM without a file-existence check; no patched Cacti release shipped as of Dec 28, 2026 (no CVE assigned yet). Researcher lab-tested 1.2.31 and develop on Rocky Linux 9 and CentOS Stream php.conf (advisory notes Fedora and Alma ship the same php.conf text, as does Nginx&#x27;s published PHP example and Cacti&#x27;s Rocky 9/<wbr>10 Nginx guide where the packaged default server stays active; Fedora, Alma, and Rocky 10 were not run). Not vulnerable with an Nginx file check, cgi.fix_<wbr>pathinfo=0, or EPEL package 1.2.30-2.el9 with its own Nginx config.</p><p class="meta-line"><strong>Status:</strong> Researcher Docker PoC published inside the Dec 27 GitHub advisory; no exploitation reported in the primary source reviewed as of Dec 28, 2026, and not in CISA KEV (snapshot 2026.12.23). Scored CVSS 9.8 (AC:L), or 8.1 if counting the Nginx configuration as AC:H.</p><p>Cacti&#x27;s include/<wbr>auth.php skips login verification when get_<wbr>current_<wbr>page()—which reads basename($_<wbr>SERVER[&#x27;SCRIPT_<wbr>NAME&#x27;])—matches logout.php or auth_<wbr>changepassword.php. When Nginx forwards requests to PHP-FPM without verifying file existence, requesting /<wbr>cacti/<wbr>user_<wbr>admin.php/<wbr>logout.php/<wbr> runs user_<wbr>admin.php while SCRIPT_<wbr>NAME ends in logout.php, letting an unauthenticated attacker create a permanent admin account or read monitored devices and SNMP community strings via /<wbr>cacti/<wbr>host.php/<wbr>logout.php/<wbr>?action=edit&amp;id=1 (command execution is not claimed).</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ADD NGINX FILE CHECK</strong>Add if (!-f $document_<wbr>root$fastcgi_<wbr>script_<wbr>name) { return 404; } to every active Nginx PHP location serving Cacti, or set cgi.fix_<wbr>pathinfo=0 after testing.</div><div class="flow-item"><strong>2. REMOVE DEFAULT SERVERS</strong>Run nginx -T and disable packaged default_<wbr>server blocks (e.g., default.d/<wbr>php.conf) sharing the Cacti web root so IPv6 or Host: _<wbr> cannot bypass hardened vhosts.</div><div class="flow-item"><strong>3. AUDIT ADMINS &amp; ROTATE SNMP</strong>Hunt Nginx logs for .php/<wbr>logout.php paths, check Cacti user_<wbr>auth for unknown admin accounts, and rotate SNMP community strings if exposed.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Search Nginx access logs for requests appending /<wbr>logout.php or /<wbr>auth_<wbr>changepassword.php after another .php script path (such as user_<wbr>admin.php/<wbr>logout.php or host.php/<wbr>logout.php). Audit Cacti&#x27;s user_<wbr>auth database table and User Management console for unauthorized administrator accounts, and rotate SNMP community strings on any exposed instance.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Do not assume your primary Cacti virtual host is safe without checking nginx -T: the advisory demonstrates that packaged default_<wbr>server configs on Rocky 9/<wbr>10 remain active on the same web root and accept Host: _<wbr> or IPv6 requests.</div><details class="why-details"><summary>Why it matters</summary><p>With no official Cacti patch shipped yet and a public Docker PoC available, exposed Nginx/<wbr>PHP-FPM instances risk silent admin creation and SNMP credential theft across monitored network gear.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g" target="_blank" rel="noopener noreferrer">GHSA-qpc4-4j9q-wc9g (github.com) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | GHSA-qpc4-4j9q-wc9g] Cacti Unpatched Nginx/PHP-FPM Admin Bypass — CVSS 9.8 • UNPATCHED (HARDEN NGINX NOW)
+Action: Add a file-existence check to every Nginx PHP location serving Cacti (including packaged default servers) or set cgi.fix_pathinfo=0, audit Cacti users for rogue admins, and rotate SNMP community strings if exposed.
+Ref: https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">0chain GitHub Actions Self-Hosted Runner Dump</h2></div><div class="p-sub">GitHub Actions Self-Hosted Runners (0chain CI Incident &amp; Enterprise CI/CD Pattern)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CI SUPPLY CHAIN</span><span class="pill">0CHAIN • CI RUNNERS</span><span class="pill ">AUDIT CI RUNNERS</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> 13 0chain GitHub repositories (system_<wbr>test, zs3server, 0dns, zboxcli, zwalletcli, gosdk, s3-migration, 0chain, blobber, dex_<wbr>subgraph, HelloWorld-Android, HelloWorld-iOS, rclone_<wbr>zus); operational pattern affects any GitHub organization permitting admin self-hosted runner registration without Deployment Environment gates.</p><p class="meta-line"><strong>Status:</strong> 17 secret-dumping jobs succeeded Dec 21 (08:42–15:47 UTC), loading 73 distinct secret names. Follow-on fork PRs (#1172 Dec 22, #157 Dec 26) never ran (#1172 closed seconds after opening; #157 waited for outside-contributor approval until guruhubb closed it at 20:39 UTC Dec 26 after StepSecurity&#x27;s disclosure—StepSecurity notes the approval gate held for both). Attribution hedge (per StepSecurity): StepSecurity assesses a takeover of guruhubb is likely, but explicitly states it cannot prove unauthorized takeover versus owner action, and ownership of machines blobber6, blobber7, and blobber10 is unconfirmed.</p><p>Internal-branch workflows pushed by guruhubb targeted newly registered self-hosted runners (zz-w70-* to zz-w80-*) and wrote base64-encoded secrets (including AWS_<wbr>SECRET_<wbr>ACCESS_<wbr>KEY, GPG_<wbr>PRIVATE_<wbr>KEY, SSH_<wbr>KEY, DOCKERHUB_<wbr>PASSWORD, and GIT_<wbr>TOKEN) directly to /<wbr>root/<wbr>zz_<wbr>*.b64 with zero outbound curl calls—meaning network egress rules would likely see nothing while GitHub job logs showed only masked ***. Wave 2 fork PRs targeted [self-hosted, arc-runner] to add persistent SSH keys to /<wbr>root/<wbr>.ssh/<wbr>authorized_<wbr>keys and dump runner .credentials and .credentials_<wbr>rsaparams.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ALERT ON RUNNER REG</strong>Enable real-time alerts on GitHub org audit logs for self-hosted runner registrations and restrict runner groups to specific repos and workflows.</div><div class="flow-item"><strong>2. GATE CI SECRETS</strong>Move deployment and signing secrets into GitHub Deployment Environments with branch rules and required reviewers, and default GITHUB_<wbr>TOKEN to read-only.</div><div class="flow-item"><strong>3. AUDIT &amp; ROTATE IF HIT</strong>Inspect self-hosted runner authorized_<wbr>keys and binaries; treat any runner that executed untrusted code as compromised and rebuild it.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Query GitHub Organization Audit Logs (180-day retention) for unexpected self-hosted runner registrations, inspect /<wbr>root/<wbr>.ssh/<wbr>authorized_<wbr>keys and runner binaries on self-hosted runners, and hunt for the exact workflow, log-marker, SSH-fingerprint, and commit indicators in the Indicators of Compromise block below (see StepSecurity&#x27;s full table for wildcard patterns .github/<wbr>workflows/<wbr>zz_<wbr>*_<wbr>exfil.yml and /<wbr>root/<wbr>zz_<wbr>*.b64, plus accounts guruhubb, service-0chain, and aslamovyura and hosts blobber6, blobber7, and blobber10 subject to StepSecurity&#x27;s attribution/<wbr>ownership caveats).</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat self-hosted runner registration as a Tier-0 privilege event: once an admin account registers a runner, GitHub delivers repository secrets natively to that host without triggering outbound exfiltration alerts.</div><details class="why-details"><summary>Why it matters</summary><p>Because secrets were written straight to runner disk with no outbound upload, standard CI egress monitoring and log masking offered no warning—highlighting why runner registration alerts and environment gates are essential.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (6)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="Workflow files: zz_w104_066.yml, w168-015.yml
+Log markers: W104_066_JOB_START, W168_015_KEY_INSTALLED (PR #157 script echoes W168_015_MARKER_20261226)
+SSH key comments: zz-bulk-2026-12-19, w168-015-20261226
+SSH fingerprint (#1172): SHA256:6ipFcVySPPEZjzMev55DRNp1WhoLXLIiBXuDhiAHI9I
+SSH fingerprint (#157): SHA256:BNQnEwXko/1aDyXLyWtbUsORACtbCHuqd1V5hXp3wos
+Commits: eb44b2e3f17d (gosdk), 9b6de8684ec2 (0chain), 630325953b5e (system_test), a505b29cb85c (s3-migration)">Copy IOCs</button></div><div class="ioc-list"><code>Workflow files: zz_w104_066.yml, w168-015.yml</code><code>Log markers: W104_066_JOB_START, W168_015_KEY_INSTALLED (PR #157 script echoes W168_015_MARKER_20261226)</code><code>SSH key comments: zz-bulk-2026-12-19, w168-015-20261226</code><code>SSH fingerprint (#1172): SHA256:6ipFcVySPPEZjzMev55DRNp1WhoLXLIiBXuDhiAHI9I</code><code>SSH fingerprint (#157): SHA256:BNQnEwXko/1aDyXLyWtbUsORACtbCHuqd1V5hXp3wos</code><code>Commits: eb44b2e3f17d (gosdk), 9b6de8684ec2 (0chain), 630325953b5e (system_test), a505b29cb85c (s3-migration)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-28::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Security Analysis</span><a href="https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets" target="_blank" rel="noopener noreferrer">0CHAIN • CI RUNNERS (stepsecurity.io) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | 0CHAIN • CI RUNNERS] 0chain GitHub Actions Self-Hosted Runner Dump — CI SUPPLY CHAIN (AUDIT CI RUNNERS)
+Action: Rotate all 73 secrets if affected by 0chain, and across enterprise GitHub orgs alert on self-hosted runner registrations, move secrets into Deployment Environments with required reviewers, and set GITHUB_TOKEN to read-only.
+Ref: https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>PaperCut NG/MF 26.0.8 &amp; 25.0.15 Security Release Scheduled Tonight (23:00 UTC)</strong> — PaperCut&#x27;s December 24 advance notice schedules an important security-focused release (26.0.8 and 25.0.15) for 23:00 UTC today (Dec 28 /<wbr> 10:00 AM AEDT Dec 29) amid targeted, AI-assisted multi-step attacks against internet-reachable servers.</td><td class="r-src"><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Apache Airflow Kafka Provider GCP OAuth Token Leak (CVE-2026-146890)</strong> — Apache disclosed a moderate-severity flaw in apache-airflow-providers-apache-kafka (1.8.0 to &lt;3.2.0, fixed in 3.2.0) where a user allowed to edit a Kafka connection can abuse a managedkafka/<wbr>cloud.goog hostname substring check to send google_<wbr>cloud_<wbr>default GCP OAuth tokens to an attacker-owned broker.</td><td class="r-src"><a href="https://lists.apache.org/thread/woy68wcrr464k369jpv8byy2to4z37br" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Windows Kerberos CVE-2026-132566 Public Domain Controller Crash PoC</strong> — A public proof-of-concept published December 27 demonstrates rebooting unpatched Windows Domain Controllers using one or two packets sent to the KDC. Microsoft patched the CVSS 9.8 Kerberos flaw on December 8.</td><td class="r-src"><a href="https://observatorioblockchain.com/en/cybersecurity/kerberos-cve-2026-132566-poc-controladores-dominio/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Blackboard Restoring Global LMS After SSO Configuration Breach</strong> — Blackboard began restoring its learning management system on the evening of December 27 (expecting most customers back within 24–36 hours) after taking it offline worldwide on December 26—including its US government cloud—following unauthorized access to a limited number of customer environments via an SSO configuration issue; data compromise remains unconfirmed and no group has claimed credit.</td><td class="r-src"><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Vodafone UK Confirms Breach Affecting Fewer Than 25,000 Customers</strong> — Vodafone confirmed unauthorized access discovered December 22 affecting fewer than 25,000 UK customers (communication services unaffected), without disclosing how entry occurred or whether data was exfiltrated. A customer notice shared on Reddit indicates contact details, partial payment card data, and bank account numbers and sort codes are believed to have been accessed, excluding PINs, online banking logins, and passwords.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · HaloPSA &#x27;Halo2Shell&#x27; Unauthenticated SYSTEM RCE">P1 · HaloPSA &#x27;Halo2Shell&#x27; Unauthenticated SYSTEM RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for HaloPSA &#x27;Halo2Shell&#x27; Unauthenticated SYSTEM RCE — HALO2SHELL" /></div><a class="qr-domain" href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" target="_blank" rel="noopener noreferrer">status.haloservicesolutions.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Apache ActiveMQ Classic Pre-Auth WebSockets RCE">P2 · Apache ActiveMQ Classic Pre-Auth WebSockets RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Apache ActiveMQ Classic Pre-Auth WebSockets RCE — CVE-2026-149118" /></div><a class="qr-domain" href="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq" target="_blank" rel="noopener noreferrer">lists.apache.org ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Cacti Unpatched Nginx/PHP-FPM Admin Bypass">P3 · Cacti Unpatched Nginx/PHP-FPM Admin Bypass</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Cacti Unpatched Nginx/PHP-FPM Admin Bypass — GHSA-qpc4-4j9q-wc9g" /></div><a class="qr-domain" href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g" target="_blank" rel="noopener noreferrer">github.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · 0chain GitHub Actions Self-Hosted Runner Dump">P4 · 0chain GitHub Actions Self-Hosted Runner Dump</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAG0klEQVR4nO3dTa4jNRhAURoxYcgO2P+q2AFDhmEBycAqX//k6ZwhIqlKuq8sfe24fr1er9+AOb+fvgH4CYQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUHgj5kX//nX392dPPffv/+8/8fBe/v42sfeLzr4/h/v9uZ7ezdztzf/RRpkRYKAkCAgJAgICQJCgsDU1O5dO2j66PGEZ8NY6f0Sg+O4dvA4MwT7AQO0Qe0ntSJBQEgQEBIEhAQBIUFASBCIx98fHRlYD97G40vMDKxbjy86+IXM/G8jLxx3yV+kj6xIEBASBIQEASFBQEgQ2DG1O6Id1Ay+2yU/3p6Zs7WDxw3jsktYkSAgJAgICQJCgoCQICAkCPzY8ffgwaJHtpmunkTPDOvbiz4+3vXrWJEgICQICAkCQoKAkCCwY2p3ZFDTnj/aXrTdtPr+bht+Qz44jjuydfgIKxIEhAQBIUFASBAQEgSEBIF4/H3JY6pmNq1+3f/27si9ffT4I9zzF2mQFQkCQoKAkCAgJAgICQK/Xq/X6XvYpN3KucGR32mv3lB788bTGVYkCAgJAkKCgJAgICQICAkCU+Pv79qSeGR2PPOFrL7hmUn3keeRrT49d+YLtyJBQEgQEBIEhAQBIUFgx6bV1VOUmd2ogxdtN1+uHu7NjNQef64Ng8fHf4Ib7s2KBAEhQUBIEBASBIQEASFBYOqk1dU7FzcMrNundLXaPZqPP8LMJ119puw9F7UiQUBIEBASBIQEASFB4MxJq+1xnhsu2u67vWTz5cy7rT5C9cjs1NQODhMSBIQEASFBQEgQEBIE4k2rG/aPvhucWm449HT1Rxi86IYzZVefjTrzEY4c92tFgoCQICAkCAgJAkKCwNTU7pJTOduDRTeMlQatfhzQ49vI3+3InM1Jq3AdIUFASBAQEgSEBAEhQWDqzIYjz2Ffff7ojNWHns5YfRjDhqebrf6WnNkAhwkJAkKCgJAgICQIxFO7Izs+N5wYunqWteFn8Jdoh3v3bGO1IkFASBAQEgSEBAEhQUBIEJg6s2HQJVsSN+yqfPxuRw5kHbzEzDO/Hh+JMeie/cpWJAgICQJCgoCQICAkCOzYtDrywg07WY/8vn3DnG3QkR/VP76NDRuRW1YkCAgJAkKCgJAgICQICAkCOzatvttw4MHqzZfjd/Lukrn2PccnHPlC2im5FQkCQoKAkCAgJAgICQJTU7sjP0tuHTkF9t3MFtj2gVGrtfuV7zl61ooEASFBQEgQEBIEhAQBIUFg6syGQe0ZnyMvnHHksWUftRtqj5wnsfrRYIMX3cCKBAEhQUBIEBASBIQEgalNq48HQRt+ub16p+zg9Gnm3o48MOrIyGv1UNRJq/AdhAQBIUFASBAQEgSEBIEdm1bfzQyFR144ftHBd1s9iT4ydN5wfELr5l28ViQICAkCQoKAkCAgJAjs2LR686PkH9uwXbL93h7vsm2/yZk/00s+wkdWJAgICQJCgoCQICAkCAgJAlPj78c2DIUfz0BnhulHHpi1+l8XNjhypG77blYkCAgJAkKCgJAgICQITP3U/ObHAbWOnPG5evDY/uB/0IYvxKZV+FZCgoCQICAkCAgJAkKCQDz+/qg9QnX1cHNm2rv6KNDHt7HBzVPyDRe1IkFASBAQEgSEBAEhQeDMptUNv/r+Aff2I33dTtlBViQICAkCQoKAkCAgJAgICQJnTlqdGW62p3KuHqbPXHRQO+hvP8LjY3G/jhUJAkKCgJAgICQICAkCU5tWb9buRh20evNl6+t+zn3z7NSKBAEhQUBIEBASBIQEASFBYGrT6iWz3Q1Pjf8Bpyy0o/nVm1Znvt7BT9pe1IoEASFBQEgQEBIEhASB+KfmG2ZZj2dNM2ejtg8+evzCI09bGrRhBngzKxIEhAQBIUFASBAQEgSEBIEdJ63e/Jj71btRZw4VWL2Vc+ai7T9CrOZBY/AdhAQBIUFASBAQEgTOPB/piMHp08w5nYMjr8dbYNudsu0AbcMRqiMv/GjD8QFWJAgICQJCgoCQICAkCAgJAj92/N2OmN+1k+jBS9xztsGG8fTqd2tZkSAgJAgICQJCgoCQILBjanfPrOnd419Wb3gwfbtpdfUAbXB77sy7DTrya3YrEgSEBAEhQUBIEBASBIQEgXj8fWTy+NHqSfSgDacFtAdFDFo9195wiEX7d9WKBAEhQUBIEBASBIQEgV+v1+v0PcDXsyJBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgT+BzQE24JL1gVhAAAAAElFTkSuQmCC" alt="QR code for 0chain GitHub Actions Self-Hosted Runner Dump — 0CHAIN • CI RUNNERS" /></div><a class="qr-domain" href="https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets" target="_blank" rel="noopener noreferrer">stepsecurity.io ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-25.html">← Older: Dec 25, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/5wp_U347aeU" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 28, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-28",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 28, 2026",
+  "episodeDate": "2026-12-28",
+  "editionCode": "Daily · 2026-12-28",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-28T13:45:00Z",
+  "verifiedDisplay": "Dec 28, 2026 · 07:45 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 28, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "HALOPSA RCE",
+      "value": "9.8",
+      "note": "Halo2Shell • Public PoC",
+      "tone": "urgent"
+    },
+    {
+      "label": "ACTIVEMQ RCE",
+      "value": "PRE-AUTH",
+      "note": "CVE-2026-149118 • WS/WSS",
+      "tone": "urgent"
+    },
+    {
+      "label": "CACTI BYPASS",
+      "value": "UNPATCHED",
+      "note": "GHSA-qpc4 • Nginx/PHP-FPM",
+      "tone": "urgent"
+    },
+    {
+      "label": "0CHAIN CI DUMP",
+      "value": "73 SECRETS",
+      "note": "13 Repos • Self-Hosted",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "HaloPSA 'Halo2Shell' Unauthenticated SYSTEM RCE",
+      "qrSubtitle": "HaloPSA Halo2Shell • Halo Status \u0026 Huntress IOCs",
+      "system": "HaloPSA Self-Hosted \u0026 Hosted PSA Servers",
+      "cve": "HALO2SHELL",
+      "status": "NEW",
+      "affected": "Self-hosted / on-premises HaloPSA deployments (researcher rated CVSS 9.8 against HaloPSA 2.250.112; no CVE assigned yet; fixed on-premises build pending release from Halo). Hosted HaloPSA clients were taken offline by Halo on Dec 27; at 00:03 UTC Dec 28 Halo announced the original vulnerability was patched with a validated fix while keeping hosted clients offline during ongoing impact assessment. Also creates indirect risk for organizations whose MSP uses HaloPSA.",
+      "exploitationStatus": "Public working unauthenticated PoC released on GitHub Dec 27 (~20:35 UTC). As of Dec 28, 2026, Huntress has not observed in-the-wild exploitation across monitored partners (~56 likely HaloPSA servers running the Huntress agent notified), and not in CISA KEV (snapshot 2026.12.23). Huntress notes early stages (database access, admin API key creation, optional password reset) do not spawn OS processes, so endpoint telemetry alone cannot rule them out.",
+      "sitrepNote": "Organizations that do not run HaloPSA should still ask their MSP whether they self-host HaloPSA and what isolation/audit steps were completed, verify unexpected password-reset or payment tickets by phone out of band, and review MSP-linked Microsoft 365 sign-ins, admin accounts, and app consents.",
+      "summaryOrder": "Take all self-hosted HaloPSA instances offline immediately (including test and UAT servers) until Halo ships a fixed on-premises build, snapshot servers and preserve IIS logs, and audit IIS logs and HaloPSA API applications.",
+      "severity": "critical",
+      "cvss": "CVSS 9.8 • PUBLIC POC",
+      "cvss_display": "",
+      "deadline": "ISOLATE HALOPSA",
+      "beat1": "Disclosed by the same independent researcher behind November's N-able N-central Able2Shell chain, Halo2Shell chains an anonymous POST to /api/Tickets (using Slack-import flags and caller-supplied sqllookup) to run attacker SQL as the IIS app pool database login, mint an administrator API application (HALOPSA-OP-*), stage files via email storage, and trigger bundled wkhtmltoimage.exe through POST /api/EmailTemplate/preview to run PowerShell and escalate via SeImpersonatePrivilege to NT AUTHORITY\\SYSTEM. Halo's WAF rules also cover /api/kbarticle/vote as a possible second entry point.",
+      "beat2": "Take every self-hosted HaloPSA server offline immediately—stop the Halo site and services and block both internet and internal network access, including test/UAT servers and hosts without 'Halo' in the name—until Halo releases a fixed on-premises build. If offline isolation is not immediately possible, deploy Halo's four stopgap WAF rules blocking POST requests to /api/tickets and /api/kbarticle/vote carrying _importtype=slack, extra_actions, sqllookup, or oversized bodies. Snapshot servers and copy IIS logs before rebooting, patching, or cleaning up (the exploit deletes its own staged files). If compromise signs appear, isolate the server and rotate every password, API key, and secret stored in HaloPSA (Microsoft 365, RMM, billing, and other integrations) from a clean machine.",
+      "beat3": "Audit Windows IIS logs and HaloPSA's API application list (early stages spawn no OS processes) for unauthorized API apps, unexpected admin password changes, or anomalous POST /api/Tickets and POST /api/EmailTemplate/preview sequences, and hunt EDR telemetry for w3wp.exe spawning wkhtmltoimage.exe and PowerShell. See the Indicators of Compromise block below for Huntress's static-analysis PoC indicators (none observed in the wild; all easily modified by an attacker).",
+      "tokens": [
+        "Halo2Shell",
+        "CVSS 9.8 PoC",
+        "Self-Hosted Offline",
+        "Audit IIS \u0026 API Apps"
+      ],
+      "context": "Because PSA platforms hold Microsoft 365, RMM, and billing credentials and send mail from trusted provider addresses, one compromised self-hosted MSP server puts every downstream client at risk.",
+      "domain": "status.haloservicesolutions.com",
+      "advisoryPath": "status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "advisoryUrl": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "advisoryType": "Status Page",
+      "advisoryLabel": "HaloPSA 'Halo2Shell' Unauthenticated SYSTEM RCE — HALO2SHELL",
+      "iocs": [
+        "User-Agent: Halo2Shell/1.0 (PoC default — easily changed)",
+        "Anonymous POST /api/Tickets (with _importtype=slack and sqllookup)",
+        "POST /api/kbarticle/vote (with extra_actions or sqllookup)",
+        "POST /api/EmailTemplate/preview (WebKit payload trigger)",
+        "API app description: HALOPSA operator temporary API key (name pattern HALOPSA-OP-*)",
+        "Process tree: w3wp.exe -\u003e wkhtmltoimage.exe -\u003e cmd.exe -\u003e powershell.exe",
+        "Outbound TCP 4444 (PoC default reverse shell port)"
+      ],
+      "secondaryAdvisoryUrl": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "secondaryAdvisoryType": "Security Analysis",
+      "secondaryAdvisoryLabel": "Huntress — Public 'Halo2Shell' Exploit Gives Unauthenticated Attackers SYSTEM Access",
+      "secondaryDomain": "huntress.com",
+      "flowSteps": [
+        {
+          "step": "1. TAKE SELF-HOSTED OFFLINE",
+          "detail": "Stop HaloPSA sites/services (including test/UAT) and block internet and internal access until Halo's fixed build ships; use Halo's four WAF rules only as a stopgap."
+        },
+        {
+          "step": "2. PRESERVE LOGS \u0026 HUNT",
+          "detail": "Snapshot hosts and copy IIS logs before rebooting; check IIS logs, HaloPSA API applications, admin password changes, and w3wp.exe/wkhtmltoimage.exe process trees."
+        },
+        {
+          "step": "3. ROTATE INTEGRATIONS IF HIT",
+          "detail": "If any compromise signs appear, isolate the host, rotate all stored M365, RMM, and billing secrets from a clean machine, and warn clients of ticketing phishing."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "Apache ActiveMQ Classic Pre-Auth WebSockets RCE",
+      "qrSubtitle": "CVE-2026-149118 / 149146 • ActiveMQ 5.19.13 \u0026 6.4.1",
+      "system": "Apache ActiveMQ Classic (apache-activemq, activemq-http, activemq-osgi, activemq-all)",
+      "cve": "CVE-2026-149118",
+      "status": "NEW",
+      "affected": "Apache ActiveMQ Classic 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. Fixed in 5.19.13 and 6.4.1 (released Dec 25, 2026). Only exploitable when a WebSocket (WS or WSS) connector is enabled and reachable; WebSocket transport is disabled by default in standard configurations. Sibling CVE-2026-149146 (Important, CWE-863) affects activemq-broker, activemq-all, and apache-activemq prior to 5.19.13 and 6.0.0 prior to 6.4.1. Note: ActiveMQ's download page lists 6.3.x as Active with 6.3.3 as the latest posted release (6.3.4 ETA Dec 26 not yet posted).",
+      "exploitationStatus": "No exploitation reported in the primary Apache advisories reviewed as of Dec 28, 2026; not listed in CISA KEV (snapshot 2026.12.23). Rated Critical by Apache (no numeric CVSS score published in the MITRE/Apache record).",
+      "sitrepNote": "Operators on the still-active 6.3.x line (6.3.3 latest posted) should upgrade to 6.4.1 or disable WS/WSS rather than waiting for 6.3.4, and inspect effective activemq.xml files on upgraded brokers rather than assuming default transport settings stayed intact.",
+      "summaryOrder": "Upgrade Apache ActiveMQ Classic to 5.19.13 or 6.4.1 immediately, disable or restrict enabled WS/WSS connectors if patching is delayed, and enable opt-in WildcardAuthorizationPlugin for sibling CVE-2026-149146.",
+      "severity": "critical",
+      "cvss": "CRITICAL • PRE-AUTH RCE",
+      "cvss_display": "",
+      "deadline": "UPGRADE ACTIVEMQ",
+      "beat1": "CVE-2026-149118 (CWE-470, unsafe reflection) fails to restrict transport-factory selection during WebSocket subprotocol negotiation. A remote, unauthenticated attacker with access to an enabled WS or WSS connector can send a crafted HTTP upgrade request that loads attacker-controlled broker configuration, enabling arbitrary code execution with broker privileges before authentication or authorization runs. Sibling CVE-2026-149146 lets an authenticated subscriber read unauthorized topics via wildcard durable subscriptions.",
+      "beat2": "Upgrade Apache ActiveMQ Classic to 5.19.13 (5.x branch) or 6.4.1 (6.x branch). If immediate upgrades are delayed, disable unused WS and WSS connectors in broker configuration and strictly restrict network access to required WebSocket listeners. To mitigate reactivation exposure for sibling CVE-2026-149146, explicitly enable and configure the opt-in WildcardAuthorizationPlugin (not enabled automatically on upgrade) and deny wildcard topic subscriptions where unneeded.",
+      "beat3": "Audit effective activemq.xml transportConnector blocks across all brokers for enabled ws:// or wss:// bindings, confirm running broker binaries report 5.19.13 or 6.4.1, and review HTTP upgrade logs on WebSocket ports for anomalous subprotocol headers.",
+      "tokens": [
+        "CVE-2026-149118",
+        "Pre-Auth WS RCE",
+        "5.19.13 / 6.4.1",
+        "WildcardAuthorizationPlugin"
+      ],
+      "context": "Because WebSocket subprotocol parsing runs before broker authentication, any reachable WS or WSS connector exposes the broker process directly to unauthenticated remote code execution.",
+      "domain": "lists.apache.org",
+      "advisoryPath": "lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq",
+      "advisoryUrl": "https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Apache ActiveMQ Classic Pre-Auth WebSockets RCE — CVE-2026-149118",
+      "secondaryAdvisoryUrl": "https://www.cve.org/CVERecord?id=CVE-2026-149118",
+      "secondaryAdvisoryType": "CVE Record",
+      "secondaryAdvisoryLabel": "CVE.org — CVE-2026-149118 Official Record",
+      "secondaryDomain": "cve.org",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE TO 5.19.13 OR 6.4.1",
+          "detail": "Deploy Apache ActiveMQ Classic 5.19.13 (5.x) or 6.4.1 (6.x) across all affected brokers and Maven client/HTTP artifacts."
+        },
+        {
+          "step": "2. DISABLE OR RESTRICT WS/WSS",
+          "detail": "Inspect active activemq.xml configs for ws:// and wss:// connectors; disable unused WebSocket listeners and restrict network reachability if upgrades are delayed."
+        },
+        {
+          "step": "3. ENABLE WILDCARD PLUGIN",
+          "detail": "For sibling CVE-2026-149146, manually enable and configure opt-in WildcardAuthorizationPlugin after upgrading and deny unnecessary wildcard durable subscriptions."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Cacti Unpatched Nginx/PHP-FPM Admin Bypass",
+      "qrSubtitle": "GHSA-qpc4-4j9q-wc9g • Cacti Nginx/PHP-FPM Mitigation",
+      "system": "Cacti Network Monitoring Behind Nginx + PHP-FPM",
+      "cve": "GHSA-qpc4-4j9q-wc9g",
+      "status": "NEW",
+      "affected": "Advisory declares Cacti 1.2.0 through 1.2.31 and the develop branch affected when running behind Nginx + PHP-FPM without a file-existence check; no patched Cacti release shipped as of Dec 28, 2026 (no CVE assigned yet). Researcher lab-tested 1.2.31 and develop on Rocky Linux 9 and CentOS Stream php.conf (advisory notes Fedora and Alma ship the same php.conf text, as does Nginx's published PHP example and Cacti's Rocky 9/10 Nginx guide where the packaged default server stays active; Fedora, Alma, and Rocky 10 were not run). Not vulnerable with an Nginx file check, cgi.fix_pathinfo=0, or EPEL package 1.2.30-2.el9 with its own Nginx config.",
+      "exploitationStatus": "Researcher Docker PoC published inside the Dec 27 GitHub advisory; no exploitation reported in the primary source reviewed as of Dec 28, 2026, and not in CISA KEV (snapshot 2026.12.23). Scored CVSS 9.8 (AC:L), or 8.1 if counting the Nginx configuration as AC:H.",
+      "sitrepNote": "Do not assume your primary Cacti virtual host is safe without checking nginx -T: the advisory demonstrates that packaged default_server configs on Rocky 9/10 remain active on the same web root and accept Host: _ or IPv6 requests.",
+      "summaryOrder": "Add a file-existence check to every Nginx PHP location serving Cacti (including packaged default servers) or set cgi.fix_pathinfo=0, audit Cacti users for rogue admins, and rotate SNMP community strings if exposed.",
+      "severity": "critical",
+      "cvss": "CVSS 9.8 • UNPATCHED",
+      "cvss_display": "",
+      "deadline": "HARDEN NGINX NOW",
+      "beat1": "Cacti's include/auth.php skips login verification when get_current_page()—which reads basename($_SERVER['SCRIPT_NAME'])—matches logout.php or auth_changepassword.php. When Nginx forwards requests to PHP-FPM without verifying file existence, requesting /cacti/user_admin.php/logout.php/ runs user_admin.php while SCRIPT_NAME ends in logout.php, letting an unauthenticated attacker create a permanent admin account or read monitored devices and SNMP community strings via /cacti/host.php/logout.php/?action=edit\u0026id=1 (command execution is not claimed).",
+      "beat2": "Immediately add if (!-f $document_root$fastcgi_script_name) { return 404; } inside every active Nginx PHP location block serving Cacti, and remove or disable packaged default_server blocks sharing the same web root (which can still be reached over IPv6 or with Host: _). Alternatively, set cgi.fix_pathinfo=0 in PHP-FPM php.ini after testing, and restrict Cacti management consoles from untrusted networks until an official Cacti release patches lib/functions.php.",
+      "beat3": "Search Nginx access logs for requests appending /logout.php or /auth_changepassword.php after another .php script path (such as user_admin.php/logout.php or host.php/logout.php). Audit Cacti's user_auth database table and User Management console for unauthorized administrator accounts, and rotate SNMP community strings on any exposed instance.",
+      "tokens": [
+        "GHSA-qpc4-4j9q-wc9g",
+        "Unpatched • PoC",
+        "Nginx File Check",
+        "Rotate SNMP Strings"
+      ],
+      "context": "With no official Cacti patch shipped yet and a public Docker PoC available, exposed Nginx/PHP-FPM instances risk silent admin creation and SNMP credential theft across monitored network gear.",
+      "domain": "github.com",
+      "advisoryPath": "github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
+      "advisoryUrl": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Cacti Unpatched Nginx/PHP-FPM Admin Bypass — GHSA-qpc4-4j9q-wc9g",
+      "flowSteps": [
+        {
+          "step": "1. ADD NGINX FILE CHECK",
+          "detail": "Add if (!-f $document_root$fastcgi_script_name) { return 404; } to every active Nginx PHP location serving Cacti, or set cgi.fix_pathinfo=0 after testing."
+        },
+        {
+          "step": "2. REMOVE DEFAULT SERVERS",
+          "detail": "Run nginx -T and disable packaged default_server blocks (e.g., default.d/php.conf) sharing the Cacti web root so IPv6 or Host: _ cannot bypass hardened vhosts."
+        },
+        {
+          "step": "3. AUDIT ADMINS \u0026 ROTATE SNMP",
+          "detail": "Hunt Nginx logs for .php/logout.php paths, check Cacti user_auth for unknown admin accounts, and rotate SNMP community strings if exposed."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "0chain GitHub Actions Self-Hosted Runner Dump",
+      "qrSubtitle": "0chain CI Incident • StepSecurity IOCs \u0026 Hardening",
+      "system": "GitHub Actions Self-Hosted Runners (0chain CI Incident \u0026 Enterprise CI/CD Pattern)",
+      "cve": "0CHAIN • CI RUNNERS",
+      "status": "NEW",
+      "affected": "13 0chain GitHub repositories (system_test, zs3server, 0dns, zboxcli, zwalletcli, gosdk, s3-migration, 0chain, blobber, dex_subgraph, HelloWorld-Android, HelloWorld-iOS, rclone_zus); operational pattern affects any GitHub organization permitting admin self-hosted runner registration without Deployment Environment gates.",
+      "exploitationStatus": "17 secret-dumping jobs succeeded Dec 21 (08:42–15:47 UTC), loading 73 distinct secret names. Follow-on fork PRs (#1172 Dec 22, #157 Dec 26) never ran (#1172 closed seconds after opening; #157 waited for outside-contributor approval until guruhubb closed it at 20:39 UTC Dec 26 after StepSecurity's disclosure—StepSecurity notes the approval gate held for both). Attribution hedge (per StepSecurity): StepSecurity assesses a takeover of guruhubb is likely, but explicitly states it cannot prove unauthorized takeover versus owner action, and ownership of machines blobber6, blobber7, and blobber10 is unconfirmed.",
+      "sitrepNote": "Treat self-hosted runner registration as a Tier-0 privilege event: once an admin account registers a runner, GitHub delivers repository secrets natively to that host without triggering outbound exfiltration alerts.",
+      "summaryOrder": "Rotate all 73 secrets if affected by 0chain, and across enterprise GitHub orgs alert on self-hosted runner registrations, move secrets into Deployment Environments with required reviewers, and set GITHUB_TOKEN to read-only.",
+      "severity": "high",
+      "cvss": "CI SUPPLY CHAIN",
+      "cvss_display": "",
+      "deadline": "AUDIT CI RUNNERS",
+      "beat1": "Internal-branch workflows pushed by guruhubb targeted newly registered self-hosted runners (zz-w70-* to zz-w80-*) and wrote base64-encoded secrets (including AWS_SECRET_ACCESS_KEY, GPG_PRIVATE_KEY, SSH_KEY, DOCKERHUB_PASSWORD, and GIT_TOKEN) directly to /root/zz_*.b64 with zero outbound curl calls—meaning network egress rules would likely see nothing while GitHub job logs showed only masked ***. Wave 2 fork PRs targeted [self-hosted, arc-runner] to add persistent SSH keys to /root/.ssh/authorized_keys and dump runner .credentials and .credentials_rsaparams.",
+      "beat2": "For 0chain maintainers and downstream consumers, treat all 73 secrets across the 13 repos as exposed and rotate them immediately, revoke compromised sessions, tokens, and SSH keys, remove zz-* runners, and rebuild affected hosts. Across all GitHub organizations, enable real-time alerts on GitHub organization audit events for new self-hosted runner registrations, restrict runner groups to specific repositories and workflows, remove self-hosted runners from public repositories where possible, move deployment and signing secrets into GitHub Deployment Environments with branch rules and required reviewers, and set default GITHUB_TOKEN permissions to read-only.",
+      "beat3": "Query GitHub Organization Audit Logs (180-day retention) for unexpected self-hosted runner registrations, inspect /root/.ssh/authorized_keys and runner binaries on self-hosted runners, and hunt for the exact workflow, log-marker, SSH-fingerprint, and commit indicators in the Indicators of Compromise block below (see StepSecurity's full table for wildcard patterns .github/workflows/zz_*_exfil.yml and /root/zz_*.b64, plus accounts guruhubb, service-0chain, and aslamovyura and hosts blobber6, blobber7, and blobber10 subject to StepSecurity's attribution/ownership caveats).",
+      "tokens": [
+        "73 Secrets • 13 Repos",
+        "Self-Hosted Runners",
+        "No Outbound Curl",
+        "Env Reviewers"
+      ],
+      "context": "Because secrets were written straight to runner disk with no outbound upload, standard CI egress monitoring and log masking offered no warning—highlighting why runner registration alerts and environment gates are essential.",
+      "domain": "stepsecurity.io",
+      "advisoryPath": "stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets",
+      "advisoryUrl": "https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets",
+      "advisoryType": "Security Analysis",
+      "advisoryLabel": "0chain GitHub Actions Self-Hosted Runner Dump — 0CHAIN • CI RUNNERS",
+      "iocs": [
+        "Workflow files: zz_w104_066.yml, w168-015.yml",
+        "Log markers: W104_066_JOB_START, W168_015_KEY_INSTALLED (PR #157 script echoes W168_015_MARKER_20261226)",
+        "SSH key comments: zz-bulk-2026-12-19, w168-015-20261226",
+        "SSH fingerprint (#1172): SHA256:6ipFcVySPPEZjzMev55DRNp1WhoLXLIiBXuDhiAHI9I",
+        "SSH fingerprint (#157): SHA256:BNQnEwXko/1aDyXLyWtbUsORACtbCHuqd1V5hXp3wos",
+        "Commits: eb44b2e3f17d (gosdk), 9b6de8684ec2 (0chain), 630325953b5e (system_test), a505b29cb85c (s3-migration)"
+      ],
+      "flowSteps": [
+        {
+          "step": "1. ALERT ON RUNNER REG",
+          "detail": "Enable real-time alerts on GitHub org audit logs for self-hosted runner registrations and restrict runner groups to specific repos and workflows."
+        },
+        {
+          "step": "2. GATE CI SECRETS",
+          "detail": "Move deployment and signing secrets into GitHub Deployment Environments with branch rules and required reviewers, and default GITHUB_TOKEN to read-only."
+        },
+        {
+          "step": "3. AUDIT \u0026 ROTATE IF HIT",
+          "detail": "Inspect self-hosted runner authorized_keys and binaries; treat any runner that executed untrusted code as compromised and rebuild it."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "PaperCut NG/MF 26.0.8 \u0026 25.0.15 Security Release Scheduled Tonight (23:00 UTC)",
+      "summary": "PaperCut's December 24 advance notice schedules an important security-focused release (26.0.8 and 25.0.15) for 23:00 UTC today (Dec 28 / 10:00 AM AEDT Dec 29) amid targeted, AI-assisted multi-step attacks against internet-reachable servers.",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "domain": "papercut.com",
+      "source": "PaperCut",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Apache Airflow Kafka Provider GCP OAuth Token Leak (CVE-2026-146890)",
+      "summary": "Apache disclosed a moderate-severity flaw in apache-airflow-providers-apache-kafka (1.8.0 to \u003c3.2.0, fixed in 3.2.0) where a user allowed to edit a Kafka connection can abuse a managedkafka/cloud.goog hostname substring check to send google_cloud_default GCP OAuth tokens to an attacker-owned broker.",
+      "url": "https://lists.apache.org/thread/woy68wcrr464k369jpv8byy2to4z37br",
+      "domain": "lists.apache.org",
+      "source": "Apache Airflow",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Windows Kerberos CVE-2026-132566 Public Domain Controller Crash PoC",
+      "summary": "A public proof-of-concept published December 27 demonstrates rebooting unpatched Windows Domain Controllers using one or two packets sent to the KDC. Microsoft patched the CVSS 9.8 Kerberos flaw on December 8.",
+      "url": "https://observatorioblockchain.com/en/cybersecurity/kerberos-cve-2026-132566-poc-controladores-dominio/",
+      "domain": "observatorioblockchain.com",
+      "source": "Observatorio Blockchain",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Blackboard Restoring Global LMS After SSO Configuration Breach",
+      "summary": "Blackboard began restoring its learning management system on the evening of December 27 (expecting most customers back within 24–36 hours) after taking it offline worldwide on December 26—including its US government cloud—following unauthorized access to a limited number of customer environments via an SSO configuration issue; data compromise remains unconfirmed and no group has claimed credit.",
+      "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Vodafone UK Confirms Breach Affecting Fewer Than 25,000 Customers",
+      "summary": "Vodafone confirmed unauthorized access discovered December 22 affecting fewer than 25,000 UK customers (communication services unaffected), without disclosing how entry occurred or whether data was exfiltrated. A customer notice shared on Reddit indicates contact details, partial payment card data, and bank account numbers and sort codes are believed to have been accessed, excluding PINs, online banking logins, and passwords.",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/5wp_U347aeU"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

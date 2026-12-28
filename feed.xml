@@ -6,7 +6,19 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Top 4 Priority Actions — Dec 28, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-28.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-28.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] HaloPSA &amp;#x27;Halo2Shell&amp;#x27; Unauthenticated SYSTEM RCE (HALO2SHELL)&lt;/strong&gt; [ISOLATE HALOPSA]: Take all self-hosted HaloPSA instances offline immediately (including test and UAT servers) until Halo ships a fixed on-premises build, snapshot servers and preserve IIS logs, and audit IIS logs and HaloPSA API applications. (&lt;a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"&gt;status.haloservicesolutions.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [NEW] Apache ActiveMQ Classic Pre-Auth WebSockets RCE (CVE-2026-149118)&lt;/strong&gt; [UPGRADE ACTIVEMQ]: Upgrade Apache ActiveMQ Classic to 5.19.13 or 6.4.1 immediately, disable or restrict enabled WS/WSS connectors if patching is delayed, and enable opt-in WildcardAuthorizationPlugin for sibling CVE-2026-149146. (&lt;a href="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq"&gt;lists.apache.org&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] Cacti Unpatched Nginx/PHP-FPM Admin Bypass (GHSA-qpc4-4j9q-wc9g)&lt;/strong&gt; [HARDEN NGINX NOW]: Add a file-existence check to every Nginx PHP location serving Cacti (including packaged default servers) or set cgi.fix_pathinfo=0, audit Cacti users for rogue admins, and rotate SNMP community strings if exposed. (&lt;a href="https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g"&gt;github.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] 0chain GitHub Actions Self-Hosted Runner Dump (0CHAIN • CI RUNNERS)&lt;/strong&gt; [AUDIT CI RUNNERS]: Rotate all 73 secrets if affected by 0chain, and across enterprise GitHub orgs alert on self-hosted runner registrations, move secrets into Deployment Environments with required reviewers, and set GITHUB_TOKEN to read-only. (&lt;a href="https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets"&gt;stepsecurity.io&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"&gt;PaperCut NG/MF 26.0.8 &amp;amp; 25.0.15 Security Release Scheduled Tonight (23:00 UTC)&lt;/a&gt; · &lt;a href="https://lists.apache.org/thread/woy68wcrr464k369jpv8byy2to4z37br"&gt;Apache Airflow Kafka Provider GCP OAuth Token Leak (CVE-2026-146890)&lt;/a&gt; · &lt;a href="https://observatorioblockchain.com/en/cybersecurity/kerberos-cve-2026-132566-poc-controladores-dominio/"&gt;Windows Kerberos CVE-2026-132566 Public Domain Controller Crash PoC&lt;/a&gt; · &lt;a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/"&gt;Blackboard Restoring Global LMS After SSO Configuration Breach&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"&gt;Vodafone UK Confirms Breach Affecting Fewer Than 25,000 Customers&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/5wp_U347aeU"&gt;https://youtube.com/shorts/5wp_U347aeU&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Top 4 Priority Actions — Dec 25, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-25.html</link>
