@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 29, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 29, 2026): SonicWall, PaperCut, HaloPSA &amp; Citrix — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-29.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 29, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 29, 2026): SonicWall, PaperCut, HaloPSA &amp; Citrix — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-29.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 29, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 29, 2026): SonicWall, PaperCut, HaloPSA &amp; Citrix — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 29, 2026)", "description": "InfoSec SitRep (Dec 29, 2026): SonicWall, PaperCut, HaloPSA \u0026 Citrix — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-29T12:00:00Z", "dateModified": "2026-12-29T13:15:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-29.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "SonicWall SMA1000 Management API Auth Bypass, CVE-2026-152654, CVSS 9.8 • KEV, PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs), CVE-2026-160619, 26.0.8 / 25.0.15, 7 CVEs • Chained, HaloPSA 'Halo2Shell' Active Self-Hosted Exploitation, CVE-2026-160777, Active Self-Hosted, Citrix CEM Cloud Breach \u0026 XenMobile Axis 1.x RCE, CVE-2026-90436, CEM Cloud Breach"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/WbTYhEO6T8o" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 29, 2026</div>
+        <span class="verified-chip">Verified: Dec 29, 2026 · 07:15 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 29, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell amber" href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-152654</span></div><div class="tc-name">SonicWall SMA1000 Management API Auth Bypass</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.8 · KEV</span><span class="tc-dl">PATCH BY DEC 31</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-160619</span></div><div class="tc-name">PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs)</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.2</span><span class="tc-dl">UPGRADE TO 26.0.8+</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-160777</span></div><div class="tc-name">HaloPSA &#x27;Halo2Shell&#x27; Active Self-Hosted Exploitation</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.8 · PoC</span><span class="tc-dl">PATCH &amp; HUNT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-90436</span></div><div class="tc-name">Citrix CEM Cloud Breach &amp; XenMobile Axis 1.x RCE</div><div class="tc-meta"><span class="tc-scale">CISA KEV • CLOUD BREACH</span><span class="tc-dl">ROTATE &amp; PATCH</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">Checklist: 0 / 8</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card amber" id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">SonicWall SMA1000 Management API Auth Bypass</h2></div><div class="p-sub">SonicWall SMA 1000 Series Appliances (6210, 7210, 8200v)</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill amber">CVSS 3.1 9.8 · KEV</span><span class="pill">CVE-2026-152654</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY DEC 31</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> SonicWall SMA1000 models 6210, 7210, and 8200v running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.x versions. Fixed in 12.4.3-04052 (platform-hotfix) and higher. Not affected: 12.5.0-03082 (platform-hotfix) and earlier 12.5.x versions, SonicWall firewall SSL-VPN, and SMA 100 Series.</p><p class="meta-line"><strong>Status:</strong> Actively exploited as of Dec 29, 2026. SonicWall flagged suspected exploitation attempts on Dec 17 (SNWLID-2026-0024); CISA confirmed active exploitation and added CVE-2026-152654 to the KEV catalog on Dec 28 with a Dec 31, 2026 FCEB remediation deadline and BOD 26-04 forensic triage requirement (known ransomware campaign use: Unknown). Shadowserver tracks nearly 400 online SMA1000 IP addresses.</p><p>An authentication bypass using an alternate path or channel (CWE-288, CVSS 3.1 9.8) in the SMA1000 management console REST API lets a remote, unauthenticated attacker who can reach the management interface read appliance configurations and alter security-relevant settings. When SSH is also reachable, exploitation can enable full takeover of the underlying Linux operating system.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE TO 12.4.3-04052+</strong>Deploy SonicWall SMA1000 12.4.3-04052 (platform-hotfix) or higher across all 12.4.x 6210, 7210, and 8200v appliances before Dec 31.</div><div class="flow-item"><strong>2. LOCK 8443 &amp; 22 UPSTREAM</strong>Restrict TCP 8443 to admin networks and block inbound TCP 22 at the upstream firewall—do not rely on appliance-local SSH settings.</div><div class="flow-item"><strong>3. RUN FORENSIC TRIAGE</strong>Audit central logs for unauthenticated management API calls, config exports, SSH setting or authorized_<wbr>keys edits, root SSH logins, and new startup scripts.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Perform BOD 26-04 forensic triage across appliance and centrally collected logs, especially if management was ever reachable from untrusted networks. Hunt for management API requests from outside admin networks succeeding without an associated admin login, unexpected config exports, unauthorized changes to SSH settings or allowed-host lists, unknown entries in SSH authorized_<wbr>keys, unfamiliar SSH logins (especially as root), and new or modified accounts, scheduled tasks, or startup scripts.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Keep SMA1000 management interfaces and SSH permanently isolated from the public internet, and rotate local administrator and appliance credentials if TCP 8443 was externally reachable prior to patching.</div><details class="why-details"><summary>Why it matters</summary><p>SonicWall SMA1000 gateways sit directly at the enterprise VPN perimeter and have accumulated 21 CISA KEV entries since 2021; a 3-day year-end BOD 26-04 deadline underscores active edge targeting.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p1::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p1::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer">CVE-2026-152654 (psirt.global.sonicwall.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-152654 (FCEB Due Dec 31) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-152654] SonicWall SMA1000 Management API Auth Bypass — CVSS 3.1 9.8 · KEV (PATCH BY DEC 31)
+Action: Upgrade SonicWall SMA1000 appliances (6210, 7210, 8200v) to 12.4.3-04052 (platform-hotfix) or higher immediately (FCEB remediation due Dec 31 under BOD 26-04), restrict TCP 8443 and block inbound TCP 22 at the upstream firewall, and run forensic triage.
+Ref: https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs)</h2></div><div class="p-sub">PaperCut NG &amp; PaperCut MF Application Servers (Windows, Linux, macOS)</div></div><div class="pill-row"><span class="pill amber">UPDATED</span><span class="pill red">CVSS 4.0 9.2</span><span class="pill">CVE-2026-160619</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>UPGRADE TO 26.0.8+</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> All versions of PaperCut NG and MF on Windows, Linux, and macOS: 26.x up to 26.0.7 (upgrade to 26.0.8), 25.x up to 25.0.14 (upgrade to 25.0.15 or 26.0.8; Linux/<wbr>macOS installs should choose 26.0.8 because 25.0.15 omits Dec 10 Linux/<wbr>macOS Print Provider fixes), and 24.x or earlier (no fix available—must move to 26.0.8). PaperCut Hive, Pocket, Mobility Print, and Print Deploy are not affected.</p><p class="meta-line"><strong>Status:</strong> Active targeted exploitation confirmed by PaperCut as of Dec 29, 2026 against internet-facing servers, chaining up to four vulnerabilities for Application Server remote code execution. No CISA KEV entry observed in reviewed sources as of Dec 29.</p><p>Following PaperCut&#x27;s Dec 24 advance notice, the Dec 28/<wbr>29 release patches seven flaws led by two CVSS 4.0 9.2 Critical bugs: CVE-2026-160619 (CWE-502 untrusted Java deserialization RCE in MF device integrations) and CVE-2026-160620 (CWE-176 Unicode username-normalization privilege escalation in NG/<wbr>MF). Five additional flaws—CVE-2026-160621 (7.5), CVE-2026-160616 (7.1), CVE-2026-160617 (7.1), CVE-2026-150054 (6.3), and CVE-2026-160618 (5.9)—cover legacy wildcard conversion scripts, API access controls, Release Station token prediction, and scan-to-folder path validation.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. CHECK RELEASE STATIONS</strong>Complete Dec 10 Release Station hardening before upgrading—remote Release Stations on separate hosts stop connecting without it.</div><div class="flow-item"><strong>2. UPGRADE TO 26.0.8 OR 25.0.15</strong>Update Application, Site, and secondary print servers together; use 26.0.8 for 24.x (no fix) and Linux/<wbr>macOS deployments.</div><div class="flow-item"><strong>3. KEEP BLOCKED &amp; HUNT IOCS</strong>Keep public internet and reverse-proxy access blocked until patched and audited for PaperCut&#x27;s IP, lib-ext JAR, and log indicators.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Check every PaperCut installation—even internal-only or already-upgraded servers—for unfamiliar or admin-mimicking accounts, unexpected scan actions or Site Servers, altered or missing server.log files, and unexpected JAR plug-ins in [install dir]/<wbr>server/<wbr>lib-ext/<wbr>. See the Indicators of Compromise block below for PaperCut&#x27;s published outbound IP and exact log strings.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>If you find signs of compromise, wipe and rebuild the Application Server from a clean pre-compromise backup—upgrading alone does not evict an intruder, and internal-only servers should still be hunted.</div><details class="why-details"><summary>Why it matters</summary><p>With fixes and seven CVEs now public, PaperCut warns attackers can rapidly reverse-engineer the patches to launch broader follow-on waves against unpatched internet-facing and internal print servers.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (5)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="89.124.117.240 (unfamiliar outbound IP from PaperCut Application Server)
+[install dir]/server/lib-ext/*.jar (unexpected plug-in JARs; normally empty)
+Log string: created a new scan action: &quot;Scan to Archive&quot;
+Log string: server &quot;pcsite&quot; (pcsite.local)
+Log string: New internal user account created via card self-registration">Copy IOCs</button></div><div class="ioc-list"><code>89.124.117.240 (unfamiliar outbound IP from PaperCut Application Server)</code><code>[install dir]/server/lib-ext/*.jar (unexpected plug-in JARs; normally empty)</code><code>Log string: created a new scan action: &quot;Scan to Archive&quot;</code><code>Log string: server &quot;pcsite&quot; (pcsite.local)</code><code>Log string: New internal user account created via card self-registration</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p2::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p2::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener noreferrer">CVE-2026-160619 (papercut.com) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener noreferrer">SecurityWeek — PaperCut Rolls Out Patches for Exploited Zero-Days ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-160619] PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs) — CVSS 4.0 9.2 (UPGRADE TO 26.0.8+)
+Action: Review PaperCut&#x27;s Dec 29 upgrade checklist (remote Release Stations require Dec 10 hardening), upgrade Application and Site Servers to 26.0.8 (or 25.0.15 on Windows 25.x), keep public internet blocked, and hunt for published IOCs.
+Ref: https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">HaloPSA &#x27;Halo2Shell&#x27; Active Self-Hosted Exploitation</h2></div><div class="p-sub">HaloPSA, HaloITSM &amp; HaloCRM Self-Hosted Servers</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill blue">CVSS 3.1 9.8 · PoC</span><span class="pill">CVE-2026-160777</span><span class="pill ">PATCH &amp; HUNT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Self-hosted HaloPSA (and shared-platform HaloITSM/<wbr>HaloCRM) stable builds prior to 2.250.115 and beta builds 2.251.0 prior to 2.264.9. Halo patched all hosted production instances by 06:25 UTC Dec 28 with no evidence of hosted compromise per Halo; on Dec 29 (12:18 UTC) Halo temporarily took trial instances offline until at least Jan 5 as a precaution.</p><p class="meta-line"><strong>Status:</strong> Confirmed active exploitation as of Dec 29, 2026: at 15:58 UTC Dec 28, Halo confirmed exploitation of the Dec 27 public Halo2Shell PoC on some unpatched self-hosted instances, published official IOCs at 18:50 UTC, and CVE-2026-160777 and CVE-2026-160778 were published at 21:24 UTC. Not listed in CISA KEV per ThreatDefence (Dec 29).</p><p>CVE-2026-160777 (CWE-288, CVSS 3.1 9.8 /<wbr> 4.0 9.3) abuses Slack-import flags on unauthenticated POST /<wbr>api/<wbr>Tickets requests to run arbitrary SQL via caller-supplied sqllookup, mint an administrator API application, and execute Windows commands through email staging and wkhtmltoimage.exe. Sibling CVE-2026-160778 (CWE-862, CVSS 3.1 8.1 /<wbr> 4.0 9.2) exposes a missing authorization check in anonymous /<wbr>api/<wbr>kbarticle/<wbr>vote under specific feedback settings.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ISOLATE &amp; PRESERVE</strong>Take unpatched or post-08:00 UTC Dec 28 exposed self-hosted Halo servers offline; copy IIS logs, SentItems, and DB backups first.</div><div class="flow-item"><strong>2. PATCH &amp; HARDEN SQL</strong>Upgrade to 2.250.115 (stable) or 2.264.9 (beta), strip SQL sysadmin from Halo&#x27;s DB login, and confirm xp_<wbr>cmdshell is disabled.</div><div class="flow-item"><strong>3. HUNT EVEN IF PATCHED</strong>Check IIS logs, SentItems files, NHD_<wbr>IDENTITY_<wbr>Application API keys, and w3wp.exe/<wbr>wkhtmltoimage.exe process trees; isolate and call Halo Support if hit.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Run Halo&#x27;s compromise checks on every self-hosted instance regardless of when you patched: inspect IIS logs (W3CIISLog) for /<wbr>Attachments/<wbr>SentItems/<wbr> paths and POST /<wbr>api/<wbr>Tickets followed by /<wbr>api/<wbr>EmailStore and /<wbr>api/<wbr>EmailTemplate/<wbr>preview sequences, check Attachments\<wbr>SentItems\<wbr> for web.config or unexpected .rxt/<wbr>.ps1/<wbr>.exe/<wbr>.js files, audit NHD_<wbr>IDENTITY_<wbr>Application and NHD_<wbr>User.LastPasswordReset in SQL, and hunt EDR for w3wp.exe or wkhtmltoimage.exe spawning shells. See the Indicators of Compromise block below for Halo&#x27;s published attacker IPs, user agents, and DB markers.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>MSPs finding any compromise indicator should rotate every downstream Microsoft 365, Entra ID, and RMM integration secret from a clean machine and hunt client-tenant AADServicePrincipalSignInLogs for Halo sign-ins from unfamiliar IPs.</div><details class="why-details"><summary>Why it matters</summary><p>Weaponization moved from public PoC to active self-hosted exploitation in under 24 hours; upgrading alone does not evict an attacker who already minted an admin API key.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (9)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="213.218.161.200 (ran Halo2Shell against multiple Halo servers Dec 28)
+95.139.171.96 (ran Halo2Shell against several Halo servers)
+69.8.133.250 (version scanning via GET /api/InstanceInfo)
+103.77.192.145 (version scanning via GET /api/InstanceInfo)
+User-Agent: Halo2Shell/1.0, Halo2Shell-probe/1.0
+User-Agent: python-requests/2.28.1 (correlate with Halo2Shell signals — also used by legitimate scripts)
+IIS path: /Attachments/SentItems/ | Response header: X-Raven-Child-Config
+DB markers: HALOPSA operator temporary API key, HALOPSA-OP-*, HALOPSA_OP_SQL, RAVEN-WKHTML-*, halopsa-lab.invalid, ===OUTER_PRIVESC_DONE===
+Outbound TCP 4444 (default callback port)">Copy IOCs</button></div><div class="ioc-list"><code>213.218.161.200 (ran Halo2Shell against multiple Halo servers Dec 28)</code><code>95.139.171.96 (ran Halo2Shell against several Halo servers)</code><code>69.8.133.250 (version scanning via GET /api/InstanceInfo)</code><code>103.77.192.145 (version scanning via GET /api/InstanceInfo)</code><code>User-Agent: Halo2Shell/1.0, Halo2Shell-probe/1.0</code><code>User-Agent: python-requests/2.28.1 (correlate with Halo2Shell signals — also used by legitimate scripts)</code><code>IIS path: /Attachments/SentItems/ | Response header: X-Raven-Child-Config</code><code>DB markers: HALOPSA operator temporary API key, HALOPSA-OP-*, HALOPSA_OP_SQL, RAVEN-WKHTML-*, halopsa-lab.invalid, ===OUTER_PRIVESC_DONE===</code><code>Outbound TCP 4444 (default callback port)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p3::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p3::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Status Page</span><a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" target="_blank" rel="noopener noreferrer">CVE-2026-160777 (status.haloservicesolutions.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://threatdefence.com/article/halo2shell-cve-2026-160777-halopsa-haloitsm-patching-hunting" target="_blank" rel="noopener noreferrer">ThreatDefence — Halo2Shell Patching, IOCs &amp; Sentinel/Defender Hunts ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-160777] HaloPSA &#x27;Halo2Shell&#x27; Active Self-Hosted Exploitation — CVSS 3.1 9.8 · PoC (PATCH &amp; HUNT)
+Action: Take unpatched self-hosted HaloPSA/HaloITSM/HaloCRM servers offline, preserve IIS logs, SentItems folders, and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), harden SQL rights, and run Halo&#x27;s compromise checks.
+Ref: https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Copy URL</button></div></div></article>
+<article class="p-card " id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Citrix CEM Cloud Breach &amp; XenMobile Axis 1.x RCE</h2></div><div class="p-sub">Citrix Endpoint Management (CEM) Cloud &amp; On-Premises XenMobile Server</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CISA KEV • CLOUD BREACH</span><span class="pill">CVE-2026-90436</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>ROTATE &amp; PATCH</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Citrix Endpoint Management (CEM) cloud service customers (breached Dec 24; Citrix migrated customers to new infrastructure and removed the vulnerable Apache Axis 1.x component) and unmitigated on-premises Citrix Endpoint Management (XenMobile Server) deployments. Citrix states self-hosted XenMobile instances were not part of the cloud breach and found no evidence of impact to other Citrix or Cloud Software Group products.</p><p class="meta-line"><strong>Status:</strong> Actively exploited as of Dec 29, 2026. CVE-2026-90436 (Apache Axis 1.x unsafe reflection RCE, CWE-470) was disclosed Nov 6 and added to CISA KEV Nov 18 (known ransomware campaign use: Unknown). On Dec 28, Citrix disclosed both a Dec 24 CEM cloud breach via CVE-2026-90436 and separate observed exploitation against unmitigated on-premises XenMobile Server instances.</p><p>An unattributed attacker exploited discontinued Apache Axis 1.x RCE flaw CVE-2026-90436 on Dec 24 to compromise a CEM cloud server and steal customer databases, backups, and service credentials. Potentially exposed data includes names, emails, phone numbers, device location histories, directory and gateway configurations, and authentication secrets—and Citrix is treating every stored credential and key, including encrypted values, as exposed.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ROTATE ALL CEM SECRETS</strong>Replace every certificate, API key, AD/<wbr>Entra ID credential, and VPN/<wbr>Wi-Fi password stored in Citrix CEM cloud—including encrypted values.</div><div class="flow-item"><strong>2. PATCH ON-PREM XENMOBILE</strong>Apply Citrix&#x27;s CVE-2026-90436 security update to self-hosted XenMobile Server instances immediately amid observed exploitation.</div><div class="flow-item"><strong>3. HUNT IDENTITY &amp; VPN LOGS</strong>Audit Entra ID SignInLogs, AADServicePrincipalSignInLogs, AD auth events, and VPN/<wbr>gateway logs for misuse of CEM-stored secrets.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit Microsoft Entra ID SignInLogs and AADServicePrincipalSignInLogs, Active Directory authentication logs, and corporate VPN and gateway access logs for unauthorized use of CEM-stored service accounts, API keys, or certificates. On-premises XenMobile Server operators should also review web/<wbr>SOAP logs for anomalous Axis fault requests prior to patching.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Prioritize Tier-0 identity (AD and Entra ID service accounts) and PKI/<wbr>SCEP signing certificate rotation first, and scope your initial identity and VPN hunt window from December 24 onward.</div><details class="why-details"><summary>Why it matters</summary><p>Because UEM/<wbr>MDM platforms store directory credentials, device certificates, and VPN profiles, a cloud server breach creates immediate Tier-0 identity and remote-access risk even after the vendor rebuilds backend infrastructure.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p4::order"><span>Action Completed</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-29::p4::verify"><span>Verified &amp; Audited</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436" target="_blank" rel="noopener noreferrer">CVE-2026-90436 (cisa.gov) ↗</a></span><span><span class="src-tag">News Report</span><a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener noreferrer">SecurityWeek — Citrix Cloud Service Hacked via Known Apache Vulnerability ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-90436] Citrix CEM Cloud Breach &amp; XenMobile Axis 1.x RCE — CISA KEV • CLOUD BREACH (ROTATE &amp; PATCH)
+Action: Citrix CEM cloud customers must immediately rotate all stored certificates, API keys, Active Directory/Entra ID credentials, and VPN/Wi-Fi passwords; on-prem XenMobile Server admins must apply Citrix&#x27;s CVE-2026-90436 update immediately.
+Ref: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>Ansible Galaxy Compromise (Dec 7–26) — GitHub OAuth &amp; AWS/K8s Creds Targeted</strong> — galaxy.ansible.com remains offline since Dec 26 after Dec 7 ansible-doc import worker RCE targeted AWS/<wbr>Kubernetes credentials and users&#x27; GitHub OAuth tokens (with AWS access keys and admin credentials obtained per public reporting). StepSecurity verified 1,026 mirrored collection versions with no malicious edits found pending Red Hat&#x27;s full audit.</td><td class="r-src"><a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" target="_blank" rel="noopener noreferrer">Security Analysis ↗</a></td></tr><tr><td><strong>Six Apart Movable Type Code Injection Added to CISA KEV (CVE-2026-139968)</strong> — CISA added this actively exploited unauthenticated Perl code injection flaw (CVSS 3.0 9.8 /<wbr> 4.0 9.3, fixed in Movable Type 9.3.3, 9.0.13, 8.8.9, and MT8 Premium 2.21) to KEV on Dec 28 with a Dec 31 FCEB remediation deadline and BOD 26-04 forensic triage.</td><td class="r-src"><a href="https://movabletype.org/news/2026/12/mt-933-released.html" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Rocket Terminal Emulator Web Edition Added to CISA KEV (CVE-2026-155261)</strong> — CISA added this unauthenticated WebSocket TCP proxy flaw (CVSS 3.1 7.2 High /<wbr> 4.0 6.9 Medium, affecting RTE Web 10.x and WDM; fixed in 10.3.1.5) to KEV on Dec 28 with a Dec 31 FCEB deadline. Rocket also advises rotating stored mainframe session credentials.</td><td class="r-src"><a href="https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712" target="_blank" rel="noopener noreferrer">Vendor Advisory ↗</a></td></tr><tr><td><strong>Japan Digital Agency Suspends Online Application Services (~300,000 Records)</strong> — Japan&#x27;s Digital Agency suspended local-government and corporate-establishment application systems after unauthorized access potentially exposed personal information on roughly 300,000 people (including ~9,000 national ID numbers); Mynaportal core health and medical services remain operational.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Phoenix Contact Takes IT Systems Offline After Pre-Ransomware Data Theft</strong> — German industrial automation and ICS manufacturer Phoenix Contact took select IT systems offline after data theft that it says indicates preparations for a ransomware attack, with disruptions expected through week&#x27;s end and no group claiming credit.</td><td class="r-src"><a href="https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · SonicWall SMA1000 Management API Auth Bypass">P1 · SonicWall SMA1000 Management API Auth Bypass</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for SonicWall SMA1000 Management API Auth Bypass — CVE-2026-152654" /></div><a class="qr-domain" href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer">psirt.global.sonicwall.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs)">P2 · PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs)</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs) — CVE-2026-160619" /></div><a class="qr-domain" href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener noreferrer">papercut.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · HaloPSA &#x27;Halo2Shell&#x27; Active Self-Hosted Exploitation">P3 · HaloPSA &#x27;Halo2Shell&#x27; Active Self-Hosted Exploitation</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for HaloPSA &#x27;Halo2Shell&#x27; Active Self-Hosted Exploitation — CVE-2026-160777" /></div><a class="qr-domain" href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" target="_blank" rel="noopener noreferrer">status.haloservicesolutions.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Citrix CEM Cloud Breach &amp; XenMobile Axis 1.x RCE">P4 · Citrix CEM Cloud Breach &amp; XenMobile Axis 1.x RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Citrix CEM Cloud Breach &amp; XenMobile Axis 1.x RCE — CVE-2026-90436" /></div><a class="qr-domain" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436" target="_blank" rel="noopener noreferrer">cisa.gov ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-28.html">← Older: Dec 28, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/WbTYhEO6T8o" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 29, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-29",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 29, 2026",
+  "episodeDate": "2026-12-29",
+  "editionCode": "Daily · 2026-12-29",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-29T13:15:00Z",
+  "verifiedDisplay": "Dec 29, 2026 · 07:15 CST",
+  "corrections": [],
+  "rankingRationale": "",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 29, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "SONICWALL KEV",
+      "value": "DEC 31",
+      "note": "CVE-2026-152654 • CVSS 9.8",
+      "tone": "urgent"
+    },
+    {
+      "label": "PAPERCUT ZERO-DAY",
+      "value": "7 CVES",
+      "note": "26.0.8 \u0026 25.0.15 • Chained",
+      "tone": "urgent"
+    },
+    {
+      "label": "HALO2SHELL RCE",
+      "value": "EXPLOITED",
+      "note": "CVE-2026-160777 • 2.250.115",
+      "tone": "urgent"
+    },
+    {
+      "label": "CITRIX CEM CLOUD",
+      "value": "ROTATE ALL",
+      "note": "CVE-2026-90436 • Axis 1.x",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "SonicWall SMA1000 Management API Auth Bypass",
+      "qrSubtitle": "CVE-2026-152654 • SonicWall SNWLID-2026-0024 \u0026 CISA KEV",
+      "system": "SonicWall SMA 1000 Series Appliances (6210, 7210, 8200v)",
+      "cve": "CVE-2026-152654",
+      "status": "ESCALATED",
+      "affected": "SonicWall SMA1000 models 6210, 7210, and 8200v running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.x versions. Fixed in 12.4.3-04052 (platform-hotfix) and higher. Not affected: 12.5.0-03082 (platform-hotfix) and earlier 12.5.x versions, SonicWall firewall SSL-VPN, and SMA 100 Series.",
+      "exploitationStatus": "Actively exploited as of Dec 29, 2026. SonicWall flagged suspected exploitation attempts on Dec 17 (SNWLID-2026-0024); CISA confirmed active exploitation and added CVE-2026-152654 to the KEV catalog on Dec 28 with a Dec 31, 2026 FCEB remediation deadline and BOD 26-04 forensic triage requirement (known ransomware campaign use: Unknown). Shadowserver tracks nearly 400 online SMA1000 IP addresses.",
+      "sitrepNote": "Keep SMA1000 management interfaces and SSH permanently isolated from the public internet, and rotate local administrator and appliance credentials if TCP 8443 was externally reachable prior to patching.",
+      "summaryOrder": "Upgrade SonicWall SMA1000 appliances (6210, 7210, 8200v) to 12.4.3-04052 (platform-hotfix) or higher immediately (FCEB remediation due Dec 31 under BOD 26-04), restrict TCP 8443 and block inbound TCP 22 at the upstream firewall, and run forensic triage.",
+      "severity": "critical",
+      "cvss": "CVSS 9.8 • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY DEC 31",
+      "beat1": "An authentication bypass using an alternate path or channel (CWE-288, CVSS 3.1 9.8) in the SMA1000 management console REST API lets a remote, unauthenticated attacker who can reach the management interface read appliance configurations and alter security-relevant settings. When SSH is also reachable, exploitation can enable full takeover of the underlying Linux operating system.",
+      "beat2": "Upgrade affected SMA1000 appliances to 12.4.3-04052 (platform-hotfix) or higher immediately (legally binding Dec 31 FCEB deadline under BOD 26-04; urgent enterprise benchmark for private-sector defenders). If patching cannot happen immediately, restrict management interface (TCP 8443) access strictly to trusted administrative networks and block inbound SSH (TCP 22) at the upstream firewall or ACL—do not rely on the appliance's own SSH settings, because the bypass allows an attacker to change them.",
+      "beat3": "Perform BOD 26-04 forensic triage across appliance and centrally collected logs, especially if management was ever reachable from untrusted networks. Hunt for management API requests from outside admin networks succeeding without an associated admin login, unexpected config exports, unauthorized changes to SSH settings or allowed-host lists, unknown entries in SSH authorized_keys, unfamiliar SSH logins (especially as root), and new or modified accounts, scheduled tasks, or startup scripts.",
+      "tokens": [
+        "CVE-2026-152654",
+        "CVSS 9.8 • KEV",
+        "12.4.3-04052+",
+        "Upstream ACLs"
+      ],
+      "context": "SonicWall SMA1000 gateways sit directly at the enterprise VPN perimeter and have accumulated 21 CISA KEV entries since 2021; a 3-day year-end BOD 26-04 deadline underscores active edge targeting.",
+      "domain": "psirt.global.sonicwall.com",
+      "advisoryPath": "psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+      "advisoryUrl": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "SonicWall SMA1000 Management API Auth Bypass — CVE-2026-152654",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-152654 (FCEB Due Dec 31)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE TO 12.4.3-04052+",
+          "detail": "Deploy SonicWall SMA1000 12.4.3-04052 (platform-hotfix) or higher across all 12.4.x 6210, 7210, and 8200v appliances before Dec 31."
+        },
+        {
+          "step": "2. LOCK 8443 \u0026 22 UPSTREAM",
+          "detail": "Restrict TCP 8443 to admin networks and block inbound TCP 22 at the upstream firewall—do not rely on appliance-local SSH settings."
+        },
+        {
+          "step": "3. RUN FORENSIC TRIAGE",
+          "detail": "Audit central logs for unauthenticated management API calls, config exports, SSH setting or authorized_keys edits, root SSH logins, and new startup scripts."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs)",
+      "qrSubtitle": "PaperCut NG/MF 26.0.8 \u0026 25.0.15 • 7 CVEs \u0026 IOCs",
+      "system": "PaperCut NG \u0026 PaperCut MF Application Servers (Windows, Linux, macOS)",
+      "cve": "CVE-2026-160619",
+      "status": "UPDATED",
+      "affected": "All versions of PaperCut NG and MF on Windows, Linux, and macOS: 26.x up to 26.0.7 (upgrade to 26.0.8), 25.x up to 25.0.14 (upgrade to 25.0.15 or 26.0.8; Linux/macOS installs should choose 26.0.8 because 25.0.15 omits Dec 10 Linux/macOS Print Provider fixes), and 24.x or earlier (no fix available—must move to 26.0.8). PaperCut Hive, Pocket, Mobility Print, and Print Deploy are not affected.",
+      "exploitationStatus": "Active targeted exploitation confirmed by PaperCut as of Dec 29, 2026 against internet-facing servers, chaining up to four vulnerabilities for Application Server remote code execution. No CISA KEV entry observed in reviewed sources as of Dec 29.",
+      "sitrepNote": "If you find signs of compromise, wipe and rebuild the Application Server from a clean pre-compromise backup—upgrading alone does not evict an intruder, and internal-only servers should still be hunted.",
+      "summaryOrder": "Review PaperCut's Dec 29 upgrade checklist (remote Release Stations require Dec 10 hardening), upgrade Application and Site Servers to 26.0.8 (or 25.0.15 on Windows 25.x), keep public internet blocked, and hunt for published IOCs.",
+      "severity": "critical",
+      "cvss": "CVSS 9.2 • 7 CVES",
+      "cvss_display": "",
+      "deadline": "UPGRADE TO 26.0.8+",
+      "beat1": "Following PaperCut's Dec 24 advance notice, the Dec 28/29 release patches seven flaws led by two CVSS 4.0 9.2 Critical bugs: CVE-2026-160619 (CWE-502 untrusted Java deserialization RCE in MF device integrations) and CVE-2026-160620 (CWE-176 Unicode username-normalization privilege escalation in NG/MF). Five additional flaws—CVE-2026-160621 (7.5), CVE-2026-160616 (7.1), CVE-2026-160617 (7.1), CVE-2026-150054 (6.3), and CVE-2026-160618 (5.9)—cover legacy wildcard conversion scripts, API access controls, Release Station token prediction, and scan-to-folder path validation.",
+      "beat2": "Review PaperCut's upgrade checklist before deploying: remote Release Stations on separate computers will stop connecting after upgrading unless Dec 10 Release Station hardening steps are completed. Upgrade the Application Server, all Site Servers, and secondary print servers together on the same branch to 26.0.8 (required for 24.x and recommended for Linux/macOS) or 25.0.15 (Windows 25.x). Keep inbound internet traffic—including reverse proxies—blocked until upgraded, verified, and checked for compromise.",
+      "beat3": "Check every PaperCut installation—even internal-only or already-upgraded servers—for unfamiliar or admin-mimicking accounts, unexpected scan actions or Site Servers, altered or missing server.log files, and unexpected JAR plug-ins in [install dir]/server/lib-ext/. See the Indicators of Compromise block below for PaperCut's published outbound IP and exact log strings.",
+      "tokens": [
+        "26.0.8 / 25.0.15",
+        "7 CVEs • Chained",
+        "Release Station Prep",
+        "Rebuild If Hit"
+      ],
+      "context": "With fixes and seven CVEs now public, PaperCut warns attackers can rapidly reverse-engineer the patches to launch broader follow-on waves against unpatched internet-facing and internal print servers.",
+      "domain": "papercut.com",
+      "advisoryPath": "papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+      "advisoryUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "advisoryType": "Reference",
+      "advisoryLabel": "PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs) — CVE-2026-160619",
+      "iocs": [
+        "89.124.117.240 (unfamiliar outbound IP from PaperCut Application Server)",
+        "[install dir]/server/lib-ext/*.jar (unexpected plug-in JARs; normally empty)",
+        "Log string: created a new scan action: \"Scan to Archive\"",
+        "Log string: server \"pcsite\" (pcsite.local)",
+        "Log string: New internal user account created via card self-registration"
+      ],
+      "secondaryAdvisoryUrl": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+      "secondaryAdvisoryType": "News Report",
+      "secondaryAdvisoryLabel": "SecurityWeek — PaperCut Rolls Out Patches for Exploited Zero-Days",
+      "secondaryDomain": "securityweek.com",
+      "flowSteps": [
+        {
+          "step": "1. CHECK RELEASE STATIONS",
+          "detail": "Complete Dec 10 Release Station hardening before upgrading—remote Release Stations on separate hosts stop connecting without it."
+        },
+        {
+          "step": "2. UPGRADE TO 26.0.8 OR 25.0.15",
+          "detail": "Update Application, Site, and secondary print servers together; use 26.0.8 for 24.x (no fix) and Linux/macOS deployments."
+        },
+        {
+          "step": "3. KEEP BLOCKED \u0026 HUNT IOCS",
+          "detail": "Keep public internet and reverse-proxy access blocked until patched and audited for PaperCut's IP, lib-ext JAR, and log indicators."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "HaloPSA 'Halo2Shell' Active Self-Hosted Exploitation",
+      "qrSubtitle": "CVE-2026-160777 / 160778 • Halo 2.250.115 \u0026 IOCs",
+      "system": "HaloPSA, HaloITSM \u0026 HaloCRM Self-Hosted Servers",
+      "cve": "CVE-2026-160777",
+      "status": "ESCALATED",
+      "affected": "Self-hosted HaloPSA (and shared-platform HaloITSM/HaloCRM) stable builds prior to 2.250.115 and beta builds 2.251.0 prior to 2.264.9. Halo patched all hosted production instances by 06:25 UTC Dec 28 with no evidence of hosted compromise per Halo; on Dec 29 (12:18 UTC) Halo temporarily took trial instances offline until at least Jan 5 as a precaution.",
+      "exploitationStatus": "Confirmed active exploitation as of Dec 29, 2026: at 15:58 UTC Dec 28, Halo confirmed exploitation of the Dec 27 public Halo2Shell PoC on some unpatched self-hosted instances, published official IOCs at 18:50 UTC, and CVE-2026-160777 and CVE-2026-160778 were published at 21:24 UTC. Not listed in CISA KEV per ThreatDefence (Dec 29).",
+      "sitrepNote": "MSPs finding any compromise indicator should rotate every downstream Microsoft 365, Entra ID, and RMM integration secret from a clean machine and hunt client-tenant AADServicePrincipalSignInLogs for Halo sign-ins from unfamiliar IPs.",
+      "summaryOrder": "Take unpatched self-hosted HaloPSA/HaloITSM/HaloCRM servers offline, preserve IIS logs, SentItems folders, and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), harden SQL rights, and run Halo's compromise checks.",
+      "severity": "critical",
+      "cvss": "CVSS 9.8 • EXPLOITED",
+      "cvss_display": "",
+      "deadline": "PATCH \u0026 HUNT",
+      "beat1": "CVE-2026-160777 (CWE-288, CVSS 3.1 9.8 / 4.0 9.3) abuses Slack-import flags on unauthenticated POST /api/Tickets requests to run arbitrary SQL via caller-supplied sqllookup, mint an administrator API application, and execute Windows commands through email staging and wkhtmltoimage.exe. Sibling CVE-2026-160778 (CWE-862, CVSS 3.1 8.1 / 4.0 9.2) exposes a missing authorization check in anonymous /api/kbarticle/vote under specific feedback settings.",
+      "beat2": "Take any unpatched self-hosted instance—or any instance exposed unpatched past 08:00 UTC Dec 28—offline immediately. Copy IIS logs and Attachments\\SentItems folders and back up the database before upgrading to 2.250.115 (stable) or 2.264.9 (beta). Verify Halo's SQL Server account does not hold sysadmin and that xp_cmdshell is disabled. If patching cannot happen immediately, block POST requests to /api/tickets and /api/kbarticle/vote at a WAF.",
+      "beat3": "Run Halo's compromise checks on every self-hosted instance regardless of when you patched: inspect IIS logs (W3CIISLog) for /Attachments/SentItems/ paths and POST /api/Tickets followed by /api/EmailStore and /api/EmailTemplate/preview sequences, check Attachments\\SentItems\\ for web.config or unexpected .rxt/.ps1/.exe/.js files, audit NHD_IDENTITY_Application and NHD_User.LastPasswordReset in SQL, and hunt EDR for w3wp.exe or wkhtmltoimage.exe spawning shells. See the Indicators of Compromise block below for Halo's published attacker IPs, user agents, and DB markers.",
+      "tokens": [
+        "CVE-2026-160777",
+        "Active Self-Hosted",
+        "2.250.115 / 2.264.9",
+        "4 Attacker IPs"
+      ],
+      "context": "Weaponization moved from public PoC to active self-hosted exploitation in under 24 hours; upgrading alone does not evict an attacker who already minted an admin API key.",
+      "domain": "status.haloservicesolutions.com",
+      "advisoryPath": "status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "advisoryUrl": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "advisoryType": "Status Page",
+      "advisoryLabel": "HaloPSA 'Halo2Shell' Active Self-Hosted Exploitation — CVE-2026-160777",
+      "iocs": [
+        "213.218.161.200 (ran Halo2Shell against multiple Halo servers Dec 28)",
+        "95.139.171.96 (ran Halo2Shell against several Halo servers)",
+        "69.8.133.250 (version scanning via GET /api/InstanceInfo)",
+        "103.77.192.145 (version scanning via GET /api/InstanceInfo)",
+        "User-Agent: Halo2Shell/1.0, Halo2Shell-probe/1.0",
+        "User-Agent: python-requests/2.28.1 (correlate with Halo2Shell signals — also used by legitimate scripts)",
+        "IIS path: /Attachments/SentItems/ | Response header: X-Raven-Child-Config",
+        "DB markers: HALOPSA operator temporary API key, HALOPSA-OP-*, HALOPSA_OP_SQL, RAVEN-WKHTML-*, halopsa-lab.invalid, ===OUTER_PRIVESC_DONE===",
+        "Outbound TCP 4444 (default callback port)"
+      ],
+      "secondaryAdvisoryUrl": "https://threatdefence.com/article/halo2shell-cve-2026-160777-halopsa-haloitsm-patching-hunting",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "ThreatDefence — Halo2Shell Patching, IOCs \u0026 Sentinel/Defender Hunts",
+      "secondaryDomain": "threatdefence.com",
+      "flowSteps": [
+        {
+          "step": "1. ISOLATE \u0026 PRESERVE",
+          "detail": "Take unpatched or post-08:00 UTC Dec 28 exposed self-hosted Halo servers offline; copy IIS logs, SentItems, and DB backups first."
+        },
+        {
+          "step": "2. PATCH \u0026 HARDEN SQL",
+          "detail": "Upgrade to 2.250.115 (stable) or 2.264.9 (beta), strip SQL sysadmin from Halo's DB login, and confirm xp_cmdshell is disabled."
+        },
+        {
+          "step": "3. HUNT EVEN IF PATCHED",
+          "detail": "Check IIS logs, SentItems files, NHD_IDENTITY_Application API keys, and w3wp.exe/wkhtmltoimage.exe process trees; isolate and call Halo Support if hit."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "Citrix CEM Cloud Breach \u0026 XenMobile Axis 1.x RCE",
+      "qrSubtitle": "CVE-2026-90436 • Citrix CEM Cloud Breach \u0026 XenMobile",
+      "system": "Citrix Endpoint Management (CEM) Cloud \u0026 On-Premises XenMobile Server",
+      "cve": "CVE-2026-90436",
+      "status": "NEW",
+      "affected": "Citrix Endpoint Management (CEM) cloud service customers (breached Dec 24; Citrix migrated customers to new infrastructure and removed the vulnerable Apache Axis 1.x component) and unmitigated on-premises Citrix Endpoint Management (XenMobile Server) deployments. Citrix states self-hosted XenMobile instances were not part of the cloud breach and found no evidence of impact to other Citrix or Cloud Software Group products.",
+      "exploitationStatus": "Actively exploited as of Dec 29, 2026. CVE-2026-90436 (Apache Axis 1.x unsafe reflection RCE, CWE-470) was disclosed Nov 6 and added to CISA KEV Nov 18 (known ransomware campaign use: Unknown). On Dec 28, Citrix disclosed both a Dec 24 CEM cloud breach via CVE-2026-90436 and separate observed exploitation against unmitigated on-premises XenMobile Server instances.",
+      "sitrepNote": "Prioritize Tier-0 identity (AD and Entra ID service accounts) and PKI/SCEP signing certificate rotation first, and scope your initial identity and VPN hunt window from December 24 onward.",
+      "summaryOrder": "Citrix CEM cloud customers must immediately rotate all stored certificates, API keys, Active Directory/Entra ID credentials, and VPN/Wi-Fi passwords; on-prem XenMobile Server admins must apply Citrix's CVE-2026-90436 update immediately.",
+      "severity": "high",
+      "cvss": "CISA KEV • CLOUD BREACH",
+      "cvss_display": "",
+      "deadline": "ROTATE \u0026 PATCH",
+      "beat1": "An unattributed attacker exploited discontinued Apache Axis 1.x RCE flaw CVE-2026-90436 on Dec 24 to compromise a CEM cloud server and steal customer databases, backups, and service credentials. Potentially exposed data includes names, emails, phone numbers, device location histories, directory and gateway configurations, and authentication secrets—and Citrix is treating every stored credential and key, including encrypted values, as exposed.",
+      "beat2": "CEM cloud customers should immediately rotate every secret stored in the service: certificates, API keys, Active Directory and Microsoft Entra ID credentials, and VPN and Wi-Fi passwords. On-premises XenMobile Server administrators must apply Citrix's CVE-2026-90436 security updates immediately amid observed exploitation in the wild.",
+      "beat3": "Audit Microsoft Entra ID SignInLogs and AADServicePrincipalSignInLogs, Active Directory authentication logs, and corporate VPN and gateway access logs for unauthorized use of CEM-stored service accounts, API keys, or certificates. On-premises XenMobile Server operators should also review web/SOAP logs for anomalous Axis fault requests prior to patching.",
+      "tokens": [
+        "CVE-2026-90436",
+        "CEM Cloud Breach",
+        "Rotate AD \u0026 Entra",
+        "Patch XenMobile"
+      ],
+      "context": "Because UEM/MDM platforms store directory credentials, device certificates, and VPN profiles, a cloud server breach creates immediate Tier-0 identity and remote-access risk even after the vendor rebuilds backend infrastructure.",
+      "domain": "cisa.gov",
+      "advisoryPath": "cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436",
+      "advisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436",
+      "advisoryType": "CISA KEV",
+      "advisoryLabel": "Citrix CEM Cloud Breach \u0026 XenMobile Axis 1.x RCE — CVE-2026-90436",
+      "secondaryAdvisoryUrl": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+      "secondaryAdvisoryType": "News Report",
+      "secondaryAdvisoryLabel": "SecurityWeek — Citrix Cloud Service Hacked via Known Apache Vulnerability",
+      "secondaryDomain": "securityweek.com",
+      "flowSteps": [
+        {
+          "step": "1. ROTATE ALL CEM SECRETS",
+          "detail": "Replace every certificate, API key, AD/Entra ID credential, and VPN/Wi-Fi password stored in Citrix CEM cloud—including encrypted values."
+        },
+        {
+          "step": "2. PATCH ON-PREM XENMOBILE",
+          "detail": "Apply Citrix's CVE-2026-90436 security update to self-hosted XenMobile Server instances immediately amid observed exploitation."
+        },
+        {
+          "step": "3. HUNT IDENTITY \u0026 VPN LOGS",
+          "detail": "Audit Entra ID SignInLogs, AADServicePrincipalSignInLogs, AD auth events, and VPN/gateway logs for misuse of CEM-stored secrets."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "Ansible Galaxy Compromise (Dec 7–26) — GitHub OAuth \u0026 AWS/K8s Creds Targeted",
+      "summary": "galaxy.ansible.com remains offline since Dec 26 after Dec 7 ansible-doc import worker RCE targeted AWS/Kubernetes credentials and users' GitHub OAuth tokens (with AWS access keys and admin credentials obtained per public reporting). StepSecurity verified 1,026 mirrored collection versions with no malicious edits found pending Red Hat's full audit.",
+      "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+      "domain": "stepsecurity.io",
+      "source": "StepSecurity",
+      "sourceType": "Security Analysis"
+    },
+    {
+      "title": "Six Apart Movable Type Code Injection Added to CISA KEV (CVE-2026-139968)",
+      "summary": "CISA added this actively exploited unauthenticated Perl code injection flaw (CVSS 3.0 9.8 / 4.0 9.3, fixed in Movable Type 9.3.3, 9.0.13, 8.8.9, and MT8 Premium 2.21) to KEV on Dec 28 with a Dec 31 FCEB remediation deadline and BOD 26-04 forensic triage.",
+      "url": "https://movabletype.org/news/2026/12/mt-933-released.html",
+      "domain": "movabletype.org",
+      "source": "MovableType.org",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Rocket Terminal Emulator Web Edition Added to CISA KEV (CVE-2026-155261)",
+      "summary": "CISA added this unauthenticated WebSocket TCP proxy flaw (CVSS 3.1 7.2 High / 4.0 6.9 Medium, affecting RTE Web 10.x and WDM; fixed in 10.3.1.5) to KEV on Dec 28 with a Dec 31 FCEB deadline. Rocket also advises rotating stored mainframe session credentials.",
+      "url": "https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712",
+      "domain": "community.rocketsoftware.com",
+      "source": "Rocket Software",
+      "sourceType": "Vendor Advisory"
+    },
+    {
+      "title": "Japan Digital Agency Suspends Online Application Services (~300,000 Records)",
+      "summary": "Japan's Digital Agency suspended local-government and corporate-establishment application systems after unauthorized access potentially exposed personal information on roughly 300,000 people (including ~9,000 national ID numbers); Mynaportal core health and medical services remain operational.",
+      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Phoenix Contact Takes IT Systems Offline After Pre-Ransomware Data Theft",
+      "summary": "German industrial automation and ICS manufacturer Phoenix Contact took select IT systems offline after data theft that it says indicates preparations for a ransomware attack, with disruptions expected through week's end and no group claiming credit.",
+      "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/WbTYhEO6T8o"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
