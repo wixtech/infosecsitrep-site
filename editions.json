@@ -16,9 +16,10 @@
         "status": "ESCALATED",
         "severity": "CVSS 9.8 \u2022 CISA KEV",
         "cvss_display": "CVSS 3.1 9.8 \u00b7 KEV",
-        "triage_tier": "amber",
+        "triage_tier": "red",
         "deadline": "PATCH BY DEC 31",
         "summary_order": "Upgrade SonicWall SMA1000 appliances (6210, 7210, 8200v) to 12.4.3-04052 (platform-hotfix) or higher immediately (FCEB remediation due Dec 31 under BOD 26-04), restrict TCP 8443 and block inbound TCP 22 at the upstream firewall, and run forensic triage.",
+        "first_action": "Upgrade to 12.4.3-04052+; block TCP 8443/22 upstream.",
         "advisory_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
         "advisory_domain": "psirt.global.sonicwall.com",
         "tokens": [
@@ -34,10 +35,11 @@
         "cve": "CVE-2026-160619",
         "status": "UPDATED",
         "severity": "CVSS 9.2 \u2022 7 CVES",
-        "cvss_display": "CVSS 4.0 9.2",
+        "cvss_display": "CVSS 4.0 9.2 \u00b7 Exploited",
         "triage_tier": "red",
         "deadline": "UPGRADE TO 26.0.8+",
         "summary_order": "Review PaperCut's Dec 29 upgrade checklist (remote Release Stations require Dec 10 hardening), upgrade Application and Site Servers to 26.0.8 (or 25.0.15 on Windows 25.x), keep public internet blocked, and hunt for published IOCs.",
+        "first_action": "Harden Release Stations; upgrade to 26.0.8 (or 25.0.15 on Win 25.x).",
         "advisory_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
         "advisory_domain": "papercut.com",
         "tokens": [
@@ -53,10 +55,11 @@
         "cve": "CVE-2026-160777",
         "status": "ESCALATED",
         "severity": "CVSS 9.8 \u2022 EXPLOITED",
-        "cvss_display": "CVSS 3.1 9.8 \u00b7 PoC",
-        "triage_tier": "blue",
+        "cvss_display": "CVSS 3.1 9.8 \u00b7 Exploited",
+        "triage_tier": "red",
         "deadline": "PATCH & HUNT",
         "summary_order": "Take unpatched self-hosted HaloPSA/HaloITSM/HaloCRM servers offline, preserve IIS logs, SentItems folders, and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), harden SQL rights, and run Halo's compromise checks.",
+        "first_action": "Isolate unpatched self-hosted servers; patch to 2.250.115 and hunt.",
         "advisory_url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
         "advisory_domain": "status.haloservicesolutions.com",
         "tokens": [
@@ -75,18 +78,19 @@
         "cvss_display": "CISA KEV \u2022 CLOUD BREACH",
         "triage_tier": "red",
         "deadline": "ROTATE & PATCH",
-        "summary_order": "Citrix CEM cloud customers must immediately rotate all stored certificates, API keys, Active Directory/Entra ID credentials, and VPN/Wi-Fi passwords; on-prem XenMobile Server admins must apply Citrix's CVE-2026-90436 update immediately.",
-        "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436",
-        "advisory_domain": "cisa.gov",
+        "summary_order": "Impact-notified CEM cloud customers must rotate all stored secrets immediately (Citrix urges all CEM cloud customers to rotate as a precaution); on-prem XenMobile Server admins must install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix (or later) per CTX697472.",
+        "first_action": "Rotate CEM cloud secrets; apply XenMobile 10.15 RP15 / 10.16 RP10 Hotfix.",
+        "advisory_url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html",
+        "advisory_domain": "support.citrix.com",
         "tokens": [
           "CVE-2026-90436",
-          "CEM Cloud Breach",
-          "Rotate AD & Entra",
-          "Patch XenMobile"
+          "CTX697472",
+          "10.15 RP15 / 10.16 RP10 HF",
+          "Rotate AD & Entra"
         ]
       }
     ],
-    "search_text": "2026-12-29 Dec 29, 2026 SitRep 120 SonicWall SMA1000 Management API Auth Bypass SonicWall SMA 1000 Series Appliances (6210, 7210, 8200v) CVE-2026-152654 ESCALATED SonicWall SMA1000 models 6210, 7210, and 8200v running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.x versions. Fixed in 12.4.3-04052 (platform-hotfix) and higher. Not affected: 12.5.0-03082 (platform-hotfix) and earlier 12.5.x versions, SonicWall firewall SSL-VPN, and SMA 100 Series. Actively exploited as of Dec 29, 2026. SonicWall flagged suspected exploitation attempts on Dec 17 (SNWLID-2026-0024); CISA confirmed active exploitation and added CVE-2026-152654 to the KEV catalog on Dec 28 with a Dec 31, 2026 FCEB remediation deadline and BOD 26-04 forensic triage requirement (known ransomware campaign use: Unknown). Shadowserver tracks nearly 400 online SMA1000 IP addresses. CVSS 9.8 \u2022 CISA KEV PATCH BY DEC 31 Upgrade SonicWall SMA1000 appliances (6210, 7210, 8200v) to 12.4.3-04052 (platform-hotfix) or higher immediately (FCEB remediation due Dec 31 under BOD 26-04), restrict TCP 8443 and block inbound TCP 22 at the upstream firewall, and run forensic triage. psirt.global.sonicwall.com https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 CISA KEV \u2014 CVE-2026-152654 (FCEB Due Dec 31) An authentication bypass using an alternate path or channel (CWE-288, CVSS 3.1 9.8) in the SMA1000 management console REST API lets a remote, unauthenticated attacker who can reach the management interface read appliance configurations and alter security-relevant settings. When SSH is also reachable, exploitation can enable full takeover of the underlying Linux operating system. Upgrade affected SMA1000 appliances to 12.4.3-04052 (platform-hotfix) or higher immediately (legally binding Dec 31 FCEB deadline under BOD 26-04; urgent enterprise benchmark for private-sector defenders). If patching cannot happen immediately, restrict management interface (TCP 8443) access strictly to trusted administrative networks and block inbound SSH (TCP 22) at the upstream firewall or ACL\u2014do not rely on the appliance's own SSH settings, because the bypass allows an attacker to change them. Perform BOD 26-04 forensic triage across appliance and centrally collected logs, especially if management was ever reachable from untrusted networks. Hunt for management API requests from outside admin networks succeeding without an associated admin login, unexpected config exports, unauthorized changes to SSH settings or allowed-host lists, unknown entries in SSH authorized_keys, unfamiliar SSH logins (especially as root), and new or modified accounts, scheduled tasks, or startup scripts. Keep SMA1000 management interfaces and SSH permanently isolated from the public internet, and rotate local administrator and appliance credentials if TCP 8443 was externally reachable prior to patching. SonicWall SMA1000 gateways sit directly at the enterprise VPN perimeter and have accumulated 21 CISA KEV entries since 2021; a 3-day year-end BOD 26-04 deadline underscores active edge targeting. CVE-2026-152654 CVSS 9.8 \u2022 KEV 12.4.3-04052+ Upstream ACLs 1. UPGRADE TO 12.4.3-04052+ Deploy SonicWall SMA1000 12.4.3-04052 (platform-hotfix) or higher across all 12.4.x 6210, 7210, and 8200v appliances before Dec 31. 2. LOCK 8443 & 22 UPSTREAM Restrict TCP 8443 to admin networks and block inbound TCP 22 at the upstream firewall\u2014do not rely on appliance-local SSH settings. 3. RUN FORENSIC TRIAGE Audit central logs for unauthenticated management API calls, config exports, SSH setting or authorized_keys edits, root SSH logins, and new startup scripts. PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs) PaperCut NG & PaperCut MF Application Servers (Windows, Linux, macOS) CVE-2026-160619 UPDATED All versions of PaperCut NG and MF on Windows, Linux, and macOS: 26.x up to 26.0.7 (upgrade to 26.0.8), 25.x up to 25.0.14 (upgrade to 25.0.15 or 26.0.8; Linux/macOS installs should choose 26.0.8 because 25.0.15 omits Dec 10 Linux/macOS Print Provider fixes), and 24.x or earlier (no fix available\u2014must move to 26.0.8). PaperCut Hive, Pocket, Mobility Print, and Print Deploy are not affected. Active targeted exploitation confirmed by PaperCut as of Dec 29, 2026 against internet-facing servers, chaining up to four vulnerabilities for Application Server remote code execution. No CISA KEV entry observed in reviewed sources as of Dec 29. CVSS 9.2 \u2022 7 CVES UPGRADE TO 26.0.8+ Review PaperCut's Dec 29 upgrade checklist (remote Release Stations require Dec 10 hardening), upgrade Application and Site Servers to 26.0.8 (or 25.0.15 on Windows 25.x), keep public internet blocked, and hunt for published IOCs. papercut.com https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/ SecurityWeek \u2014 PaperCut Rolls Out Patches for Exploited Zero-Days Following PaperCut's Dec 24 advance notice, the Dec 28/29 release patches seven flaws led by two CVSS 4.0 9.2 Critical bugs: CVE-2026-160619 (CWE-502 untrusted Java deserialization RCE in MF device integrations) and CVE-2026-160620 (CWE-176 Unicode username-normalization privilege escalation in NG/MF). Five additional flaws\u2014CVE-2026-160621 (7.5), CVE-2026-160616 (7.1), CVE-2026-160617 (7.1), CVE-2026-150054 (6.3), and CVE-2026-160618 (5.9)\u2014cover legacy wildcard conversion scripts, API access controls, Release Station token prediction, and scan-to-folder path validation. Review PaperCut's upgrade checklist before deploying: remote Release Stations on separate computers will stop connecting after upgrading unless Dec 10 Release Station hardening steps are completed. Upgrade the Application Server, all Site Servers, and secondary print servers together on the same branch to 26.0.8 (required for 24.x and recommended for Linux/macOS) or 25.0.15 (Windows 25.x). Keep inbound internet traffic\u2014including reverse proxies\u2014blocked until upgraded, verified, and checked for compromise. Check every PaperCut installation\u2014even internal-only or already-upgraded servers\u2014for unfamiliar or admin-mimicking accounts, unexpected scan actions or Site Servers, altered or missing server.log files, and unexpected JAR plug-ins in [install dir]/server/lib-ext/. See the Indicators of Compromise block below for PaperCut's published outbound IP and exact log strings. If you find signs of compromise, wipe and rebuild the Application Server from a clean pre-compromise backup\u2014upgrading alone does not evict an intruder, and internal-only servers should still be hunted. With fixes and seven CVEs now public, PaperCut warns attackers can rapidly reverse-engineer the patches to launch broader follow-on waves against unpatched internet-facing and internal print servers. 26.0.8 / 25.0.15 7 CVEs \u2022 Chained Release Station Prep Rebuild If Hit 1. CHECK RELEASE STATIONS Complete Dec 10 Release Station hardening before upgrading\u2014remote Release Stations on separate hosts stop connecting without it. 2. UPGRADE TO 26.0.8 OR 25.0.15 Update Application, Site, and secondary print servers together; use 26.0.8 for 24.x (no fix) and Linux/macOS deployments. 3. KEEP BLOCKED & HUNT IOCS Keep public internet and reverse-proxy access blocked until patched and audited for PaperCut's IP, lib-ext JAR, and log indicators. HaloPSA 'Halo2Shell' Active Self-Hosted Exploitation HaloPSA, HaloITSM & HaloCRM Self-Hosted Servers CVE-2026-160777 ESCALATED Self-hosted HaloPSA (and shared-platform HaloITSM/HaloCRM) stable builds prior to 2.250.115 and beta builds 2.251.0 prior to 2.264.9. Halo patched all hosted production instances by 06:25 UTC Dec 28 with no evidence of hosted compromise per Halo; on Dec 29 (12:18 UTC) Halo temporarily took trial instances offline until at least Jan 5 as a precaution. Confirmed active exploitation as of Dec 29, 2026: at 15:58 UTC Dec 28, Halo confirmed exploitation of the Dec 27 public Halo2Shell PoC on some unpatched self-hosted instances, published official IOCs at 18:50 UTC, and CVE-2026-160777 and CVE-2026-160778 were published at 21:24 UTC. Not listed in CISA KEV per ThreatDefence (Dec 29). CVSS 9.8 \u2022 EXPLOITED PATCH & HUNT Take unpatched self-hosted HaloPSA/HaloITSM/HaloCRM servers offline, preserve IIS logs, SentItems folders, and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), harden SQL rights, and run Halo's compromise checks. status.haloservicesolutions.com https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306 ThreatDefence \u2014 Halo2Shell Patching, IOCs & Sentinel/Defender Hunts CVE-2026-160777 (CWE-288, CVSS 3.1 9.8 / 4.0 9.3) abuses Slack-import flags on unauthenticated POST /api/Tickets requests to run arbitrary SQL via caller-supplied sqllookup, mint an administrator API application, and execute Windows commands through email staging and wkhtmltoimage.exe. Sibling CVE-2026-160778 (CWE-862, CVSS 3.1 8.1 / 4.0 9.2) exposes a missing authorization check in anonymous /api/kbarticle/vote under specific feedback settings. Take any unpatched self-hosted instance\u2014or any instance exposed unpatched past 08:00 UTC Dec 28\u2014offline immediately. Copy IIS logs and Attachments\\SentItems folders and back up the database before upgrading to 2.250.115 (stable) or 2.264.9 (beta). Verify Halo's SQL Server account does not hold sysadmin and that xp_cmdshell is disabled. If patching cannot happen immediately, block POST requests to /api/tickets and /api/kbarticle/vote at a WAF. Run Halo's compromise checks on every self-hosted instance regardless of when you patched: inspect IIS logs (W3CIISLog) for /Attachments/SentItems/ paths and POST /api/Tickets followed by /api/EmailStore and /api/EmailTemplate/preview sequences, check Attachments\\SentItems\\ for web.config or unexpected .rxt/.ps1/.exe/.js files, audit NHD_IDENTITY_Application and NHD_User.LastPasswordReset in SQL, and hunt EDR for w3wp.exe or wkhtmltoimage.exe spawning shells. See the Indicators of Compromise block below for Halo's published attacker IPs, user agents, and DB markers. MSPs finding any compromise indicator should rotate every downstream Microsoft 365, Entra ID, and RMM integration secret from a clean machine and hunt client-tenant AADServicePrincipalSignInLogs for Halo sign-ins from unfamiliar IPs. Weaponization moved from public PoC to active self-hosted exploitation in under 24 hours; upgrading alone does not evict an attacker who already minted an admin API key. CVE-2026-160777 Active Self-Hosted 2.250.115 / 2.264.9 4 Attacker IPs 1. ISOLATE & PRESERVE Take unpatched or post-08:00 UTC Dec 28 exposed self-hosted Halo servers offline; copy IIS logs, SentItems, and DB backups first. 2. PATCH & HARDEN SQL Upgrade to 2.250.115 (stable) or 2.264.9 (beta), strip SQL sysadmin from Halo's DB login, and confirm xp_cmdshell is disabled. 3. HUNT EVEN IF PATCHED Check IIS logs, SentItems files, NHD_IDENTITY_Application API keys, and w3wp.exe/wkhtmltoimage.exe process trees; isolate and call Halo Support if hit. Citrix CEM Cloud Breach & XenMobile Axis 1.x RCE Citrix Endpoint Management (CEM) Cloud & On-Premises XenMobile Server CVE-2026-90436 NEW Citrix Endpoint Management (CEM) cloud service customers (breached Dec 24; Citrix migrated customers to new infrastructure and removed the vulnerable Apache Axis 1.x component) and unmitigated on-premises Citrix Endpoint Management (XenMobile Server) deployments. Citrix states self-hosted XenMobile instances were not part of the cloud breach and found no evidence of impact to other Citrix or Cloud Software Group products. Actively exploited as of Dec 29, 2026. CVE-2026-90436 (Apache Axis 1.x unsafe reflection RCE, CWE-470) was disclosed Nov 6 and added to CISA KEV Nov 18 (known ransomware campaign use: Unknown). On Dec 28, Citrix disclosed both a Dec 24 CEM cloud breach via CVE-2026-90436 and separate observed exploitation against unmitigated on-premises XenMobile Server instances. CISA KEV \u2022 CLOUD BREACH ROTATE & PATCH Citrix CEM cloud customers must immediately rotate all stored certificates, API keys, Active Directory/Entra ID credentials, and VPN/Wi-Fi passwords; on-prem XenMobile Server admins must apply Citrix's CVE-2026-90436 update immediately. cisa.gov https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436 SecurityWeek \u2014 Citrix Cloud Service Hacked via Known Apache Vulnerability An unattributed attacker exploited discontinued Apache Axis 1.x RCE flaw CVE-2026-90436 on Dec 24 to compromise a CEM cloud server and steal customer databases, backups, and service credentials. Potentially exposed data includes names, emails, phone numbers, device location histories, directory and gateway configurations, and authentication secrets\u2014and Citrix is treating every stored credential and key, including encrypted values, as exposed. CEM cloud customers should immediately rotate every secret stored in the service: certificates, API keys, Active Directory and Microsoft Entra ID credentials, and VPN and Wi-Fi passwords. On-premises XenMobile Server administrators must apply Citrix's CVE-2026-90436 security updates immediately amid observed exploitation in the wild. Audit Microsoft Entra ID SignInLogs and AADServicePrincipalSignInLogs, Active Directory authentication logs, and corporate VPN and gateway access logs for unauthorized use of CEM-stored service accounts, API keys, or certificates. On-premises XenMobile Server operators should also review web/SOAP logs for anomalous Axis fault requests prior to patching. Prioritize Tier-0 identity (AD and Entra ID service accounts) and PKI/SCEP signing certificate rotation first, and scope your initial identity and VPN hunt window from December 24 onward. Because UEM/MDM platforms store directory credentials, device certificates, and VPN profiles, a cloud server breach creates immediate Tier-0 identity and remote-access risk even after the vendor rebuilds backend infrastructure. CVE-2026-90436 CEM Cloud Breach Rotate AD & Entra Patch XenMobile 1. ROTATE ALL CEM SECRETS Replace every certificate, API key, AD/Entra ID credential, and VPN/Wi-Fi password stored in Citrix CEM cloud\u2014including encrypted values. 2. PATCH ON-PREM XENMOBILE Apply Citrix's CVE-2026-90436 security update to self-hosted XenMobile Server instances immediately amid observed exploitation. 3. HUNT IDENTITY & VPN LOGS Audit Entra ID SignInLogs, AADServicePrincipalSignInLogs, AD auth events, and VPN/gateway logs for misuse of CEM-stored secrets. Ansible Galaxy Compromise (Dec 7\u201326) \u2014 GitHub OAuth & AWS/K8s Creds Targeted galaxy.ansible.com remains offline since Dec 26 after Dec 7 ansible-doc import worker RCE targeted AWS/Kubernetes credentials and users' GitHub OAuth tokens (with AWS access keys and admin credentials obtained per public reporting). StepSecurity verified 1,026 mirrored collection versions with no malicious edits found pending Red Hat's full audit. StepSecurity Six Apart Movable Type Code Injection Added to CISA KEV (CVE-2026-139968) CISA added this actively exploited unauthenticated Perl code injection flaw (CVSS 3.0 9.8 / 4.0 9.3, fixed in Movable Type 9.3.3, 9.0.13, 8.8.9, and MT8 Premium 2.21) to KEV on Dec 28 with a Dec 31 FCEB remediation deadline and BOD 26-04 forensic triage. MovableType.org Rocket Terminal Emulator Web Edition Added to CISA KEV (CVE-2026-155261) CISA added this unauthenticated WebSocket TCP proxy flaw (CVSS 3.1 7.2 High / 4.0 6.9 Medium, affecting RTE Web 10.x and WDM; fixed in 10.3.1.5) to KEV on Dec 28 with a Dec 31 FCEB deadline. Rocket also advises rotating stored mainframe session credentials. Rocket Software Japan Digital Agency Suspends Online Application Services (~300,000 Records) Japan's Digital Agency suspended local-government and corporate-establishment application systems after unauthorized access potentially exposed personal information on roughly 300,000 people (including ~9,000 national ID numbers); Mynaportal core health and medical services remain operational. BleepingComputer Phoenix Contact Takes IT Systems Offline After Pre-Ransomware Data Theft German industrial automation and ICS manufacturer Phoenix Contact took select IT systems offline after data theft that it says indicates preparations for a ransomware attack, with disruptions expected through week's end and no group claiming credit. SecurityWeek",
+    "search_text": "2026-12-29 Dec 29, 2026 SitRep 120 SonicWall SMA1000 Management API Auth Bypass SonicWall SMA 1000 Series Appliances (6210, 7210, 8200v) CVE-2026-152654 ESCALATED SonicWall SMA1000 models 6210, 7210, and 8200v running firmware 12.4.3-03670 (platform-hotfix) and older 12.4.x versions. Fixed in 12.4.3-04052 (platform-hotfix) and higher. Not affected by CVE-2026-152654: 12.5.0-03082 (platform-hotfix) and earlier 12.5.x versions (note: 12.5.0-02952 and older still require 12.5.0-03082+ for Oct 2026 CVSS 10.0 SSRF SNWLID-2026-0017 / CVE-2026-102255), SonicWall firewall SSL-VPN, and SMA 100 Series. Actively exploited as of Dec 29, 2026. SonicWall flagged suspected exploitation attempts on Dec 17 (SNWLID-2026-0024); CISA confirmed active exploitation and added CVE-2026-152654 to the KEV catalog on Dec 28 with a Dec 31, 2026 FCEB remediation deadline and BOD 26-04 forensic triage requirement (known ransomware campaign use: Unknown). Shadowserver tracks nearly 400 online SMA1000 IP addresses. CVSS 9.8 \u2022 CISA KEV PATCH BY DEC 31 Upgrade SonicWall SMA1000 appliances (6210, 7210, 8200v) to 12.4.3-04052 (platform-hotfix) or higher immediately (FCEB remediation due Dec 31 under BOD 26-04), restrict TCP 8443 and block inbound TCP 22 at the upstream firewall, and run forensic triage. psirt.global.sonicwall.com https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 CISA KEV \u2014 CVE-2026-152654 (FCEB Due Dec 31) An authentication bypass using an alternate path or channel (CWE-288, CVSS 3.1 9.8) in the SMA1000 management console REST API lets a remote, unauthenticated attacker who can reach the management interface read appliance configurations and alter security-relevant settings. When SSH is also reachable, exploitation can enable full takeover of the underlying Linux operating system. Upgrade affected SMA1000 appliances to 12.4.3-04052 (platform-hotfix) or higher immediately (legally binding Dec 31 FCEB deadline under BOD 26-04; urgent enterprise benchmark for private-sector defenders). If patching cannot happen immediately, restrict management interface (TCP 8443) access strictly to trusted administrative networks and block inbound SSH (TCP 22) at the upstream firewall or ACL\u2014do not rely on the appliance's own SSH settings, because the bypass allows an attacker to change them. Perform BOD 26-04 forensic triage across appliance and centrally collected logs, especially if management was ever reachable from untrusted networks. Hunt for management API requests from outside admin networks succeeding without an associated admin login, unexpected config exports, unauthorized changes to SSH settings or allowed-host lists, unknown entries in SSH authorized_keys, unfamiliar SSH logins (especially as root), and new or modified accounts, scheduled tasks, or startup scripts. Keep SMA1000 management interfaces and SSH permanently isolated from the public internet, and rotate local administrator and appliance credentials if TCP 8443 was externally reachable prior to patching. SonicWall SMA1000 gateways sit directly at the enterprise VPN perimeter and have accumulated 21 CISA KEV entries since 2021; a 3-day year-end BOD 26-04 deadline underscores active edge targeting. CVE-2026-152654 CVSS 9.8 \u2022 KEV 12.4.3-04052+ Upstream ACLs 1. UPGRADE TO 12.4.3-04052+ Deploy SonicWall SMA1000 12.4.3-04052 (platform-hotfix) or higher across all 12.4.x 6210, 7210, and 8200v appliances before Dec 31. 2. LOCK 8443 & 22 UPSTREAM Restrict TCP 8443 to admin networks and block inbound TCP 22 at the upstream firewall\u2014do not rely on appliance-local SSH settings. 3. RUN FORENSIC TRIAGE Complete BOD 26-04 triage across appliance and central logs using the indicators in Verify & Hunt below. PaperCut NG/MF Exploited Zero-Day Chain (7 CVEs) PaperCut NG & PaperCut MF Application Servers (Windows, Linux, macOS) CVE-2026-160619 UPDATED All versions of PaperCut NG and MF on Windows, Linux, and macOS: 26.x up to 26.0.7 (upgrade to 26.0.8), 25.x up to 25.0.14 (upgrade to 25.0.15 or 26.0.8; Linux/macOS installs should choose 26.0.8 because 25.0.15 omits Dec 10 Linux/macOS Print Provider fixes), and 24.x or earlier (no fix available\u2014must move to 26.0.8). PaperCut Hive, Pocket, Mobility Print, and Print Deploy are not affected. Active targeted exploitation confirmed by PaperCut as of Dec 29, 2026 against internet-facing servers, chaining up to four vulnerabilities for Application Server remote code execution. Not listed in CISA KEV as of Dec 29, 2026. CVSS 9.2 \u2022 7 CVES UPGRADE TO 26.0.8+ Review PaperCut's Dec 29 upgrade checklist (remote Release Stations require Dec 10 hardening), upgrade Application and Site Servers to 26.0.8 (or 25.0.15 on Windows 25.x), keep public internet blocked, and hunt for published IOCs. papercut.com https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/ SecurityWeek \u2014 PaperCut Rolls Out Patches for Exploited Zero-Days Following PaperCut's Dec 24 advance notice, the Dec 28/29 release patches seven flaws led by two CVSS 4.0 9.2 Critical bugs: CVE-2026-160619 (CWE-502 untrusted Java deserialization RCE in MF device integrations, requiring network access and the ability to write a crafted file into a sensitive location) and CVE-2026-160620 (CWE-176 Unicode username-normalization privilege escalation in NG/MF). Five additional flaws\u2014CVE-2026-160621 (7.5), CVE-2026-160616 (7.1), CVE-2026-160617 (7.1), CVE-2026-150054 (6.3), and CVE-2026-160618 (5.9)\u2014cover legacy wildcard conversion scripts, API access controls, Release Station token prediction, and scan-to-folder path validation. Review PaperCut's upgrade checklist before deploying: remote Release Stations on separate computers will stop connecting after upgrading unless Dec 10 Release Station hardening steps are completed. Upgrade the Application Server, all Site Servers, and secondary print servers together on the same branch to 26.0.8 (required for 24.x and recommended for Linux/macOS) or 25.0.15 (Windows 25.x). Keep inbound internet traffic\u2014including reverse proxies\u2014blocked until upgraded, verified, and checked for compromise. Check every PaperCut installation\u2014even internal-only or already-upgraded servers\u2014for unfamiliar or admin-mimicking accounts, unexpected scan actions or Site Servers, altered or missing server.log files, and unexpected JAR plug-ins in [install dir]/server/lib-ext/. See the Indicators of Compromise block below for PaperCut's published outbound IP and exact log strings. If you find signs of compromise, wipe and rebuild the Application Server from a clean pre-compromise backup\u2014upgrading alone does not evict an intruder, and internal-only servers should still be hunted. With fixes and seven CVEs now public, PaperCut warns attackers can rapidly reverse-engineer the patches to launch broader follow-on waves against unpatched internet-facing and internal print servers. 26.0.8 / 25.0.15 7 CVEs \u2022 Chained Release Station Prep Rebuild If Hit 1. CHECK RELEASE STATIONS Complete Dec 10 Release Station hardening before upgrading\u2014remote Release Stations on separate hosts stop connecting without it. 2. UPGRADE TO 26.0.8 OR 25.0.15 Update Application, Site, and secondary print servers together; use 26.0.8 for 24.x (no fix) and Linux/macOS deployments. 3. KEEP BLOCKED & HUNT IOCS Keep public internet and reverse-proxy access blocked until patched and swept using the IOCs below. HaloPSA 'Halo2Shell' Active Self-Hosted Exploitation HaloPSA, HaloITSM & HaloCRM Self-Hosted Servers CVE-2026-160777 ESCALATED Self-hosted HaloPSA (and shared-platform HaloITSM/HaloCRM) stable builds prior to 2.250.115 and beta builds 2.251.0 prior to 2.264.9. Halo patched all hosted production instances by 06:25 UTC Dec 28 with no evidence of hosted compromise per Halo; on Dec 29 (12:18 UTC) Halo temporarily took trial instances offline until at least Jan 5 as a precaution. Confirmed active exploitation as of Dec 29, 2026: at 15:58 UTC Dec 28, Halo confirmed exploitation of the Dec 27 public Halo2Shell PoC on some unpatched self-hosted instances, published official IOCs at 18:50 UTC, and CVE-2026-160777 and CVE-2026-160778 were published at 21:24 UTC. Not listed in CISA KEV as of Dec 29, 2026. CVSS 9.8 \u2022 EXPLOITED PATCH & HUNT Take unpatched self-hosted HaloPSA/HaloITSM/HaloCRM servers offline, preserve IIS logs, SentItems folders, and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), harden SQL rights, and run Halo's compromise checks. status.haloservicesolutions.com https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306 ThreatDefence \u2014 Halo2Shell Patching, IOCs & Sentinel/Defender Hunts CVE-2026-160777 (CWE-288, CVSS 3.1 9.8 / 4.0 9.3) abuses Slack-import flags on unauthenticated POST /api/Tickets requests to run arbitrary SQL via caller-supplied sqllookup, mint an administrator API application, and execute Windows commands through email staging and wkhtmltoimage.exe. Sibling CVE-2026-160778 (CWE-862, CVSS 3.1 8.1 / 4.0 9.2) exposes a missing authorization check in anonymous /api/kbarticle/vote under specific feedback settings. Take any unpatched self-hosted instance\u2014or any instance exposed unpatched past 08:00 UTC Dec 28\u2014offline immediately. Copy IIS logs and Attachments\\SentItems folders and back up the database before upgrading to 2.250.115 (stable) or 2.264.9 (beta). Verify Halo's SQL Server account does not hold sysadmin and that xp_cmdshell is disabled. If patching cannot happen immediately, block POST requests to /api/tickets and /api/kbarticle/vote at a WAF. Run Halo's compromise checks on every self-hosted instance regardless of when you patched: inspect IIS logs (W3CIISLog) for /Attachments/SentItems/ paths and POST /api/Tickets followed by /api/EmailStore and /api/EmailTemplate/preview sequences, check Attachments\\SentItems\\ for web.config or unexpected .rxt/.ps1/.exe/.js files, audit NHD_IDENTITY_Application and NHD_User.LastPasswordReset in SQL, and hunt EDR for w3wp.exe or wkhtmltoimage.exe spawning shells. See the Indicators of Compromise block below for Halo's published attacker IPs, user agents, and DB markers. MSPs finding any compromise indicator should rotate every downstream Microsoft 365, Entra ID, and RMM integration secret from a clean machine and hunt client-tenant AADServicePrincipalSignInLogs for Halo sign-ins from unfamiliar IPs. Weaponization moved from public PoC to active self-hosted exploitation in under 24 hours; upgrading alone does not evict an attacker who already minted an admin API key. CVE-2026-160777 Active Self-Hosted 2.250.115 / 2.264.9 4 Attacker IPs 1. ISOLATE & PRESERVE Take unpatched or post-08:00 UTC Dec 28 exposed self-hosted Halo servers offline; copy IIS logs, SentItems, and DB backups first. 2. PATCH & HARDEN SQL Upgrade to 2.250.115 (stable) or 2.264.9 (beta), strip SQL sysadmin from Halo's DB login, and confirm xp_cmdshell is disabled. 3. HUNT EVEN IF PATCHED Run the IIS, SentItems, SQL, and EDR checks below even after rapid patching; isolate and call Halo Support if hit. Citrix CEM Cloud Breach & XenMobile Axis 1.x RCE Citrix Endpoint Management (CEM) Cloud & On-Premises XenMobile Server CVE-2026-90436 NEW On-premises Citrix Endpoint Management (XenMobile Server) versions before 10.15 Rolling Patch 15 and before 10.16 Rolling Patch 10 (fixed in 10.15 Rolling Patch 15 Hotfix and 10.16 Rolling Patch 10 Hotfix, or later in each train; per CTX697472). For CEM cloud service, Citrix notified affected customers from the Dec 24 breach (an unknown subset; Citrix migrated cloud infrastructure and removed Apache Axis 1.x) and urges all CEM cloud customers to rotate stored secrets as a precaution. Citrix states self-hosted XenMobile instances were not part of the cloud breach and found no evidence of impact to other Citrix or Cloud Software Group products. Actively exploited as of Dec 29, 2026. CVE-2026-90436 (Apache Axis 1.x unsafe reflection RCE, CWE-470) was disclosed Nov 6 and added to CISA KEV Nov 18 (known ransomware campaign use: Unknown). On Dec 28, Citrix disclosed both a Dec 24 CEM cloud breach via CVE-2026-90436 and separate observed exploitation against unmitigated on-premises XenMobile Server instances. CISA KEV \u2022 CLOUD BREACH ROTATE & PATCH Impact-notified CEM cloud customers must rotate all stored secrets immediately (Citrix urges all CEM cloud customers to rotate as a precaution); on-prem XenMobile Server admins must install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix (or later) per CTX697472. support.citrix.com https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html Citrix Security Incident Notice \u2014 CEM Cloud Service (Dec 28) An unattributed attacker exploited discontinued Apache Axis 1.x RCE flaw CVE-2026-90436 on Dec 24 to compromise a CEM cloud server and steal customer databases, backups, and service credentials. Potentially exposed data includes names, emails, phone numbers, device location histories, directory and gateway configurations, and authentication secrets\u2014and Citrix is treating every stored credential and key for affected customers, including encrypted values, as exposed. Directly notified CEM cloud customers must immediately rotate every secret stored in the service\u2014certificates, API keys, Active Directory and Microsoft Entra ID credentials, and VPN/Wi-Fi passwords\u2014and Citrix urges all other CEM cloud customers to rotate as a precaution. On-premises XenMobile Server administrators must install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix (or later) per CTX697472 immediately; base rolling patches alone do not include the fix. NetScaler also released integrated Web App Firewall (WAF) signatures to help mitigate CVE-2026-90436. Audit Microsoft Entra ID SignInLogs and AADServicePrincipalSignInLogs, Active Directory authentication logs, and corporate VPN and gateway access logs for unauthorized use of CEM-stored service accounts, API keys, or certificates. On-premises XenMobile Server operators should also review web/SOAP logs for anomalous Axis fault requests prior to patching. Prioritize Tier-0 identity (AD and Entra ID service accounts) and PKI/SCEP signing certificate rotation first, and scope your initial identity and VPN hunt window from December 24 onward. Because UEM/MDM platforms store directory credentials, device certificates, and VPN profiles, a cloud server breach creates immediate Tier-0 identity and remote-access risk even after the vendor rebuilds backend infrastructure. CVE-2026-90436 CTX697472 10.15 RP15 / 10.16 RP10 HF Rotate AD & Entra 1. ROTATE CEM CLOUD SECRETS Notified customers must immediately replace every certificate, API key, AD/Entra ID credential, and VPN/Wi-Fi password\u2014all other CEM cloud customers should rotate as a precaution. 2. PATCH XENMOBILE (HOTFIX) Install XenMobile Server 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix (or later) per CTX697472; deploy NetScaler WAF signatures as interim mitigation. 3. HUNT IDENTITY & VPN LOGS Check Entra ID, Active Directory, VPN/gateway, and on-prem SOAP logs using the sources listed below. Ansible Galaxy Compromise (Dec 7\u201326) \u2014 GitHub OAuth & AWS/K8s Creds Targeted galaxy.ansible.com remains offline since Dec 26 after Dec 7 ansible-doc import worker RCE targeted AWS/Kubernetes credentials and users' GitHub OAuth tokens (with AWS access keys and admin credentials obtained per public reporting). StepSecurity verified 1,026 mirrored collection versions with no malicious edits found pending Red Hat's full audit. StepSecurity Six Apart Movable Type Code Injection Added to CISA KEV (CVE-2026-139968) CISA added this actively exploited unauthenticated Perl code injection flaw (CVSS 3.0 9.8 / 4.0 9.3, fixed in Movable Type 9.3.3, 9.0.13, 8.8.9, and MT8 Premium 2.21) to KEV on Dec 28 with a Dec 31 FCEB remediation deadline and BOD 26-04 forensic triage. MovableType.org Rocket Terminal Emulator Web Edition Added to CISA KEV (CVE-2026-155261) CISA added this unauthenticated WebSocket TCP proxy flaw (CVSS 3.1 7.2 High / 4.0 6.9 Medium, affecting RTE Web 10.x and WDM; fixed in 10.3.1.5) to KEV on Dec 28 with a Dec 31 FCEB deadline. Rocket also advises rotating stored mainframe session credentials. Rocket Software Japan Digital Agency Suspends Online Application Services (~300,000 Records) Japan's Digital Agency suspended local-government and corporate-establishment application systems after unauthorized access potentially exposed personal information on roughly 300,000 people (including ~9,000 national ID numbers); Mynaportal core health and medical services remain operational. BleepingComputer Phoenix Contact Takes IT Systems Offline After Pre-Ransomware Data Theft German industrial automation and ICS manufacturer Phoenix Contact took select IT systems offline after data theft that it says indicates preparations for a ransomware attack, with disruptions expected through week's end and no group claiming credit. SecurityWeek",
     "youtube_url": "https://youtube.com/shorts/WbTYhEO6T8o"
   },
   {
@@ -109,6 +113,7 @@
         "triage_tier": "red",
         "deadline": "ISOLATE HALOPSA",
         "summary_order": "Take all self-hosted HaloPSA instances offline immediately (including test and UAT servers) until Halo ships a fixed on-premises build, snapshot servers and preserve IIS logs, and audit IIS logs and HaloPSA API applications.",
+        "first_action": "Take all self-hosted HaloPSA instances offline immediately (including test and UAT servers) until Halo ships a fixed on-premises build, snapshot servers and preserve IIS logs, and audit IIS logs and HaloPSA API applications.",
         "advisory_url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
         "advisory_domain": "status.haloservicesolutions.com",
         "tokens": [
@@ -128,6 +133,7 @@
         "triage_tier": "blue",
         "deadline": "UPGRADE ACTIVEMQ",
         "summary_order": "Upgrade Apache ActiveMQ Classic to 5.19.13 or 6.4.1 immediately, disable or restrict enabled WS/WSS connectors if patching is delayed, and enable opt-in WildcardAuthorizationPlugin for sibling CVE-2026-149146.",
+        "first_action": "Upgrade Apache ActiveMQ Classic to 5.19.13 or 6.4.1 immediately, disable or restrict enabled WS/WSS connectors if patching is delayed, and enable opt-in WildcardAuthorizationPlugin for sibling CVE-2026-149146.",
         "advisory_url": "https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq",
         "advisory_domain": "lists.apache.org",
         "tokens": [
@@ -147,6 +153,7 @@
         "triage_tier": "blue",
         "deadline": "HARDEN NGINX NOW",
         "summary_order": "Add a file-existence check to every Nginx PHP location serving Cacti (including packaged default servers) or set cgi.fix_pathinfo=0, audit Cacti users for rogue admins, and rotate SNMP community strings if exposed.",
+        "first_action": "Add a file-existence check to every Nginx PHP location serving Cacti (including packaged default servers) or set cgi.fix_pathinfo=0, audit Cacti users for rogue admins, and rotate SNMP community strings if exposed.",
         "advisory_url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
         "advisory_domain": "github.com",
         "tokens": [
@@ -166,6 +173,7 @@
         "triage_tier": "blue",
         "deadline": "AUDIT CI RUNNERS",
         "summary_order": "Rotate all 73 secrets if affected by 0chain, and across enterprise GitHub orgs alert on self-hosted runner registrations, move secrets into Deployment Environments with required reviewers, and set GITHUB_TOKEN to read-only.",
+        "first_action": "Rotate all 73 secrets if affected by 0chain, and across enterprise GitHub orgs alert on self-hosted runner registrations, move secrets into Deployment Environments with required reviewers, and set GITHUB_TOKEN to read-only.",
         "advisory_url": "https://www.stepsecurity.io/blog/0chain-ci-incident-self-hosted-runner-secrets",
         "advisory_domain": "stepsecurity.io",
         "tokens": [
@@ -199,6 +207,7 @@
         "triage_tier": "red",
         "deadline": "ISOLATE & HUNT",
         "summary_order": "Block all inbound internet access to PaperCut NG/MF Application Servers immediately (including behind reverse proxies), hunt for IOCs, and schedule emergency patching to 26.0.8 or 25.0.15 on Dec 28 at 23:00 UTC.",
+        "first_action": "Block all inbound internet access to PaperCut NG/MF Application Servers immediately (including behind reverse proxies), hunt for IOCs, and schedule emergency patching to 26.0.8 or 25.0.15 on Dec 28 at 23:00 UTC.",
         "advisory_url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
         "advisory_domain": "papercut.com",
         "tokens": [
@@ -218,6 +227,7 @@
         "triage_tier": "red",
         "deadline": "ISOLATE & ROTATE",
         "summary_order": "Search CI/CD logs, lockfiles, and caches for adalflow 1.1.5\u20131.1.13 after Dec 24 21:48 UTC, disable persistence before running Python or pip, rotate all reachable secrets from a clean machine, rebuild affected hosts, and pin adalflow==1.1.4.",
+        "first_action": "Search CI/CD logs, lockfiles, and caches for adalflow 1.1.5\u20131.1.13 after Dec 24 21:48 UTC, disable persistence before running Python or pip, rotate all reachable secrets from a clean machine, rebuild affected hosts, and pin adalflow==1.1.4.",
         "advisory_url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
         "advisory_domain": "stepsecurity.io",
         "tokens": [
@@ -237,6 +247,7 @@
         "triage_tier": "red",
         "deadline": "PATCH & ISOLATE",
         "summary_order": "Disconnect internet-facing HX-DMZ appliances immediately to apply HX-DMZ HF1 and Security Content 999.110/999.210+, verify HX Primary Security Content (999.108/999.109+), and hunt offline with Trellix IOCs.",
+        "first_action": "Disconnect internet-facing HX-DMZ appliances immediately to apply HX-DMZ HF1 and Security Content 999.110/999.210+, verify HX Primary Security Content (999.108/999.109+), and hunt offline with Trellix IOCs.",
         "advisory_url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
         "advisory_domain": "trellix.com",
         "tokens": [
@@ -256,6 +267,7 @@
         "triage_tier": "blue",
         "deadline": "UPGRADE & ROTATE",
         "summary_order": "Upgrade self-hosted MongoDB Ops Manager to 7.0.23+ or 8.0.25+ (or 8.0.29 / 9.0.3 to also cover CVE-2026-155101), audit global read-only API access, and rotate exposed backing-store database credentials.",
+        "first_action": "Upgrade self-hosted MongoDB Ops Manager to 7.0.23+ or 8.0.25+ (or 8.0.29 / 9.0.3 to also cover CVE-2026-155101), audit global read-only API access, and rotate exposed backing-store database credentials.",
         "advisory_url": "https://www.cve.org/CVERecord?id=CVE-2026-159612",
         "advisory_domain": "cve.org",
         "tokens": [
@@ -286,9 +298,10 @@
         "status": "NEW",
         "severity": "HIGH \u2022 UNPATCHED WIN",
         "cvss_display": "CVSS 3.1 7.4 \u00b7 Exploited",
-        "triage_tier": "blue",
+        "triage_tier": "red",
         "deadline": "MITIGATE & PATCH",
         "summary_order": "Inventory SMB-over-RDMA hosts first, enforce SMB encryption (Option 1 only) on RDMA nodes to avoid Bug Check 0x27 BSODs, apply Option 1 or 2 on non-RDMA Windows hosts, and patch Samba to 4.25.3, 4.24.10, or 4.23.14.",
+        "first_action": "Inventory SMB-over-RDMA hosts first, enforce SMB encryption (Option 1 only) on RDMA nodes to avoid Bug Check 0x27 BSODs, apply Option 1 or 2 on non-RDMA Windows hosts, and patch Samba to 4.25.3, 4.24.10, or 4.23.14.",
         "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
         "advisory_domain": "msrc.microsoft.com",
         "tokens": [
@@ -308,6 +321,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 26",
         "summary_order": "Upgrade Movable Type to 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) by Dec 26, delete mt-wizard.cgi if patching is delayed, and execute BOD 26-04 forensic triage on exposed instances.",
+        "first_action": "Upgrade Movable Type to 9.3.3, 9.0.13, or 8.8.9 (Premium 2.21) by Dec 26, delete mt-wizard.cgi if patching is delayed, and execute BOD 26-04 forensic triage on exposed instances.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -324,9 +338,10 @@
         "status": "NEW",
         "severity": "CRITICAL \u2022 CVSS 9.8",
         "cvss_display": "CVSS 3.1 9.8 \u00b7 Exploited",
-        "triage_tier": "red",
+        "triage_tier": "blue",
         "deadline": "PATCH OR RESTRICT",
         "summary_order": "Upgrade self-hosted MongoDB Ops Manager to 8.0.29 or 9.0.3 immediately, or set mms.user.invitationOnly=true and restrict console access to VPN/internal networks.",
+        "first_action": "Upgrade self-hosted MongoDB Ops Manager to 8.0.29 or 9.0.3 immediately, or set mms.user.invitationOnly=true and restrict console access to VPN/internal networks.",
         "advisory_url": "https://www.cve.org/CVERecord?id=CVE-2026-155101",
         "advisory_domain": "cve.org",
         "tokens": [
@@ -346,6 +361,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 26",
         "summary_order": "Upgrade all Quantum CatDV Server (formerly Square Box CatDV) instances to 10.8.1 by Dec 26 following CISA KEV escalation, and run BOD 26-04 forensic triage for rogue pre-patch admin accounts.",
+        "first_action": "Upgrade all Quantum CatDV Server (formerly Square Box CatDV) instances to 10.8.1 by Dec 26 following CISA KEV escalation, and run BOD 26-04 forensic triage for rogue pre-patch admin accounts.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -379,6 +395,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 25",
         "summary_order": "Confirm hosted ServiceNow instances received vendor patches, immediately patch self-hosted Yokohama, Zurich, Australia, and Brazil instances by Dec 25, and run BOD 26-04 forensic triage on exposed deployments.",
+        "first_action": "Confirm hosted ServiceNow instances received vendor patches, immediately patch self-hosted Yokohama, Zurich, Australia, and Brazil instances by Dec 25, and run BOD 26-04 forensic triage on exposed deployments.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -398,6 +415,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 25",
         "summary_order": "Enforce iOS 27.3.1 and iPadOS 27.3.1 across eligible iPhones and iPads by Dec 25 following CISA KEV escalation and BOD 26-04 forensic triage requirements.",
+        "first_action": "Enforce iOS 27.3.1 and iPadOS 27.3.1 across eligible iPhones and iPads by Dec 25 following CISA KEV escalation and BOD 26-04 forensic triage requirements.",
         "advisory_url": "https://support.apple.com/en-us/150281",
         "advisory_domain": "support.apple.com",
         "tokens": [
@@ -417,6 +435,7 @@
         "triage_tier": "red",
         "deadline": "AUDIT & LOCK TAP",
         "summary_order": "Audit Microsoft 365, Entra ID, and Azure tenants for unauthorized accounts, app registrations, and Temporary Access Pass abuse, hunt Dicker Data's published IOCs, and lock down TAP and delegated partner roles.",
+        "first_action": "Audit Microsoft 365, Entra ID, and Azure tenants for unauthorized accounts, app registrations, and Temporary Access Pass abuse, hunt Dicker Data's published IOCs, and lock down TAP and delegated partner roles.",
         "advisory_url": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
         "advisory_domain": "dickerdata.com.au",
         "tokens": [
@@ -436,6 +455,7 @@
         "triage_tier": "blue",
         "deadline": "AUDIT & HUNT EDR",
         "summary_order": "Audit developer shell histories and SKILL.md files for surge.sh and *-kit GitHub skills, hunt Windows EDR for dxgibudget.exe, and isolate and rotate credentials on any impacted host.",
+        "first_action": "Audit developer shell histories and SKILL.md files for surge.sh and *-kit GitHub skills, hunt Windows EDR for dxgibudget.exe, and isolate and rotate credentials on any impacted host.",
         "advisory_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
         "advisory_domain": "research.jfrog.com",
         "tokens": [
@@ -469,6 +489,7 @@
         "triage_tier": "red",
         "deadline": "ROTATE & HUNT",
         "summary_order": "Rotate all integration secrets stored in Ivanti ITSM Cloud immediately\u2014prioritizing Entra ID, Exchange Online, and Microsoft Graph\u2014block the 13 published IPv4 indicators, and hunt service-principal and Graph logs from at least Dec 17.",
+        "first_action": "Rotate all integration secrets stored in Ivanti ITSM Cloud immediately\u2014prioritizing Entra ID, Exchange Online, and Microsoft Graph\u2014block the 13 published IPv4 indicators, and hunt service-principal and Graph logs from at least Dec 17.",
         "advisory_url": "https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/",
         "advisory_domain": "nomios.co.uk",
         "tokens": [
@@ -485,9 +506,10 @@
         "status": "NEW",
         "severity": "ITW 0-DAY \u2022 CVSS 7.0",
         "cvss_display": "CVSS 3.1 7.0 \u00b7 Exploited",
-        "triage_tier": "red",
+        "triage_tier": "amber",
         "deadline": "UPDATE & RESTART",
         "summary_order": "Enforce MDM installation of iOS 27.3.1 and iPadOS 27.3.1 across all eligible iPhones and iPads immediately to close the actively exploited MobileBackup SQLite zero-day.",
+        "first_action": "Enforce MDM installation of iOS 27.3.1 and iPadOS 27.3.1 across all eligible iPhones and iPads immediately to close the actively exploited MobileBackup SQLite zero-day.",
         "advisory_url": "https://support.apple.com/en-us/150281",
         "advisory_domain": "support.apple.com",
         "tokens": [
@@ -507,6 +529,7 @@
         "triage_tier": "amber",
         "deadline": "PURGE & ROTATE",
         "summary_order": "Block pymilvus 3.0.6 in package proxies and egress to 131.162.125.176, purge cached copies or images built since Dec 21, pin 3.0.5, and rotate AWS, Kubernetes, Git, Vault, and AI CLI secrets on any host that imported 3.0.6.",
+        "first_action": "Block pymilvus 3.0.6 in package proxies and egress to 131.162.125.176, purge cached copies or images built since Dec 21, pin 3.0.5, and rotate AWS, Kubernetes, Git, Vault, and AI CLI secrets on any host that imported 3.0.6.",
         "advisory_url": "https://security.snyk.io/vuln/SNYK-PYTHON-PYMILVUS-24652750",
         "advisory_domain": "security.snyk.io",
         "tokens": [
@@ -526,6 +549,7 @@
         "triage_tier": "blue",
         "deadline": "UPDATE & RELAUNCH",
         "summary_order": "Deploy Apple's Dec 21 updates across macOS (27.3.1, 26.7.5, 15.8.5, 14.8.10), standalone Safari 27.3.1, legacy iOS/iPadOS (18.7.13, iPadOS 26.7.5/17.7.12), and watchOS/tvOS/visionOS/HomePod to close CVE-2026-114015 and sibling WebKit CVE-2026-145443.",
+        "first_action": "Deploy Apple's Dec 21 updates across macOS (27.3.1, 26.7.5, 15.8.5, 14.8.10), standalone Safari 27.3.1, legacy iOS/iPadOS (18.7.13, iPadOS 26.7.5/17.7.12), and watchOS/tvOS/visionOS/HomePod to close CVE-2026-114015 and sibling WebKit CVE-2026-145443.",
         "advisory_url": "https://www.cve.org/CVERecord?id=CVE-2026-114015",
         "advisory_domain": "cve.org",
         "tokens": [
@@ -559,6 +583,7 @@
         "triage_tier": "blue",
         "deadline": "PATCH IMMEDIATELY",
         "summary_order": "Upgrade upstream Keycloak to 26.8.3, Red Hat Build of Keycloak 26.4/26.6, and Red Hat SSO 7.6.15 immediately; hunt downstream apps and IdP logs for unexpected admin logins since Dec 15.",
+        "first_action": "Upgrade upstream Keycloak to 26.8.3, Red Hat Build of Keycloak 26.4/26.6, and Red Hat SSO 7.6.15 immediately; hunt downstream apps and IdP logs for unexpected admin logins since Dec 15.",
         "advisory_url": "https://access.redhat.com/security/cve/cve-2026-127227",
         "advisory_domain": "access.redhat.com",
         "tokens": [
@@ -575,9 +600,10 @@
         "status": "NEW",
         "severity": "CRITICAL \u2022 ITW 0-DAY",
         "cvss_display": "CVSS 3.1 9.1 \u00b7 Exploited",
-        "triage_tier": "blue",
+        "triage_tier": "red",
         "deadline": "UPGRADE & AUDIT",
         "summary_order": "Upgrade all Quantum CatDV Server (formerly Square Box / Squarebox CatDV) instances to 10.8.1 immediately, verifying official MD5 checksums\u2014then audit all user rosters for rogue admin accounts created pre-patch.",
+        "first_action": "Upgrade all Quantum CatDV Server (formerly Square Box / Squarebox CatDV) instances to 10.8.1 immediately, verifying official MD5 checksums\u2014then audit all user rosters for rogue admin accounts created pre-patch.",
         "advisory_url": "https://www.quantum.com/en/service-support/security-bulletins/",
         "advisory_domain": "quantum.com",
         "tokens": [
@@ -597,6 +623,7 @@
         "triage_tier": "red",
         "deadline": "REMEDIATE TODAY",
         "summary_order": "Upgrade MiCollab to 10.3 HF1 (10.3.0.105)+ and MiVB SVI to R2.1.0.9-6+ per MISA-2026-0015, review KB000129466 hardening, and complete BOD 26-04 triage for all 8 actively exploited Mitel CISA KEV vulnerabilities (FCEB remediation due Dec 21).",
+        "first_action": "Upgrade MiCollab to 10.3 HF1 (10.3.0.105)+ and MiVB SVI to R2.1.0.9-6+ per MISA-2026-0015, review KB000129466 hardening, and complete BOD 26-04 triage for all 8 actively exploited Mitel CISA KEV vulnerabilities (FCEB remediation due Dec 21).",
         "advisory_url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
         "advisory_domain": "mitel.com",
         "tokens": [
@@ -616,6 +643,7 @@
         "triage_tier": "blue",
         "deadline": "HUNT & HARDEN",
         "summary_order": "Hunt historical DNS/EDR logs back to late July 2026 for the four FBI-published CITA Lab domains, ban cloning unverified recruiter repos on work devices, and sinkhole the domains as DNS hygiene.",
+        "first_action": "Hunt historical DNS/EDR logs back to late July 2026 for the four FBI-published CITA Lab domains, ban cloning unverified recruiter repos on work devices, and sinkhole the domains as DNS hygiene.",
         "advisory_url": "https://www.ic3.gov/PSA/2026/PSA261217",
         "advisory_domain": "ic3.gov",
         "tokens": [
@@ -649,6 +677,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 20",
         "summary_order": "Retrieve Ping Identity's portal-gated SECADV202609 patch for self-hosted PingAM (7.0.0\u20138.1.1) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all); audit exposed top-level realm self-service registration journeys.",
+        "first_action": "Retrieve Ping Identity's portal-gated SECADV202609 patch for self-hosted PingAM (7.0.0\u20138.1.1) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all); audit exposed top-level realm self-service registration journeys.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -668,6 +697,7 @@
         "triage_tier": "amber",
         "deadline": "PATCH & ISOLATE",
         "summary_order": "Upgrade SMA1000 12.4.3-03670 and older 12.4.* models (6210, 7210, 8200v) immediately to 12.4.3-04052 (platform-hotfix)+, block TCP 8443 and TCP 22 at an upstream firewall (do not rely on appliance SSH settings), and hunt management API, SSH, and cron logs.",
+        "first_action": "Upgrade SMA1000 12.4.3-03670 and older 12.4.* models (6210, 7210, 8200v) immediately to 12.4.3-04052 (platform-hotfix)+, block TCP 8443 and TCP 22 at an upstream firewall (do not rely on appliance SSH settings), and hunt management API, SSH, and cron logs.",
         "advisory_url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
         "advisory_domain": "psirt.global.sonicwall.com",
         "tokens": [
@@ -687,6 +717,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 20",
         "summary_order": "Upgrade Drupal sites running JSON:API to 12.0.1, 11.5.1, 11.4.15, or EOL backport 10.6.24 (or uninstall JSON:API) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all)\u2014Drupal Steward does not block all vectors.",
+        "first_action": "Upgrade Drupal sites running JSON:API to 12.0.1, 11.5.1, 11.4.15, or EOL backport 10.6.24 (or uninstall JSON:API) and complete BOD 26-04 triage by Dec 20 (FCEB agencies; urgent benchmark for all)\u2014Drupal Steward does not block all vectors.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -706,6 +737,7 @@
         "triage_tier": "blue",
         "deadline": "PATCH NODE 26.15.1",
         "summary_order": "Upgrade all Node.js 26.x deployments to 26.15.1+ (and 27 alphas to 27.0.0-alpha.0.4.0+), restart every running Node.js process, and rebuild container images\u2014Node.js 24 and 22 are unaffected, and try/catch does not stop heap corruption.",
+        "first_action": "Upgrade all Node.js 26.x deployments to 26.15.1+ (and 27 alphas to 27.0.0-alpha.0.4.0+), restart every running Node.js process, and rebuild container images\u2014Node.js 24 and 22 are unaffected, and try/catch does not stop heap corruption.",
         "advisory_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
         "advisory_domain": "nodejs.org",
         "tokens": [
@@ -739,6 +771,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 19",
         "summary_order": "Upgrade directly to Cisco's Dec 16 combined releases (ASA 9.20.4.54, 9.22.3.50, 9.24.10.3; FTD 7.4.12-HZ-3, 7.6.10-ES-1, or 10.1.1-F-2/10.1.1-E-1 \u2014 September builds miss four Dec 16 sibling SSL VPN flaws) and complete BOD 26-04 triage by Dec 19 (FCEB agencies; urgent benchmark for all).",
+        "first_action": "Upgrade directly to Cisco's Dec 16 combined releases (ASA 9.20.4.54, 9.22.3.50, 9.24.10.3; FTD 7.4.12-HZ-3, 7.6.10-ES-1, or 10.1.1-F-2/10.1.1-E-1 \u2014 September builds miss four Dec 16 sibling SSL VPN flaws) and complete BOD 26-04 triage by Dec 19 (FCEB agencies; urgent benchmark for all).",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -758,6 +791,7 @@
         "triage_tier": "red",
         "deadline": "PATCH & EVICT",
         "summary_order": "Upgrade FortiWeb immediately to 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (FCEB remediation & BOD 26-04 triage due Dec 19; benchmark for all), audit and evict rogue admin accounts that survive patching, and restrict management GUI access off the public internet.",
+        "first_action": "Upgrade FortiWeb immediately to 8.0.6+, 7.6.10+, 7.4.14+, or 7.2.13+ (FCEB remediation & BOD 26-04 triage due Dec 19; benchmark for all), audit and evict rogue admin accounts that survive patching, and restrict management GUI access off the public internet.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -777,6 +811,7 @@
         "triage_tier": "red",
         "deadline": "PATCH ESG NOW",
         "summary_order": "Verify Barracuda ESG patch BNSF-40690 is applied on 9.2.x\u20139.4.x (migrate 9.1.x and earlier directly to firmware 9.4.0.033), restrict web interface access to trusted networks, and inspect for persistent files, rogue tasks, or erased log gaps.",
+        "first_action": "Verify Barracuda ESG patch BNSF-40690 is applied on 9.2.x\u20139.4.x (migrate 9.1.x and earlier directly to firmware 9.4.0.033), restrict web interface access to trusted networks, and inspect for persistent files, rogue tasks, or erased log gaps.",
         "advisory_url": "https://trust.barracuda.com/security/cve-2026-151754",
         "advisory_domain": "trust.barracuda.com",
         "tokens": [
@@ -796,6 +831,7 @@
         "triage_tier": "red",
         "deadline": "PATCH & ROTATE",
         "summary_order": "Verify December 8 Windows cumulative updates are installed across IIS/HTTP.sys hosts by Dec 19 (FCEB deadline; benchmark for all), rotate ASP.NET machineKeys (using Exchange's Reset-ExchangeAspNetKeys.ps1 where applicable), and hunt back to Dec 8\u20139.",
+        "first_action": "Verify December 8 Windows cumulative updates are installed across IIS/HTTP.sys hosts by Dec 19 (FCEB deadline; benchmark for all), rotate ASP.NET machineKeys (using Exchange's Reset-ExchangeAspNetKeys.ps1 where applicable), and hunt back to Dec 8\u20139.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -829,6 +865,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 18",
         "summary_order": "Apply Broadcom standard vCenter updates (9.1.2, 9.0.2.0300, 8.0 U3m, or VCF 5.2.5 \u2014 Quick Patch does not cover this fix) plus VMSA-2026-0011 ESXi patches, complete BOD 26-04 triage by Dec 18 (FCEB agencies; urgent benchmark for all), and audit exposed appliances back to Nov 29 for svcmon, STS/Kerberos key theft, and SRP verifier compromise.",
+        "first_action": "Apply Broadcom standard vCenter updates (9.1.2, 9.0.2.0300, 8.0 U3m, or VCF 5.2.5 \u2014 Quick Patch does not cover this fix) plus VMSA-2026-0011 ESXi patches, complete BOD 26-04 triage by Dec 18 (FCEB agencies; urgent benchmark for all), and audit exposed appliances back to Nov 29 for svcmon, STS/Kerberos key theft, and SRP verifier compromise.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -848,6 +885,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 18",
         "summary_order": "Preserve logs first, upgrade self-hosted ONLYOFFICE Workspace on Linux/Mono to 12.9.1 (Docker 12.9.1.1989) or 12.9.0 (12.9.0.1980)\u2014or apply Barricade's interim Web.config ViewState MAC + unique machineKey stopgap\u2014verify web.machinekey.config post-upgrade, and run BOD 26-04 triage back to early Oct 2026 by Dec 18 (FCEB agencies; benchmark for all).",
+        "first_action": "Preserve logs first, upgrade self-hosted ONLYOFFICE Workspace on Linux/Mono to 12.9.1 (Docker 12.9.1.1989) or 12.9.0 (12.9.0.1980)\u2014or apply Barricade's interim Web.config ViewState MAC + unique machineKey stopgap\u2014verify web.machinekey.config post-upgrade, and run BOD 26-04 triage back to early Oct 2026 by Dec 18 (FCEB agencies; benchmark for all).",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -867,6 +905,7 @@
         "triage_tier": "red",
         "deadline": "PATCH VM TOOLS",
         "summary_order": "Prioritize ESXi hypervisor patching (including Priority 1's VMSA-2026-0011 ESXi fixes) and audit ESXi hosts for root compromise first\u2014since CVE-2023-20867 requires ESXi root\u2014then update guest VMware Tools to 12.2.5+ (12.2.6+ from 12.2.0 per KB 93823) and Linux distro open-vm-tools or legacy 10.3.26.",
+        "first_action": "Prioritize ESXi hypervisor patching (including Priority 1's VMSA-2026-0011 ESXi fixes) and audit ESXi hosts for root compromise first\u2014since CVE-2023-20867 requires ESXi root\u2014then update guest VMware Tools to 12.2.5+ (12.2.6+ from 12.2.0 per KB 93823) and Linux distro open-vm-tools or legacy 10.3.26.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -886,6 +925,7 @@
         "triage_tier": "blue",
         "deadline": "UPDATE & RELAUNCH",
         "summary_order": "Deploy Chrome 159 Stable (159.0.8154.107/.108 Win/Mac; .107 Linux/Android \u2014 236 fixes, 22 Critical), Extended Stable 156.0.8078.157 (9 fixes), and Firefox 162.0.1 (MFSA 2026-142), force browser relaunches via MDM/GPO, and track Microsoft's pending Edge parity update.",
+        "first_action": "Deploy Chrome 159 Stable (159.0.8154.107/.108 Win/Mac; .107 Linux/Android \u2014 236 fixes, 22 Critical), Extended Stable 156.0.8078.157 (9 fixes), and Firefox 162.0.1 (MFSA 2026-142), force browser relaunches via MDM/GPO, and track Microsoft's pending Edge parity update.",
         "advisory_url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
         "advisory_domain": "chromereleases.googleblog.com",
         "tokens": [
@@ -919,6 +959,7 @@
         "triage_tier": "red",
         "deadline": "ISOLATE & ROTATE",
         "summary_order": "Isolate Windows hosts running DEUTZ SerDia DeutzUpdateTool.exe, remove zz9911 Startup/GPO persistence, rotate harvested credentials from a clean device, rebuild compromised endpoints, and test ASR rules in audit mode first.",
+        "first_action": "Isolate Windows hosts running DEUTZ SerDia DeutzUpdateTool.exe, remove zz9911 Startup/GPO persistence, rotate harvested credentials from a clean device, rebuild compromised endpoints, and test ASR rules in audit mode first.",
         "advisory_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
         "advisory_domain": "microsoft.com",
         "tokens": [
@@ -938,6 +979,7 @@
         "triage_tier": "red",
         "deadline": "AUDIT BY DEC 28",
         "summary_order": "Check for direct HashiCorp impact notification, review HCP Terraform workspaces before manually re-enabling auto-apply, export extended Audit Trails back to Nov 26 before Dec 28, audit cloud-provider logs from Dec 4, and rotate exposed static secrets.",
+        "first_action": "Check for direct HashiCorp impact notification, review HCP Terraform workspaces before manually re-enabling auto-apply, export extended Audit Trails back to Nov 26 before Dec 28, audit cloud-provider logs from Dec 4, and rotate exposed static secrets.",
         "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
         "advisory_domain": "discuss.hashicorp.com",
         "tokens": [
@@ -957,6 +999,7 @@
         "triage_tier": "amber",
         "deadline": "UPGRADE 4.39.1",
         "summary_order": "Upgrade all Windows Mailbird Next installs to 4.39.1, purge cached 4.38.2 installers, run a full updated AV scan on every 4.38.2 host even without an in-app alert, and rotate passwords from a clean device if alerted.",
+        "first_action": "Upgrade all Windows Mailbird Next installs to 4.39.1, purge cached 4.38.2 installers, run a full updated AV scan on every 4.38.2 host even without an in-app alert, and rotate passwords from a clean device if alerted.",
         "advisory_url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2",
         "advisory_domain": "nextsupport.getmailbird.com",
         "tokens": [
@@ -976,6 +1019,7 @@
         "triage_tier": "red",
         "deadline": "PATCH APPLE 27.3",
         "summary_order": "Stage MDM rollout of Apple 27.3 (iOS, iPadOS, macOS Golden Gate, watchOS, tvOS, visionOS, Xcode), legacy backports (iOS/iPadOS 26.7.4, macOS Tahoe 26.7.4, Sequoia 15.8.4), and standalone Safari 27.3 for Tahoe/Sequoia, and review Siri AI MDM policies.",
+        "first_action": "Stage MDM rollout of Apple 27.3 (iOS, iPadOS, macOS Golden Gate, watchOS, tvOS, visionOS, Xcode), legacy backports (iOS/iPadOS 26.7.4, macOS Tahoe 26.7.4, Sequoia 15.8.4), and standalone Safari 27.3 for Tahoe/Sequoia, and review Siri AI MDM policies.",
         "advisory_url": "https://support.apple.com/en-us/100100",
         "advisory_domain": "support.apple.com",
         "tokens": [
@@ -1009,6 +1053,7 @@
         "triage_tier": "red",
         "deadline": "PATCH VIA CLI",
         "summary_order": "Close open wp-admin tabs and do NOT open wp-admin: update WordPress Popup Maker Core to 1.25.0 via WP-CLI or SFTP, purge pum_plugin_notices and object caches, block wpopupmakerr[.]com, and hunt hidden admins and rogue loaders.",
+        "first_action": "Close open wp-admin tabs and do NOT open wp-admin: update WordPress Popup Maker Core to 1.25.0 via WP-CLI or SFTP, purge pum_plugin_notices and object caches, block wpopupmakerr[.]com, and hunt hidden admins and rogue loaders.",
         "advisory_url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
         "advisory_domain": "wordfence.com",
         "tokens": [
@@ -1028,6 +1073,7 @@
         "triage_tier": "red",
         "deadline": "HUNT EDR KILLERS",
         "summary_order": "Confirm Dec 8 .NET and Dec 10 OOB IIS patches with a full OS reboot; hunt Sorry/Weaxor ransomware, EDR killers, and ARTEX artifacts via external SIEM/NDR logs.",
+        "first_action": "Confirm Dec 8 .NET and Dec 10 OOB IIS patches with a full OS reboot; hunt Sorry/Weaxor ransomware, EDR killers, and ARTEX artifacts via external SIEM/NDR logs.",
         "advisory_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -1047,6 +1093,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 14",
         "summary_order": "FCEB federal agencies: remediate and complete BOD 26-04 triage by Dec 14; all other orgs: upgrade network-exposed Vite dev servers to 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6+ / 8.3.7 (or vite-plus 1.5.1), unexpose dev ports, and rotate exposed .env/CI secrets.",
+        "first_action": "FCEB federal agencies: remediate and complete BOD 26-04 triage by Dec 14; all other orgs: upgrade network-exposed Vite dev servers to 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6+ / 8.3.7 (or vite-plus 1.5.1), unexpose dev ports, and rotate exposed .env/CI secrets.",
         "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -1066,6 +1113,7 @@
         "triage_tier": "blue",
         "deadline": "REMOVE & ROTATE",
         "summary_order": "Remove zotero-mcp-server from MCP configs without running 'zotero-mcp version', replace any GHCR image pulled since Dec 10 16:49 UTC, block adoptionsanjose[.]com and x132v[.]com, rotate credentials from a clean device, and pin all MCP versions.",
+        "first_action": "Remove zotero-mcp-server from MCP configs without running 'zotero-mcp version', replace any GHCR image pulled since Dec 10 16:49 UTC, block adoptionsanjose[.]com and x132v[.]com, rotate credentials from a clean device, and pin all MCP versions.",
         "advisory_url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
         "advisory_domain": "stepsecurity.io",
         "tokens": [
@@ -1099,6 +1147,7 @@
         "triage_tier": "red",
         "deadline": "REBOOT & ROTATE",
         "summary_order": "Confirm Dec 8 .NET and Dec 10 OOB Windows IIS patches (CVE-2026-105519 remediation due Dec 13) with a full OS reboot; hunt ransomware staging and rotate compromised machine keys.",
+        "first_action": "Confirm Dec 8 .NET and Dec 10 OOB Windows IIS patches (CVE-2026-105519 remediation due Dec 13) with a full OS reboot; hunt ransomware staging and rotate compromised machine keys.",
         "advisory_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
         "advisory_domain": "microsoft.com",
         "tokens": [
@@ -1118,6 +1167,7 @@
         "triage_tier": "amber",
         "deadline": "PATCH OS + REBOOT",
         "summary_order": "Confirm Dec 10 OOB Windows updates (superseding Dec 8 OS KBs and including the HTTP.sys fix) or Dec 8 OS KBs + full reboot alongside the separate Dec 8 .NET patch, or disable HTTP/2 & HTTP/3 in HTTP.sys.",
+        "first_action": "Confirm Dec 10 OOB Windows updates (superseding Dec 8 OS KBs and including the HTTP.sys fix) or Dec 8 OS KBs + full reboot alongside the separate Dec 8 .NET patch, or disable HTTP/2 & HTTP/3 in HTTP.sys.",
         "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
         "advisory_domain": "msrc.microsoft.com",
         "tokens": [
@@ -1137,6 +1187,7 @@
         "triage_tier": "blue",
         "deadline": "PATCH APACHE 2.4.72",
         "summary_order": "Upgrade exposed Apache HTTP Server 2.4.17\u20132.4.71 proxies and container images to 2.4.72 or your distro's patched httpd package, and audit HTTP/2 configs for Require host or HostnameLookups On.",
+        "first_action": "Upgrade exposed Apache HTTP Server 2.4.17\u20132.4.71 proxies and container images to 2.4.72 or your distro's patched httpd package, and audit HTTP/2 configs for Require host or HostnameLookups On.",
         "advisory_url": "https://httpd.apache.org/security/vulnerabilities_24.html",
         "advisory_domain": "httpd.apache.org",
         "tokens": [
@@ -1156,6 +1207,7 @@
         "triage_tier": "blue",
         "deadline": "ROTATE & REDACT",
         "summary_order": "Check Dec 11\u201312 PostHog breach notices, rotate exposed AI inference keys in AI Observability settings, and deploy ingestion redaction across all LLM observability pipelines.",
+        "first_action": "Check Dec 11\u201312 PostHog breach notices, rotate exposed AI inference keys in AI Observability settings, and deploy ingestion redaction across all LLM observability pipelines.",
         "advisory_url": "https://posthog.com/blog/posthog-attack-dec-2026",
         "advisory_domain": "posthog.com",
         "tokens": [
@@ -1189,6 +1241,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 14",
         "summary_order": "Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1), drop --host exposure, and hunt Unit 42 Havoc C2 IOCs.",
+        "first_action": "Upgrade network-exposed Vite dev servers to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 (vite-plus 1.5.1), drop --host exposure, and hunt Unit 42 Havoc C2 IOCs.",
         "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -1208,6 +1261,7 @@
         "triage_tier": "red",
         "deadline": "HUNT & ROTATE",
         "summary_order": "Verify Dec 8 .NET + Dec 10 OOB IIS patches with full OS reboot, hunt patched IIS hosts for residual web shells, rotate compromised machine keys, and isolate 2012 R2.",
+        "first_action": "Verify Dec 8 .NET + Dec 10 OOB IIS patches with full OS reboot, hunt patched IIS hosts for residual web shells, rotate compromised machine keys, and isolate 2012 R2.",
         "advisory_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
         "advisory_domain": "microsoft.com",
         "tokens": [
@@ -1227,6 +1281,7 @@
         "triage_tier": "amber",
         "deadline": "STAGE ROTATION",
         "summary_order": "Verify direct HashiCorp customer-impact notices under HCSEC-2026-64, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation.",
+        "first_action": "Verify direct HashiCorp customer-impact notices under HCSEC-2026-64, audit cloud IAM and state logs since Dec 9, and stage workspace credential rotation.",
         "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844",
         "advisory_domain": "discuss.hashicorp.com",
         "tokens": [
@@ -1246,6 +1301,7 @@
         "triage_tier": "blue",
         "deadline": "ISOLATE & LOCK ADMIN",
         "summary_order": "Isolate on-prem Power BI Report Servers from internet exposure, harden admin accounts (required in observed chain), and hunt for ASP.NET machine-key abuse.",
+        "first_action": "Isolate on-prem Power BI Report Servers from internet exposure, harden admin accounts (required in observed chain), and hunt for ASP.NET machine-key abuse.",
         "advisory_url": "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix",
         "advisory_domain": "venturebeat.com",
         "tokens": [
@@ -1279,6 +1335,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 13",
         "summary_order": "Install Dec 10 OOB Windows cumulative updates (e.g., Server 2025 KB5143580, Server 2022 KB5143584, Win 11 KB5143579) alongside Dec 8 .NET patches and run a full OS reboot.",
+        "first_action": "Install Dec 10 OOB Windows cumulative updates (e.g., Server 2025 KB5143580, Server 2022 KB5143584, Win 11 KB5143579) alongside Dec 8 .NET patches and run a full OS reboot.",
         "advisory_url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
         "advisory_domain": "microsoft.com",
         "tokens": [
@@ -1298,6 +1355,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 13",
         "summary_order": "Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or apply JetBrains' patch plugin), audit build agents, and rotate exposed CI/CD secrets.",
+        "first_action": "Upgrade TeamCity On-Prem to 2026.1.7, 2026.2.3, or 2026.3 (or apply JetBrains' patch plugin), audit build agents, and rotate exposed CI/CD secrets.",
         "advisory_url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
         "advisory_domain": "blog.jetbrains.com",
         "tokens": [
@@ -1317,6 +1375,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 24",
         "summary_order": "Patch PAN-OS/Panorama with active SAML profiles to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces.",
+        "first_action": "Patch PAN-OS/Panorama with active SAML profiles to 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, or 10.2.18-h16 and lock management interfaces.",
         "advisory_url": "https://security.paloaltonetworks.com/CVE-2026-0342",
         "advisory_domain": "security.paloaltonetworks.com",
         "tokens": [
@@ -1336,6 +1395,7 @@
         "triage_tier": "blue",
         "deadline": "UPDATE & RELAUNCH",
         "summary_order": "Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO.",
+        "first_action": "Force fleet-wide update and browser restart to Chrome 159.0.8154.58/.59 (Win/Mac) and .58 (Linux) via MDM/GPO.",
         "advisory_url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
         "advisory_domain": "chromereleases.googleblog.com",
         "tokens": [
@@ -1369,6 +1429,7 @@
         "triage_tier": "red",
         "deadline": "PATCH BY DEC 12",
         "summary_order": "Apply Dec 8 .NET Framework patches (e.g., Server 2022 KB5137287 / KB5137284) + full OS reboot, hunt w3wp.exe web shells, and rotate compromised ASP.NET machine keys.",
+        "first_action": "Apply Dec 8 .NET Framework patches (e.g., Server 2022 KB5137287 / KB5137284) + full OS reboot, hunt w3wp.exe web shells, and rotate compromised ASP.NET machine keys.",
         "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
         "advisory_domain": "msrc.microsoft.com",
         "tokens": [
@@ -1388,6 +1449,7 @@
         "triage_tier": "red",
         "deadline": "PIN & ROTATE",
         "summary_order": "Pin Terraform/provider dependencies via lock files (.terraform.lock.hcl), pause automated upgrades, and prepare cloud IAM & workspace secret rotation.",
+        "first_action": "Pin Terraform/provider dependencies via lock files (.terraform.lock.hcl), pause automated upgrades, and prepare cloud IAM & workspace secret rotation.",
         "advisory_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
         "advisory_domain": "discuss.hashicorp.com",
         "tokens": [
@@ -1407,6 +1469,7 @@
         "triage_tier": "red",
         "deadline": "PATCH EDGE NOW",
         "summary_order": "Patch FortiManager/Analyzer (8.0.3/7.6.9), Cisco SEG Anti-Spam (3.13.3-118+), F5 BIG-IP APM (CVSS 9.8) & AI Guardrails, and Ivanti ITSM (CVSS 10.0).",
+        "first_action": "Patch FortiManager/Analyzer (8.0.3/7.6.9), Cisco SEG Anti-Spam (3.13.3-118+), F5 BIG-IP APM (CVSS 9.8) & AI Guardrails, and Ivanti ITSM (CVSS 10.0).",
         "advisory_url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
         "advisory_domain": "cisa.gov",
         "tokens": [
@@ -1426,6 +1489,7 @@
         "triage_tier": "red",
         "deadline": "MITIGATE DEC 10",
         "summary_order": "Apply Microsoft's EEMS / EOMT.ps1 CSP mitigation across on-prem Exchange OWA (CVSS 9.3 XSS), block legacy IE access, and monitor MSRC for a permanent fix.",
+        "first_action": "Apply Microsoft's EEMS / EOMT.ps1 CSP mitigation across on-prem Exchange OWA (CVSS 9.3 XSS), block legacy IE access, and monitor MSRC for a permanent fix.",
         "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
         "advisory_domain": "msrc.microsoft.com",
         "tokens": [

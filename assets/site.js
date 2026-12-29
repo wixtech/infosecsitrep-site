@@ -120,7 +120,7 @@
       var done = boxes.filter(function (b) { return b.checked; }).length;
       var pct = total ? Math.round((done / total) * 100) : 0;
 
-      if (prog) prog.textContent = 'Checklist: ' + done + ' / ' + total;
+      if (prog) prog.textContent = done + ' / ' + total + ' checks';
       if (progPct) progPct.textContent = pct + '%';
       if (progFill) progFill.style.width = pct + '%';
       if (stickyProg) stickyProg.style.width = pct + '%';
