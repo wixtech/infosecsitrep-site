@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 30, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 30, 2026): Validator, CAREL, Laravel &amp; QEMU — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-30.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 30, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 30, 2026): Validator, CAREL, Laravel &amp; QEMU — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-30.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 30, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 30, 2026): Validator, CAREL, Laravel &amp; QEMU — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 30, 2026)", "description": "InfoSec SitRep (Dec 30, 2026): Validator, CAREL, Laravel \u0026 QEMU — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-30T12:00:00Z", "dateModified": "2026-12-30T13:10:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-30.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Validator Nu.Validator Checker Service RCE, CVE-2026-161211, CVSS 9.8 • KEV, CAREL boss Supervisors Weak Credentials, CVE-2026-149358, CVSS 4.0 9.3 • KEV, Laravel Livewire Paginated Component RCE, GHSA-cj62-77f8-5j8p, No CVE Assigned, QEMU vhost-net Guest-to-Host VM Escape, CVE-2026-137688, CVSS 8.2 • CWE-416"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/eM_uLzImEWM" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 30, 2026</div>
+        <span class="verified-chip">Verified: Dec 30, 2026 · 07:10 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 30, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-161211</span></div><div class="tc-name">Validator Nu.Validator Checker Service RCE</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 9.8 · KEV</span><span class="tc-dl">PATCH BY JAN 1</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-149358</span></div><div class="tc-name">CAREL boss Supervisors Weak Credentials</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.3 · KEV</span><span class="tc-dl">PATCH BY JAN 1</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>GHSA-cj62-77f8-5j8p</span></div><div class="tc-name">Laravel Livewire Paginated Component RCE</div><div class="tc-meta"><span class="tc-scale">CRITICAL • NO CVE</span><span class="tc-dl">UPGRADE NOW</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-137688</span></div><div class="tc-name">QEMU vhost-net Guest-to-Host VM Escape</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 8.2</span><span class="tc-dl">MITIGATE, POWER CYCLE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">0 / 8 checks</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">2 per card · Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="rationale"><strong>Ranking rationale:</strong> Nu.Validator (CVE-2026-161211) and CAREL boss Supervisors (CVE-2026-149358) lead because both are actively exploited critical flaws added to CISA KEV on Dec 29 with a 3-day Jan 1, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensic triage. Laravel Livewire (GHSA-cj62-77f8-5j8p) and QEMU vhost-net (CVE-2026-137688) take slots 3 and 4 as a blast-radius judgment call—neither has wild exploitation evidence or a KEV entry, but Livewire is an unauthenticated PHP RCE with no CVE assigned yet and zero workarounds, and QEMU is a demonstrated guest-to-host VM escape on stock hosts (especially Proxmox VE 9.2) requiring full VM power cycles—ahead of the narrower/older GLPI KEV entries (CVE-2026-52728, CVE-2020-15175).</div>
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Validator Nu.Validator Checker Service RCE</h2></div><div class="p-sub">Validator Nu Html Checker (Nu.Validator / vnu) Web Services</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 3.1 9.8 · KEV</span><span class="pill">CVE-2026-161211</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY JAN 1</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Nu Html Checker deployments (nu.validator.servlet.Main, vnu.jar, vnu.war, vnu-jar npm package, Docker image, and nu.validator:validator Maven artifact) prior to 26.12.22. Fixed in 26.12.22. Note: the GitHub Security Advisory lists the Maven artifact range as &lt;= 26.12.12 with no Maven Central patched version published yet. Standalone CLI use is not affected by itself, but services passing untrusted schema URLs to the CLI or SimpleDocumentValidator are affected. With the Maven artifact&#x27;s declared Saxon-HE dependency, reflexive Java extension RCE is refused, though unparsed-text() local-file reads remain possible.</p><p class="meta-line"><strong>Status:</strong> Actively exploited as of Dec 30, 2026 (CISA-ADP SSVC: Exploitation active). Added to the CISA KEV catalog on Dec 29, 2026 with a Jan 1, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensic triage (known ransomware campaign use: Unknown).</p><p>An improper path-control and code-injection flaw (CWE-73, CWE-94; CVSS 3.1 9.8) in the Nu.Validator checker web service lets unauthenticated remote attackers supply arbitrary schema URLs—including data: URLs—through the schema and preset request parameters. Bundled Saxon 9.1 compiles Schematron schemas to XSLT with reflexive Java extension functions enabled, allowing XPath expressions to invoke java.lang.Runtime.exec() for arbitrary command execution as the checker user, or call unparsed-text() to read local files.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPGRADE TO 26.12.22</strong>Deploy vnu.jar 26.12.22 from GitHub releases (Maven Central is temporarily blocked by a monthly release cap) before Jan 1.</div><div class="flow-item"><strong>2. BLOCK UNTRUSTED SCHEMAS</strong>As an interim workaround, restrict exposure or reject non-preset schema/<wbr>preset values in query strings and multipart POST bodies at your reverse proxy.</div><div class="flow-item"><strong>3. AUDIT LOGS &amp; ROTATE</strong>Inspect access logs for anomalous schema/<wbr>preset values, rotate credentials readable by the checker account, and isolate internal egress.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Treat any previously internet-reachable checker instance as potentially compromised. Review web access logs for schema or preset values outside your presets file—noting that POST body fields do not appear in most standard access logs—rotate every credential readable by the checker service account, and confirm egress rules prevent the checker from reaching internal services.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Because the checker fetches arbitrary URLs by design, run it in a locked-down network segment with zero access to cloud metadata endpoints or internal APIs even after upgrading to 26.12.22.</div><details class="why-details"><summary>Why it matters</summary><p>Developer and validation utilities are frequently exposed on public infrastructure outside core patch pipelines; CISA&#x27;s 3-day BOD 26-04 deadline reflects active exploitation and high post-compromise pivot risk.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p1::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p1::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr" target="_blank" rel="noopener noreferrer">CVE-2026-161211 (github.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-161211" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-161211 (FCEB Due Jan 1) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-161211] Validator Nu.Validator Checker Service RCE — CVSS 3.1 9.8 · KEV (PATCH BY JAN 1)
+Action: Upgrade Nu.Validator checker services to 26.12.22 using vnu.jar from GitHub releases (Maven Central is capped right now) before the Jan 1 FCEB remediation deadline, or block non-preset schema and preset values in both query strings and multipart POST bodies at a reverse proxy.
+Ref: https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">CAREL boss Supervisors Weak Credentials</h2></div><div class="p-sub">CAREL boss, boss one, boss micro &amp; boss mini HVAC/Refrigeration Supervisors</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 4.0 9.3 · KEV</span><span class="pill">CVE-2026-149358</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY JAN 1</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> CAREL boss, boss one, and boss micro running versions earlier than Service Pack 1.15.0 (released Apr 10, 2026); boss mini running versions earlier than Service Pack 1.15.0 hotfix 20260501 (released May 26, 2026). Software release 2.x of boss products is not affected.</p><p class="meta-line"><strong>Status:</strong> Actively exploited as of Dec 30, 2026. CAREL Notice 26073 confirms exploitation was observed in November 2026. Added to the CISA KEV catalog on Dec 29, 2026 with a Jan 1, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensic triage (known ransomware campaign use: Unknown).</p><p>A weak-credentials flaw (CWE-1391; CVSS 4.0 CVSS-BT 9.3 Critical) exposes predictable credentials for a built-in privileged service account on the supervisor&#x27;s web management interface. An unauthenticated remote attacker with network access can obtain administrative control, read supervision data, and modify set points, schedules, and alarms—potentially disrupting refrigeration and HVAC supervision.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. PRESERVE &amp; PATCH BY MODEL</strong>Export device logs if feasible, then install SP 1.15.0+ (boss, boss one, boss micro) or SP 1.15.0 hotfix 20260501+ (boss mini).</div><div class="flow-item"><strong>2. ISOLATE OT MANAGEMENT</strong>Remove direct internet access, require admin-only VPN, restrict boss 1.x TCP 8443 via external firewall, and segment off office/<wbr>guest LANs.</div><div class="flow-item"><strong>3. REVIEW LOGS &amp; RESET IF HIT</strong>Check logs for unexpected privileged logins; if compromised, email psirt@carel.com, back up, factory reset, change all passwords, and update.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Preserve device logs before updating where feasible (without delaying the update), and review them before and after patching per CAREL Security Hardening Guide v2.2 (Part A and Part B, section 5). Hunt for unexpected privileged logins—especially from unknown IP addresses—anomalous configurations, or unexpected code/<wbr>applications. Note that a clean log review cannot rule out a compromise. If compromise is suspected, preserve evidence, restrict network access, contact psirt@carel.com, then remove remote connections, export the plant web backup, diagnostic log, and full backup, perform a factory reset, reconfigure users and change all passwords, and update to the fixed release.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat refrigeration and HVAC supervisors as critical OT assets: inventory contractor-managed building-automation devices alongside IT assets, because field technicians frequently expose TCP 8443 for remote maintenance.</div><details class="why-details"><summary>Why it matters</summary><p>Operational-technology building controllers rarely ship with EDR telemetry, making predictable built-in admin credentials on internet-facing management ports a direct physical-operations disruption risk.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p2::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p2::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory" target="_blank" rel="noopener noreferrer">CVE-2026-149358 (cmslr.carel.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-149358 (FCEB Due Jan 1) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-149358] CAREL boss Supervisors Weak Credentials — CVSS 4.0 9.3 · KEV (PATCH BY JAN 1)
+Action: Update CAREL boss, boss one, and boss micro to Service Pack 1.15.0+ and boss mini to SP 1.15.0 hotfix 20260501+ before Jan 1 (FCEB BOD 26-04 deadline), remove direct internet access (restrict boss 1.x TCP 8443), and audit device diagnostic logs for unexpected privileged logins.
+Ref: https://cmslr.carel.com/documents/d/global/202673_security_advisory">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://cmslr.carel.com/documents/d/global/202673_security_advisory">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Laravel Livewire Paginated Component RCE</h2></div><div class="p-sub">Laravel Livewire PHP Framework (livewire/livewire Composer Package)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CRITICAL • NO CVE</span><span class="pill">GHSA-cj62-77f8-5j8p</span><span class="pill ">UPGRADE NOW</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Composer package livewire/<wbr>livewire versions &gt;= 4.3.2 and &lt; 4.4.14 in production applications exposing any reachable Livewire component that uses the WithPagination trait (including components behind open registration). No special configuration is required. Livewire 3.x and 4.0.0 through 4.3.1 are not affected. Fixed in 4.4.14 (released Dec 29, 2026).</p><p class="meta-line"><strong>Status:</strong> No active exploitation reported in the vendor advisory as of Dec 30, 2026; not listed in CISA KEV. No CVE ID has been assigned yet—CVE-only vulnerability scanners will miss this flaw.</p><p>An unauthenticated remote code execution flaw (CWE-470, CWE-915; Critical) in Livewire 4.3.2 through 4.4.13 lets an attacker trick the server into signing crafted data that Livewire later trusts as type metadata during a component update. That allows instantiation of arbitrary Laravel classes—exposing the application&#x27;s APP_<wbr>KEY and configuration, reading database records, and executing arbitrary PHP code on the server.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. INVENTORY COMPOSER.LOCK</strong>Search repositories and SBOMs for livewire/<wbr>livewire 4.3.2–4.4.13 (CVE-only scanners will miss this until a CVE is assigned).</div><div class="flow-item"><strong>2. UPGRADE TO 4.4.14+</strong>Deploy livewire/<wbr>livewire 4.4.14 or later immediately—no configuration workaround exists.</div><div class="flow-item"><strong>3. ROTATE IF TARGETED</strong>Rotate APP_<wbr>KEY and database, mail, and third-party service credentials on any exposed WithPagination app suspected of targeting.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Inventory PHP and Laravel repositories, composer.lock files, and SBOMs for livewire/<wbr>livewire versions 4.3.2 through 4.4.13, prioritizing internet-facing apps and components behind open registration that use WithPagination. If you suspect an application was targeted before upgrading, rotate APP_<wbr>KEY and every credential stored in application configuration (database, mail, and third-party services).</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Add GitHub Advisory (GHSA) feed monitoring alongside CVE feeds in your SCA pipeline so unauthenticated framework RCEs without an assigned CVE do not bypass automated alerting.</div><details class="why-details"><summary>Why it matters</summary><p>Because no CVE ID exists yet, organizations relying solely on NVD-backed scanners remain blind to a zero-workaround, unauthenticated PHP RCE in a widely deployed Laravel framework.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p3::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p3::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" target="_blank" rel="noopener noreferrer">GHSA-cj62-77f8-5j8p (github.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://github.com/livewire/livewire/releases/tag/v4.4.14" target="_blank" rel="noopener noreferrer">Livewire v4.4.14 Security Release (GitHub) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | GHSA-cj62-77f8-5j8p] Laravel Livewire Paginated Component RCE — CRITICAL • NO CVE (UPGRADE NOW)
+Action: Upgrade livewire/livewire (4.3.2–4.4.13) to 4.4.14 or later immediately—no workaround exists—and rotate APP_KEY plus database, mail, and third-party config secrets if any exposed WithPagination component may have been targeted.
+Ref: https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">QEMU vhost-net Guest-to-Host VM Escape</h2></div><div class="p-sub">QEMU/KVM vhost-net Hypervisors (libvirt, Proxmox VE, RHEL, OpenShift)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 8.2</span><span class="pill">CVE-2026-137688</span><span class="pill ">MITIGATE, POWER CYCLE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Affected QEMU vhost-net behavior was introduced in 5.1.0 (commit f19bcdfedd, qemu-system-x86_<wbr>64). No fixed upstream QEMU release is cited yet (only a patch against master). Red Hat lists RHEL 8, 9, and 10 plus OpenShift Container Platform 4 and 5 (ose-rhel-coreos-8/<wbr>9/<wbr>10) as Affected (RHEL 6, 7, and 8.4 are not affected). In lab testing (Issue #4940, ozgun kultekin /<wbr> wakefield.co), researchers showed writes into freed memory on Ubuntu 22.04 (6.2) and Debian 12 (7.2); guest-controlled RIP on Ubuntu 26.04 (14/<wbr>18), AlmaLinux 10, Ubuntu 24.04 (7/<wbr>9), Debian 12 (5/<wbr>6 under 4 GiB), and Fedora 45 (5/<wbr>20); and host root on stock Proxmox VE 9.2 (22/<wbr>22, QEMU as root without seccomp), plus Debian 13 (10/<wbr>10), Ubuntu 26.04 (7/<wbr>8), and AlmaLinux 10.2 SELinux enforcing (10/<wbr>12) together with a separately reported libvirt bug (the issue text does not specify which of those three required the libvirt bug).</p><p class="meta-line"><strong>Status:</strong> No wild exploitation reported as of Dec 30, 2026 (CISA-ADP SSVC: Exploitation none); not listed in CISA KEV. Guest exploit programs for code execution and host root were withheld by the researchers.</p><p>A use-after-free flaw (CWE-416; Red Hat draft CVSS 3.1 8.2) in QEMU&#x27;s vhost-net accelerated data path allows a privileged user (root) inside a KVM guest with a virtio-net NIC (the libvirt and Proxmox VE default) to re-arm a virtqueue whose bounce buffer QEMU has already freed. The host kernel&#x27;s vhost worker then writes used-ring entries—including guest-chosen indices and lengths—into freed QEMU heap memory, enabling code execution inside the host QEMU process. On RHEL, libvirt runs QEMU as an unprivileged user confined to a per-guest SELinux sVirt domain, limiting escape blast radius compared with unconfined root QEMU builds.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. DISABLE VHOST-NET (WORKAROUND)</strong>On untrusted/<wbr>multi-tenant VMs without a host patch yet, run virsh edit to switch virtio NICs off vhost-net.</div><div class="flow-item"><strong>2. COLD POWER-CYCLE VMS</strong>Shut down and start each guest VM completely after patching or editing config—an in-guest reboot does not restart the host QEMU process.</div><div class="flow-item"><strong>3. VERIFY VHOST=OFF</strong>Confirm host QEMU processes report vhost=off or nothing via ps aux | grep [q]emu-system | grep -o &#x27;vhost=[a-z]*&#x27;.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> On every mitigated hypervisor host, verify running guests no longer attach vhost-net with: ps aux | grep [q]emu-system | grep -o &#x27;vhost=[a-z]*&#x27; (output should show vhost=off or nothing). Expect a modest host CPU increase and slightly lower VM network throughput while vhost-net is disabled.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Prioritize multi-tenant VPS, CI-runner, and sandbox hypervisors—especially stock Proxmox VE clusters where QEMU runs as root without seccomp—for immediate workaround and cold-restart scheduling.</div><details class="why-details"><summary>Why it matters</summary><p>Because host package upgrades do not protect already-running QEMU processes, long-lived hypervisor guests frequently remain vulnerable for months unless operators enforce cold restarts or live migrations.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p4::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-30::p4::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://access.redhat.com/security/cve/CVE-2026-137688" target="_blank" rel="noopener noreferrer">CVE-2026-137688 (access.redhat.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://gitlab.com/qemu-project/qemu/-/issues/4940" target="_blank" rel="noopener noreferrer">QEMU Issue #4940 — Technical Reproduction &amp; Patch Details ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-137688] QEMU vhost-net Guest-to-Host VM Escape — CVSS 3.1 8.2 (MITIGATE, POWER CYCLE)
+Action: Disable vhost-net on untrusted or multi-tenant KVM/QEMU virtio-net interfaces via virsh edit (or apply vendor host patches as released), perform a full VM stop-and-start power cycle (in-guest reboot is insufficient), and confirm vhost=off.
+Ref: https://access.redhat.com/security/cve/CVE-2026-137688">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://access.redhat.com/security/cve/CVE-2026-137688">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>Microsoft MC1603750: iOS 27 Connectivity Assist Bypasses Defender</strong> — Per CyberPress, Microsoft warned that iOS 27&#x27;s Connectivity Assist can shift degraded Wi-Fi traffic onto cellular, bypassing Microsoft Defender for Endpoint Web Protection while telemetry may still report the site as blocked.</td><td class="r-src"><a href="https://cyberpress.org/microsoft-warns-ios-27-users/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Apache Syncope Default CMD Connector RCE (CVE-2026-149407)</strong> — Apache Syncope 3.0.0-M0–3.0.16, 4.0.0-M0–4.0.9, and 4.1.0-M0–4.1.4 ship the ConnId CMD connector bundle by default, letting admins run arbitrary OS commands (CVSS 3.1 7.2, CWE-653; fixed in 4.1.5 and 4.2.0 with no 3.0.x/<wbr>4.0.x backport, and the CMD bundle JAR must be removed from bundles directories on all versions even after upgrading).</td><td class="r-src"><a href="https://www.cve.org/CVERecord?id=CVE-2026-149407" target="_blank" rel="noopener noreferrer">CVE Record ↗</a></td></tr><tr><td><strong>Wyoming Declares Cyber Emergency (Fourth US State in December)</strong> — Governor Mark Gordon signed a Dec 28 emergency order after four December incidents—including Dec 20 and Dec 25 web-application exploitations seeking cryptographic machine keys—following Maryland, Missouri, and Kansas.</td><td class="r-src"><a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Google Discloses Theft of Gemini 4 Hydrogen &amp; Carbon Code</strong> — Google confirmed a Dec 24–25 breach of a standalone cloud testing environment via an employee credential flaw; Alphabet filed an SEC 8-K, reporting no evidence of model tampering or customer/<wbr>training data access.</td><td class="r-src"><a href="https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Oscar Health Discloses Three Breaches Impacting 8.1M People</strong> — Three separate incidents across Nov–Dec (employee account access, fraudulent provider registrations, and external credential compromise) exposed member PII and PHI, with 1,584,789 Texans notified via the Texas Attorney General.</td><td class="r-src"><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Validator Nu.Validator Checker Service RCE">P1 · Validator Nu.Validator Checker Service RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Validator Nu.Validator Checker Service RCE — CVE-2026-161211" /></div><a class="qr-domain" href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr" target="_blank" rel="noopener noreferrer">github.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · CAREL boss Supervisors Weak Credentials">P2 · CAREL boss Supervisors Weak Credentials</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for CAREL boss Supervisors Weak Credentials — CVE-2026-149358" /></div><a class="qr-domain" href="https://cmslr.carel.com/documents/d/global/202673_security_advisory" target="_blank" rel="noopener noreferrer">cmslr.carel.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Laravel Livewire Paginated Component RCE">P3 · Laravel Livewire Paginated Component RCE</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAGwUlEQVR4nO3dsW00vRVAUX+GE4fuwP1X5Q4cOpQL0AYPwzskpf+cWJrZlXRB4InL+fP19fU3YM3fT78A+A2EBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFB4B8r3/zPf/27eyXP/e+//5l8WftqP970+y2GX7Zy06G3bzq8fvsDaa38eK1IEBASBIQEASFBQEgQWJrafbcy9xg6Mn0afu/3L1u52uN3unLTt682dPMf0kdWJAgICQJCgoCQICAkCAgJAvH4+6NL9mg+HmEPrz+/2vC1tSPg9gfy9vbcj478IQ1ZkSAgJAgICQJCgoCQILBjavdXNtzx2W4MHQ7QNozUNozLLmFFgoCQICAkCAgJAkKCgJAg8Bcaf99zFGh7GEPr7WMnfutA3IoEASFBQEgQEBIEhASBHVO7mwc1j4dUG04zHV7/8ae+N3z2vv3V3/yHZEWCgJAgICQICAkCQoKAkCAQj78vec77Rxtmx0e+rHXJW7j5D+kjKxIEhAQBIUFASBAQEgT+fH19nX4Nr7jkoUw/ziUPZfpxrEgQEBIEhAQBIUFASBAQEgSWxt9HnhH/3YZ9kMMzG8Lrz7Uj5iMbai/5C1lhRYKAkCAgJAgICQJCgkC8afUXHFO64u2HC/0C7bmt7SR2hRUJAkKCgJAgICQICAkCQoLAjk2rj6829PYxA/nzyB47ctLqzdp/JKz8eK1IEBASBIQEASFBQEgQWHo+0tu7UVdu+raVN/X2ptV2otg+H2l+i4nhO92wX9mKBAEhQUBIEBASBIQEASFB4KIHjV1yfMI9pywcGVhPvnF+0/ZqNx/IakWCgJAgICQICAkCQoLAbzhpdfhKNnwi/bsNOz6HjvwWHttwFq+TVuE6QoKAkCAgJAgICQJCgsDSmQ3fbRjj3jzXfny1oXaYvuGZX0f2BD++mk2rcJiQICAkCAgJAkKCwNLU7vHcoz2m9MiHw4+cKTt0z6jwbSt/b05ahesICQJCgoCQICAkCAgJAvGm1Y/eHli3my+HVoanb7/TI8eU3nNC7ZEHz1mRICAkCAgJAkKCgJAgcNFJq0PtU4Me27AxdHjT9lPfQ28fenrPJ9KHrEgQEBIEhAQBIUFASBAQEgTi8feKtx+/dckjtDa4+SFoG3YYH/kLsSJBQEgQEBIEhAQBIUEgPml1g8ebLzfslP0Fn5Z/fLUNO0qHP7cjn2+3IkFASBAQEgSEBAEhQUBIENhxZsN3N3/4fsNNj5z3MPT47bcHRfy4/cpWJAgICQJCgoCQICAkCCxN7doJz1C7MbR9zP3bn9Ne0e67HXp7BLrh3NYhKxIEhAQBIUFASBAQEgSEBIEzJ61eMv9dseEtvP2C2/8HHNmNOrzFho3IViQICAkCQoKAkCAgJAgsnbQ61G4MDV/GPY/c+Xj9I7OsI8eUHpmztaxIEBASBIQEASFBQEgQEBIEdmxabWfHb5+ysOIXjHG/a49QHVr51R/5d4sVCQJCgoCQICAkCAgJAvFJqxuOKZ1844Yn86x8ZPqSkVd+i8lNN/xOj4xArUgQEBIEhAQBIUFASBAQEgR2nNkw1J4WcOSZX8P5bLuT9e09we1NN/wTor3pkBUJAkKCgJAgICQICAkCOzatXvKM+NY9uyrfflJTO+088hfyUbvl2ooEASFBQEgQEBIEhAQBIUFgx6bVdivn0NvHJ2wYYT++xc3nSaxc7cixE0NWJAgICQJCgoCQICAkCCxN7dqxUqvdknjk3NbJN86147i3T1odXu0jJ63CTyUkCAgJAkKCgJAgICQILI2/3z4tYOjjuPPIfHZy/ZXvHQ7Th1tgh++0neB/9PhqG86TGLIiQUBIEBASBIQEASFBIP6o+ZHdqCtf9vhs1CNPWxp+2YZRYetnHbL7kRUJAkKCgJAgICQICAkCQoLAjpNWj2wifGzl+IT2QWNv/9zafyS0Xza0sqHWg8bgOkKCgJAgICQICAkCO6Z2l9hwmunjydXw0/Ib9mg+vunKl02+0Umr8PsJCQJCgoCQICAkCAgJAn+h8feGwevwao+vf+S1rdz0yOPe2kMshqxIEBASBIQEASFBQEgQ2DG1+1mfGN+wM/KS00xX3umRydglj1H6yIoEASFBQEgQEBIEhAQBIUEgHn9vmIEOHXklbx/G0J7bOhwKt/8POPLfhQ2sSBAQEgSEBAEhQUBIEPjz9fV1+jXAj2dFgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQI/B8gt8/wYxa9OwAAAABJRU5ErkJggg==" alt="QR code for Laravel Livewire Paginated Component RCE — GHSA-cj62-77f8-5j8p" /></div><a class="qr-domain" href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" target="_blank" rel="noopener noreferrer">github.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · QEMU vhost-net Guest-to-Host VM Escape">P4 · QEMU vhost-net Guest-to-Host VM Escape</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for QEMU vhost-net Guest-to-Host VM Escape — CVE-2026-137688" /></div><a class="qr-domain" href="https://access.redhat.com/security/cve/CVE-2026-137688" target="_blank" rel="noopener noreferrer">access.redhat.com ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-29.html">← Older: Dec 29, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/eM_uLzImEWM" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 30, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-30",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 30, 2026",
+  "episodeDate": "2026-12-30",
+  "editionCode": "Daily · 2026-12-30",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-30T13:10:00Z",
+  "verifiedDisplay": "Dec 30, 2026 · 07:10 CST",
+  "corrections": [],
+  "rankingRationale": "Nu.Validator (CVE-2026-161211) and CAREL boss Supervisors (CVE-2026-149358) lead because both are actively exploited critical flaws added to CISA KEV on Dec 29 with a 3-day Jan 1, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensic triage. Laravel Livewire (GHSA-cj62-77f8-5j8p) and QEMU vhost-net (CVE-2026-137688) take slots 3 and 4 as a blast-radius judgment call—neither has wild exploitation evidence or a KEV entry, but Livewire is an unauthenticated PHP RCE with no CVE assigned yet and zero workarounds, and QEMU is a demonstrated guest-to-host VM escape on stock hosts (especially Proxmox VE 9.2) requiring full VM power cycles—ahead of the narrower/older GLPI KEV entries (CVE-2026-52728, CVE-2020-15175).",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 30, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "NU.VALIDATOR KEV",
+      "value": "JAN 1",
+      "note": "CVE-2026-161211 • CVSS 9.8",
+      "tone": "urgent"
+    },
+    {
+      "label": "CAREL BOSS KEV",
+      "value": "JAN 1",
+      "note": "CVE-2026-149358 • CVSS 9.3",
+      "tone": "urgent"
+    },
+    {
+      "label": "LIVEWIRE PHP RCE",
+      "value": "NO CVE",
+      "note": "GHSA-cj62-77f8-5j8p • 4.4.14+",
+      "tone": "urgent"
+    },
+    {
+      "label": "QEMU VM ESCAPE",
+      "value": "POWER CYCLE",
+      "note": "CVE-2026-137688 • CVSS 8.2",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Validator Nu.Validator Checker Service RCE",
+      "qrSubtitle": "CVE-2026-161211 • GHSA-h42g-x9f9-rgvr \u0026 CISA KEV",
+      "system": "Validator Nu Html Checker (Nu.Validator / vnu) Web Services",
+      "cve": "CVE-2026-161211",
+      "status": "NEW",
+      "affected": "Nu Html Checker deployments (nu.validator.servlet.Main, vnu.jar, vnu.war, vnu-jar npm package, Docker image, and nu.validator:validator Maven artifact) prior to 26.12.22. Fixed in 26.12.22. Note: the GitHub Security Advisory lists the Maven artifact range as \u003c= 26.12.12 with no Maven Central patched version published yet. Standalone CLI use is not affected by itself, but services passing untrusted schema URLs to the CLI or SimpleDocumentValidator are affected. With the Maven artifact's declared Saxon-HE dependency, reflexive Java extension RCE is refused, though unparsed-text() local-file reads remain possible.",
+      "exploitationStatus": "Actively exploited as of Dec 30, 2026 (CISA-ADP SSVC: Exploitation active). Added to the CISA KEV catalog on Dec 29, 2026 with a Jan 1, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensic triage (known ransomware campaign use: Unknown).",
+      "sitrepNote": "Because the checker fetches arbitrary URLs by design, run it in a locked-down network segment with zero access to cloud metadata endpoints or internal APIs even after upgrading to 26.12.22.",
+      "summaryOrder": "Upgrade Nu.Validator checker services to 26.12.22 using vnu.jar from GitHub releases (Maven Central is capped right now) before the Jan 1 FCEB remediation deadline, or block non-preset schema and preset values in both query strings and multipart POST bodies at a reverse proxy.",
+      "severity": "critical",
+      "cvss": "CVSS 9.8 • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY JAN 1",
+      "beat1": "An improper path-control and code-injection flaw (CWE-73, CWE-94; CVSS 3.1 9.8) in the Nu.Validator checker web service lets unauthenticated remote attackers supply arbitrary schema URLs—including data: URLs—through the schema and preset request parameters. Bundled Saxon 9.1 compiles Schematron schemas to XSLT with reflexive Java extension functions enabled, allowing XPath expressions to invoke java.lang.Runtime.exec() for arbitrary command execution as the checker user, or call unparsed-text() to read local files.",
+      "beat2": "Upgrade to 26.12.22 before the Jan 1, 2027 FCEB remediation deadline (urgent enterprise benchmark for any exposed checker service). Version 26.12.22 restricts schemas to preloaded built-ins (cf8fa88594), removes Schematron support from jing (d604c23c94), and removes Saxon entirely (f180e4c48f). Because a monthly release cap is currently blocking Maven Central publication of 26.12.22, deploy vnu.jar from GitHub releases instead. If you cannot upgrade immediately, remove public access or configure a reverse proxy to reject any non-empty schema or preset parameter not matching the presets file—covering both query strings and multipart/form-data POST bodies.",
+      "beat3": "Treat any previously internet-reachable checker instance as potentially compromised. Review web access logs for schema or preset values outside your presets file—noting that POST body fields do not appear in most standard access logs—rotate every credential readable by the checker service account, and confirm egress rules prevent the checker from reaching internal services.",
+      "tokens": [
+        "CVE-2026-161211",
+        "CVSS 9.8 • KEV",
+        "26.12.22 (GitHub)",
+        "Block POST Params"
+      ],
+      "context": "Developer and validation utilities are frequently exposed on public infrastructure outside core patch pipelines; CISA's 3-day BOD 26-04 deadline reflects active exploitation and high post-compromise pivot risk.",
+      "domain": "github.com",
+      "advisoryPath": "github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+      "advisoryUrl": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Validator Nu.Validator Checker Service RCE — CVE-2026-161211",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-161211",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-161211 (FCEB Due Jan 1)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. UPGRADE TO 26.12.22",
+          "detail": "Deploy vnu.jar 26.12.22 from GitHub releases (Maven Central is temporarily blocked by a monthly release cap) before Jan 1."
+        },
+        {
+          "step": "2. BLOCK UNTRUSTED SCHEMAS",
+          "detail": "As an interim workaround, restrict exposure or reject non-preset schema/preset values in query strings and multipart POST bodies at your reverse proxy."
+        },
+        {
+          "step": "3. AUDIT LOGS \u0026 ROTATE",
+          "detail": "Inspect access logs for anomalous schema/preset values, rotate credentials readable by the checker account, and isolate internal egress."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "CAREL boss Supervisors Weak Credentials",
+      "qrSubtitle": "CVE-2026-149358 • CAREL Notice 26073 \u0026 CISA KEV",
+      "system": "CAREL boss, boss one, boss micro \u0026 boss mini HVAC/Refrigeration Supervisors",
+      "cve": "CVE-2026-149358",
+      "status": "NEW",
+      "affected": "CAREL boss, boss one, and boss micro running versions earlier than Service Pack 1.15.0 (released Apr 10, 2026); boss mini running versions earlier than Service Pack 1.15.0 hotfix 20260501 (released May 26, 2026). Software release 2.x of boss products is not affected.",
+      "exploitationStatus": "Actively exploited as of Dec 30, 2026. CAREL Notice 26073 confirms exploitation was observed in November 2026. Added to the CISA KEV catalog on Dec 29, 2026 with a Jan 1, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensic triage (known ransomware campaign use: Unknown).",
+      "sitrepNote": "Treat refrigeration and HVAC supervisors as critical OT assets: inventory contractor-managed building-automation devices alongside IT assets, because field technicians frequently expose TCP 8443 for remote maintenance.",
+      "summaryOrder": "Update CAREL boss, boss one, and boss micro to Service Pack 1.15.0+ and boss mini to SP 1.15.0 hotfix 20260501+ before Jan 1 (FCEB BOD 26-04 deadline), remove direct internet access (restrict boss 1.x TCP 8443), and audit device diagnostic logs for unexpected privileged logins.",
+      "severity": "critical",
+      "cvss": "CVSS 9.3 • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY JAN 1",
+      "beat1": "A weak-credentials flaw (CWE-1391; CVSS 4.0 CVSS-BT 9.3 Critical) exposes predictable credentials for a built-in privileged service account on the supervisor's web management interface. An unauthenticated remote attacker with network access can obtain administrative control, read supervision data, and modify set points, schedules, and alarms—potentially disrupting refrigeration and HVAC supervision.",
+      "beat2": "Install Service Pack 1.15.0 or later on boss, boss one, and boss micro—and Service Pack 1.15.0 hotfix 20260501 or later on boss mini—from the CAREL KSA portal (verify the installed version afterward). If immediate patching is not possible, remove direct internet exposure, require VPN access restricted to authorized administrators, block or restrict boss 1.x TCP port 8443 to authorized addresses via an external firewall, keep the embedded firewall active, and segment supervisors away from office and guest networks.",
+      "beat3": "Preserve device logs before updating where feasible (without delaying the update), and review them before and after patching per CAREL Security Hardening Guide v2.2 (Part A and Part B, section 5). Hunt for unexpected privileged logins—especially from unknown IP addresses—anomalous configurations, or unexpected code/applications. Note that a clean log review cannot rule out a compromise. If compromise is suspected, preserve evidence, restrict network access, contact psirt@carel.com, then remove remote connections, export the plant web backup, diagnostic log, and full backup, perform a factory reset, reconfigure users and change all passwords, and update to the fixed release.",
+      "tokens": [
+        "CVE-2026-149358",
+        "CVSS 4.0 9.3 • KEV",
+        "SP 1.15.0 / 20260501",
+        "boss 1.x TCP 8443"
+      ],
+      "context": "Operational-technology building controllers rarely ship with EDR telemetry, making predictable built-in admin credentials on internet-facing management ports a direct physical-operations disruption risk.",
+      "domain": "cmslr.carel.com",
+      "advisoryPath": "cmslr.carel.com/documents/d/global/202673_security_advisory",
+      "advisoryUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+      "advisoryType": "Reference",
+      "advisoryLabel": "CAREL boss Supervisors Weak Credentials — CVE-2026-149358",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149358",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-149358 (FCEB Due Jan 1)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. PRESERVE \u0026 PATCH BY MODEL",
+          "detail": "Export device logs if feasible, then install SP 1.15.0+ (boss, boss one, boss micro) or SP 1.15.0 hotfix 20260501+ (boss mini)."
+        },
+        {
+          "step": "2. ISOLATE OT MANAGEMENT",
+          "detail": "Remove direct internet access, require admin-only VPN, restrict boss 1.x TCP 8443 via external firewall, and segment off office/guest LANs."
+        },
+        {
+          "step": "3. REVIEW LOGS \u0026 RESET IF HIT",
+          "detail": "Check logs for unexpected privileged logins; if compromised, email psirt@carel.com, back up, factory reset, change all passwords, and update."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Laravel Livewire Paginated Component RCE",
+      "qrSubtitle": "GHSA-cj62-77f8-5j8p • Livewire 4.4.14+ (No CVE Yet)",
+      "system": "Laravel Livewire PHP Framework (livewire/livewire Composer Package)",
+      "cve": "GHSA-cj62-77f8-5j8p",
+      "status": "NEW",
+      "affected": "Composer package livewire/livewire versions \u003e= 4.3.2 and \u003c 4.4.14 in production applications exposing any reachable Livewire component that uses the WithPagination trait (including components behind open registration). No special configuration is required. Livewire 3.x and 4.0.0 through 4.3.1 are not affected. Fixed in 4.4.14 (released Dec 29, 2026).",
+      "exploitationStatus": "No active exploitation reported in the vendor advisory as of Dec 30, 2026; not listed in CISA KEV. No CVE ID has been assigned yet—CVE-only vulnerability scanners will miss this flaw.",
+      "sitrepNote": "Add GitHub Advisory (GHSA) feed monitoring alongside CVE feeds in your SCA pipeline so unauthenticated framework RCEs without an assigned CVE do not bypass automated alerting.",
+      "summaryOrder": "Upgrade livewire/livewire (4.3.2–4.4.13) to 4.4.14 or later immediately—no workaround exists—and rotate APP_KEY plus database, mail, and third-party config secrets if any exposed WithPagination component may have been targeted.",
+      "severity": "critical",
+      "cvss": "CRITICAL • NO CVE",
+      "cvss_display": "",
+      "deadline": "UPGRADE NOW",
+      "beat1": "An unauthenticated remote code execution flaw (CWE-470, CWE-915; Critical) in Livewire 4.3.2 through 4.4.13 lets an attacker trick the server into signing crafted data that Livewire later trusts as type metadata during a component update. That allows instantiation of arbitrary Laravel classes—exposing the application's APP_KEY and configuration, reading database records, and executing arbitrary PHP code on the server.",
+      "beat2": "Upgrade livewire/livewire to 4.4.14 or later immediately. Livewire states there is no workaround other than upgrading.",
+      "beat3": "Inventory PHP and Laravel repositories, composer.lock files, and SBOMs for livewire/livewire versions 4.3.2 through 4.4.13, prioritizing internet-facing apps and components behind open registration that use WithPagination. If you suspect an application was targeted before upgrading, rotate APP_KEY and every credential stored in application configuration (database, mail, and third-party services).",
+      "tokens": [
+        "GHSA-cj62-77f8-5j8p",
+        "No CVE Assigned",
+        "4.4.14+ Only",
+        "No Workaround"
+      ],
+      "context": "Because no CVE ID exists yet, organizations relying solely on NVD-backed scanners remain blind to a zero-workaround, unauthenticated PHP RCE in a widely deployed Laravel framework.",
+      "domain": "github.com",
+      "advisoryPath": "github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+      "advisoryUrl": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Laravel Livewire Paginated Component RCE — GHSA-cj62-77f8-5j8p",
+      "secondaryAdvisoryUrl": "https://github.com/livewire/livewire/releases/tag/v4.4.14",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Livewire v4.4.14 Security Release (GitHub)",
+      "secondaryDomain": "github.com",
+      "flowSteps": [
+        {
+          "step": "1. INVENTORY COMPOSER.LOCK",
+          "detail": "Search repositories and SBOMs for livewire/livewire 4.3.2–4.4.13 (CVE-only scanners will miss this until a CVE is assigned)."
+        },
+        {
+          "step": "2. UPGRADE TO 4.4.14+",
+          "detail": "Deploy livewire/livewire 4.4.14 or later immediately—no configuration workaround exists."
+        },
+        {
+          "step": "3. ROTATE IF TARGETED",
+          "detail": "Rotate APP_KEY and database, mail, and third-party service credentials on any exposed WithPagination app suspected of targeting."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "QEMU vhost-net Guest-to-Host VM Escape",
+      "qrSubtitle": "CVE-2026-137688 • Red Hat \u0026 QEMU Issue #4940",
+      "system": "QEMU/KVM vhost-net Hypervisors (libvirt, Proxmox VE, RHEL, OpenShift)",
+      "cve": "CVE-2026-137688",
+      "status": "NEW",
+      "affected": "Affected QEMU vhost-net behavior was introduced in 5.1.0 (commit f19bcdfedd, qemu-system-x86_64). No fixed upstream QEMU release is cited yet (only a patch against master). Red Hat lists RHEL 8, 9, and 10 plus OpenShift Container Platform 4 and 5 (ose-rhel-coreos-8/9/10) as Affected (RHEL 6, 7, and 8.4 are not affected). In lab testing (Issue #4940, ozgun kultekin / wakefield.co), researchers showed writes into freed memory on Ubuntu 22.04 (6.2) and Debian 12 (7.2); guest-controlled RIP on Ubuntu 26.04 (14/18), AlmaLinux 10, Ubuntu 24.04 (7/9), Debian 12 (5/6 under 4 GiB), and Fedora 45 (5/20); and host root on stock Proxmox VE 9.2 (22/22, QEMU as root without seccomp), plus Debian 13 (10/10), Ubuntu 26.04 (7/8), and AlmaLinux 10.2 SELinux enforcing (10/12) together with a separately reported libvirt bug (the issue text does not specify which of those three required the libvirt bug).",
+      "exploitationStatus": "No wild exploitation reported as of Dec 30, 2026 (CISA-ADP SSVC: Exploitation none); not listed in CISA KEV. Guest exploit programs for code execution and host root were withheld by the researchers.",
+      "sitrepNote": "Prioritize multi-tenant VPS, CI-runner, and sandbox hypervisors—especially stock Proxmox VE clusters where QEMU runs as root without seccomp—for immediate workaround and cold-restart scheduling.",
+      "summaryOrder": "Disable vhost-net on untrusted or multi-tenant KVM/QEMU virtio-net interfaces via virsh edit (or apply vendor host patches as released), perform a full VM stop-and-start power cycle (in-guest reboot is insufficient), and confirm vhost=off.",
+      "severity": "high",
+      "cvss": "CVSS 8.2 • VM ESCAPE",
+      "cvss_display": "",
+      "deadline": "MITIGATE, POWER CYCLE",
+      "beat1": "A use-after-free flaw (CWE-416; Red Hat draft CVSS 3.1 8.2) in QEMU's vhost-net accelerated data path allows a privileged user (root) inside a KVM guest with a virtio-net NIC (the libvirt and Proxmox VE default) to re-arm a virtqueue whose bounce buffer QEMU has already freed. The host kernel's vhost worker then writes used-ring entries—including guest-chosen indices and lengths—into freed QEMU heap memory, enabling code execution inside the host QEMU process. On RHEL, libvirt runs QEMU as an unprivileged user confined to a per-guest SELinux sVirt domain, limiting escape blast radius compared with unconfined root QEMU builds.",
+      "beat2": "Monitor distribution advisories and apply fixed qemu-kvm packages as vendors ship them. On unpatched hypervisors hosting untrusted or multi-tenant guests, apply Red Hat's workaround: shut down the guest VM completely, run virsh edit to disable vhost-net on each virtio network interface (switching off the vhost-net backend), and start the guest again. An in-guest reboot does NOT load a patched host binary or drop an active vhost-net attachment—only a full VM stop-and-start power cycle (or live migration to a patched host) takes effect.",
+      "beat3": "On every mitigated hypervisor host, verify running guests no longer attach vhost-net with: ps aux | grep [q]emu-system | grep -o 'vhost=[a-z]*' (output should show vhost=off or nothing). Expect a modest host CPU increase and slightly lower VM network throughput while vhost-net is disabled.",
+      "tokens": [
+        "CVE-2026-137688",
+        "CVSS 8.2 • CWE-416",
+        "Proxmox 22/22 Root",
+        "Cold Stop/Start"
+      ],
+      "context": "Because host package upgrades do not protect already-running QEMU processes, long-lived hypervisor guests frequently remain vulnerable for months unless operators enforce cold restarts or live migrations.",
+      "domain": "access.redhat.com",
+      "advisoryPath": "access.redhat.com/security/cve/CVE-2026-137688",
+      "advisoryUrl": "https://access.redhat.com/security/cve/CVE-2026-137688",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "QEMU vhost-net Guest-to-Host VM Escape — CVE-2026-137688",
+      "secondaryAdvisoryUrl": "https://gitlab.com/qemu-project/qemu/-/issues/4940",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "QEMU Issue #4940 — Technical Reproduction \u0026 Patch Details",
+      "secondaryDomain": "gitlab.com",
+      "flowSteps": [
+        {
+          "step": "1. DISABLE VHOST-NET (WORKAROUND)",
+          "detail": "On untrusted/multi-tenant VMs without a host patch yet, run virsh edit to switch virtio NICs off vhost-net."
+        },
+        {
+          "step": "2. COLD POWER-CYCLE VMS",
+          "detail": "Shut down and start each guest VM completely after patching or editing config—an in-guest reboot does not restart the host QEMU process."
+        },
+        {
+          "step": "3. VERIFY VHOST=OFF",
+          "detail": "Confirm host QEMU processes report vhost=off or nothing via ps aux | grep [q]emu-system | grep -o 'vhost=[a-z]*'."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "Microsoft MC1603750: iOS 27 Connectivity Assist Bypasses Defender",
+      "summary": "Per CyberPress, Microsoft warned that iOS 27's Connectivity Assist can shift degraded Wi-Fi traffic onto cellular, bypassing Microsoft Defender for Endpoint Web Protection while telemetry may still report the site as blocked.",
+      "url": "https://cyberpress.org/microsoft-warns-ios-27-users/",
+      "domain": "cyberpress.org",
+      "source": "CyberPress",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Apache Syncope Default CMD Connector RCE (CVE-2026-149407)",
+      "summary": "Apache Syncope 3.0.0-M0–3.0.16, 4.0.0-M0–4.0.9, and 4.1.0-M0–4.1.4 ship the ConnId CMD connector bundle by default, letting admins run arbitrary OS commands (CVSS 3.1 7.2, CWE-653; fixed in 4.1.5 and 4.2.0 with no 3.0.x/4.0.x backport, and the CMD bundle JAR must be removed from bundles directories on all versions even after upgrading).",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149407",
+      "domain": "cve.org",
+      "source": "CVE.org",
+      "sourceType": "CVE Record"
+    },
+    {
+      "title": "Wyoming Declares Cyber Emergency (Fourth US State in December)",
+      "summary": "Governor Mark Gordon signed a Dec 28 emergency order after four December incidents—including Dec 20 and Dec 25 web-application exploitations seeking cryptographic machine keys—following Maryland, Missouri, and Kansas.",
+      "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Google Discloses Theft of Gemini 4 Hydrogen \u0026 Carbon Code",
+      "summary": "Google confirmed a Dec 24–25 breach of a standalone cloud testing environment via an employee credential flaw; Alphabet filed an SEC 8-K, reporting no evidence of model tampering or customer/training data access.",
+      "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Oscar Health Discloses Three Breaches Impacting 8.1M People",
+      "summary": "Three separate incidents across Nov–Dec (employee account access, fraudulent provider registrations, and external credential compromise) exposed member PII and PHI, with 1,584,789 Texans notified via the Texas Attorney General.",
+      "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+      "domain": "securityweek.com",
+      "source": "SecurityWeek",
+      "sourceType": "News Report"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/eM_uLzImEWM"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

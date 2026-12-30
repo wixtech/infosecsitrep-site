@@ -6,7 +6,19 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Top 4 Priority Actions — Dec 30, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-30.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-30.html</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] Validator Nu.Validator Checker Service RCE (CVE-2026-161211)&lt;/strong&gt; [PATCH BY JAN 1]: Upgrade Nu.Validator checker services to 26.12.22 using vnu.jar from GitHub releases (Maven Central is capped right now) before the Jan 1 FCEB remediation deadline, or block non-preset schema and preset values in both query strings and multipart POST bodies at a reverse proxy. (&lt;a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"&gt;github.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [NEW] CAREL boss Supervisors Weak Credentials (CVE-2026-149358)&lt;/strong&gt; [PATCH BY JAN 1]: Update CAREL boss, boss one, and boss micro to Service Pack 1.15.0+ and boss mini to SP 1.15.0 hotfix 20260501+ before Jan 1 (FCEB BOD 26-04 deadline), remove direct internet access (restrict boss 1.x TCP 8443), and audit device diagnostic logs for unexpected privileged logins. (&lt;a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory"&gt;cmslr.carel.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] Laravel Livewire Paginated Component RCE (GHSA-cj62-77f8-5j8p)&lt;/strong&gt; [UPGRADE NOW]: Upgrade livewire/livewire (4.3.2–4.4.13) to 4.4.14 or later immediately—no workaround exists—and rotate APP_KEY plus database, mail, and third-party config secrets if any exposed WithPagination component may have been targeted. (&lt;a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p"&gt;github.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] QEMU vhost-net Guest-to-Host VM Escape (CVE-2026-137688)&lt;/strong&gt; [MITIGATE, POWER CYCLE]: Disable vhost-net on untrusted or multi-tenant KVM/QEMU virtio-net interfaces via virsh edit (or apply vendor host patches as released), perform a full VM stop-and-start power cycle (in-guest reboot is insufficient), and confirm vhost=off. (&lt;a href="https://access.redhat.com/security/cve/CVE-2026-137688"&gt;access.redhat.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://cyberpress.org/microsoft-warns-ios-27-users/"&gt;Microsoft MC1603750: iOS 27 Connectivity Assist Bypasses Defender&lt;/a&gt; · &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-149407"&gt;Apache Syncope Default CMD Connector RCE (CVE-2026-149407)&lt;/a&gt; · &lt;a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/"&gt;Wyoming Declares Cyber Emergency (Fourth US State in December)&lt;/a&gt; · &lt;a href="https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/"&gt;Google Discloses Theft of Gemini 4 Hydrogen &amp;amp; Carbon Code&lt;/a&gt; · &lt;a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"&gt;Oscar Health Discloses Three Breaches Impacting 8.1M People&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/eM_uLzImEWM"&gt;https://youtube.com/shorts/eM_uLzImEWM&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Top 4 Priority Actions — Dec 29, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-29.html</link>
