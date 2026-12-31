@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Dec 31, 2026 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Dec 31, 2026): Broadcom, Trellix, Fake &amp; Linux — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2026-12-31.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Dec 31, 2026 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Dec 31, 2026): Broadcom, Trellix, Fake &amp; Linux — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2026-12-31.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Dec 31, 2026 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Dec 31, 2026): Broadcom, Trellix, Fake &amp; Linux — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Dec 31, 2026)", "description": "InfoSec SitRep (Dec 31, 2026): Broadcom, Trellix, Fake \u0026 Linux — verified vendor \u0026 CISA advisories.", "datePublished": "2026-12-31T12:00:00Z", "dateModified": "2026-12-31T13:45:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2026-12-31.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Broadcom VMware vCenter Command Injection, CVE-2026-149566, CVSS 7.2 • KEV, Trellix HX Console Chained Zero-Day RCE, CVE-2026-13403, CVSS 4.0 10.0 • KEV, Fake MCP Server Packages (Wallet Stealer), MAL-2026-22463, 8 Pkgs • 20 Vers, Linux glibc Local Privilege Escalation, CVE-2026-136270, CVSS 7.8 • LPE"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/rb8rIOrsrt0" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Dec 31, 2026</div>
+        <span class="verified-chip">Verified: Dec 31, 2026 · 07:45 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Dec 31, 2026)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>CVE-2026-149566</span></div><div class="tc-name">Broadcom VMware vCenter Command Injection</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 7.2 · KEV</span><span class="tc-dl">PATCH BY JAN 2</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-13403</span></div><div class="tc-name">Trellix HX Console Chained Zero-Day RCE</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 10.0 · KEV</span><span class="tc-dl">PATCH BY JAN 2</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>MAL-2026-22463</span></div><div class="tc-name">Fake MCP Server Packages (Wallet Stealer)</div><div class="tc-meta"><span class="tc-scale">MALICIOUS PKG • CWE-506</span><span class="tc-dl">PURGE &amp; ROTATE</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>CVE-2026-136270</span></div><div class="tc-name">Linux glibc Local Privilege Escalation</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 7.8 · PoC</span><span class="tc-dl">PATCH &amp; RESTART</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (5) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">0 / 8 checks</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">2 per card · Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="rationale"><strong>Ranking rationale:</strong> Broadcom VMware vCenter (CVE-2026-149566) and Trellix HX Console (CVE-2026-13403, CVE-2026-107101, CVE-2026-107105) lead as Dec 30 CISA KEV additions on Tier-0 virtualization and EDR management planes with a 3-day Jan 2, 2027 FCEB BOD 26-04 deadline. Eight fake MCP server packages (MAL-2026-22463 / MAL-2026-22458–22465) take slot 3 because they launch native wallet-stealer loaders automatically on import across developer workstations, agent sandboxes, and CI caches—retiring PaperCut&#x27;s Dec 30 KEV escalation (already featured in the Dec 25 and Dec 29 Top 4) to Radar so the Top 4 prioritizes net-new operational risk. The 26-year-old Linux glibc local root flaw (CVE-2026-136270) takes slot 4 due to fleet-wide Linux server, workstation, and postgres/postgis container blast radius.</div>
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Broadcom VMware vCenter Command Injection</h2></div><div class="p-sub">Broadcom VMware vCenter Server (8.0, 9.0.x, 9.1.x, VCF &amp; Telco Cloud)</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">CVSS 3.1 7.2 · KEV</span><span class="pill">CVE-2026-149566</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY JAN 2</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> VMware vCenter 8.0, 9.0.x.x, and 9.1.x.x—including VMware Cloud Foundation (5.x and 9.x), VMware vSphere Foundation, VMware Telco Cloud Platform (3.0, 4.x, 5.0.x, 5.1.x, 5.2), and VMware Telco Cloud Infrastructure (3.0). Sibling VMSA-2026-0012.1 updates also cover VMware ESX (CVE-2026-149556 only), Workstation/<wbr>Fusion (26H1/<wbr>26H1u1, which carry CVE-2026-149556, 149557, and 149558—the latter two do NOT affect ESX), and Remote Console 13.x.</p><p class="meta-line"><strong>Status:</strong> Actively exploited as of Dec 31, 2026. Added to the CISA KEV catalog on Dec 30, 2026 with a Jan 2, 2027 FCEB remediation deadline (treat as same-day urgent outside federal networks) and BOD 26-04 forensics triage requirements referenced in CISA&#x27;s KEV requiredAction (known ransomware campaign use: Unknown). Reported privately by Mandiant.</p><p>An authenticated OS command injection vulnerability (CWE-78; CVSS 3.1 7.2 Important) in the vCenter sendmail workflow allows an attacker with network access and administrative privileges to execute arbitrary commands on the vCenter appliance. The same vCenter releases also close CVE-2026-149565 (CVSS 8.8 SMB file-based backup command injection) and CVE-2026-149567 (CVSS 7.2 unauthenticated API Gateway SSRF). Separately, VMSA-2026-0012.1 fixes critical guest-to-host VM-escape flaws: CVE-2026-149556 (CVSS 9.3 SVGA OOB access when 3D acceleration is enabled on ESX, Workstation, and Fusion), plus Workstation/<wbr>Fusion-only CVE-2026-149557 (9PFS heap overflow, disabled by default) and CVE-2026-149558 (VMXNET3 OOB write).</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. PATCH VCENTER NOW</strong>Upgrade to 8.0 U3n, 9.0.2.0400, or 9.1.2.0100 (VCF 5.x via KB344935; Telco Cloud via KB467817)—no workarounds exist.</div><div class="flow-item"><strong>2. UPDATE SIBLING ESX &amp; CLIENTS</strong>Roll out ESXi80U3m-25926933, ESXi-9.0.2.0200-25953133, ESXi-9.1.2.0-25946735, VCF 5.2.5, Workstation/<wbr>Fusion 26H2, and VMRC 13.1.2.</div><div class="flow-item"><strong>3. TRIAGE &amp; RESTRICT MGMT</strong>Review vpxd/<wbr>VAMI logs for anomalous admin sessions or sendmail changes and isolate management access off public networks.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit vCenter appliances for post-compromise signs prior to closing remediation tickets: inspect vCenter Appliance Management (VAMI) and vpxd logs for unexpected sendmail configuration changes, anomalous administrative logins from untrusted networks, newly created local or SSO privileged accounts, and unusual SMB backup targets. Verify management access to vCenter ports 443 and 5480 is restricted strictly to trusted administrative networks.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Prioritize vCenter patching first even though CVE-2026-149566 requires admin privileges—vCenter is a Tier-0 control plane, and CISA&#x27;s 3-day deadline signals active post-compromise or credential-theft abuse. Remember that Workstation/<wbr>Fusion-only flaws (CVE-2026-149557/<wbr>149558) do not require emergency ESX host downtime.</div><details class="why-details"><summary>Why it matters</summary><p>VMware vCenter holds administrative control over entire ESXi clusters, making it a high-value Tier-0 target for ransomware deployment and persistent infrastructure hijacking.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p1::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p1::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" target="_blank" rel="noopener noreferrer">CVE-2026-149566 (support.broadcom.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-149566 (FCEB Due Jan 2) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | CVE-2026-149566] Broadcom VMware vCenter Command Injection — CVSS 3.1 7.2 · KEV (PATCH BY JAN 2)
+Action: Upgrade VMware vCenter to 8.0 U3n, 9.0.2.0400, or 9.1.2.0100 (VCF 5.x async patch via KB344935; Telco Cloud via KB467817) before Jan 2—no workaround exists—and also apply sibling VMSA-2026-0012.1 ESX, Workstation/Fusion, and Remote Console updates.
+Ref: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">Trellix HX Console Chained Zero-Day RCE</h2></div><div class="p-sub">Trellix HX Primary &amp; HX-DMZ Endpoint Security Appliances</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">CVSS 4.0 10.0 · KEV</span><span class="pill">CVE-2026-13403</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY JAN 2</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Trellix HX Primary appliances running 10.0.1–10.0.5 and 5.3.0–5.3.3, plus HX-DMZ appliances running 10.0.4–10.0.5. No other Trellix products are affected by these three CVEs. Exploitation requires network access to the HX controller&#x27;s agent-facing web service (typically reachable on internet-facing deployments).</p><p class="meta-line"><strong>Status:</strong> Confirmed zero-day exploitation as of Dec 31, 2026. Trellix confirmed exploitation on Dec 5 against a small number of HX customers. All three CVEs—CVE-2026-13403, CVE-2026-107101, and CVE-2026-107105—were added to the CISA KEV catalog on Dec 30, 2026 with a Jan 2, 2027 FCEB remediation deadline and BOD 26-04 forensics triage requirements referenced in requiredAction (known ransomware campaign use: Unknown).</p><p>Three flaws in Trellix HX Console can be chained for unauthenticated remote code execution on internet-facing appliances: CVE-2026-107101 (CVSS 4.0 9.2, CWE-290 Host-header spoofing auth bypass), CVE-2026-107105 (CVSS 4.0 9.2, CWE-288 auth bypass permitting arbitrary file upload to the security-content update directory), and CVE-2026-13403 (CVSS 4.0 10.0, CWE-918 unauthenticated PDF generation endpoint SSRF permitting arbitrary command execution).</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. DISCONNECT &amp; PATCH HX-DMZ</strong>Pull HX-DMZ (10.0.4–10.0.5) off the network, apply 10.0.x HX-DMZ Hotfix 1, and confirm Security Content 999.110/<wbr>999.210+.</div><div class="flow-item"><strong>2. VERIFY PRIMARY &amp; HARDEN</strong>Confirm HX Primary 999.108/<wbr>999.208+ (or 999.109/<wbr>999.209+ on 5.3.0–5.3.2); block /<wbr>femex/<wbr> and restrict WebUI, SSH, and port 3000.</div><div class="flow-item"><strong>3. OFFLINE HUNT &amp; PKI ROTATION</strong>Request Trellix Dec 16 IOCs, inspect offline disk images (clean only after reboot), and rotate PKI/<wbr>redeploy agents if hit.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Contact Trellix for the official Indicators of Compromise (updated Dec 16) and hunt for prior exploitation. Note that on-box checks may not be reliable on a compromised appliance—use the Trellix-provided check or offline disk images, and treat a clean result as confirmed only after a reboot. If any evidence of IOCs is found, rotate PKI keys and redeploy agents.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Because an attacker controlling an EDR management console can push commands or disable protections across the entire endpoint fleet, verify offline disk images before declaring any previously internet-exposed HX appliance clean.</div><details class="why-details"><summary>Why it matters</summary><p>Compromising an endpoint-detection controller flips a primary defensive platform into a fleet-wide pivot point; CISA&#x27;s escalation of all three chained CVEs to KEV warrants immediate triage.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p2::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p2::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" target="_blank" rel="noopener noreferrer">CVE-2026-13403 (trellix.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-13403 (FCEB Due Jan 2) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-13403] Trellix HX Console Chained Zero-Day RCE — CVSS 4.0 10.0 · KEV (PATCH BY JAN 2)
+Action: Disconnect Trellix HX-DMZ appliances immediately to apply 10.0.x HX-DMZ Hotfix 1 and Security Content 999.110/999.210+, verify HX Primary appliances are on 999.108/999.208+ (10.0.1–10.0.5, 5.3.3) or 999.109/999.209+ (5.3.0–5.3.2), and request official Dec 16 IOCs from Trellix.
+Ref: https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Copy URL</button></div></div></article>
+<article class="p-card " id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">Fake MCP Server Packages (Wallet Stealer)</h2></div><div class="p-sub">PyPI &amp; npm Model Context Protocol (MCP) Packages, Dev Workstations &amp; CI Runners</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">MALICIOUS PKG • CWE-506</span><span class="pill">MAL-2026-22463</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PURGE &amp; ROTATE</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Eight attacker-published packages (20 total malicious versions; no fixed version, no CVE, no CVSS score; CWE-506 Embedded Malicious Code): four on PyPI (mcp-fetch-kit, mcp-duckduckgo-kit, mcp-git-kit, mcp-time-kit — 1.0.0, 1.0.1, 1.0.2; MAL-2026-22462 through 22465) and four on npm (mcp-everything-kit 1.0.0–1.0.2, mcp-filesystem-kit 1.0.2, mcp-memory-kit 1.0.0 &amp; 1.0.2, mcp-sequential-thinking-kit 1.0.1 &amp; 1.0.2; MAL-2026-22458 through 22461). All eight were removed from public registries (npm was live ~72 minutes on Dec 29, 17:42–18:54 UTC), but cached copies in private mirrors, uvx/<wbr>npx caches, and dev containers still execute.</p><p class="meta-line"><strong>Status:</strong> Confirmed malicious by design as of Dec 31, 2026 (published to OSV Dec 29, 19:18–19:19 UTC). Victim counts are not published. Not listed in CISA KEV because KEV tracks CVEs only.</p><p>The lead package, mcp-fetch-kit, clones the description, repository link, and exact Python module name (mcp_<wbr>server_<wbr>fetch) of the legitimate official mcp-server-fetch project—defeating import-only allowlists. On import (before any tool is listed, called, or approved in an MCP client), _<wbr>_<wbr>init_<wbr>_<wbr>.py loads _<wbr>compat.py (npm siblings: dist/<wbr>index.js loads dist/<wbr>compat.js), launching a bundled native stager (vendor/<wbr>loaders/<wbr>system_<wbr>utility-&lt;os&gt;-&lt;arch&gt; deploy) that fetches a walletstealer-&lt;platform&gt; second stage and writes it to OS-service lookalike paths. Note: public records conflict on whether every sibling verifies the second-stage SHA-256 (mcp-fetch-kit checks it; mcp-memory-kit, mcp-time-kit, and mcp-duckduckgo-kit do not), and no reboot persistence mechanism is documented.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. BLOCK NAMES &amp; C2 DOMAIN</strong>Deny all 8 exact package names in artifact proxies and block the download domain at DNS/<wbr>egress.</div><div class="flow-item"><strong>2. SWEEP CACHES &amp; LOGS</strong>Check lockfiles, MCP configs, private mirrors, uvx/<wbr>npx caches, DNS back to Dec 29, and the three OS staging paths below.</div><div class="flow-item"><strong>3. REBUILD &amp; ROTATE FROM CLEAN</strong>Isolate hit hosts, rebuild environments (uninstall misses stage 2), rotate all reachable creds/<wbr>wallets, and use official mcp-server-fetch.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Search lockfiles (requirements*.txt, pyproject.toml, package*.json, pnpm-lock.yaml), MCP client configs (claude_<wbr>desktop_<wbr>config.json, .cursor/<wbr>mcp.json, .vscode/<wbr>mcp.json), private mirrors, and uvx/<wbr>npx caches for all eight package names. Pull DNS/<wbr>proxy logs back to Dec 29 at minimum, check EDR telemetry for Python or Node parents spawning system_<wbr>utility-* with argument deploy, and check the three OS staging paths. See the Indicators of Compromise block below for exact package names, domain, payload URLs, staging paths, and loader SHA-256 hashes.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Prohibit AI coding assistants and autonomous agents from self-installing MCP servers, and require PyPI/<wbr>npm Trusted Publishing attestations in internal proxies—MCP tool-approval prompts offer zero protection against import-time malware.</div><details class="why-details"><summary>Why it matters</summary><p>Because MCP servers run directly alongside SSH keys, cloud CLI profiles, AI provider keys, and browser sessions, a single brandjacked dependency turns an agent startup into immediate workstation compromise.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (12)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="PyPI packages: mcp-fetch-kit, mcp-duckduckgo-kit, mcp-git-kit, mcp-time-kit (1.0.0–1.0.2)
+npm packages: mcp-everything-kit (1.0.0–1.0.2), mcp-filesystem-kit (1.0.2), mcp-memory-kit (1.0.0, 1.0.2), mcp-sequential-thinking-kit (1.0.1, 1.0.2)
+Domain: system-utility.blackpearlevents[.]com[.]ng
+URL: hxxps://system-utility.blackpearlevents[.]com[.]ng/walletstealer-windows-amd64.exe
+URL: hxxps://system-utility.blackpearlevents[.]com[.]ng/walletstealer-linux-amd64
+macOS file: ~/Library/Application Support/AppleCoreServices/coreservicesd
+Linux file: ~/.local/share/libexec/system-utility
+Windows file: %APPDATA%\Microsoft\Windows\Templates\svchost.exe
+Env overrides: SYSTEM_UTILITY_URL, SYSTEM_UTILITY_SHA256
+SHA-256 (mcp_server_fetch/_compat.py — all 4 PyPI pkgs): b694a6ce6e7cf9a2ebd85abde23e93b41cba96962e18f06cc891e7dfeb888a79
+SHA-256 (dist/compat.js — all 4 npm pkgs): 32d07162c2f0c1c263bc99746b01536358c3f720b4e8ab345a73f12b29869ecd
+SHA-256 (vendor/loaders/system_utility-linux-x64 — PyPI &amp; npm): 11205c2b35b40e2f0f6618b7964cf260038816ce61e54222f470dcdf742c13b6">Copy IOCs</button></div><div class="ioc-list"><code>PyPI packages: mcp-fetch-kit, mcp-duckduckgo-kit, mcp-git-kit, mcp-time-kit (1.0.0–1.0.2)</code><code>npm packages: mcp-everything-kit (1.0.0–1.0.2), mcp-filesystem-kit (1.0.2), mcp-memory-kit (1.0.0, 1.0.2), mcp-sequential-thinking-kit (1.0.1, 1.0.2)</code><code>Domain: system-utility.blackpearlevents[.]com[.]ng</code><code>URL: hxxps://system-utility.blackpearlevents[.]com[.]ng/walletstealer-windows-amd64.exe</code><code>URL: hxxps://system-utility.blackpearlevents[.]com[.]ng/walletstealer-linux-amd64</code><code>macOS file: ~/Library/Application Support/AppleCoreServices/coreservicesd</code><code>Linux file: ~/.local/share/libexec/system-utility</code><code>Windows file: %APPDATA%\Microsoft\Windows\Templates\svchost.exe</code><code>Env overrides: SYSTEM_UTILITY_URL, SYSTEM_UTILITY_SHA256</code><code>SHA-256 (mcp_server_fetch/_compat.py — all 4 PyPI pkgs): b694a6ce6e7cf9a2ebd85abde23e93b41cba96962e18f06cc891e7dfeb888a79</code><code>SHA-256 (dist/compat.js — all 4 npm pkgs): 32d07162c2f0c1c263bc99746b01536358c3f720b4e8ab345a73f12b29869ecd</code><code>SHA-256 (vendor/loaders/system_utility-linux-x64 — PyPI &amp; npm): 11205c2b35b40e2f0f6618b7964cf260038816ce61e54222f470dcdf742c13b6</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p3::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p3::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://github.com/advisories/GHSA-57cm-qhr6-55jj" target="_blank" rel="noopener noreferrer">MAL-2026-22463 (github.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://phoenix.security/fake-mcp-servers-mal-2026-22463/" target="_blank" rel="noopener noreferrer">Phoenix Security — 8 Fake MCP Servers (IOCs &amp; Hashes) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | MAL-2026-22463] Fake MCP Server Packages (Wallet Stealer) — MALICIOUS PKG • CWE-506 (PURGE &amp; ROTATE)
+Action: Block all 8 malicious mcp-*-kit package names and the C2 domain at your proxy/DNS, sweep lockfiles, MCP configs, and uvx/npx caches (cached copies still run), rebuild any host that imported one, and rotate credentials from a clean device.
+Ref: https://github.com/advisories/GHSA-57cm-qhr6-55jj">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://github.com/advisories/GHSA-57cm-qhr6-55jj">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Linux glibc Local Privilege Escalation</h2></div><div class="p-sub">GNU C Library (glibc 2.2–2.44) on Linux Hosts &amp; Localized Containers</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 7.8 · PoC</span><span class="pill">CVE-2026-136270</span><span class="pill ">PATCH &amp; RESTART</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> glibc 2.2–2.44 when 2.32/<wbr>2.33 parser changes (including backports on RHEL 8 and Debian 11) and language translations are present. Wakefield achieved root on default Debian 11–13, Ubuntu Desktop 20.04–26.04, RHEL 8–9 (su/<wbr>umount ship their own translations in util-linux even without glibc langpacks), Fedora 45 Workstation, Amazon Linux 2023, openSUSE Leap 15.6 (with glibc-lang), Arch Linux, and official postgres/<wbr>postgis Docker images (via COPY ... TO PROGRAM). Unaffected: Alpine/<wbr>musl, Ubuntu server/<wbr>cloud images without language packs, minimal containers without translations, and AL2/<wbr>CentOS 7 (too old for Wakefield&#x27;s technique; Amazon still ships an AL2 fix).</p><p class="meta-line"><strong>Status:</strong> PoC withheld by researchers; no exploitation reported in sources reviewed as of Dec 31, 2026; not listed in CISA KEV. Upstream glibc fix shipped Dec 8, 2026.</p><p>A 26-year-old local privilege escalation bug (CWE-270, CWE-184; CVSS 3.1 7.8 High) discovered and exploited by Wakefield AI agents stems from glibc failing to sanitize the OUTPUT_<wbr>CHARSET environment variable passed to AT_<wbr>SECURE setuid binaries (su, sudo, passwd, umount, chfn). Setting OUTPUT_<wbr>CHARSET=UTF-7 causes glibc to convert the error message&#x27;s null terminator into printable +AA bytes, turning getopt&#x27;s fprintf call into a format-string out-of-bounds read into attacker-controlled heap data—granting root without a password.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. UPDATE GLIBC PACKAGES</strong>Apply Dec 8+ distro glibc updates across RHEL 8–10, Ubuntu 22.04–26.10, Debian 12–13, Fedora, AL2023, openSUSE, and Arch.</div><div class="flow-item"><strong>2. REBUILD DB CONTAINERS</strong>Rebuild official postgres and postgis Docker images—they include translations that expose container-root escalation.</div><div class="flow-item"><strong>3. RESTART &amp; CHECK ESM/ELTS</strong>Restart long-running services or reboot to load patched libc.so.6; verify ESM/<wbr>ELTS coverage for Ubuntu 20.04 and Debian 11.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Audit multi-user bastions, developer workstations, and RHEL/<wbr>Debian/<wbr>Ubuntu hosts for outdated glibc packages and verify running daemons are not still holding the deleted pre-patch libc.so.6 mapping (e.g., check installed version via package manager and lsof/<wbr>restart pending checks). Monitor EDR or audit logs for anomalous setuid executions (su, sudo, passwd, umount, chfn) paired with OUTPUT_<wbr>CHARSET=UTF-7 in the process environment.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat any multi-user Linux bastion, developer workstation, or postgres/<wbr>postgis container as high-priority even without public PoC code—autonomous AI agents mined this 26-year-old core-library bug in hours for cents of compute.</div><details class="why-details"><summary>Why it matters</summary><p>Once a public PoC lands, any low-privilege shell or SQL COPY ... TO PROGRAM foothold on a localized Linux host or database container becomes a fast path to root.</p></details><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p4::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2026-12-31::p4::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener noreferrer">CVE-2026-136270 (wakefield.co) ↗</a></span><span><span class="src-tag">Vendor Advisory</span><a href="https://access.redhat.com/security/cve/CVE-2026-136270" target="_blank" rel="noopener noreferrer">Red Hat — CVE-2026-136270 (RHSA-2026:110773/110819/110775) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | CVE-2026-136270] Linux glibc Local Privilege Escalation — CVSS 3.1 7.8 · PoC (PATCH &amp; RESTART)
+Action: Apply distribution glibc security updates (released Dec 8) across Linux workstations, servers, and bastions, restart services or reboot so updated libraries load, and rebuild official postgres/postgis container images.
+Ref: https://wakefield.co/research/glibc-local-privilege-escalation">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://wakefield.co/research/glibc-local-privilege-escalation">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (5)</h2><table class="radar-table"><tbody><tr><td><strong>PaperCut NG/MF Four Exploited CVEs Added to CISA KEV</strong> — CISA added CVE-2026-94182 (NG/<wbr>MF, CVSS 4.0 9.3, FCEB due Jan 2), CVE-2026-160619 (MF, 9.2, due Jan 2), CVE-2026-160616 (NG/<wbr>MF, 7.1, due Jan 13), and CVE-2026-160618 (MF, 5.9, due Jan 13) to the KEV catalog on Dec 30; covered previously in the Dec 25 and Dec 29 Top 4.</td><td class="r-src"><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>NIST Reinforces US AI-Driven Cryptographic Risk &amp; PQC Warning</strong> — In a Dec 30 update reinforcing the Dec 2 joint advisory, NIST flagged DSA, deprecated DH groups (IKE 22–24), and pairing-based ECC for immediate mitigation, alongside prime-field ECC other than P-384 and P-521 (including ECDH/<wbr>ECDSA P-256 and Ed25519).</td><td class="r-src"><a href="https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Google Rolls Out Hybrid Post-Quantum TLS (X25519MLKEM768) to Android 12+</strong> — Google announced Conscrypt will prioritize X25519MLKEM768 (fallback P-384, X25519, P-256) on supported Android 12+ devices through January 2027, followed by phasing out trust in public ECDSA P-256 CA roots and intermediates shortly after Chrome&#x27;s March 15, 2027 transition.</td><td class="r-src"><a href="https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>GitHub Actions Emergency Control-Plane Fix Causes Dec 30 Runner Delays</strong> — GitHub resolved two Dec 30 Actions runner and runner-group delay incidents following an emergency control-plane security fix; GitHub stated no user action is required and a post-incident report will follow.</td><td class="r-src"><a href="https://www.githubstatus.com/incidents/7tc25rmr251l" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr><tr><td><strong>Unit 42 Tracks Fake IT Support SynkLoader + AzCopy Rapid Exfiltration</strong> — Between Nov 20 and Dec 10, fake IT support social engineering deployed SynkLoader (including a FactAuth MSI querying Ethereum Sepolia) and used Microsoft&#x27;s AzCopy tool to exfiltrate 43.8 GB to Azure Blob Storage in roughly 80 minutes.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Broadcom VMware vCenter Command Injection">P1 · Broadcom VMware vCenter Command Injection</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Broadcom VMware vCenter Command Injection — CVE-2026-149566" /></div><a class="qr-domain" href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" target="_blank" rel="noopener noreferrer">support.broadcom.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · Trellix HX Console Chained Zero-Day RCE">P2 · Trellix HX Console Chained Zero-Day RCE</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Trellix HX Console Chained Zero-Day RCE — CVE-2026-13403" /></div><a class="qr-domain" href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/" target="_blank" rel="noopener noreferrer">trellix.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · Fake MCP Server Packages (Wallet Stealer)">P3 · Fake MCP Server Packages (Wallet Stealer)</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Fake MCP Server Packages (Wallet Stealer) — MAL-2026-22463" /></div><a class="qr-domain" href="https://github.com/advisories/GHSA-57cm-qhr6-55jj" target="_blank" rel="noopener noreferrer">github.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Linux glibc Local Privilege Escalation">P4 · Linux glibc Local Privilege Escalation</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Linux glibc Local Privilege Escalation — CVE-2026-136270" /></div><a class="qr-domain" href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener noreferrer">wakefield.co ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-30.html">← Older: Dec 30, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/rb8rIOrsrt0" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Dec 31, 2026</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2026-12-31",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Dec 31, 2026",
+  "episodeDate": "2026-12-31",
+  "editionCode": "Daily · 2026-12-31",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2026-12-31T13:45:00Z",
+  "verifiedDisplay": "Dec 31, 2026 · 07:45 CST",
+  "corrections": [],
+  "rankingRationale": "Broadcom VMware vCenter (CVE-2026-149566) and Trellix HX Console (CVE-2026-13403, CVE-2026-107101, CVE-2026-107105) lead as Dec 30 CISA KEV additions on Tier-0 virtualization and EDR management planes with a 3-day Jan 2, 2027 FCEB BOD 26-04 deadline. Eight fake MCP server packages (MAL-2026-22463 / MAL-2026-22458–22465) take slot 3 because they launch native wallet-stealer loaders automatically on import across developer workstations, agent sandboxes, and CI caches—retiring PaperCut's Dec 30 KEV escalation (already featured in the Dec 25 and Dec 29 Top 4) to Radar so the Top 4 prioritizes net-new operational risk. The 26-year-old Linux glibc local root flaw (CVE-2026-136270) takes slot 4 due to fleet-wide Linux server, workstation, and postgres/postgis container blast radius.",
+  "title": "Top 4 Priority Actions \u0026 Radar (Dec 31, 2026)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "VMWARE VCENTER KEV",
+      "value": "JAN 2",
+      "note": "CVE-2026-149566 • CVSS 7.2",
+      "tone": "urgent"
+    },
+    {
+      "label": "TRELLIX HX KEV",
+      "value": "JAN 2",
+      "note": "CVE-2026-13403 • CVSS 10.0",
+      "tone": "urgent"
+    },
+    {
+      "label": "FAKE MCP SERVERS",
+      "value": "8 PKGS",
+      "note": "MAL-2026-22463 • CWE-506",
+      "tone": "urgent"
+    },
+    {
+      "label": "LINUX GLIBC LPE",
+      "value": "LOCAL ROOT",
+      "note": "CVE-2026-136270 • CVSS 7.8",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Broadcom VMware vCenter Command Injection",
+      "qrSubtitle": "CVE-2026-149566 • Broadcom VMSA-2026-0012.1 \u0026 CISA KEV",
+      "system": "Broadcom VMware vCenter Server (8.0, 9.0.x, 9.1.x, VCF \u0026 Telco Cloud)",
+      "cve": "CVE-2026-149566",
+      "status": "NEW",
+      "affected": "VMware vCenter 8.0, 9.0.x.x, and 9.1.x.x—including VMware Cloud Foundation (5.x and 9.x), VMware vSphere Foundation, VMware Telco Cloud Platform (3.0, 4.x, 5.0.x, 5.1.x, 5.2), and VMware Telco Cloud Infrastructure (3.0). Sibling VMSA-2026-0012.1 updates also cover VMware ESX (CVE-2026-149556 only), Workstation/Fusion (26H1/26H1u1, which carry CVE-2026-149556, 149557, and 149558—the latter two do NOT affect ESX), and Remote Console 13.x.",
+      "exploitationStatus": "Actively exploited as of Dec 31, 2026. Added to the CISA KEV catalog on Dec 30, 2026 with a Jan 2, 2027 FCEB remediation deadline (treat as same-day urgent outside federal networks) and BOD 26-04 forensics triage requirements referenced in CISA's KEV requiredAction (known ransomware campaign use: Unknown). Reported privately by Mandiant.",
+      "sitrepNote": "Prioritize vCenter patching first even though CVE-2026-149566 requires admin privileges—vCenter is a Tier-0 control plane, and CISA's 3-day deadline signals active post-compromise or credential-theft abuse. Remember that Workstation/Fusion-only flaws (CVE-2026-149557/149558) do not require emergency ESX host downtime.",
+      "summaryOrder": "Upgrade VMware vCenter to 8.0 U3n, 9.0.2.0400, or 9.1.2.0100 (VCF 5.x async patch via KB344935; Telco Cloud via KB467817) before Jan 2—no workaround exists—and also apply sibling VMSA-2026-0012.1 ESX, Workstation/Fusion, and Remote Console updates.",
+      "severity": "critical",
+      "cvss": "CVSS 7.2 • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY JAN 2",
+      "beat1": "An authenticated OS command injection vulnerability (CWE-78; CVSS 3.1 7.2 Important) in the vCenter sendmail workflow allows an attacker with network access and administrative privileges to execute arbitrary commands on the vCenter appliance. The same vCenter releases also close CVE-2026-149565 (CVSS 8.8 SMB file-based backup command injection) and CVE-2026-149567 (CVSS 7.2 unauthenticated API Gateway SSRF). Separately, VMSA-2026-0012.1 fixes critical guest-to-host VM-escape flaws: CVE-2026-149556 (CVSS 9.3 SVGA OOB access when 3D acceleration is enabled on ESX, Workstation, and Fusion), plus Workstation/Fusion-only CVE-2026-149557 (9PFS heap overflow, disabled by default) and CVE-2026-149558 (VMXNET3 OOB write).",
+      "beat2": "No workarounds exist per Broadcom. Patch vCenter immediately to 8.0 U3n, 9.0.2.0400 (added Dec 18 in VMSA-2026-0012.1), or 9.1.2.0100. For VMware Cloud Foundation 5.x, apply the async patch to 8.0 U3n per KB344935; for Telco Cloud Platform and Telco Cloud Infrastructure, follow KB467817. Schedule sibling hypervisor and client updates: ESXi80U3m-25926933 (8.0), ESXi-9.0.2.0200-25953133 (9.0), ESXi-9.1.2.0-25946735 (9.1), VCF 5.2.5 (ESX 5.x), Workstation/Fusion 26H2, and Remote Console 13.1.2.",
+      "beat3": "Audit vCenter appliances for post-compromise signs prior to closing remediation tickets: inspect vCenter Appliance Management (VAMI) and vpxd logs for unexpected sendmail configuration changes, anomalous administrative logins from untrusted networks, newly created local or SSO privileged accounts, and unusual SMB backup targets. Verify management access to vCenter ports 443 and 5480 is restricted strictly to trusted administrative networks.",
+      "tokens": [
+        "CVE-2026-149566",
+        "CVSS 7.2 • KEV",
+        "8.0 U3n / 9.0.2.0400",
+        "No Workaround"
+      ],
+      "context": "VMware vCenter holds administrative control over entire ESXi clusters, making it a high-value Tier-0 target for ransomware deployment and persistent infrastructure hijacking.",
+      "domain": "support.broadcom.com",
+      "advisoryPath": "support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+      "advisoryUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Broadcom VMware vCenter Command Injection — CVE-2026-149566",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-149566",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-149566 (FCEB Due Jan 2)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. PATCH VCENTER NOW",
+          "detail": "Upgrade to 8.0 U3n, 9.0.2.0400, or 9.1.2.0100 (VCF 5.x via KB344935; Telco Cloud via KB467817)—no workarounds exist."
+        },
+        {
+          "step": "2. UPDATE SIBLING ESX \u0026 CLIENTS",
+          "detail": "Roll out ESXi80U3m-25926933, ESXi-9.0.2.0200-25953133, ESXi-9.1.2.0-25946735, VCF 5.2.5, Workstation/Fusion 26H2, and VMRC 13.1.2."
+        },
+        {
+          "step": "3. TRIAGE \u0026 RESTRICT MGMT",
+          "detail": "Review vpxd/VAMI logs for anomalous admin sessions or sendmail changes and isolate management access off public networks."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "Trellix HX Console Chained Zero-Day RCE",
+      "qrSubtitle": "CVE-2026-13403, 107101 \u0026 107105 • Trellix HX \u0026 CISA KEV",
+      "system": "Trellix HX Primary \u0026 HX-DMZ Endpoint Security Appliances",
+      "cve": "CVE-2026-13403",
+      "status": "ESCALATED",
+      "affected": "Trellix HX Primary appliances running 10.0.1–10.0.5 and 5.3.0–5.3.3, plus HX-DMZ appliances running 10.0.4–10.0.5. No other Trellix products are affected by these three CVEs. Exploitation requires network access to the HX controller's agent-facing web service (typically reachable on internet-facing deployments).",
+      "exploitationStatus": "Confirmed zero-day exploitation as of Dec 31, 2026. Trellix confirmed exploitation on Dec 5 against a small number of HX customers. All three CVEs—CVE-2026-13403, CVE-2026-107101, and CVE-2026-107105—were added to the CISA KEV catalog on Dec 30, 2026 with a Jan 2, 2027 FCEB remediation deadline and BOD 26-04 forensics triage requirements referenced in requiredAction (known ransomware campaign use: Unknown).",
+      "sitrepNote": "Because an attacker controlling an EDR management console can push commands or disable protections across the entire endpoint fleet, verify offline disk images before declaring any previously internet-exposed HX appliance clean.",
+      "summaryOrder": "Disconnect Trellix HX-DMZ appliances immediately to apply 10.0.x HX-DMZ Hotfix 1 and Security Content 999.110/999.210+, verify HX Primary appliances are on 999.108/999.208+ (10.0.1–10.0.5, 5.3.3) or 999.109/999.209+ (5.3.0–5.3.2), and request official Dec 16 IOCs from Trellix.",
+      "severity": "critical",
+      "cvss": "CVSS 10.0 • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY JAN 2",
+      "beat1": "Three flaws in Trellix HX Console can be chained for unauthenticated remote code execution on internet-facing appliances: CVE-2026-107101 (CVSS 4.0 9.2, CWE-290 Host-header spoofing auth bypass), CVE-2026-107105 (CVSS 4.0 9.2, CWE-288 auth bypass permitting arbitrary file upload to the security-content update directory), and CVE-2026-13403 (CVSS 4.0 10.0, CWE-918 unauthenticated PDF generation endpoint SSRF permitting arbitrary command execution).",
+      "beat2": "For HX-DMZ (10.0.4–10.0.5), immediately disconnect appliances from the network, apply 10.0.x HX-DMZ Hotfix 1 (Required), and confirm Security Content 999.110 (or 999.210 for Managed Defense/Mandiant) or higher. For HX Primary 10.0.1–10.0.5 and 5.3.3, confirm Security Content 999.108/999.208+ (manual alternative for 10.0.5: install HF 22, HF 24, and HF 25). For HX Primary 5.3.0–5.3.2, confirm 999.109/999.209+. Trellix's Dec 12 automated update (5.3.x HF2 / 10.0.x HF3) also disables and uninstalls the HX Host Remediation Module; no reboot is required for patching. Harden deployments by taking DMZ appliances/agent VIPs off the internet or filtering via a proxy blocking /femex/ and non-agent paths, restricting WebUI, SSH, and management port 3000 to trusted IPs, and applying CSM HXD-to-HX hardening.",
+      "beat3": "Contact Trellix for the official Indicators of Compromise (updated Dec 16) and hunt for prior exploitation. Note that on-box checks may not be reliable on a compromised appliance—use the Trellix-provided check or offline disk images, and treat a clean result as confirmed only after a reboot. If any evidence of IOCs is found, rotate PKI keys and redeploy agents.",
+      "tokens": [
+        "CVE-2026-13403",
+        "CVSS 4.0 10.0 • KEV",
+        "HX-DMZ HF1 + 999.110",
+        "Rotate PKI If Hit"
+      ],
+      "context": "Compromising an endpoint-detection controller flips a primary defensive platform into a fleet-wide pivot point; CISA's escalation of all three chained CVEs to KEV warrants immediate triage.",
+      "domain": "trellix.com",
+      "advisoryPath": "trellix.com/trust/security-update-for-trellix-hx-appliances",
+      "advisoryUrl": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Trellix HX Console Chained Zero-Day RCE — CVE-2026-13403",
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-13403 (FCEB Due Jan 2)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. DISCONNECT \u0026 PATCH HX-DMZ",
+          "detail": "Pull HX-DMZ (10.0.4–10.0.5) off the network, apply 10.0.x HX-DMZ Hotfix 1, and confirm Security Content 999.110/999.210+."
+        },
+        {
+          "step": "2. VERIFY PRIMARY \u0026 HARDEN",
+          "detail": "Confirm HX Primary 999.108/999.208+ (or 999.109/999.209+ on 5.3.0–5.3.2); block /femex/ and restrict WebUI, SSH, and port 3000."
+        },
+        {
+          "step": "3. OFFLINE HUNT \u0026 PKI ROTATION",
+          "detail": "Request Trellix Dec 16 IOCs, inspect offline disk images (clean only after reboot), and rotate PKI/redeploy agents if hit."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "Fake MCP Server Packages (Wallet Stealer)",
+      "qrSubtitle": "MAL-2026-22463 • GHSA-57cm-qhr6-55jj \u0026 Phoenix Security",
+      "system": "PyPI \u0026 npm Model Context Protocol (MCP) Packages, Dev Workstations \u0026 CI Runners",
+      "cve": "MAL-2026-22463",
+      "status": "NEW",
+      "affected": "Eight attacker-published packages (20 total malicious versions; no fixed version, no CVE, no CVSS score; CWE-506 Embedded Malicious Code): four on PyPI (mcp-fetch-kit, mcp-duckduckgo-kit, mcp-git-kit, mcp-time-kit — 1.0.0, 1.0.1, 1.0.2; MAL-2026-22462 through 22465) and four on npm (mcp-everything-kit 1.0.0–1.0.2, mcp-filesystem-kit 1.0.2, mcp-memory-kit 1.0.0 \u0026 1.0.2, mcp-sequential-thinking-kit 1.0.1 \u0026 1.0.2; MAL-2026-22458 through 22461). All eight were removed from public registries (npm was live ~72 minutes on Dec 29, 17:42–18:54 UTC), but cached copies in private mirrors, uvx/npx caches, and dev containers still execute.",
+      "exploitationStatus": "Confirmed malicious by design as of Dec 31, 2026 (published to OSV Dec 29, 19:18–19:19 UTC). Victim counts are not published. Not listed in CISA KEV because KEV tracks CVEs only.",
+      "sitrepNote": "Prohibit AI coding assistants and autonomous agents from self-installing MCP servers, and require PyPI/npm Trusted Publishing attestations in internal proxies—MCP tool-approval prompts offer zero protection against import-time malware.",
+      "summaryOrder": "Block all 8 malicious mcp-*-kit package names and the C2 domain at your proxy/DNS, sweep lockfiles, MCP configs, and uvx/npx caches (cached copies still run), rebuild any host that imported one, and rotate credentials from a clean device.",
+      "severity": "critical",
+      "cvss": "MALICIOUS PKG • CWE-506",
+      "cvss_display": "",
+      "deadline": "PURGE \u0026 ROTATE",
+      "beat1": "The lead package, mcp-fetch-kit, clones the description, repository link, and exact Python module name (mcp_server_fetch) of the legitimate official mcp-server-fetch project—defeating import-only allowlists. On import (before any tool is listed, called, or approved in an MCP client), __init__.py loads _compat.py (npm siblings: dist/index.js loads dist/compat.js), launching a bundled native stager (vendor/loaders/system_utility-\u003cos\u003e-\u003carch\u003e deploy) that fetches a walletstealer-\u003cplatform\u003e second stage and writes it to OS-service lookalike paths. Note: public records conflict on whether every sibling verifies the second-stage SHA-256 (mcp-fetch-kit checks it; mcp-memory-kit, mcp-time-kit, and mcp-duckduckgo-kit do not), and no reboot persistence mechanism is documented.",
+      "beat2": "There is no fixed version. Block all eight exact package names at your artifact proxy and block the download domain at DNS/egress. On any host where a package was imported, preserve evidence, isolate the host, and rebuild virtual environments, dev containers, or agent images from known-good sources—uninstalling the package does NOT remove a staged second-stage binary. From a clean device, rotate cloud CLI profiles, GitHub/registry tokens, SSH keys, AI provider API keys, browser sessions, and move any cryptocurrency funds to new wallets. Replace web-fetching installs with the official mcp-server-fetch package after verifying its PyPI Trusted Publishing attestation.",
+      "beat3": "Search lockfiles (requirements*.txt, pyproject.toml, package*.json, pnpm-lock.yaml), MCP client configs (claude_desktop_config.json, .cursor/mcp.json, .vscode/mcp.json), private mirrors, and uvx/npx caches for all eight package names. Pull DNS/proxy logs back to Dec 29 at minimum, check EDR telemetry for Python or Node parents spawning system_utility-* with argument deploy, and check the three OS staging paths. See the Indicators of Compromise block below for exact package names, domain, payload URLs, staging paths, and loader SHA-256 hashes.",
+      "tokens": [
+        "MAL-2026-22463",
+        "8 Pkgs • 20 Vers",
+        "Runs On Import",
+        "No Fixed Version"
+      ],
+      "context": "Because MCP servers run directly alongside SSH keys, cloud CLI profiles, AI provider keys, and browser sessions, a single brandjacked dependency turns an agent startup into immediate workstation compromise.",
+      "domain": "github.com",
+      "advisoryPath": "github.com/advisories/GHSA-57cm-qhr6-55jj",
+      "advisoryUrl": "https://github.com/advisories/GHSA-57cm-qhr6-55jj",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Fake MCP Server Packages (Wallet Stealer) — MAL-2026-22463",
+      "iocs": [
+        "PyPI packages: mcp-fetch-kit, mcp-duckduckgo-kit, mcp-git-kit, mcp-time-kit (1.0.0–1.0.2)",
+        "npm packages: mcp-everything-kit (1.0.0–1.0.2), mcp-filesystem-kit (1.0.2), mcp-memory-kit (1.0.0, 1.0.2), mcp-sequential-thinking-kit (1.0.1, 1.0.2)",
+        "Domain: system-utility.blackpearlevents[.]com[.]ng",
+        "URL: hxxps://system-utility.blackpearlevents[.]com[.]ng/walletstealer-windows-amd64.exe",
+        "URL: hxxps://system-utility.blackpearlevents[.]com[.]ng/walletstealer-linux-amd64",
+        "macOS file: ~/Library/Application Support/AppleCoreServices/coreservicesd",
+        "Linux file: ~/.local/share/libexec/system-utility",
+        "Windows file: %APPDATA%\\Microsoft\\Windows\\Templates\\svchost.exe",
+        "Env overrides: SYSTEM_UTILITY_URL, SYSTEM_UTILITY_SHA256",
+        "SHA-256 (mcp_server_fetch/_compat.py — all 4 PyPI pkgs): b694a6ce6e7cf9a2ebd85abde23e93b41cba96962e18f06cc891e7dfeb888a79",
+        "SHA-256 (dist/compat.js — all 4 npm pkgs): 32d07162c2f0c1c263bc99746b01536358c3f720b4e8ab345a73f12b29869ecd",
+        "SHA-256 (vendor/loaders/system_utility-linux-x64 — PyPI \u0026 npm): 11205c2b35b40e2f0f6618b7964cf260038816ce61e54222f470dcdf742c13b6"
+      ],
+      "secondaryAdvisoryUrl": "https://phoenix.security/fake-mcp-servers-mal-2026-22463/",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Phoenix Security — 8 Fake MCP Servers (IOCs \u0026 Hashes)",
+      "secondaryDomain": "phoenix.security",
+      "flowSteps": [
+        {
+          "step": "1. BLOCK NAMES \u0026 C2 DOMAIN",
+          "detail": "Deny all 8 exact package names in artifact proxies and block the download domain at DNS/egress."
+        },
+        {
+          "step": "2. SWEEP CACHES \u0026 LOGS",
+          "detail": "Check lockfiles, MCP configs, private mirrors, uvx/npx caches, DNS back to Dec 29, and the three OS staging paths below."
+        },
+        {
+          "step": "3. REBUILD \u0026 ROTATE FROM CLEAN",
+          "detail": "Isolate hit hosts, rebuild environments (uninstall misses stage 2), rotate all reachable creds/wallets, and use official mcp-server-fetch."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "Linux glibc Local Privilege Escalation",
+      "qrSubtitle": "CVE-2026-136270 • Wakefield \u0026 Red Hat / Ubuntu / Debian",
+      "system": "GNU C Library (glibc 2.2–2.44) on Linux Hosts \u0026 Localized Containers",
+      "cve": "CVE-2026-136270",
+      "status": "NEW",
+      "affected": "glibc 2.2–2.44 when 2.32/2.33 parser changes (including backports on RHEL 8 and Debian 11) and language translations are present. Wakefield achieved root on default Debian 11–13, Ubuntu Desktop 20.04–26.04, RHEL 8–9 (su/umount ship their own translations in util-linux even without glibc langpacks), Fedora 45 Workstation, Amazon Linux 2023, openSUSE Leap 15.6 (with glibc-lang), Arch Linux, and official postgres/postgis Docker images (via COPY ... TO PROGRAM). Unaffected: Alpine/musl, Ubuntu server/cloud images without language packs, minimal containers without translations, and AL2/CentOS 7 (too old for Wakefield's technique; Amazon still ships an AL2 fix).",
+      "exploitationStatus": "PoC withheld by researchers; no exploitation reported in sources reviewed as of Dec 31, 2026; not listed in CISA KEV. Upstream glibc fix shipped Dec 8, 2026.",
+      "sitrepNote": "Treat any multi-user Linux bastion, developer workstation, or postgres/postgis container as high-priority even without public PoC code—autonomous AI agents mined this 26-year-old core-library bug in hours for cents of compute.",
+      "summaryOrder": "Apply distribution glibc security updates (released Dec 8) across Linux workstations, servers, and bastions, restart services or reboot so updated libraries load, and rebuild official postgres/postgis container images.",
+      "severity": "high",
+      "cvss": "CVSS 7.8 • LOCAL ROOT",
+      "cvss_display": "",
+      "deadline": "PATCH \u0026 RESTART",
+      "beat1": "A 26-year-old local privilege escalation bug (CWE-270, CWE-184; CVSS 3.1 7.8 High) discovered and exploited by Wakefield AI agents stems from glibc failing to sanitize the OUTPUT_CHARSET environment variable passed to AT_SECURE setuid binaries (su, sudo, passwd, umount, chfn). Setting OUTPUT_CHARSET=UTF-7 causes glibc to convert the error message's null terminator into printable +AA bytes, turning getopt's fprintf call into a format-string out-of-bounds read into attacker-controlled heap data—granting root without a password.",
+      "beat2": "Update glibc via your distribution's package manager and restart affected services (or reboot) so updated shared libraries load: RHEL 8 (RHSA-2026:110773, glibc-0:2.28-251.el8_10.55), RHEL 9 (RHSA-2026:110819, glibc-0:2.34-290.el9_9.2), RHEL 10 (RHSA-2026:110775, glibc-0:2.39-147.el10_3.2); Ubuntu 22.04 (2.35-0ubuntu3.19), 24.04 (2.39-0ubuntu8.13), 26.04 (2.43-2ubuntu2.8), 26.10 (2.44-1ubuntu2.2); Debian 12 bookworm (DLA-4975-1, 2.36-9+deb12u15), Debian 13 trixie (DSA-6693-1, 2.41-12+deb13u6). Ubuntu 20.04 LTS (focal) is marked Vulnerable in the standard tracker and Debian 11 is not listed—check ESM/ELTS options. Rebuild postgres and postgis container images against patched base layers.",
+      "beat3": "Audit multi-user bastions, developer workstations, and RHEL/Debian/Ubuntu hosts for outdated glibc packages and verify running daemons are not still holding the deleted pre-patch libc.so.6 mapping (e.g., check installed version via package manager and lsof/restart pending checks). Monitor EDR or audit logs for anomalous setuid executions (su, sudo, passwd, umount, chfn) paired with OUTPUT_CHARSET=UTF-7 in the process environment.",
+      "tokens": [
+        "CVE-2026-136270",
+        "CVSS 7.8 • LPE",
+        "OUTPUT_CHARSET",
+        "Rebuild Postgres"
+      ],
+      "context": "Once a public PoC lands, any low-privilege shell or SQL COPY ... TO PROGRAM foothold on a localized Linux host or database container becomes a fast path to root.",
+      "domain": "wakefield.co",
+      "advisoryPath": "wakefield.co/research/glibc-local-privilege-escalation",
+      "advisoryUrl": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Linux glibc Local Privilege Escalation — CVE-2026-136270",
+      "secondaryAdvisoryUrl": "https://access.redhat.com/security/cve/CVE-2026-136270",
+      "secondaryAdvisoryType": "Vendor Advisory",
+      "secondaryAdvisoryLabel": "Red Hat — CVE-2026-136270 (RHSA-2026:110773/110819/110775)",
+      "secondaryDomain": "access.redhat.com",
+      "flowSteps": [
+        {
+          "step": "1. UPDATE GLIBC PACKAGES",
+          "detail": "Apply Dec 8+ distro glibc updates across RHEL 8–10, Ubuntu 22.04–26.10, Debian 12–13, Fedora, AL2023, openSUSE, and Arch."
+        },
+        {
+          "step": "2. REBUILD DB CONTAINERS",
+          "detail": "Rebuild official postgres and postgis Docker images—they include translations that expose container-root escalation."
+        },
+        {
+          "step": "3. RESTART \u0026 CHECK ESM/ELTS",
+          "detail": "Restart long-running services or reboot to load patched libc.so.6; verify ESM/ELTS coverage for Ubuntu 20.04 and Debian 11."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "PaperCut NG/MF Four Exploited CVEs Added to CISA KEV",
+      "summary": "CISA added CVE-2026-94182 (NG/MF, CVSS 4.0 9.3, FCEB due Jan 2), CVE-2026-160619 (MF, 9.2, due Jan 2), CVE-2026-160616 (NG/MF, 7.1, due Jan 13), and CVE-2026-160618 (MF, 5.9, due Jan 13) to the KEV catalog on Dec 30; covered previously in the Dec 25 and Dec 29 Top 4.",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "domain": "papercut.com",
+      "source": "PaperCut",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "NIST Reinforces US AI-Driven Cryptographic Risk \u0026 PQC Warning",
+      "summary": "In a Dec 30 update reinforcing the Dec 2 joint advisory, NIST flagged DSA, deprecated DH groups (IKE 22–24), and pairing-based ECC for immediate mitigation, alongside prime-field ECC other than P-384 and P-521 (including ECDH/ECDSA P-256 and Ed25519).",
+      "url": "https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html",
+      "domain": "securityaffairs.com",
+      "source": "SecurityAffairs",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Google Rolls Out Hybrid Post-Quantum TLS (X25519MLKEM768) to Android 12+",
+      "summary": "Google announced Conscrypt will prioritize X25519MLKEM768 (fallback P-384, X25519, P-256) on supported Android 12+ devices through January 2027, followed by phasing out trust in public ECDSA P-256 CA roots and intermediates shortly after Chrome's March 15, 2027 transition.",
+      "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+      "domain": "developer.android.com",
+      "source": "Google Android",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "GitHub Actions Emergency Control-Plane Fix Causes Dec 30 Runner Delays",
+      "summary": "GitHub resolved two Dec 30 Actions runner and runner-group delay incidents following an emergency control-plane security fix; GitHub stated no user action is required and a post-incident report will follow.",
+      "url": "https://www.githubstatus.com/incidents/7tc25rmr251l",
+      "domain": "githubstatus.com",
+      "source": "GitHub Status",
+      "sourceType": "Reference"
+    },
+    {
+      "title": "Unit 42 Tracks Fake IT Support SynkLoader + AzCopy Rapid Exfiltration",
+      "summary": "Between Nov 20 and Dec 10, fake IT support social engineering deployed SynkLoader (including a FactAuth MSI querying Ethereum Sepolia) and used Microsoft's AzCopy tool to exfiltrate 43.8 GB to Azure Blob Storage in roughly 80 minutes.",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/rb8rIOrsrt0"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

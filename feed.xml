@@ -6,7 +6,19 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Top 4 Priority Actions — Dec 31, 2026</title>
+      <link>https://infosecsitrep.com/episodes/2026-12-31.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2026-12-31.html</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] Broadcom VMware vCenter Command Injection (CVE-2026-149566)&lt;/strong&gt; [PATCH BY JAN 2]: Upgrade VMware vCenter to 8.0 U3n, 9.0.2.0400, or 9.1.2.0100 (VCF 5.x async patch via KB344935; Telco Cloud via KB467817) before Jan 2—no workaround exists—and also apply sibling VMSA-2026-0012.1 ESX, Workstation/Fusion, and Remote Console updates. (&lt;a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"&gt;support.broadcom.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [ESCALATED] Trellix HX Console Chained Zero-Day RCE (CVE-2026-13403)&lt;/strong&gt; [PATCH BY JAN 2]: Disconnect Trellix HX-DMZ appliances immediately to apply 10.0.x HX-DMZ Hotfix 1 and Security Content 999.110/999.210+, verify HX Primary appliances are on 999.108/999.208+ (10.0.1–10.0.5, 5.3.3) or 999.109/999.209+ (5.3.0–5.3.2), and request official Dec 16 IOCs from Trellix. (&lt;a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/"&gt;trellix.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] Fake MCP Server Packages (Wallet Stealer) (MAL-2026-22463)&lt;/strong&gt; [PURGE &amp;amp; ROTATE]: Block all 8 malicious mcp-*-kit package names and the C2 domain at your proxy/DNS, sweep lockfiles, MCP configs, and uvx/npx caches (cached copies still run), rebuild any host that imported one, and rotate credentials from a clean device. (&lt;a href="https://github.com/advisories/GHSA-57cm-qhr6-55jj"&gt;github.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] Linux glibc Local Privilege Escalation (CVE-2026-136270)&lt;/strong&gt; [PATCH &amp;amp; RESTART]: Apply distribution glibc security updates (released Dec 8) across Linux workstations, servers, and bastions, restart services or reboot so updated libraries load, and rebuild official postgres/postgis container images. (&lt;a href="https://wakefield.co/research/glibc-local-privilege-escalation"&gt;wakefield.co&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"&gt;PaperCut NG/MF Four Exploited CVEs Added to CISA KEV&lt;/a&gt; · &lt;a href="https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html"&gt;NIST Reinforces US AI-Driven Cryptographic Risk &amp;amp; PQC Warning&lt;/a&gt; · &lt;a href="https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"&gt;Google Rolls Out Hybrid Post-Quantum TLS (X25519MLKEM768) to Android 12+&lt;/a&gt; · &lt;a href="https://www.githubstatus.com/incidents/7tc25rmr251l"&gt;GitHub Actions Emergency Control-Plane Fix Causes Dec 30 Runner Delays&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/"&gt;Unit 42 Tracks Fake IT Support SynkLoader + AzCopy Rapid Exfiltration&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/rb8rIOrsrt0"&gt;https://youtube.com/shorts/rb8rIOrsrt0&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Top 4 Priority Actions — Dec 30, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-30.html</link>
