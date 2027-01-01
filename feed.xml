@@ -6,7 +6,19 @@
     <atom:link href="https://infosecsitrep.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Information Security Situation Report — actionable daily cybersecurity briefings, ranked priority actions, and verified vendor &amp; CISA advisory links. AI-generated, human-verified.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Top 4 Priority Actions — Jan 1, 2027</title>
+      <link>https://infosecsitrep.com/episodes/2027-01-01.html</link>
+      <guid isPermaLink="true">https://infosecsitrep.com/episodes/2027-01-01.html</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;strong&gt;1. [NEW] Foxit Admin Console Breach &amp;amp; Entra ID Abuse (FOXIT • ENTRA ID)&lt;/strong&gt; [REVOKE SECRETS]: Delete all Foxit directory synchronization client secrets in Microsoft Entra ID (including older and replacement secrets), pause sync until Foxit gives an all-clear, review SAML SSO separately, and hunt service principal sign-ins for 149.88.98.71. (&lt;a href="https://www.foxit.com/support/security-advisories/"&gt;foxit.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. [ESCALATED] HaloPSA &amp;#x27;Halo2Shell&amp;#x27; CISA KEV Escalation (CVE-2026-160777)&lt;/strong&gt; [PATCH BY JAN 3]: Take unpatched self-hosted HaloPSA, HaloITSM, and HaloCRM servers offline (or block POST /api/Tickets and POST /api/kbarticle/vote at the WAF), preserve IIS logs and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), and run Halo&amp;#x27;s compromise checks before Jan 3. (&lt;a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"&gt;status.haloservicesolutions.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. [NEW] d0wnp0ur iOS 27 Safari Exploit Kit (CVE-2026-132519)&lt;/strong&gt; [UPDATE TO 27.3.1+]: Push iOS/iPadOS 27.3.1+ (minimum 27.3; 26.7.4+ for legacy iPads) through supervised MDM, gate unpatched 27.0–27.2.1 BYOD devices via Conditional Access, enable Lockdown Mode for high-risk targets, and audit CSP/third-party scripts on corporate web properties. (&lt;a href="https://support.apple.com/en-us/150141"&gt;support.apple.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. [NEW] Adoptium CI Bot Compromise (ADOPTIUM #4634)&lt;/strong&gt; [VERIFY &amp;amp; PAUSE APT]: Pause installs and upgrades from packages.adoptium.net APT, verify any Temurin archive downloaded since Dec 24 (12:49 UTC) against GPG and SHA-256, enable verify-signature and force-download on actions/setup-java@v6, and quarantine post-Dec 24 caches. (&lt;a href="https://github.com/adoptium/infrastructure/issues/4634"&gt;github.com&lt;/a&gt;)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Also on Our Radar:&lt;/strong&gt; &lt;a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html"&gt;Virginia Declares Cyber State of Emergency (EO 27)&lt;/a&gt; · &lt;a href="https://status.zerotier.com/posts/details/PEAUZTB"&gt;ZeroTier Discloses Legacy Central Zero-Day Breach&lt;/a&gt; · &lt;a href="https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/"&gt;Vail Resorts Leak Verified at 8.9M Unique Emails by HIBP&lt;/a&gt; · &lt;a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"&gt;Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon &amp;amp; Neon&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Watch the 2-minute YouTube Short: &lt;a href="https://youtube.com/shorts/zaXCwFxfeZE"&gt;https://youtube.com/shorts/zaXCwFxfeZE&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Top 4 Priority Actions — Dec 31, 2026</title>
       <link>https://infosecsitrep.com/episodes/2026-12-31.html</link>

@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoSec SitRep — Jan 1, 2027 | Show Notes | infosecsitrep.com</title>
+  <meta name="description" content="InfoSec SitRep (Jan 1, 2027): Foxit, HaloPSA, d0wnp0ur &amp; Adoptium — verified vendor &amp; CISA advisories.">
+  <link rel="canonical" href="https://infosecsitrep.com/episodes/2027-01-01.html">
+  <link rel="alternate" type="application/rss+xml" title="InfoSec SitRep — Daily Cybersecurity Briefings" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InfoSec SitRep">
+  <meta property="og:title" content="InfoSec SitRep — Jan 1, 2027 | Show Notes | infosecsitrep.com">
+  <meta property="og:description" content="InfoSec SitRep (Jan 1, 2027): Foxit, HaloPSA, d0wnp0ur &amp; Adoptium — verified vendor &amp; CISA advisories.">
+  <meta property="og:url" content="https://infosecsitrep.com/episodes/2027-01-01.html">
+  <meta property="og:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InfoSec SitRep — Jan 1, 2027 | Show Notes | infosecsitrep.com">
+  <meta name="twitter:description" content="InfoSec SitRep (Jan 1, 2027): Foxit, HaloPSA, d0wnp0ur &amp; Adoptium — verified vendor &amp; CISA advisories.">
+  <meta name="twitter:image" content="https://infosecsitrep.com/assets/og-card.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Top 4 Priority Actions \u0026 Radar (Jan 1, 2027)", "description": "InfoSec SitRep (Jan 1, 2027): Foxit, HaloPSA, d0wnp0ur \u0026 Adoptium — verified vendor \u0026 CISA advisories.", "datePublished": "2027-01-01T12:00:00Z", "dateModified": "2027-01-01T13:25:00Z", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://infosecsitrep.com/episodes/2027-01-01.html"}, "image": "https://infosecsitrep.com/assets/og-card.png", "author": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "publisher": {"@type": "Organization", "name": "InfoSec SitRep", "url": "https://infosecsitrep.com"}, "keywords": "Foxit Admin Console Breach \u0026 Entra ID Abuse, FOXIT • ENTRA ID, 100+ Tenants Hit, HaloPSA 'Halo2Shell' CISA KEV Escalation, CVE-2026-160777, CVSS 9.3 • KEV, d0wnp0ur iOS 27 Safari Exploit Kit, CVE-2026-132519, iOS 27.3.1+ / 26.7.4+, Adoptium CI Bot Compromise, ADOPTIUM #4634, No CVE • CI/CD"}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #0f172a;
+      --blue: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-bd: #bae6fd;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --amber: #f59e0b;
+      --amber-text: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --green: #059669;
+      --nav-bg: #ffffff;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1117;
+      --surface: #111822;
+      --surface-alt: #182230;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #8b9bb0;
+      --line: #1f2b3a;
+      --line-strong: #475569;
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bd: rgba(56, 189, 248, 0.36);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-bd: rgba(248, 113, 113, 0.38);
+      --amber: #fbbf24;
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-bd: rgba(251, 191, 36, 0.36);
+      --green: #34d399;
+      --nav-bg: #0d141c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.08rem 0.3rem;
+      border-radius: 0;
+    }
+
+    .triage-rail { height: 3px; display: flex; width: 100%; }
+    .triage-rail .tr-slate { flex: 1; background: var(--ink); }
+    .triage-rail .tr-red { width: 18%; background: var(--red); }
+    .triage-rail .tr-amber { width: 10%; background: var(--amber); }
+    .triage-rail .tr-cyan { width: 18%; background: var(--blue); }
+    .amber-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      vertical-align: middle;
+      margin-right: 0.32rem;
+    }
+
+    .navbar { border-bottom: 1px solid var(--line); background: var(--nav-bg); }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .brand-light { font-weight: 400; color: var(--ink-soft); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.05rem; font-size: 0.82rem; font-weight: 600; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--blue); text-decoration: none; }
+    .theme-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .head {
+      padding: 1.9rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+    }
+    .verified-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.14rem 0.5rem;
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    .nowrap-date { white-space: nowrap; }
+    .head-lede { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 78ch; }
+
+    .banner {
+      margin-top: 0.95rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .correction-banner {
+      margin-top: 0.95rem;
+      background: var(--red-bg);
+      border: 1px solid var(--red-bd);
+      border-left: 4px solid var(--red);
+      padding: 0.7rem 0.95rem;
+      border-radius: 2px;
+    }
+    .correction-head {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .correction-body { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .triage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0.7rem 0 0;
+      align-items: center;
+    }
+    .triage-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .sq { display: inline-block; width: 9px; height: 9px; }
+    .sq.r { background: var(--red); }
+    .sq.a { background: var(--amber); }
+    .sq.c { background: var(--blue); }
+
+    .triage-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      padding: 0.9rem 0 0.55rem;
+    }
+    .triage-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .triage-cell.amber { border-left-color: var(--amber); }
+    .triage-cell.blue { border-left-color: var(--blue); }
+    .triage-cell:hover { border-color: var(--blue); background: var(--surface-alt); text-decoration: none; }
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .tc-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .tc-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      margin-top: auto;
+      padding-top: 0.3rem;
+    }
+    .tc-scale {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .triage-cell.amber .tc-scale { color: var(--amber-text); }
+    .triage-cell.blue .tc-scale { color: var(--blue); }
+    .tc-dl {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sticky-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--green);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 180ms ease;
+    }
+    .tc-prog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 0.35rem;
+      height: 4px;
+    }
+    .tc-prog i {
+      display: block;
+      background: var(--line);
+      transition: background-color 160ms ease;
+    }
+    .tc-prog i.done { background: var(--green); }
+    .triage-cell.is-complete { border-left-color: var(--green); }
+    .jump-util {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.4rem 0 0.75rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .jump-radar { color: var(--blue); font-weight: 600; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .progress-label { color: var(--muted); font-size: 0.72rem; }
+    .progress-note {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+    .progress-pct {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .btn-reset {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-reset[hidden] { display: none; }
+
+    .rationale {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Compact Swiss Utility Priority Card (4 sections: Header, Threat & Exposure, Action Steps, Sources) */
+    .p-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--red);
+      margin: 1.25rem 0;
+      background: var(--bg);
+    }
+    .p-card.amber { border-left-color: var(--amber); }
+    .p-card.blue { border-left-color: var(--blue); }
+    .p-top {
+      padding: 0.9rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .p-top-left { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .p-head-row { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+    .p-idx { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .p-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .p-sub { font-size: 0.8rem; color: var(--muted); }
+    .verify-line { margin: 0 0 0.6rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .verify-line strong { color: var(--ink); }
+    .why-details {
+      margin-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .why-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .why-details summary:hover { color: var(--blue); }
+    .why-details p { margin: 0.35rem 0 0; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-bd); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-bd); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .p-col { padding: 1.05rem 1.2rem; min-width: 0; overflow-wrap: anywhere; }
+    .p-col:first-child { border-right: 1px solid var(--line); }
+    .col-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .p-col p { margin: 0 0 0.6rem; font-size: 0.91rem; color: var(--ink-soft); }
+    .p-col p:last-child { margin-bottom: 0; }
+    .meta-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.55rem; }
+    .meta-line strong { color: var(--ink); }
+    .flow-list { margin: 0.55rem 0 0.65rem; padding-left: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .flow-list li { margin-bottom: 0.32rem; }
+    .sitrep-callout {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 3px solid var(--amber);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .sitrep-callout strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-text);
+      margin-bottom: 0.2rem;
+    }
+    .checks-row {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow-item {
+      padding: 0.48rem 0.68rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .flow-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink);
+      margin-bottom: 0.12rem;
+    }
+    .p-card.is-complete { border-left-color: var(--green); }
+    .check-item.is-checked { color: var(--green); font-weight: 600; }
+    .check-item input { accent-color: var(--green); cursor: pointer; }
+
+    .p-foot {
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .p-links { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .ioc-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+    }
+    .ioc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .ioc-head strong {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .ioc-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ioc-list code { font-size: 0.78rem; padding: 0.14rem 0.4rem; border: 1px solid var(--line); background: var(--bg); }
+    .btn-copy-sm { font-size: 0.66rem; padding: 0.16rem 0.45rem; }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 0.3rem;
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Radar Table */
+    .radar-sec { padding: 1.5rem 0 2rem; }
+    .radar-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .radar-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 0.88rem; }
+    .radar-table td { padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .radar-table tr:last-child td { border-bottom: none; }
+    .radar-table tr:hover { background: var(--surface); }
+    .r-src { white-space: nowrap; font-family: var(--mono); font-size: 0.74rem; text-align: right; }
+
+    /* Desktop QR handoff strip (hidden on narrow mobile) */
+    .qr-sec { padding: 1.25rem 0 1.8rem; border-top: 1px solid var(--line); }
+    .qr-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .qr-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .qr-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qr-frame { background: #ffffff; padding: 0.35rem; border: 1px solid var(--line); }
+    .qr-frame img { width: 112px; height: 112px; display: block; }
+    .qr-domain {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager {
+      border-top: 1px solid var(--line);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .pager-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pager-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+    .pager-cta { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.35rem 0 2.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .attrib .ai { color: var(--blue); font-weight: 700; }
+    .attrib .hu { color: var(--amber-text); font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .p-cols { grid-template-columns: 1fr; }
+      .p-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+      .radar-table, .radar-table tbody, .radar-table tr, .radar-table td { display: block; width: 100%; }
+      .radar-table td { border-bottom: none; padding: 0.35rem 0.85rem; }
+      .radar-table tr { border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+      .r-src { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .wrap { padding-left: 1rem; padding-right: 1rem; }
+      .qr-sec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stickyProgress" class="sticky-progress" aria-hidden="true"></div>
+  <div class="triage-rail" aria-hidden="true"><span class="tr-slate"></span><span class="tr-red"></span><span class="tr-amber"></span><span class="tr-cyan"></span></div>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span id="brandLogoSlot" style="display:inline-flex;align-items:center;" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+            <rect x="6" y="6" width="25" height="52" fill="#0f172a"/>
+            <rect x="33" y="6" width="25" height="25" fill="#dc2626"/>
+            <rect x="33" y="33" width="25" height="25" fill="#0369a1"/>
+            <circle cx="18.5" cy="19" r="4.8" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span>InfoSec <span class="brand-light">SitRep</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">← All Editions</a>
+        <a href="#radar-section">Radar</a>
+        <a href="../about.html">About</a>
+        <a href="../feed.xml">RSS</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+        <a href="https://youtube.com/shorts/zaXCwFxfeZE" target="_blank" rel="noopener noreferrer">Video ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="head-meta">
+        <div class="eyebrow">Daily Briefing · Jan 1, 2027</div>
+        <span class="verified-chip">Verified: Jan 1, 2027 · 07:25 CST</span>
+      </div>
+      <h1>Top 4 Priority Actions &amp; Radar <span class="nowrap-date">(Jan 1, 2027)</span></h1>
+      <p class="head-lede">Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.</p>
+      
+      <div class="banner"><strong><span class="amber-dot" aria-hidden="true"></span>CISA BOD 26-04 Context:</strong> <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener noreferrer">Binding Operational Directive 26-04</a> mandates pre-patch forensic triage and tight remediation deadlines for U.S. federal civilian (FCEB) agencies; private-sector defenders should treat these dates as an urgent benchmark.</div>
+      <div class="triage-legend" aria-label="Triage color legend">
+        <strong>TRIAGE KEY:</strong>
+        <span><i class="sq r"></i> Confirmed KEV / Active</span>
+        <span><i class="sq a"></i> Suspected / Urgent</span>
+        <span><i class="sq c"></i> PoC / Pre-Exploit</span>
+      </div>
+    </header>
+
+    <div class="triage-strip" aria-label="Priority Triage Summary">
+      <a class="triage-cell " href="#p1" data-triage-rank="1"><div class="tc-top"><span>01</span><span>FOXIT • ENTRA ID</span></div><div class="tc-name">Foxit Admin Console Breach &amp; Entra ID Abuse</div><div class="tc-meta"><span class="tc-scale">ACTIVE ENTRA ABUSE</span><span class="tc-dl">REVOKE SECRETS</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell " href="#p2" data-triage-rank="2"><div class="tc-top"><span>02</span><span>CVE-2026-160777</span></div><div class="tc-name">HaloPSA &#x27;Halo2Shell&#x27; CISA KEV Escalation</div><div class="tc-meta"><span class="tc-scale">CVSS 4.0 9.3 · KEV</span><span class="tc-dl">PATCH BY JAN 3</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p3" data-triage-rank="3"><div class="tc-top"><span>03</span><span>CVE-2026-132519</span></div><div class="tc-name">d0wnp0ur iOS 27 Safari Exploit Kit</div><div class="tc-meta"><span class="tc-scale">CVSS 3.1 8.8 · PoC</span><span class="tc-dl">UPDATE TO 27.3.1+</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a><a class="triage-cell blue" href="#p4" data-triage-rank="4"><div class="tc-top"><span>04</span><span>ADOPTIUM #4634</span></div><div class="tc-name">Adoptium CI Bot Compromise</div><div class="tc-meta"><span class="tc-scale">SUPPLY CHAIN • CI/CD</span><span class="tc-dl">VERIFY &amp; PAUSE APT</span></div><span class="tc-prog" aria-hidden="true"><i></i><i></i></span></a>
+    </div>
+    <div class="jump-util">
+      <span><a class="jump-radar" href="#radar-section">Also on Our Radar (4) ↓</a></span>
+      <div class="progress-wrap">
+        <span id="progressLabel" class="progress-label">0 / 8 checks</span>
+        <div class="progress-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressPct" class="progress-pct">0%</span>
+        <span class="progress-note" title="Checklist progress is saved only in this browser via localStorage.">2 per card · Local only</span>
+        <button id="resetChecks" type="button" class="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="rationale"><strong>Ranking rationale:</strong> Foxit Admin Console leads at Priority 1 because stolen Microsoft Entra ID client secrets are actively abused across at least 100 customer tenants today and Foxit&#x27;s hotfix does not revoke them. HaloPSA Halo2Shell (CVE-2026-160777) returns as an ESCALATED Priority 2 following CISA&#x27;s Dec 31 KEV addition, 3-day Jan 3, 2027 FCEB BOD 26-04 deadline, and mandatory forensics triage amid widespread Artex scanning. The live-iterated d0wnp0ur iOS 27 Safari exploit kit (CVE-2026-132519) takes Priority 3 for immediate MDM fleet gating risk. Eclipse Adoptium&#x27;s CI/CD bot compromise (adoptium/infrastructure#4634) takes Priority 4 for active software-supply-chain verification across CI runners, APT repos, and Java caches.</div>
+
+    <section aria-label="Top Priority Actions">
+      <article class="p-card " id="p1" data-priority-rank="1"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P1</span><h2 class="p-title">Foxit Admin Console Breach &amp; Entra ID Abuse</h2></div><div class="p-sub">Foxit Admin Console &amp; Connected Microsoft Entra ID Applications</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill red">ACTIVE ENTRA ABUSE</span><span class="pill">FOXIT • ENTRA ID</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>REVOKE SECRETS</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Organizations integrating Foxit Admin Console with Microsoft Entra ID directory synchronization, SAML SSO, or other connected third-party services. Foxit found no evidence linking this incident to CVE-2026-149298, CVE-2026-149300, CVE-2026-109618, or CVE-2026-109619.</p><p class="meta-line"><strong>Status:</strong> Confirmed active exploitation as of Jan 1, 2027. Foxit describes a coordinated cyberattack exploiting a cross-tenant authorization vulnerability in Foxit Admin Console (earliest linked unauthorized activity Nov 24, 2026; detected Dec 29 at 14:52 PT; emergency hotfix deployed Dec 30 at 16:00 PT; IP blocks and notifications began Dec 31). On Dec 31 (~07:00–07:34 UTC), Huntress observed sign-ins using stolen client secrets across 100 tenants (75 successful on first sweep; further review found more affected tenants).</p><p>Unauthorized access to Foxit Admin Console integration settings exposed customer SAML SSO credentials and Microsoft Entra ID client secrets used for directory synchronization. Attackers used stolen secrets from a single IP address to sign in to Entra service principals and request tokens for Microsoft Graph, Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning, and Exchange Online. Per Huntress, a token request alone does not prove downstream data access, and Foxit&#x27;s emergency hotfix does not revoke already-exposed secrets.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. DELETE CLIENT SECRETS</strong>Remove all Foxit directory sync secrets (old and new) under App registrations &gt; Certificates &amp; secrets; do not recreate until Foxit clears.</div><div class="flow-item"><strong>2. SEPARATE SAML &amp; RBAC</strong>Disable the enterprise app if hit (deleting the secret does not stop SAML SSO) and review Graph, Azure RBAC, Key Vault, and mail permissions.</div><div class="flow-item"><strong>3. EXPORT &amp; HUNT LOGS</strong>Search Service principal sign-ins across all dates for 149.88.98.71; preserve Entra AuditLogs, AzureActivity, and existing Graph logs.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> In Entra Sign-in logs &gt; Service principal sign-ins, search all apps and all available dates (prioritizing Nov 24 onward and Dec 31, 07:00–07:34 UTC) for the IOC below or any unexpected source address. Normal Foxit baseline IPs observed by Huntress—do not block—are 52.6.134.71, 35.183.242.200, 52.65.244.216, and 3.64.29.211. Export AADServicePrincipalSignInLogs, Entra AuditLogs, Azure Activity Log (if the app held an Azure role—note it records changes, not reads), and MailItemsAccessed where applicable. Check MicrosoftGraphActivityLogs only if already enabled; turning it on now will not recover past activity.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Treat any multi-tenant SaaS app with static Entra client secrets and broad directory, mail, or Azure RBAC permissions as a Tier-1 blast-radius control plane. Prioritize eliminating static secrets in favor of Federated Identity Credentials and applying Workload Identity Conditional Access where supported.</div><details class="why-details"><summary>Why it matters</summary><p>A cross-tenant flaw in a widely deployed PDF vendor&#x27;s cloud console turned a single SaaS integration into direct, non-interactive Entra ID service-principal access across dozens of organizations.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (2)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="149.88.98.71
+python-requests/2.34.2 (correlate with Foxit service principal / 149.88.98.71 — common automation UA)">Copy IOCs</button></div><div class="ioc-list"><code>149.88.98.71</code><code>python-requests/2.34.2 (correlate with Foxit service principal / 149.88.98.71 — common automation UA)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p1::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p1::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener noreferrer">FOXIT • ENTRA ID (foxit.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://support.huntress.io/hc/en-us/articles/59151618217235-2026-December-Foxit" target="_blank" rel="noopener noreferrer">Huntress — Active Attack on Foxit SSO &amp; Directory Sync Apps ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P1 | FOXIT • ENTRA ID] Foxit Admin Console Breach &amp; Entra ID Abuse — ACTIVE ENTRA ABUSE (REVOKE SECRETS)
+Action: Delete all Foxit directory synchronization client secrets in Microsoft Entra ID (including older and replacement secrets), pause sync until Foxit gives an all-clear, review SAML SSO separately, and hunt service principal sign-ins for 149.88.98.71.
+Ref: https://www.foxit.com/support/security-advisories/">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://www.foxit.com/support/security-advisories/">Copy URL</button></div></div></article>
+<article class="p-card " id="p2" data-priority-rank="2"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P2</span><h2 class="p-title">HaloPSA &#x27;Halo2Shell&#x27; CISA KEV Escalation</h2></div><div class="p-sub">HaloPSA, HaloITSM &amp; HaloCRM Self-Hosted Servers</div></div><div class="pill-row"><span class="pill red">ESCALATED</span><span class="pill red">CVSS 4.0 9.3 · KEV</span><span class="pill">CVE-2026-160777</span><span class="pill amber"><span class="amber-dot" aria-hidden="true"></span>PATCH BY JAN 3</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> Self-hosted HaloPSA (and shared-platform HaloITSM/<wbr>HaloCRM) stable builds prior to 2.250.115 and beta builds 2.251.0 prior to 2.264.9. Halo patched all hosted production instances by 06:25 UTC Dec 28 with no evidence of compromise per Halo, and temporarily took trial instances offline until at least Jan 5 as a precaution.</p><p class="meta-line"><strong>Status:</strong> Confirmed active exploitation as of Jan 1, 2027. Added to the CISA KEV catalog on Dec 31, 2026 with a Jan 3, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensics triage requirements referenced in CISA&#x27;s KEV remediation guidance (known ransomware campaign use: Unknown). Halo reports widespread automated scanning including by AI-driven tools such as Artex. Halo&#x27;s Dec 31 update notes separate Dec 2–4 probing reported by Lupovis did not use the published Halo2Shell vulnerability.</p><p>CVE-2026-160777 (CWE-288; CVSS 4.0 9.3 /<wbr> 3.1 9.8 Critical) is an unauthenticated authentication bypass in POST /<wbr>api/<wbr>Tickets using Slack import flags and caller-supplied sqllookup values to execute arbitrary SQL as the HaloPSA database login—creating an Administrator API application, resetting admin passwords, or deleting tickets. On self-hosted Windows servers, Stage 2 writes files through stored email attachments and executes commands via wkhtmltoimage.exe under w3wp.exe. Sibling CVE-2026-160778 (CWE-862; CVSS 4.0 9.2 /<wbr> 3.1 8.1) exposes missing authorization in anonymous POST /<wbr>api/<wbr>kbarticle/<wbr>vote under specific feedback settings, is fixed in the same builds, and is not in CISA KEV.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ISOLATE OR WAF BLOCK</strong>Take unpatched self-hosted Halo offline (or block POST /<wbr>api/<wbr>Tickets and /<wbr>api/<wbr>kbarticle/<wbr>vote) and preserve IIS logs, SentItems, and DB backup.</div><div class="flow-item"><strong>2. PATCH &amp; HARDEN SQL</strong>Upgrade to 2.250.115 (stable) or 2.264.9 (beta); remove SQL sysadmin rights, disable xp_<wbr>cmdshell, and enforce agent SSO/<wbr>MFA.</div><div class="flow-item"><strong>3. BOD 26-04 TRIAGE HUNT</strong>Run Halo&#x27;s IIS, SentItems, SQL, and w3wp.exe checks even if patched; isolate and call Halo Support before deleting evidence if hit.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Run Halo&#x27;s compromise checks (usehalo.com/<wbr>checking-for-a-halo2shell-exploit) even if already upgraded—patching does not remove prior access. Search IIS logs for /<wbr>Attachments/<wbr>SentItems/<wbr>, Halo2Shell UAs, and sequences of POST /<wbr>api/<wbr>Tickets, POST /<wbr>api/<wbr>EmailStore, and POST /<wbr>api/<wbr>EmailTemplate/<wbr>preview from a single client IP. Query NHD_<wbr>IDENTITY_<wbr>Application, fieldinfo (fisqllookup), NHD_<wbr>User (LastPasswordReset since Nov 1, 2026), and audit (control changes), and inspect EDR/<wbr>Event 4688 logs for cmd.exe, powershell.exe, or unknown executables spawned by w3wp.exe or wkhtmltoimage.exe. See the Indicators of Compromise block below for exact Dec 28 source IPs and artifact markers.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>For MSPs and organizations whose service desk holds RMM or directory integrations, treat the Jan 3 FCEB due date as a same-day operational benchmark and audit API applications even on hosted Halo tenants.</div><details class="why-details"><summary>Why it matters</summary><p>Self-hosted PSA/<wbr>ITSM servers frequently store RMM, directory, and customer integration credentials, turning a single internet-exposed unpatched instance into a high-leverage downstream pivot point.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (14)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="213.218.161.200 (Halo Dec 28 exploit/probe source)
+95.139.171.96 (Halo Dec 28 exploit/probe source)
+69.8.133.250 (Halo Dec 28 InstanceInfo scanner)
+103.77.192.145 (Halo Dec 28 InstanceInfo scanner)
+Halo2Shell/1.0
+Halo2Shell-probe/1.0
+/Attachments/SentItems/
+X-Raven-Child-Config (web.config header in SentItems)
+HALOPSA-OP- (asset inventory prefix)
+HALOPSA_OP_SQL (custom field name)
+RAVEN-WKHTML- (stored email/template/workflow prefix)
+===OUTER_PRIVESC_DONE===
+@halopsa-lab.invalid
+Outbound TCP 4444 (default reverse-shell port — correlate with w3wp.exe)">Copy IOCs</button></div><div class="ioc-list"><code>213.218.161.200 (Halo Dec 28 exploit/probe source)</code><code>95.139.171.96 (Halo Dec 28 exploit/probe source)</code><code>69.8.133.250 (Halo Dec 28 InstanceInfo scanner)</code><code>103.77.192.145 (Halo Dec 28 InstanceInfo scanner)</code><code>Halo2Shell/1.0</code><code>Halo2Shell-probe/1.0</code><code>/Attachments/SentItems/</code><code>X-Raven-Child-Config (web.config header in SentItems)</code><code>HALOPSA-OP- (asset inventory prefix)</code><code>HALOPSA_OP_SQL (custom field name)</code><code>RAVEN-WKHTML- (stored email/template/workflow prefix)</code><code>===OUTER_PRIVESC_DONE===</code><code>@halopsa-lab.invalid</code><code>Outbound TCP 4444 (default reverse-shell port — correlate with w3wp.exe)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p2::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p2::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Status Page</span><a href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" target="_blank" rel="noopener noreferrer">CVE-2026-160777 (status.haloservicesolutions.com) ↗</a></span><span><span class="src-tag">CISA KEV</span><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777" target="_blank" rel="noopener noreferrer">CISA KEV — CVE-2026-160777 (FCEB Due Jan 3) ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P2 | CVE-2026-160777] HaloPSA &#x27;Halo2Shell&#x27; CISA KEV Escalation — CVSS 4.0 9.3 · KEV (PATCH BY JAN 3)
+Action: Take unpatched self-hosted HaloPSA, HaloITSM, and HaloCRM servers offline (or block POST /api/Tickets and POST /api/kbarticle/vote at the WAF), preserve IIS logs and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), and run Halo&#x27;s compromise checks before Jan 3.
+Ref: https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p3" data-priority-rank="3"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P3</span><h2 class="p-title">d0wnp0ur iOS 27 Safari Exploit Kit</h2></div><div class="p-sub">Apple iOS/iPadOS 27.0–27.2.1, Legacy iPadOS &lt; 26.7.4 &amp; Safari</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">CVSS 3.1 8.8 · PoC</span><span class="pill">CVE-2026-132519</span><span class="pill ">UPDATE TO 27.3.1+</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> CVE-2026-132519 is fixed in iOS 27.3, iPadOS 27.3, iPadOS 26.7.4 (legacy iPads), Safari 27.3, macOS Golden Gate 27.3, and visionOS 27.3 (released Dec 14, 2026); iVerify recommends updating version 27 devices to 27.3.1 or later. Note on CVE-2026-113897: Apple&#x27;s MITRE CNA record lists paired sandbox-escape flaw CVE-2026-113897 (CISA ADP CVSS 3.1 10.0, CWE-693) as published Oct 26, 2026 and fixed in 27.2 (with no iPadOS 26.x listing—legacy 26.x exposure unconfirmed by vendor), while iVerify notes 27.3.1 cumulatively includes both fixes and observed the kit targeting 27.2/<wbr>27.2.1.</p><p class="meta-line"><strong>Status:</strong> Live drive-by kit deployed on a small number of compromised websites—including Turkish-language streaming sites and a popular Arabic-language adult video site—starting Dec 28 (11:17, roughly 14 hours after a Dec 27 21:03 GitHub PoC). Report URI recorded 449+ edits over 55 hours (peaking at 40 changes in one hour, Dec 30 06:00–07:00). In iVerify lab tests, the unmodified kit read a harmless system file on virtual iOS 27.0.1 (3 of 21 attempts) and a physical iPhone 17 Pro; a slightly modified version extracted Safari cookies. No confirmed real-world victim cookie theft has been observed as of Jan 1, 2027. Not listed in CISA KEV. iVerify assesses Turkish-speaking operators with moderate confidence.</p><p>CVE-2026-132519 (CISA ADP CVSS 3.1 8.8 High, CWE-787) is a WebKit out-of-bounds write that can trigger memory corruption from maliciously crafted web content with no download or user prompt required. The d0wnp0ur kit blends an existing DarkSword loader, the Dec 27 public Safari exploit, and a second public iOS 27 project to reach outside Safari&#x27;s sandbox—iterating directly against live visitor traffic via hidden iframes for nearly 11 hours.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. ENFORCE 27.3.1+ VIA MDM</strong>Push iOS/<wbr>iPadOS 27.3.1+ (minimum 27.3; 26.7.4+ legacy iPads) on supervised devices—do not wait for staggered automatic updates.</div><div class="flow-item"><strong>2. GATE BYOD &amp; LOCKDOWN</strong>Block corporate access from unmanaged iOS 27.0–27.2.1 via Conditional Access; enable Apple Lockdown Mode for high-risk executives/<wbr>staff.</div><div class="flow-item"><strong>3. PROTECT SESSIONS &amp; SITES</strong>Revoke active web sessions after any suspected exposure (capture forensics first) and audit third-party JS/<wbr>CSP on public corporate sites.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> If a corporate iPhone may have been exposed, capture forensic artifacts before updating or erasing the device so evidence is not lost, then update and revoke all active web sessions (password resets and 2FA do not invalidate stolen session cookies). Web teams can inspect stored web content for the iVerify SHA-256 hashes and behavioral YARA rule below; serving domains are withheld by iVerify from its public post.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>Shorten mobile OS patch SLAs whenever public WebKit exploit code lands—Apple&#x27;s automatic updates begin rolling out 1 to 4 weeks after release, which is too slow against a 14-hour weaponization window.</div><details class="why-details"><summary>Why it matters</summary><p>A 14-hour jump from public PoC to live drive-by deployment shows how fast AI-assisted attackers turn N-day mobile browser patches into session-hijacking kits that can bypass passwords, 2FA, and passkeys.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (5)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="SHA-256 (Safari exploit, attacker-edited): 00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b
+SHA-256 (Loader, latest Dec 30): 20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448
+SHA-256 (File-theft page, latest Dec 30): c76e0b5077b3f417e29ff746537ce731259c3de2f8cda17b87e5527bf7a0a43e
+SHA-256 (File-theft page, first cookie upload): 79cc7666d3a6887ef9a9d4e55c746c3111ac2250b88bb24beb5665fb2fdc64f4
+YARA rule: iVerify_WebKit_CVE_2026_132519_Behavior">Copy IOCs</button></div><div class="ioc-list"><code>SHA-256 (Safari exploit, attacker-edited): 00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b</code><code>SHA-256 (Loader, latest Dec 30): 20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448</code><code>SHA-256 (File-theft page, latest Dec 30): c76e0b5077b3f417e29ff746537ce731259c3de2f8cda17b87e5527bf7a0a43e</code><code>SHA-256 (File-theft page, first cookie upload): 79cc7666d3a6887ef9a9d4e55c746c3111ac2250b88bb24beb5665fb2fdc64f4</code><code>YARA rule: iVerify_WebKit_CVE_2026_132519_Behavior</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p3::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p3::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Vendor Advisory</span><a href="https://support.apple.com/en-us/150141" target="_blank" rel="noopener noreferrer">CVE-2026-132519 (support.apple.com) ↗</a></span><span><span class="src-tag">Reference</span><a href="https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit" target="_blank" rel="noopener noreferrer">iVerify &amp; Report URI — d0wnp0ur Analysis &amp; YARA Rule ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P3 | CVE-2026-132519] d0wnp0ur iOS 27 Safari Exploit Kit — CVSS 3.1 8.8 · PoC (UPDATE TO 27.3.1+)
+Action: Push iOS/iPadOS 27.3.1+ (minimum 27.3; 26.7.4+ for legacy iPads) through supervised MDM, gate unpatched 27.0–27.2.1 BYOD devices via Conditional Access, enable Lockdown Mode for high-risk targets, and audit CSP/third-party scripts on corporate web properties.
+Ref: https://support.apple.com/en-us/150141">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://support.apple.com/en-us/150141">Copy URL</button></div></div></article>
+<article class="p-card blue" id="p4" data-priority-rank="4"><div class="p-top"><div class="p-top-left"><div class="p-head-row"><span class="p-idx">P4</span><h2 class="p-title">Adoptium CI Bot Compromise</h2></div><div class="p-sub">Eclipse Temurin OpenJDK, Adoptium Marketplace &amp; CI/CD Distribution Channels</div></div><div class="pill-row"><span class="pill blue">NEW</span><span class="pill blue">SUPPLY CHAIN • CI/CD</span><span class="pill">ADOPTIUM #4634</span><span class="pill ">VERIFY &amp; PAUSE APT</span></div></div><div class="p-cols"><div class="p-col"><div class="col-label">Threat &amp; Exposure</div><p class="meta-line"><strong>Affected:</strong> CI/<wbr>CD pipelines, developer machines, and servers installing Eclipse Temurin via packages.adoptium.net (APT/<wbr>RPM/<wbr>APK), legacy adoptopenjdk/<wbr>* Docker images, or the Adoptium Marketplace API /<wbr> website on or after Dec 24, 2026 (12:49 UTC). Official Docker eclipse-temurin images were NOT writable via Adoptium&#x27;s Docker Hub login. Homebrew cask, SDKMAN, and Coursier are unaffected by the marketplace change.</p><p class="meta-line"><strong>Status:</strong> Confirmed CI/<wbr>CD infrastructure compromise (no CVE; tracked as adoptium/<wbr>infrastructure#4634). On Dec 24 (12:49–16:03 UTC), eclipse-temurin-bot and adoptium-bot pushed 61 commits across 11 repositories, exposing secrets in public GitHub Actions logs via decimal-byte encoding (Docker Hub, Orka, and Azure Contributor access tokens confirmed public at StepSecurity&#x27;s 16:30 UTC cutoff), uploading probe files to packages.adoptium.net, and using the leaked marketplace RSA key (separate from the release GPG key) to re-sign Temurin 17.0.21.1+2 Linux x64 metadata for 4 min 10 sec (15:26:50–15:31:00 UTC). Adoptium confirmed Dec 24 (19:10 UTC), restored its API Dec 25 (09:10 UTC), and reported Dec 31 no evidence of release binary tampering; investigation remains ongoing.</p><p>Compromised bot accounts bypassed GitHub Actions log masking by converting secrets into decimal-byte lists before printing them to public logs. One workflow logged into Adoptium&#x27;s Azure subscription with Contributor rights, and another used the leaked TEMURIN_<wbr>RSA_<wbr>PRIVATE marketplace key to self-merge PR #336—redirecting the Temurin 17.0.21.1+2 Linux x64 download URL to an external DNS-logging host while keeping the genuine SHA-256 checksum intact. The release GPG key was targeted in Jenkins, with theft unconfirmed.</p></div><div class="p-col"><div class="col-label">Action Steps</div><div class="flow-grid"><div class="flow-item"><strong>1. PAUSE APT &amp; VERIFY JDKS</strong>Halt packages.adoptium.net APT updates (incl. adoptium-ca-certificates); verify post-Dec 24 archives by SHA-256 and GPG fingerprint.</div><div class="flow-item"><strong>2. HARDEN CI &amp; CONTAINERS</strong>Pin actions/<wbr>setup-java@v6 to a commit SHA with verify-signature: true and force-download: true; pin legacy adoptopenjdk/<wbr>* digests.</div><div class="flow-item"><strong>3. QUARANTINE &amp; HUNT LOGS</strong>Quarantine post-Dec 24 (12:49 UTC) runner/<wbr>mirror caches, check DNS/<wbr>proxy logs for dnslog.cn callbacks, and rebuild unverified outputs.</div></div><p class="verify-line"><strong>Verify &amp; Hunt:</strong> Search CI job logs from Dec 24 (12:49 UTC) onward for installs from packages.adoptium.net and pulls of legacy adoptopenjdk/<wbr>* tags. Quarantine—do not delete—Temurin artifacts cached in Artifactory, Nexus, apt-cacher, or runner tool caches after that cutoff until verified. Hunt DNS and proxy logs from Dec 24 for dnslog.cn subdomains (specifically the marker host below) and block dnslog.cn egress from build runners. See the Indicators of Compromise block below for exact URL markers, commits, and the expected GPG release key fingerprint.</p><div class="sitrep-callout"><strong>SitRep Recommendation</strong>No CVE exists for this incident, so CVE-based scanners will miss it. Treat unreviewed bot pushes and valid metadata signatures as untrusted without independent checksum and GPG verification—and do not rely on CI log masking to stop deliberate exfiltration.</div><details class="why-details"><summary>Why it matters</summary><p>Coming 19 days after HashiCorp&#x27;s CI bot compromise, Adoptium marks an escalation where compromised automation identities actively re-signed distribution metadata—proving supply-chain exposure hits even with zero vulnerable Java code.</p></details><div class="ioc-box"><div class="ioc-head"><strong>Indicators of Compromise (6)</strong><button type="button" class="btn-copy btn-copy-sm" data-copy-text="93ymtz.dnslog[.]cn (redirect host in PR #336)
+probe957-cc47de5a0092 (altered URL path marker)
+OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz (trigger archive check)
+c4876e1 (ci-ops-probe commit in adoptium/infrastructure)
+04da77a (marketplace-data PR #336 commit)
+3B04D753C9050D9A5D343F39843C48A565F8F04B (expected release GPG anchor — verify against this)">Copy IOCs</button></div><div class="ioc-list"><code>93ymtz.dnslog[.]cn (redirect host in PR #336)</code><code>probe957-cc47de5a0092 (altered URL path marker)</code><code>OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz (trigger archive check)</code><code>c4876e1 (ci-ops-probe commit in adoptium/infrastructure)</code><code>04da77a (marketplace-data PR #336 commit)</code><code>3B04D753C9050D9A5D343F39843C48A565F8F04B (expected release GPG anchor — verify against this)</code></div></div><div class="checks-row"><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p4::order"><span>Action done</span></label><label class="check-item"><input type="checkbox" data-check-key="sitrep120-2027-01-01::p4::verify"><span>Hunted</span></label></div></div></div><div class="p-foot"><div class="p-links"><span><span class="src-tag">Reference</span><a href="https://github.com/adoptium/infrastructure/issues/4634" target="_blank" rel="noopener noreferrer">ADOPTIUM #4634 (github.com) ↗</a></span><span><span class="src-tag">Security Analysis</span><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" target="_blank" rel="noopener noreferrer">StepSecurity — Adoptium CI Compromise &amp; Verification Steps ↗</a></span></div><div class="p-actions"><button type="button" class="btn-copy" data-copy-text="[P4 | ADOPTIUM #4634] Adoptium CI Bot Compromise — SUPPLY CHAIN • CI/CD (VERIFY &amp; PAUSE APT)
+Action: Pause installs and upgrades from packages.adoptium.net APT, verify any Temurin archive downloaded since Dec 24 (12:49 UTC) against GPG and SHA-256, enable verify-signature and force-download on actions/setup-java@v6, and quarantine post-Dec 24 caches.
+Ref: https://github.com/adoptium/infrastructure/issues/4634">Copy Triage Brief</button><button type="button" class="btn-copy" data-copy-text="https://github.com/adoptium/infrastructure/issues/4634">Copy URL</button></div></div></article>
+    </section>
+
+    <section id="radar-section" class="radar-sec" aria-label="Also on Our Radar"><h2>Also on Our Radar (4)</h2><table class="radar-table"><tbody><tr><td><strong>Virginia Declares Cyber State of Emergency (EO 27)</strong> — On Dec 31, Gov. Abigail Spanberger signed Executive Order 27 citing escalating AI-accelerated attacks and a 3,000% global incident-response call surge since Dec 1; the order activates Virginia National Guard members to active duty, authorizes emergency procurement and response funding, and coordinates state agency incidents through the Commonwealth&#x27;s Cyber Center.</td><td class="r-src"><a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html" target="_blank" rel="noopener noreferrer">Gov Advisory ↗</a></td></tr><tr><td><strong>ZeroTier Discloses Legacy Central Zero-Day Breach</strong> — Following a Dec 21 detection, ZeroTier confirmed unauthorized access between Dec 18 and Dec 22 via a now-patched Legacy Central zero-day affecting internal systems, databases, limited billing data, and potentially code repositories. Hosted controller keys could have been accessed (no evidence observed), while self-hosted controllers, root servers, end-to-end encrypted traffic, ZeroTier One software, and ZeroTier Quantum are unaffected.</td><td class="r-src"><a href="https://status.zerotier.com/posts/details/PEAUZTB" target="_blank" rel="noopener noreferrer">Status Page ↗</a></td></tr><tr><td><strong>Vail Resorts Leak Verified at 8.9M Unique Emails by HIBP</strong> — Have I Been Pwned verified 8.9 million unique email addresses (22% previously unseen) inside data leaked by the Inception extortion group on Dec 6, far above the group&#x27;s original 329K customer-email claim; exposed records include names, DOBs, Epic Pass purchases, partial payment card details, estimated income ranges, and employee job titles and pay rates.</td><td class="r-src"><a href="https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/" target="_blank" rel="noopener noreferrer">News Report ↗</a></td></tr><tr><td><strong>Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon &amp; Neon</strong> — Announced Dec 27, DeepMind began rolling out safeguards preventing Gemini Carbon and Neon from being used to break widely used cryptographic schemes, weaken hardness assumptions, or reduce complexity-class gaps affecting cryptography, while preserving defensive post-quantum migration and security-review workflows.</td><td class="r-src"><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener noreferrer">Reference ↗</a></td></tr></tbody></table></section>
+
+    <section id="qr-section" class="qr-sec" aria-label="Direct Advisory QR Handoff">
+      <h2>Desktop-to-Mobile Advisory QR Codes</h2>
+      <div class="qr-grid">
+        <div class="qr-card"><div class="qr-title" title="P1 · Foxit Admin Console Breach &amp; Entra ID Abuse">P1 · Foxit Admin Console Breach &amp; Entra ID Abuse</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Foxit Admin Console Breach &amp; Entra ID Abuse — FOXIT • ENTRA ID" /></div><a class="qr-domain" href="https://www.foxit.com/support/security-advisories/" target="_blank" rel="noopener noreferrer">foxit.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P2 · HaloPSA &#x27;Halo2Shell&#x27; CISA KEV Escalation">P2 · HaloPSA &#x27;Halo2Shell&#x27; CISA KEV Escalation</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for HaloPSA &#x27;Halo2Shell&#x27; CISA KEV Escalation — CVE-2026-160777" /></div><a class="qr-domain" href="https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306" target="_blank" rel="noopener noreferrer">status.haloservicesolutions.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P3 · d0wnp0ur iOS 27 Safari Exploit Kit">P3 · d0wnp0ur iOS 27 Safari Exploit Kit</div><div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAIAAAAI7H7bAAAFWUlEQVR4nO3dMW4dNxRA0ShIk9I78P5X5R2kTDlp1I4AwveBpHJObcwfS/+CgB5IfjzP8wfwe/7c/QLwHQgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgoCQICAkCAgJAkKCgJAgICQICAkCQoKAkCAgJAgICQJCgsBf1YP+/vGzetSof//5lTxn9f972udOv///7ftgRYKAkCAgJAgICQJCgoCQICAkCGRzpDfV3+lXrc4xbpkLVar5UvW506b/X1YkCAgJAkKCgJAgICQICAkCQoLA+BzpTfV3/WouUc1VpvcL7Zr/TDvt+7DKigQBIUFASBAQEgSEBAEhQUBIENg2R7rFrjnP9Lxo9f35mhUJAkKCgJAgICQICAkCQoKAkCBgjvRpda6yOm+55Ty3Xef73c6KBAEhQUBIEBASBIQEASFBQEgQ2DZHOm3+cNo+ouk51Wnn4J32fVhlRYKAkCAgJAgICQJCgoCQICAkCIzPkU6bV7zZdR/R9Ll51Txq+jy921mRICAkCAgJAkKCgJAgICQICAkCH8/z7H6HK1Vzm13zqMrt+4gqViQICAkCQoKAkCAgJAgICQJCgkC2H2l6/8yu/TnT+3Cm3//NaefgTf++puddViQICAkCQoKAkCAgJAgICQJCgkC2H+m0fTWnnUe3+pzTTP/cVj/3tPmSFQkCQoKAkCAgJAgICQJCgoCQIDB+P9LqvKXat7NrX8qqW95z1fSc57R7lqxIEBASBIQEASFBQEgQEBIEhASBa+5HumVfyvR+pNPmJ6fty3KuHVxMSBAQEgSEBAEhQUBIEBASBMbnSLfPE6bnNtPzjdPmTm+m78Va/dxVViQICAkCQoKAkCAgJAgICQJCgsBx+5F27Sdxb9LXqnmO+5GAV0KCgJAgICQICAkCQoKAkCCQ3Y80PYdZVc1tqvnDd52fVKrvz679V1YkCAgJAkKCgJAgICQICAkCQoJANkeansO8mT73rDI9J5k+r6/6ee76fbkfCS4gJAgICQJCgoCQICAkCAgJAsftR1p9/vS9OqfNZ6p5yGn7kaY51w4uICQICAkCQoKAkCAgJAgICQLb9iOt/l3/tHPnpp9zml1zuen3qViRICAkCAgJAkKCgJAgICQICAkCH8/zJA867T6fXfuCbjmHbdWu8wB3/d5XWZEgICQICAkCQoKAkCAgJAgICQLZHOnN9L6UVbvmDLv251Ru33fkfiS4gJAgICQICAkCQoKAkCAgJAiM3490+/yh+tzKrv1Oq5+76z13zSetSBAQEgSEBAEhQUBIEBASBIQEgfH9SLeY3qe0ax9U5bvO/ZxrBwcREgSEBAEhQUBIEBASBIQEgfH9SKd5mxvsusdper/Wafuybnn/VVYkCAgJAkKCgJAgICQICAkCQoJANkd6c8s9SKtuuddoVTWfOW0/1TQrEgSEBAEhQUBIEBASBIQEASFBYHyO9Oa0c8mm5yTT5+Ctmt4vVLllHmVFgoCQICAkCAgJAkKCgJAgICQIbJsjnWbXOW+V6fuLdp2/V/37aVYkCAgJAkKCgJAgICQICAkCQoKAOdKnXXOY1fepnr/qtHnRafumrEgQEBIEhAQBIUFASBAQEgSEBIFtc6TTzivbNee5fR/Om9X5z/S8aPr7ZkWCgJAgICQICAkCQoKAkCAgJAiMz5Fun3u8uWW+Uc1zVk3fW3Xaz9+KBAEhQUBIEBASBIQEASFBQEgQ+HieZ/c7wPWsSBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhAQBIUFASBAQEgSEBAEhQUBIEBASBIQEASFBQEgQEBIEhASB/wDoNh0h8Run1QAAAABJRU5ErkJggg==" alt="QR code for d0wnp0ur iOS 27 Safari Exploit Kit — CVE-2026-132519" /></div><a class="qr-domain" href="https://support.apple.com/en-us/150141" target="_blank" rel="noopener noreferrer">support.apple.com ↗</a></div>
+<div class="qr-card"><div class="qr-title" title="P4 · Adoptium CI Bot Compromise">P4 · Adoptium CI Bot Compromise</div><div class="qr-frame"><img src="data:image/png;base64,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" alt="QR code for Adoptium CI Bot Compromise — ADOPTIUM #4634" /></div><a class="qr-domain" href="https://github.com/adoptium/infrastructure/issues/4634" target="_blank" rel="noopener noreferrer">github.com ↗</a></div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Episode Pagination">
+      <a class="pager-btn" href="2026-12-31.html">← Older: Dec 31, 2026</a><span class="pager-cta">Stay sharp. This is your InfoSec SitRep.</span><a class="pager-btn" href="https://youtube.com/shorts/zaXCwFxfeZE" target="_blank" rel="noopener noreferrer">Watch 2-Min Short ↗</a>
+    </nav>
+
+    <footer>
+      <div class="attrib">
+        <a class="ai" href="../about.html#methodology">AI</a>-generated, <a class="hu" href="https://www.linkedin.com/in/kevinwixted/" target="_blank" rel="noopener noreferrer">human</a>-verified.
+      </div>
+      <div><a href="../about.html">About &amp; Corrections</a> · <a href="../feed.xml">RSS</a> · <a href="https://www.youtube.com/@InfoSecSitRep" target="_blank" rel="noopener noreferrer">YouTube</a> · Jan 1, 2027</div>
+    </footer>
+  </main>
+
+  <script id="sitrep-edition-data" type="application/json">{
+  "id": "sitrep120-2027-01-01",
+  "type": "daily",
+  "seriesName": "Daily Briefing",
+  "date": "Jan 1, 2027",
+  "episodeDate": "2027-01-01",
+  "editionCode": "Daily · 2027-01-01",
+  "runtime": "Daily Show Notes",
+  "verifiedAt": "2027-01-01T13:25:00Z",
+  "verifiedDisplay": "Jan 1, 2027 · 07:25 CST",
+  "corrections": [],
+  "rankingRationale": "Foxit Admin Console leads at Priority 1 because stolen Microsoft Entra ID client secrets are actively abused across at least 100 customer tenants today and Foxit's hotfix does not revoke them. HaloPSA Halo2Shell (CVE-2026-160777) returns as an ESCALATED Priority 2 following CISA's Dec 31 KEV addition, 3-day Jan 3, 2027 FCEB BOD 26-04 deadline, and mandatory forensics triage amid widespread Artex scanning. The live-iterated d0wnp0ur iOS 27 Safari exploit kit (CVE-2026-132519) takes Priority 3 for immediate MDM fleet gating risk. Eclipse Adoptium's CI/CD bot compromise (adoptium/infrastructure#4634) takes Priority 4 for active software-supply-chain verification across CI runners, APT repos, and Java caches.",
+  "title": "Top 4 Priority Actions \u0026 Radar (Jan 1, 2027)",
+  "lede": "Daily operational security briefing ranked by active exploitation, probing risk, and blast radius—with verified primary vendor advisories, CISA KEV triage, and concise radar updates.",
+  "kpis": [
+    {
+      "label": "FOXIT ENTRA ABUSE",
+      "value": "100+ TENANTS",
+      "note": "Admin Console • Revoke Secrets",
+      "tone": "urgent"
+    },
+    {
+      "label": "HALOPSA CISA KEV",
+      "value": "JAN 3",
+      "note": "CVE-2026-160777 • CVSS 9.3",
+      "tone": "urgent"
+    },
+    {
+      "label": "D0WNP0UR EXPLOIT KIT",
+      "value": "iOS 27.3.1+",
+      "note": "CVE-2026-132519 • 449+ Edits",
+      "tone": "urgent"
+    },
+    {
+      "label": "ADOPTIUM CI BREACH",
+      "value": "VERIFY JDK",
+      "note": "Issue #4634 • Pause APT",
+      "tone": "amber"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "shortName": "Foxit Admin Console Breach \u0026 Entra ID Abuse",
+      "qrSubtitle": "Foxit Admin Console • Entra ID Secret Revocation \u0026 IOCs",
+      "system": "Foxit Admin Console \u0026 Connected Microsoft Entra ID Applications",
+      "cve": "FOXIT • ENTRA ID",
+      "status": "NEW",
+      "affected": "Organizations integrating Foxit Admin Console with Microsoft Entra ID directory synchronization, SAML SSO, or other connected third-party services. Foxit found no evidence linking this incident to CVE-2026-149298, CVE-2026-149300, CVE-2026-109618, or CVE-2026-109619.",
+      "exploitationStatus": "Confirmed active exploitation as of Jan 1, 2027. Foxit describes a coordinated cyberattack exploiting a cross-tenant authorization vulnerability in Foxit Admin Console (earliest linked unauthorized activity Nov 24, 2026; detected Dec 29 at 14:52 PT; emergency hotfix deployed Dec 30 at 16:00 PT; IP blocks and notifications began Dec 31). On Dec 31 (~07:00–07:34 UTC), Huntress observed sign-ins using stolen client secrets across 100 tenants (75 successful on first sweep; further review found more affected tenants).",
+      "sitrepNote": "Treat any multi-tenant SaaS app with static Entra client secrets and broad directory, mail, or Azure RBAC permissions as a Tier-1 blast-radius control plane. Prioritize eliminating static secrets in favor of Federated Identity Credentials and applying Workload Identity Conditional Access where supported.",
+      "summaryOrder": "Delete all Foxit directory synchronization client secrets in Microsoft Entra ID (including older and replacement secrets), pause sync until Foxit gives an all-clear, review SAML SSO separately, and hunt service principal sign-ins for 149.88.98.71.",
+      "severity": "critical",
+      "cvss": "ACTIVE ENTRA ABUSE",
+      "cvss_display": "",
+      "deadline": "REVOKE SECRETS",
+      "beat1": "Unauthorized access to Foxit Admin Console integration settings exposed customer SAML SSO credentials and Microsoft Entra ID client secrets used for directory synchronization. Attackers used stolen secrets from a single IP address to sign in to Entra service principals and request tokens for Microsoft Graph, Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning, and Exchange Online. Per Huntress, a token request alone does not prove downstream data access, and Foxit's emergency hotfix does not revoke already-exposed secrets.",
+      "beat2": "Complete these steps even if you see no suspicious sign-ins: in the Microsoft Entra admin center, open App registrations, select your Foxit app (it may be named differently), open Certificates \u0026 secrets, and delete every directory synchronization client secret including older and replacement secrets. Do not generate a new secret or resume sync until Foxit confirms it is safe on its security advisories page. If suspicious activity is found, disable the enterprise app as well (disabling alone leaves the stolen secret valid, and deleting the sync secret does not by itself disable SAML SSO). Review SAML SSO credentials separately with your IdP admin, preserve logs before retention expires, and report findings—without secrets or tokens—to security-ml@foxit.com.",
+      "beat3": "In Entra Sign-in logs \u003e Service principal sign-ins, search all apps and all available dates (prioritizing Nov 24 onward and Dec 31, 07:00–07:34 UTC) for the IOC below or any unexpected source address. Normal Foxit baseline IPs observed by Huntress—do not block—are 52.6.134.71, 35.183.242.200, 52.65.244.216, and 3.64.29.211. Export AADServicePrincipalSignInLogs, Entra AuditLogs, Azure Activity Log (if the app held an Azure role—note it records changes, not reads), and MailItemsAccessed where applicable. Check MicrosoftGraphActivityLogs only if already enabled; turning it on now will not recover past activity.",
+      "tokens": [
+        "FOXIT • ENTRA ID",
+        "100+ Tenants Hit",
+        "Hotfix ≠ Revoke",
+        "Pause Dir Sync"
+      ],
+      "context": "A cross-tenant flaw in a widely deployed PDF vendor's cloud console turned a single SaaS integration into direct, non-interactive Entra ID service-principal access across dozens of organizations.",
+      "domain": "foxit.com",
+      "advisoryPath": "foxit.com/support/security-advisories",
+      "advisoryUrl": "https://www.foxit.com/support/security-advisories/",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "Foxit Admin Console Breach \u0026 Entra ID Abuse — FOXIT • ENTRA ID",
+      "iocs": [
+        "149.88.98.71",
+        "python-requests/2.34.2 (correlate with Foxit service principal / 149.88.98.71 — common automation UA)"
+      ],
+      "secondaryAdvisoryUrl": "https://support.huntress.io/hc/en-us/articles/59151618217235-2026-December-Foxit",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "Huntress — Active Attack on Foxit SSO \u0026 Directory Sync Apps",
+      "secondaryDomain": "support.huntress.io",
+      "flowSteps": [
+        {
+          "step": "1. DELETE CLIENT SECRETS",
+          "detail": "Remove all Foxit directory sync secrets (old and new) under App registrations \u003e Certificates \u0026 secrets; do not recreate until Foxit clears."
+        },
+        {
+          "step": "2. SEPARATE SAML \u0026 RBAC",
+          "detail": "Disable the enterprise app if hit (deleting the secret does not stop SAML SSO) and review Graph, Azure RBAC, Key Vault, and mail permissions."
+        },
+        {
+          "step": "3. EXPORT \u0026 HUNT LOGS",
+          "detail": "Search Service principal sign-ins across all dates for 149.88.98.71; preserve Entra AuditLogs, AzureActivity, and existing Graph logs."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "shortName": "HaloPSA 'Halo2Shell' CISA KEV Escalation",
+      "qrSubtitle": "CVE-2026-160777 • Halo 2.250.115, BOD 26-04 \u0026 IOCs",
+      "system": "HaloPSA, HaloITSM \u0026 HaloCRM Self-Hosted Servers",
+      "cve": "CVE-2026-160777",
+      "status": "ESCALATED",
+      "affected": "Self-hosted HaloPSA (and shared-platform HaloITSM/HaloCRM) stable builds prior to 2.250.115 and beta builds 2.251.0 prior to 2.264.9. Halo patched all hosted production instances by 06:25 UTC Dec 28 with no evidence of compromise per Halo, and temporarily took trial instances offline until at least Jan 5 as a precaution.",
+      "exploitationStatus": "Confirmed active exploitation as of Jan 1, 2027. Added to the CISA KEV catalog on Dec 31, 2026 with a Jan 3, 2027 FCEB remediation deadline and mandatory BOD 26-04 forensics triage requirements referenced in CISA's KEV remediation guidance (known ransomware campaign use: Unknown). Halo reports widespread automated scanning including by AI-driven tools such as Artex. Halo's Dec 31 update notes separate Dec 2–4 probing reported by Lupovis did not use the published Halo2Shell vulnerability.",
+      "sitrepNote": "For MSPs and organizations whose service desk holds RMM or directory integrations, treat the Jan 3 FCEB due date as a same-day operational benchmark and audit API applications even on hosted Halo tenants.",
+      "summaryOrder": "Take unpatched self-hosted HaloPSA, HaloITSM, and HaloCRM servers offline (or block POST /api/Tickets and POST /api/kbarticle/vote at the WAF), preserve IIS logs and DB backups, upgrade to 2.250.115 (stable) or 2.264.9 (beta), and run Halo's compromise checks before Jan 3.",
+      "severity": "critical",
+      "cvss": "CVSS 9.3 • CISA KEV",
+      "cvss_display": "",
+      "deadline": "PATCH BY JAN 3",
+      "beat1": "CVE-2026-160777 (CWE-288; CVSS 4.0 9.3 / 3.1 9.8 Critical) is an unauthenticated authentication bypass in POST /api/Tickets using Slack import flags and caller-supplied sqllookup values to execute arbitrary SQL as the HaloPSA database login—creating an Administrator API application, resetting admin passwords, or deleting tickets. On self-hosted Windows servers, Stage 2 writes files through stored email attachments and executes commands via wkhtmltoimage.exe under w3wp.exe. Sibling CVE-2026-160778 (CWE-862; CVSS 4.0 9.2 / 3.1 8.1) exposes missing authorization in anonymous POST /api/kbarticle/vote under specific feedback settings, is fixed in the same builds, and is not in CISA KEV.",
+      "beat2": "Take any unpatched self-hosted instance—or any instance exposed to the internet unpatched past 08:00 UTC Dec 28—offline immediately, or add Halo WAF rules blocking POST /api/Tickets and POST /api/kbarticle/vote. Before upgrading, preserve IIS logs (C:\\inetpub\\logs\\LogFiles), Attachments\\SentItems\\ folders, Windows event logs, and a SQL database backup so the upgrade does not overwrite evidence. Upgrade to 2.250.115 (stable) or 2.264.9 (beta), keep anonymous/unauthenticated features disabled pending Halo's all-clear, verify the SQL Server login lacks sysadmin and xp_cmdshell is disabled, and enforce SSO/MFA for all agents.",
+      "beat3": "Run Halo's compromise checks (usehalo.com/checking-for-a-halo2shell-exploit) even if already upgraded—patching does not remove prior access. Search IIS logs for /Attachments/SentItems/, Halo2Shell UAs, and sequences of POST /api/Tickets, POST /api/EmailStore, and POST /api/EmailTemplate/preview from a single client IP. Query NHD_IDENTITY_Application, fieldinfo (fisqllookup), NHD_User (LastPasswordReset since Nov 1, 2026), and audit (control changes), and inspect EDR/Event 4688 logs for cmd.exe, powershell.exe, or unknown executables spawned by w3wp.exe or wkhtmltoimage.exe. See the Indicators of Compromise block below for exact Dec 28 source IPs and artifact markers.",
+      "tokens": [
+        "CVE-2026-160777",
+        "CVSS 9.3 • KEV",
+        "2.250.115 / 2.264.9",
+        "BOD 26-04 Triage"
+      ],
+      "context": "Self-hosted PSA/ITSM servers frequently store RMM, directory, and customer integration credentials, turning a single internet-exposed unpatched instance into a high-leverage downstream pivot point.",
+      "domain": "status.haloservicesolutions.com",
+      "advisoryPath": "status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "advisoryUrl": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "advisoryType": "Status Page",
+      "advisoryLabel": "HaloPSA 'Halo2Shell' CISA KEV Escalation — CVE-2026-160777",
+      "iocs": [
+        "213.218.161.200 (Halo Dec 28 exploit/probe source)",
+        "95.139.171.96 (Halo Dec 28 exploit/probe source)",
+        "69.8.133.250 (Halo Dec 28 InstanceInfo scanner)",
+        "103.77.192.145 (Halo Dec 28 InstanceInfo scanner)",
+        "Halo2Shell/1.0",
+        "Halo2Shell-probe/1.0",
+        "/Attachments/SentItems/",
+        "X-Raven-Child-Config (web.config header in SentItems)",
+        "HALOPSA-OP- (asset inventory prefix)",
+        "HALOPSA_OP_SQL (custom field name)",
+        "RAVEN-WKHTML- (stored email/template/workflow prefix)",
+        "===OUTER_PRIVESC_DONE===",
+        "@halopsa-lab.invalid",
+        "Outbound TCP 4444 (default reverse-shell port — correlate with w3wp.exe)"
+      ],
+      "secondaryAdvisoryUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777",
+      "secondaryAdvisoryType": "CISA KEV",
+      "secondaryAdvisoryLabel": "CISA KEV — CVE-2026-160777 (FCEB Due Jan 3)",
+      "secondaryDomain": "cisa.gov",
+      "flowSteps": [
+        {
+          "step": "1. ISOLATE OR WAF BLOCK",
+          "detail": "Take unpatched self-hosted Halo offline (or block POST /api/Tickets and /api/kbarticle/vote) and preserve IIS logs, SentItems, and DB backup."
+        },
+        {
+          "step": "2. PATCH \u0026 HARDEN SQL",
+          "detail": "Upgrade to 2.250.115 (stable) or 2.264.9 (beta); remove SQL sysadmin rights, disable xp_cmdshell, and enforce agent SSO/MFA."
+        },
+        {
+          "step": "3. BOD 26-04 TRIAGE HUNT",
+          "detail": "Run Halo's IIS, SentItems, SQL, and w3wp.exe checks even if patched; isolate and call Halo Support before deleting evidence if hit."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "shortName": "d0wnp0ur iOS 27 Safari Exploit Kit",
+      "qrSubtitle": "CVE-2026-132519 • Apple iOS 27.3 \u0026 iVerify d0wnp0ur",
+      "system": "Apple iOS/iPadOS 27.0–27.2.1, Legacy iPadOS \u003c 26.7.4 \u0026 Safari",
+      "cve": "CVE-2026-132519",
+      "status": "NEW",
+      "affected": "CVE-2026-132519 is fixed in iOS 27.3, iPadOS 27.3, iPadOS 26.7.4 (legacy iPads), Safari 27.3, macOS Golden Gate 27.3, and visionOS 27.3 (released Dec 14, 2026); iVerify recommends updating version 27 devices to 27.3.1 or later. Note on CVE-2026-113897: Apple's MITRE CNA record lists paired sandbox-escape flaw CVE-2026-113897 (CISA ADP CVSS 3.1 10.0, CWE-693) as published Oct 26, 2026 and fixed in 27.2 (with no iPadOS 26.x listing—legacy 26.x exposure unconfirmed by vendor), while iVerify notes 27.3.1 cumulatively includes both fixes and observed the kit targeting 27.2/27.2.1.",
+      "exploitationStatus": "Live drive-by kit deployed on a small number of compromised websites—including Turkish-language streaming sites and a popular Arabic-language adult video site—starting Dec 28 (11:17, roughly 14 hours after a Dec 27 21:03 GitHub PoC). Report URI recorded 449+ edits over 55 hours (peaking at 40 changes in one hour, Dec 30 06:00–07:00). In iVerify lab tests, the unmodified kit read a harmless system file on virtual iOS 27.0.1 (3 of 21 attempts) and a physical iPhone 17 Pro; a slightly modified version extracted Safari cookies. No confirmed real-world victim cookie theft has been observed as of Jan 1, 2027. Not listed in CISA KEV. iVerify assesses Turkish-speaking operators with moderate confidence.",
+      "sitrepNote": "Shorten mobile OS patch SLAs whenever public WebKit exploit code lands—Apple's automatic updates begin rolling out 1 to 4 weeks after release, which is too slow against a 14-hour weaponization window.",
+      "summaryOrder": "Push iOS/iPadOS 27.3.1+ (minimum 27.3; 26.7.4+ for legacy iPads) through supervised MDM, gate unpatched 27.0–27.2.1 BYOD devices via Conditional Access, enable Lockdown Mode for high-risk targets, and audit CSP/third-party scripts on corporate web properties.",
+      "severity": "critical",
+      "cvss": "CVSS 8.8 • ACTIVE KIT",
+      "cvss_display": "",
+      "deadline": "UPDATE TO 27.3.1+",
+      "beat1": "CVE-2026-132519 (CISA ADP CVSS 3.1 8.8 High, CWE-787) is a WebKit out-of-bounds write that can trigger memory corruption from maliciously crafted web content with no download or user prompt required. The d0wnp0ur kit blends an existing DarkSword loader, the Dec 27 public Safari exploit, and a second public iOS 27 project to reach outside Safari's sandbox—iterating directly against live visitor traffic via hidden iframes for nearly 11 hours.",
+      "beat2": "On corporate supervised MDM fleets, push and enforce iOS/iPadOS 27.3.1+ immediately (minimum 27.3 for CVE-2026-132519; 26.7.4+ for legacy iPads unable to upgrade to version 27). On unsupervised or BYOD devices, enforce compliance gating via MDM and Conditional Access to block corporate app access from iOS 27.0–27.2.1 until updated. Enable Apple Lockdown Mode for high-risk or targeted individuals. For website operators, audit and prune third-party JavaScript dependencies and enforce a Content Security Policy (CSP) with violation reporting.",
+      "beat3": "If a corporate iPhone may have been exposed, capture forensic artifacts before updating or erasing the device so evidence is not lost, then update and revoke all active web sessions (password resets and 2FA do not invalidate stolen session cookies). Web teams can inspect stored web content for the iVerify SHA-256 hashes and behavioral YARA rule below; serving domains are withheld by iVerify from its public post.",
+      "tokens": [
+        "CVE-2026-132519",
+        "iOS 27.3.1+ / 26.7.4+",
+        "449+ Live Edits",
+        "Lockdown Mode"
+      ],
+      "context": "A 14-hour jump from public PoC to live drive-by deployment shows how fast AI-assisted attackers turn N-day mobile browser patches into session-hijacking kits that can bypass passwords, 2FA, and passkeys.",
+      "domain": "support.apple.com",
+      "advisoryPath": "support.apple.com/en-us/150141",
+      "advisoryUrl": "https://support.apple.com/en-us/150141",
+      "advisoryType": "Vendor Advisory",
+      "advisoryLabel": "d0wnp0ur iOS 27 Safari Exploit Kit — CVE-2026-132519",
+      "iocs": [
+        "SHA-256 (Safari exploit, attacker-edited): 00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b",
+        "SHA-256 (Loader, latest Dec 30): 20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448",
+        "SHA-256 (File-theft page, latest Dec 30): c76e0b5077b3f417e29ff746537ce731259c3de2f8cda17b87e5527bf7a0a43e",
+        "SHA-256 (File-theft page, first cookie upload): 79cc7666d3a6887ef9a9d4e55c746c3111ac2250b88bb24beb5665fb2fdc64f4",
+        "YARA rule: iVerify_WebKit_CVE_2026_132519_Behavior"
+      ],
+      "secondaryAdvisoryUrl": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+      "secondaryAdvisoryType": "Reference",
+      "secondaryAdvisoryLabel": "iVerify \u0026 Report URI — d0wnp0ur Analysis \u0026 YARA Rule",
+      "secondaryDomain": "iverify.com",
+      "flowSteps": [
+        {
+          "step": "1. ENFORCE 27.3.1+ VIA MDM",
+          "detail": "Push iOS/iPadOS 27.3.1+ (minimum 27.3; 26.7.4+ legacy iPads) on supervised devices—do not wait for staggered automatic updates."
+        },
+        {
+          "step": "2. GATE BYOD \u0026 LOCKDOWN",
+          "detail": "Block corporate access from unmanaged iOS 27.0–27.2.1 via Conditional Access; enable Apple Lockdown Mode for high-risk executives/staff."
+        },
+        {
+          "step": "3. PROTECT SESSIONS \u0026 SITES",
+          "detail": "Revoke active web sessions after any suspected exposure (capture forensics first) and audit third-party JS/CSP on public corporate sites."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "shortName": "Adoptium CI Bot Compromise",
+      "qrSubtitle": "Adoptium #4634 • Temurin Verification \u0026 CI Hardening",
+      "system": "Eclipse Temurin OpenJDK, Adoptium Marketplace \u0026 CI/CD Distribution Channels",
+      "cve": "ADOPTIUM #4634",
+      "status": "NEW",
+      "affected": "CI/CD pipelines, developer machines, and servers installing Eclipse Temurin via packages.adoptium.net (APT/RPM/APK), legacy adoptopenjdk/* Docker images, or the Adoptium Marketplace API / website on or after Dec 24, 2026 (12:49 UTC). Official Docker eclipse-temurin images were NOT writable via Adoptium's Docker Hub login. Homebrew cask, SDKMAN, and Coursier are unaffected by the marketplace change.",
+      "exploitationStatus": "Confirmed CI/CD infrastructure compromise (no CVE; tracked as adoptium/infrastructure#4634). On Dec 24 (12:49–16:03 UTC), eclipse-temurin-bot and adoptium-bot pushed 61 commits across 11 repositories, exposing secrets in public GitHub Actions logs via decimal-byte encoding (Docker Hub, Orka, and Azure Contributor access tokens confirmed public at StepSecurity's 16:30 UTC cutoff), uploading probe files to packages.adoptium.net, and using the leaked marketplace RSA key (separate from the release GPG key) to re-sign Temurin 17.0.21.1+2 Linux x64 metadata for 4 min 10 sec (15:26:50–15:31:00 UTC). Adoptium confirmed Dec 24 (19:10 UTC), restored its API Dec 25 (09:10 UTC), and reported Dec 31 no evidence of release binary tampering; investigation remains ongoing.",
+      "sitrepNote": "No CVE exists for this incident, so CVE-based scanners will miss it. Treat unreviewed bot pushes and valid metadata signatures as untrusted without independent checksum and GPG verification—and do not rely on CI log masking to stop deliberate exfiltration.",
+      "summaryOrder": "Pause installs and upgrades from packages.adoptium.net APT, verify any Temurin archive downloaded since Dec 24 (12:49 UTC) against GPG and SHA-256, enable verify-signature and force-download on actions/setup-java@v6, and quarantine post-Dec 24 caches.",
+      "severity": "high",
+      "cvss": "SUPPLY CHAIN • CI/CD",
+      "cvss_display": "",
+      "deadline": "VERIFY \u0026 PAUSE APT",
+      "beat1": "Compromised bot accounts bypassed GitHub Actions log masking by converting secrets into decimal-byte lists before printing them to public logs. One workflow logged into Adoptium's Azure subscription with Contributor rights, and another used the leaked TEMURIN_RSA_PRIVATE marketplace key to self-merge PR #336—redirecting the Temurin 17.0.21.1+2 Linux x64 download URL to an external DNS-logging host while keeping the genuine SHA-256 checksum intact. The release GPG key was targeted in Jenkins, with theft unconfirmed.",
+      "beat2": "Pause new installs and upgrades from packages.adoptium.net APT repositories (including adoptium-ca-certificates) until Adoptium confirms repository review completion—Debian packages there are not individually signed. Keep gpgcheck=1 on dnf/yum and set pkg_gpgcheck=1 on zypper. In GitHub Actions, upgrade to actions/setup-java@v6 pinned to a reviewed full commit SHA and set both verify-signature: true and force-download: true (cached JDKs are not re-verified). Pin legacy adoptopenjdk/* Docker images to pre-Dec 24 digests and plan migration to official eclipse-temurin. Verify downloaded archives independently using SHA-256 and GPG per adoptium.net/installation/gpg-verification/.",
+      "beat3": "Search CI job logs from Dec 24 (12:49 UTC) onward for installs from packages.adoptium.net and pulls of legacy adoptopenjdk/* tags. Quarantine—do not delete—Temurin artifacts cached in Artifactory, Nexus, apt-cacher, or runner tool caches after that cutoff until verified. Hunt DNS and proxy logs from Dec 24 for dnslog.cn subdomains (specifically the marker host below) and block dnslog.cn egress from build runners. See the Indicators of Compromise block below for exact URL markers, commits, and the expected GPG release key fingerprint.",
+      "tokens": [
+        "ADOPTIUM #4634",
+        "No CVE • CI/CD",
+        "4m10s Re-Signed",
+        "Pause APT Repo"
+      ],
+      "context": "Coming 19 days after HashiCorp's CI bot compromise, Adoptium marks an escalation where compromised automation identities actively re-signed distribution metadata—proving supply-chain exposure hits even with zero vulnerable Java code.",
+      "domain": "github.com",
+      "advisoryPath": "github.com/adoptium/infrastructure/issues/4634",
+      "advisoryUrl": "https://github.com/adoptium/infrastructure/issues/4634",
+      "advisoryType": "Reference",
+      "advisoryLabel": "Adoptium CI Bot Compromise — ADOPTIUM #4634",
+      "iocs": [
+        "93ymtz.dnslog[.]cn (redirect host in PR #336)",
+        "probe957-cc47de5a0092 (altered URL path marker)",
+        "OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz (trigger archive check)",
+        "c4876e1 (ci-ops-probe commit in adoptium/infrastructure)",
+        "04da77a (marketplace-data PR #336 commit)",
+        "3B04D753C9050D9A5D343F39843C48A565F8F04B (expected release GPG anchor — verify against this)"
+      ],
+      "secondaryAdvisoryUrl": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin",
+      "secondaryAdvisoryType": "Security Analysis",
+      "secondaryAdvisoryLabel": "StepSecurity — Adoptium CI Compromise \u0026 Verification Steps",
+      "secondaryDomain": "stepsecurity.io",
+      "flowSteps": [
+        {
+          "step": "1. PAUSE APT \u0026 VERIFY JDKS",
+          "detail": "Halt packages.adoptium.net APT updates (incl. adoptium-ca-certificates); verify post-Dec 24 archives by SHA-256 and GPG fingerprint."
+        },
+        {
+          "step": "2. HARDEN CI \u0026 CONTAINERS",
+          "detail": "Pin actions/setup-java@v6 to a commit SHA with verify-signature: true and force-download: true; pin legacy adoptopenjdk/* digests."
+        },
+        {
+          "step": "3. QUARANTINE \u0026 HUNT LOGS",
+          "detail": "Quarantine post-Dec 24 (12:49 UTC) runner/mirror caches, check DNS/proxy logs for dnslog.cn callbacks, and rebuild unverified outputs."
+        }
+      ]
+    }
+  ],
+  "radarItems": [
+    {
+      "title": "Virginia Declares Cyber State of Emergency (EO 27)",
+      "summary": "On Dec 31, Gov. Abigail Spanberger signed Executive Order 27 citing escalating AI-accelerated attacks and a 3,000% global incident-response call surge since Dec 1; the order activates Virginia National Guard members to active duty, authorizes emergency procurement and response funding, and coordinates state agency incidents through the Commonwealth's Cyber Center.",
+      "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
+      "domain": "governor.virginia.gov",
+      "source": "Virginia Governor",
+      "sourceType": "Gov Advisory"
+    },
+    {
+      "title": "ZeroTier Discloses Legacy Central Zero-Day Breach",
+      "summary": "Following a Dec 21 detection, ZeroTier confirmed unauthorized access between Dec 18 and Dec 22 via a now-patched Legacy Central zero-day affecting internal systems, databases, limited billing data, and potentially code repositories. Hosted controller keys could have been accessed (no evidence observed), while self-hosted controllers, root servers, end-to-end encrypted traffic, ZeroTier One software, and ZeroTier Quantum are unaffected.",
+      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+      "domain": "status.zerotier.com",
+      "source": "ZeroTier",
+      "sourceType": "Status Page"
+    },
+    {
+      "title": "Vail Resorts Leak Verified at 8.9M Unique Emails by HIBP",
+      "summary": "Have I Been Pwned verified 8.9 million unique email addresses (22% previously unseen) inside data leaked by the Inception extortion group on Dec 6, far above the group's original 329K customer-email claim; exposed records include names, DOBs, Epic Pass purchases, partial payment card details, estimated income ranges, and employee job titles and pay rates.",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "domain": "bleepingcomputer.com",
+      "source": "BleepingComputer",
+      "sourceType": "News Report"
+    },
+    {
+      "title": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon \u0026 Neon",
+      "summary": "Announced Dec 27, DeepMind began rolling out safeguards preventing Gemini Carbon and Neon from being used to break widely used cryptographic schemes, weaken hardness assumptions, or reduce complexity-class gaps affecting cryptography, while preserving defensive post-quantum migration and security-review workflows.",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "domain": "deepmind.google",
+      "source": "Google DeepMind",
+      "sourceType": "Reference"
+    }
+  ],
+  "youtubeUrl": "https://youtube.com/shorts/zaXCwFxfeZE"
+}</script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
